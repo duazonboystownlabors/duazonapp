@@ -3,7 +3,7 @@
    It only looks after this app's own folder: other installed apps are never touched. */
 (function () {
   "use strict";
-  var VERSION = "1.0.1";
+  var VERSION = "2026.11.29d"; /* set by build.py */
   var $ = function (s) { return document.querySelector(s); };
   var ver = $("#appVer"); if (ver) ver.textContent = "App version " + VERSION;
 
@@ -35,30 +35,60 @@
   window.addEventListener("appinstalled", function () { if (box) box.hidden = true; });
 
   if (!("serviceWorker" in navigator)) return;
-  var reloading = false;
-  navigator.serviceWorker.addEventListener("controllerchange", function () { if (reloading) return; reloading = true; location.reload(); });
+  /* Updates install themselves: when a new version has downloaded, it is switched on at once if the app was
+     just opened or is in the background, and nothing is being typed. Otherwise a bar offers "Update now".
+     If switching ever stalls, the app starts over cleanly after a few seconds (only this app's own copy). */
+  var reloading = false, opened = Date.now(), regRef = null;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (reloading) return;
+    if (unsaved()) {   // the new version is on, but someone is typing: let them finish, then reload with one tap
+      var bar = $("#updBar"); if (!bar) return;
+      bar.hidden = false; bar.querySelector("span").textContent = "A new version of the app is ready. Save your work, then tap Reload.";
+      $("#updBtn").textContent = "Reload"; $("#updBtn").onclick = function () { reloading = true; location.reload(); };
+      $("#updLater").onclick = function () { bar.hidden = true; };
+      return;
+    }
+    reloading = true; location.reload();
+  });
 
   function unsaved() {
-    try { return (typeof CLS !== "undefined" && CLS.dirty) || (typeof MEET !== "undefined" && MEET.dirty) || (typeof DIS !== "undefined" && DIS.dirty); } catch (e) { return false; }
+    try {
+      return (typeof anyDirty === "function" && anyDirty()) || (typeof formTyped === "function" && formTyped());
+    } catch (e) { return false; }
   }
-  function offer(worker) {
-    var bar = $("#updBar"); if (!bar) return;
+  function apply() {
+    var w = regRef && regRef.waiting;             // always the newest waiting version, never an older one
+    if (!w) { reloading = true; location.reload(); return; }
+    w.postMessage("SKIP_WAITING");
+    setTimeout(function () {                      // still here: start over cleanly
+      if (reloading) return; reloading = true;
+      regRef.unregister().then(function () { location.reload(); }, function () { location.reload(); });
+    }, 8000);
+  }
+  function offer() {
+    if (!unsaved() && (Date.now() - opened < 20000 || document.visibilityState === "hidden")) { apply(); return; }
+    var bar = $("#updBar"); if (!bar) { return; }
     bar.hidden = false;
     $("#updBtn").onclick = function () {
-      if (unsaved() && !confirm("You have marks or changes that are not saved yet. Marks are kept on this phone as a draft, but it is safest to save first.\n\nUpdate now anyway?")) return;
+      if (unsaved() && !confirm("You have changes that are not saved yet. Marks are kept on this phone as a draft, but it is safest to save first.\n\nUpdate now anyway?")) return;
       bar.querySelector("span").textContent = "Updating…";
-      worker.postMessage("SKIP_WAITING");
+      apply();
     };
     $("#updLater").onclick = function () { bar.hidden = true; };
   }
   navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (reg) {
-    if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+    regRef = reg;
+    if (reg.waiting && navigator.serviceWorker.controller) offer();
     reg.addEventListener("updatefound", function () {
       var w = reg.installing; if (!w) return;
-      w.addEventListener("statechange", function () { if (w.state === "installed" && navigator.serviceWorker.controller) offer(w); });
+      w.addEventListener("statechange", function () { if (w.state === "installed" && navigator.serviceWorker.controller) offer(); });
     });
     var check = function () { reg.update().catch(function () {}); };
+    check();
     setInterval(check, 30 * 60 * 1000);
-    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") check(); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") check();
+      else if (reg.waiting && !unsaved()) apply();   // going to the background: switch to the new version quietly
+    });
   }).catch(function () {});
 })();
