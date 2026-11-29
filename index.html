@@ -916,6 +916,7 @@ a.btn{text-decoration:none}
 .acclist{margin:8px 0;padding-left:18px;line-height:1.6}.notice.warn{background:var(--warn-soft);color:#5a3f00}.notice.bad{background:var(--crit-soft);color:var(--crit)}
 .archform{align-items:end;margin-top:8px}.archform .actions{margin:0}
 .optfull{flex:1 1 100%;min-width:0}.optfull .tblwrap{overflow-x:auto}
+.errbar{background:var(--crit-soft)!important;color:var(--crit)!important}
 </style>
 </head>
 <body>
@@ -975,6 +976,7 @@ a.btn{text-decoration:none}
   </div>
 
   <main class="main" id="main">
+    <div class="offbar errbar" id="errBar" hidden role="alert">⚠️ <b>Could not load the latest data.</b> <span id="errTxt"></span> <button type="button" class="linkbtn" id="errRetry">Try again</button></div>
     <div class="offbar" id="archBar" hidden>📦 <b>The tracker is getting large</b> (<span id="archN"></span> attendance rows). Archiving older years keeps it fast. <button type="button" class="linkbtn" id="archGo">Open archive</button> <button type="button" class="linkbtn" id="archLater">Later</button></div>
     <div class="offbar" id="verBar" hidden>⚠️ <b>The server is older than the app.</b> Some changes (such as mobilizer areas) are not saved. In Apps Script, paste the new <b>Code.gs</b>, then <b>Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy</b>.</div>
     <div class="offbar" id="offBar" hidden>📵 <b>No internet</b> — you can report and map. Everything is kept on this phone and sent when you are online. <button type="button" class="linkbtn" data-flush>Try now</button></div>
@@ -2070,7 +2072,7 @@ $("#loginForm").addEventListener("submit", e => {
     TOKEN = r.token; try { sessionStorage.setItem("rll-token", TOKEN); } catch (e) {}
     OFFLINE.on = false; $("#offBar").hidden = true;
     const c = r.user && readCache(r.user);
-    if (c && startFromCache(c)) return reload(false, true);
+    if (c && startFromCache(c)) return reload(false, true).catch(refreshFailed);
     return reload(true);
   }).then(() => { $("#login").hidden = true; keepOffline(pin); if (OUT.list().length) flushOutbox(false); })
     .catch(async err => {
@@ -2101,7 +2103,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.11.29b";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.11.29c";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2183,6 +2185,15 @@ $("#agreeBtn").addEventListener("click", e => {
 $("#agreeOut").addEventListener("click", () => { $("#agreeOv").hidden = true; signOut(); });
 $("#archGo").addEventListener("click", () => { $("#archBar").hidden = true; SET.tab = "opts"; showView("setup"); setTimeout(() => { const a = $("#optArch"); if (a) a.scrollIntoView({block: "start", behavior: "smooth"}); }, 300); });
 $("#archLater").addEventListener("click", () => { $("#archBar").hidden = true; try { localStorage.setItem("rll-arch-later", String(Date.now())); } catch (e) {} });
+
+/** The fresh data did not come (server error, not deployed, no permission): never leave "Updating…" spinning — say why. */
+function refreshFailed(err) {
+  document.body.classList.remove("stale");
+  const bar = $("#errBar"); if (!bar) return;
+  $("#errTxt").textContent = (err && err.message) || "The tracker did not answer.";
+  bar.hidden = false;
+}
+$("#errRetry").addEventListener("click", () => { $("#errBar").hidden = true; reload(false).catch(refreshFailed); });
 /* =====================================================================
    HELP (opens over the current screen, so nothing unsaved is lost) and the first-time welcome
    ===================================================================== */
@@ -6071,7 +6082,7 @@ function renderInsights() {
   const c0 = findCacheByToken(TOKEN), quick = c0 && startFromCache(c0);
   reload(!quick).then(() => { keepOffline(""); if (OUT.list().length) flushOutbox(false); }).catch(err => {
     if (isNetErr(err) && p && p.token === TOKEN) return enterOffline(p);
-    if (!$("#login").hidden) return; $("#subtitle").textContent = err.message; });
+    if (!$("#login").hidden) return; refreshFailed(err); });
 })();
 
 
