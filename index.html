@@ -792,7 +792,9 @@ body:not(.simple) .advtoggle{display:none!important}
 .tblwrap{overflow-x:auto;max-width:100%}
 .lt{display:block;font-size:12.5px;margin-top:2px}.lt.yes{color:var(--brand-ink,#2f6b1d);font-weight:600}.lt.no{color:var(--warn-ink,#8a5a00)}
 
-.cform.collapsed > .field,.cform.collapsed > .cdup{display:none!important}
+.cform.collapsed > .field,.cform.collapsed > .cdup,.cform.collapsed > .cmorebtn{display:none!important}
+.cform.simplef:not(.showmore) > .opt{display:none!important}
+.cmorebtn{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .detsum{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:14px}
 [data-updbox][hidden]{display:none!important}
 
@@ -917,6 +919,12 @@ a.btn{text-decoration:none}
 .archform{align-items:end;margin-top:8px}.archform .actions{margin:0}
 .optfull{flex:1 1 100%;min-width:0}.optfull .tblwrap{overflow-x:auto}
 .errbar{background:var(--crit-soft)!important;color:var(--crit)!important}
+@media (min-width:901px){.mobcards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.mobseg{display:grid;width:100%;margin:4px 0 12px}.mobseg button{padding:11px 8px;font-weight:700}
+.mobupd{margin:-4px 0 8px}
+.newslist{list-style:none;padding:0;margin:4px 0 16px;display:grid;gap:12px;max-height:60vh;overflow:auto}.newslist li{display:flex;gap:12px;align-items:flex-start}.newslist .ni{font-size:22px;line-height:1.2;flex:0 0 28px;text-align:center}.newslist .nt{display:block;font-size:15px}.newslist small b{display:inline}.newslist small{display:block;color:var(--ink-2);font-size:14px;line-height:1.45}.newslist .linkbtn{margin-top:2px;font-size:14px}
+#newsOv .wact{align-items:center}
 </style>
 </head>
 <body>
@@ -1311,7 +1319,7 @@ a.btn{text-decoration:none}
 <div class="helpov" id="helpOv" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
   <div class="helpbox">
     <div class="helphd"><h2 id="helpTitle">Help — how to use the app</h2><button type="button" class="btn small" id="helpClose">✕ Close</button></div>
-    <div class="helptools"><span class="note" id="helpFor"></span><button type="button" class="chip" id="helpAll"></button><button type="button" class="chip" id="helpWelcome">Show the welcome tips again</button></div>
+    <div class="helptools"><span class="note" id="helpFor"></span><button type="button" class="chip" id="helpAll"></button><button type="button" class="chip" id="helpWelcome">Show the welcome tips again</button><button type="button" class="chip" id="helpNews">✨ What's new</button></div>
     <nav class="helpjump" id="helpJump" aria-label="Help topics"></nav>
     <div class="helpbody" id="helpBody"><section class="hs" id="h-start" data-roles="all">
   <h2>Getting started</h2>
@@ -1510,12 +1518,14 @@ a.btn{text-decoration:none}
 
 <section class="hs" id="h-mob" data-roles="mob cen adm">
   <h2>Mobilization</h2>
-  <p>Open <b>Mobilize</b>. It shows the outreach you are mobilizing for and three big cards: <b>Report people</b>, <b>Report a church</b> and <b>Map churches</b>. Each card opens its own screen with its own list and totals; <b>← Mobilization</b> at the top takes you back.</p>
+  <p>Open <b>Mobilize</b>. It shows the outreach you are mobilizing for and a card for each kind of work your leader has switched on: <b>✉ Report letters delivered</b>, <b>👤 Record people you invited</b> and <b>📍 Map churches</b>. Each card opens its own screen with its own list; <b>← Mobilization</b> at the top takes you back. Leaders choose which cards the team sees under <b>App settings → Mobilization for the team</b>.</p>
   <ol class="hsteps">
-    <li><b>👤 Report people:</b> type each person's <b>name and phone</b> (tap <b>+ Add another</b> for more), then <b>Save people</b>. The same phone number is not counted twice.</li>
-    <li><b>⛪ Report a church:</b> type its name and tap it — a card shows the church with its <b>photo</b>, area, pastor and what is missing. Tap <b>Report this church</b> (or tap <b>+ It is not in the list</b>). Tick <b>✉ Invitation letter delivered</b>, type <b>who received it</b> and <b>their phone</b> (so they can be called to follow up). If the church is missing details, the form for them is right there — standing at the church, tap <b>📍 Mark the location</b> and take a photo. If everything is already on file, you only see a summary; tap <b>✏️ Update the church's details</b> or <b>↻ Update the location / photo</b> when something changed (e.g. a new building). Then <b>Save church report</b>: the letter and the church's details are saved together.</li>
-    <li><b>People you mobilized</b> (under the form on Report people): everyone you brought, with <b>📞 call</b>, <b>💬 SMS</b> and <b>WhatsApp</b>. <b>✉ Message my list</b> sends one SMS to all of them from your own phone. <b>Churches you reported</b> is under the form on Report a church.</li>
-    <li><b>👥 How the team is doing</b> (on the first Mobilize screen): how many each person on the team has brought, and how many of them <b>came</b> (counts only). In your list, people who came show <b>✓ came</b>.</li>
+    <li><b>✉ Report letters delivered:</b> type the church's name and tap it — a card shows its photo, area and pastor. Tap <b>✉ Report a letter delivered here</b> (or <b>+ It is not in the list</b>). Type <b>who received the letter</b> and <b>their phone</b>. A new church needs only its <b>name and area</b>; tap <b>+ I have more details</b> only if you know the pastor, phone or address. Then <b>Save letter report</b>.</li>
+    <li><b>👤 Record people you invited:</b> type each person's <b>name and phone</b> (tap <b>+ Add another</b> for more), then <b>Save people</b>. The same phone number is not counted twice.</li>
+    <li><b>Saving is quick:</b> the form is free again at once and your report shows in your list as <b>📤 sending…</b> while it goes to the tracker. With no internet it waits on your phone and goes by itself later. Anything the tracker refuses shows under <b>⚠ could not be saved</b>.</li>
+    <li><b>Your lists</b> (under each form): <b>Letters you reported</b> and <b>People you invited</b>, with a search box and <b>Show more</b>. People have <b>📞 call</b>, <b>💬 SMS</b> and <b>WhatsApp</b>, and <b>✉ Message my list</b> sends one SMS to all of them from your own phone.</li>
+    <li><b>👥 How the team is doing:</b> how many each person on the team has reported (counts only). In your list, people who came show <b>✓ came</b>.</li>
+    <li><b>Leaders</b> (Admins, Center Leaders, Program Leaders): Mobilize opens on <b>📋 Team reports</b> — choose <b>✉ Letters</b> or <b>👤 People</b>; the list refreshes by itself every minute. <b>🙋 My work</b> has your own cards when you mobilize too.</li>
   </ol>
   <h3>Mapping churches</h3>
   <ol class="hsteps">
@@ -1528,7 +1538,7 @@ a.btn{text-decoration:none}
   <div class="htip"><b>No internet?</b> In the installed app you can still report and map. Everything waits on your phone (<b>📤 waiting to send</b>) and is sent by itself when you are online — or tap <b>Send now</b>. If the app asks for your PIN when you are back online, enter it and the reports go. Don't sign out or clear the browser while reports are waiting. On iPhone, install the app to the home screen so nothing is lost.</div>
   <div class="htip"><b>How “came” works:</b> when a registrar registers someone at the outreach, the app matches their phone number to the people mobilized, and records <b>Their church</b> (chosen on the newcomer form). Nothing has to be typed twice.</div>
   <div class="htip hrole-only" data-roles="cen adm"><b>📊 Who came</b> (leaders): for each outreach — how many came, how many of the mobilized came (by mobilizer), and how many came from each church, with the churches that got a letter but sent nobody yet.</div>
-  <div class="htip hrole-only" data-roles="cen adm"><b>Leaders:</b> open <b>Outreaches</b> to open an outreach for reports (and close it when mobilization ends). <b>All reports</b> lists every report, by who reported it — tap <b>✓ Check</b>, or remove a wrong one. Set the <b>areas each mobilizer works in</b> on their page under <b>Users</b> (one, several, or All areas): they see and report only for those areas, and what they report is filed under their area. <b>Churches → 👥 Give mapping work</b> adds single churches outside their areas. <b>✓ Check</b> marks a report as confirmed (e.g. you called the person or church); every report counts as soon as it is saved, and <b>Remove</b> takes a wrong one out of all counts. “Checked X of Y” shows how much is confirmed; Insights can count checked reports only.</div>
+  <div class="htip hrole-only" data-roles="cen adm"><b>Leaders:</b> open <b>Outreaches</b> to open an outreach for reports (and close it when mobilization ends). <b>People reports</b> and <b>Church reports</b> (two cards on the Mobilize screen) list every report, each on its own screen with search, filters and <b>Show more</b>, by who reported it — tap <b>✓ Check</b>, or remove a wrong one. Set the <b>areas each mobilizer works in</b> on their page under <b>Users</b> (one, several, or All areas): they see and report only for those areas, and what they report is filed under their area. <b>Churches → 👥 Give mapping work</b> adds single churches outside their areas. <b>✓ Check</b> marks a report as confirmed (e.g. you called the person or church); every report counts as soon as it is saved, and <b>Remove</b> takes a wrong one out of all counts. “Checked X of Y” shows how much is confirmed; Insights can count checked reports only.</div>
 </section>
 
 <section class="hs" id="h-chu" data-roles="cen adm">
@@ -1572,6 +1582,10 @@ a.btn{text-decoration:none}
   <div class="wbox"><div class="wstep" id="wStep"></div><h2 id="wTitle"></h2><p id="wText"></p>
     <div class="wdots" id="wDots"></div>
     <div class="wact"><button type="button" class="btn" id="wSkip">Skip</button><button type="button" class="btn primary" id="wNext">Next</button></div></div>
+</div>
+<div class="helpov welcome" id="newsOv" role="dialog" aria-modal="true" aria-labelledby="newsTitle" hidden>
+  <div class="wbox"><div class="wstep">✨ The app was updated</div><h2 id="newsTitle">What's new</h2><ul class="newslist" id="newsList"></ul>
+    <div class="wact"><span class="note">Again any time: Help → What's new</span><button type="button" class="btn primary" id="newsOk">Got it</button></div></div>
 </div>
 <div class="updbar logbar" id="logBar" role="status" hidden></div>
 <div class="updbar" id="updBar" role="status" hidden><span>A new version of the app is ready.</span><button type="button" class="btn small primary" id="updBtn">Update now</button><button type="button" class="btn small" id="updLater">Later</button></div>
@@ -2103,7 +2117,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.11.29d";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.11.29h";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2228,14 +2242,15 @@ $("#helpBtn").addEventListener("click", () => openHelp(HELP_FOR_VIEW[VIEW]));
 $("#helpClose").addEventListener("click", closeHelp);
 $("#helpAll").addEventListener("click", () => { HELP.all = !HELP.all; drawHelp(); });
 $("#helpWelcome").addEventListener("click", () => { closeHelp(); showWelcome(true); });
+$("#helpNews").addEventListener("click", () => { closeHelp(); showNews(true); });
 $("#helpJump").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault(); $("#" + a.dataset.go).scrollIntoView({behavior: "smooth", block: "start"}); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#helpOv").hidden) closeHelp(); else if (!$("#welcomeOv").hidden) $("#wSkip").click(); } });
 
 /** A few cards for each role, shown once per person on this phone (again from Help). */
 const WELCOME = {
-  mob: [["Welcome, mobilizer", "You report the people and churches you mobilize, and map churches. Open <b>Mobilize</b> to start."],
-        ["Report people", "Type each person's name and phone, then <b>Save people</b>. Your list has call, SMS and WhatsApp buttons."],
-        ["Map churches", "Stand at the church, tap <b>📍 Mark the location</b>, take a photo, fill in what is missing and <b>Save</b>."],
+  mob: [["Welcome, mobilizer", "You report the invitation letters you deliver to churches — and people or church mapping when your leader switches them on. Open <b>Mobilize</b> to start."],
+        ["Report a letter", "Open <b>✉ Report letters delivered</b>, find the church, type who received the letter and tap <b>Save letter report</b>. A new church needs only its name and area."],
+        ["People and mapping", "When your leader switches them on, <b>Record people you invited</b> (names and phones) and <b>Map churches</b> (location and photo) appear on Mobilize too."],
         ["No internet? Keep going", "In the installed app, reports wait on your phone and are sent by themselves when you are online. Install the app so nothing is lost."]],
   reg: [["Welcome, registrar", "You mark who comes to the meetings given to you. Open <b>Meetings</b> to start."],
         ["Open the meeting", "Tap <b>Mark now</b> on today's meeting, or tap a meeting in the list."],
@@ -2264,7 +2279,7 @@ WELCOME.adm = WELCOME.cen.map((c, i) => i === 0 ? ["Welcome, administrator", "Yo
 const welcomeKey = () => "rll-welcome-" + (USER ? USER.id : "");
 function showWelcome(force) {
   const cards = WELCOME[roleKey()]; if (!cards || (!force && window.__NO_WELCOME__)) return;   // __NO_WELCOME__: automated tests only
-  if (!force) { try { if (localStorage.getItem(welcomeKey())) return; } catch (e) { return; } }
+  if (!force) { try { if (localStorage.getItem(welcomeKey())) return showNews(false); } catch (e) { return; } newsSeen(); }   // someone new gets the tour, not the news
   let i = 0;
   const all = cards.concat([["Help is always here", "Your main screens are at the bottom of the phone. Tap <b>More</b> for everything else, including <b>Help</b> — step-by-step guidance for the screen you are on."]]);
   const draw = () => { const [t, x] = all[i];
@@ -2275,6 +2290,41 @@ function showWelcome(force) {
   $("#wNext").onclick = () => { if (i < all.length - 1) { i++; draw(); } else done(); };
   $("#wSkip").onclick = done;
   draw(); $("#welcomeOv").hidden = false; document.body.classList.add("noscroll"); $("#wNext").focus();
+}
+
+/* ---------- What's new: after an update, each person sees once the changes that concern them (Help → What's new shows it again).
+   Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
+const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
+const NEWS = [
+  {v: "2026.11.29h", title: "Mobilization update", items: [
+    {who: () => isMobOnly() && PERMS.mobLetters, i: "✉", t: "Report letters delivered", x: "Find the church, type who received the invitation letter, save. That is the whole report.", go: () => { MOB.pane = "church"; showView("mob", true); }},
+    {who: () => isMobOnly(), i: "⚡", t: "Saving is instant", x: "The form is free at once. Your report shows as <b>📤 sending…</b> and goes to the tracker in the background — even on weak internet."},
+    {who: () => isMobOnly() && PERMS.mobLetters, i: "📞", t: "Call the pastor first", x: "Tap a church to see the pastor's number with call, SMS and WhatsApp buttons."},
+    {who: () => isMobOnly() && PERMS.mobLetters, i: "⛪", t: "New church? Name and area are enough", x: "Tap <b>+ I have more details</b> only when you know the pastor, phone or address."},
+    {who: () => isMobOnly(), i: "🔎", t: "Search your lists", x: "Your letters and the people you invited now have a search box and <b>Show more</b>."},
+    {who: () => isMobOnly() && PERMS.mobPeople, i: "👤", t: "Record people you invited", x: "The new name for reporting people — name and phone, then <b>Save people</b>."},
+    {who: () => isLead(), i: "📋", t: "Team reports open first", x: "Mobilize opens on the team's reports: switch between <b>✉ Letters</b> and <b>👤 People</b>. New reports come in by themselves every minute.", go: () => { MOB.pane = "home"; MOB.lead = "team"; showView("mob", true); }},
+    {who: () => isLead(), i: "🙋", t: "My work", x: "Your own letters, people and mapping are on the <b>My work</b> tab. ✓ Check and Remove now happen instantly."},
+    {who: () => isTop(), i: "🎚", t: "Choose what mobilizers see", x: "<b>App settings → Mobilization for the team</b>: switch letters, people and church mapping on or off. Letters are on; people and mapping are off.", go: () => { SET.tab = "opts"; showView("setup"); }},
+    {who: () => isTop(), i: "📢", t: "Tell the team", x: "Send a notice from the 🔔 bell so everyone opens the app and sees the update.", go: () => showView("note")},
+    {who: () => !PERMS.mobilize && !PERMS.mobManage, i: "⚡", t: "Quicker saving", x: "The tracker reads less each time you save, so saving takes less time."}
+  ]}
+];
+const newsKey = () => "rll-news-" + (USER ? USER.id : "");
+function newsSeen() { try { localStorage.setItem(newsKey(), NEWS[0].v); } catch (e) {} }
+/** force: from Help (the latest release, even if seen). Otherwise only releases newer than the last one this person saw on this phone. */
+function showNews(force) {
+  if (!USER || OFFLINE.on || (!force && (window.__NO_WELCOME__ || (DATA && DATA.pledged === false)))) return;
+  let seen = ""; try { seen = localStorage.getItem(newsKey()) || ""; } catch (e) { return; }
+  const rel = force ? NEWS.slice(0, 1) : NEWS.filter(r => r.v > seen);
+  const items = [].concat(...rel.map(r => r.items)).filter(x => { try { return x.who(); } catch (e) { return false; } }).slice(0, 5);
+  if (!items.length) { if (!force) newsSeen(); else toast("Nothing new for you in the latest update."); return; }
+  $("#newsTitle").textContent = "What's new — " + rel[0].title;
+  $("#newsList").innerHTML = items.map((x, k) => `<li><span class="ni">${x.i}</span><span><b class="nt">${esc(x.t)}</b><small>${x.x}</small>${x.go ? `<button type="button" class="linkbtn" data-news="${k}">Show me ›</button>` : ""}</span></li>`).join("");
+  const close = () => { $("#newsOv").hidden = true; document.body.classList.remove("noscroll"); newsSeen(); };
+  $("#newsOk").onclick = close;
+  $("#newsList").onclick = e => { const b = e.target.closest("[data-news]"); if (!b) return; close(); items[+b.dataset.news].go(); scrollTo(0, 0); };
+  $("#newsOv").hidden = false; document.body.classList.add("noscroll"); $("#newsOk").focus();
 }
 
 function bootUser() {
@@ -4414,6 +4464,14 @@ function drawOptions() {
     <div class="optrow"><div><b>Assignments</b><small class="note">Class assignments and results. When off, nobody sees Assignments, whatever their ticks.</small></div>
       <div class="seg" id="optAsg"><button type="button" data-v="Yes" aria-pressed="${o.assignmentsOn !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.assignmentsOn === "No"}">Off</button></div></div>
     <p class="note">Each user's own modules are ticked on their page under <b>Users</b>.</p>
+    <div class="ptitle" style="margin-top:22px"><h2>📣 Mobilization for the team</h2></div>
+    <p class="note">Which parts of <b>Mobilize</b> the mobilizers see. Switch a part on when the team needs it. People who have <b>Manage mobilization</b> always see all three. Reports already saved stay saved.</p>
+    <div class="optrow"><div><b>✉ Report letters delivered</b><small class="note">Invitation letters delivered to churches: the church, who received it, their phone.</small></div>
+      <div class="seg" data-opt="mobLetters"><button type="button" data-v="Yes" aria-pressed="${o.mobLetters !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.mobLetters === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>👤 Record people you invited</b><small class="note">Names and phone numbers of the people each mobilizer invited.</small></div>
+      <div class="seg" data-opt="mobPeople"><button type="button" data-v="Yes" aria-pressed="${o.mobPeople === "Yes"}">On</button><button type="button" data-v="No" aria-pressed="${o.mobPeople !== "Yes"}">Off</button></div></div>
+    <div class="optrow"><div><b>📍 Map churches</b><small class="note">Mark a church's location and take its photo.</small></div>
+      <div class="seg" data-opt="mobMap"><button type="button" data-v="Yes" aria-pressed="${o.mobMap === "Yes"}">On</button><button type="button" data-v="No" aria-pressed="${o.mobMap !== "Yes"}">Off</button></div></div>
     <div class="ptitle" style="margin-top:22px"><h2>Areas</h2></div>
     <p class="note">The fixed list people and churches choose from. Rename an area here and every record using it changes too. The community is typed on each record.</p>
     <div id="optAreas"></div>
@@ -4431,6 +4489,9 @@ function drawOptions() {
   listEditor($("#optDenoms"), "Denomination", "+ Add denomination");
   $("#optSortP").onclick = () => drawSort("people");
   if (DATA.Churches) { $("#optSortC").hidden = false; $("#optSortC").onclick = () => drawSort("churches"); }
+  const OPT_NAME = {mobLetters: "Report letters delivered", mobPeople: "Record people you invited", mobMap: "Map churches"};
+  $("#uPane").querySelectorAll("[data-opt]").forEach(g => g.onclick = e => { const b = e.target.closest("button[data-v]"); if (!b || b.getAttribute("aria-pressed") === "true") return;
+    act(b, () => api("setOption", TOKEN, g.dataset.opt, b.dataset.v), `${OPT_NAME[g.dataset.opt]} switched ${b.dataset.v === "No" ? "off" : "on"} for the team.`).catch(() => {}); });
   $("#optAsg").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b || b.getAttribute("aria-pressed") === "true") return;
     act(b, () => api("setOption", TOKEN, "assignmentsOn", b.dataset.v), b.dataset.v === "No" ? "Assignments switched off for everyone." : "Assignments switched on.").catch(() => {}); };
 }
@@ -4548,7 +4609,7 @@ function drawSetupForm() {
     const tickNow = role => custom ? (own === "None" ? [] : own.split(/\s*[,;]\s*/)) : (MI.byRole[role] || []);
     const MOD_NOTE = {"Disciples": "Home: the disciples, what each is doing now, how to reach them, and the flow into classes", "Class attendance": "Mark the classes they lead or are given", "Meetings": "Meetings they lead or register at",
       "People": "See and edit their own people", "Follow-ups": "Decisions and follow-up log", "Counselor hand-off": "Send people to counselors (needs Follow-ups)",
-      "Assignments": "Class assignments and results", "Messages": "Bulk SMS to their own people", "Statistics": "Charts and reports", "Churches": "Church list, map, people per church, full details", "Mobilization": "Report people and churches mobilized, map churches (works offline)",
+      "Assignments": "Class assignments and results", "Messages": "Bulk SMS to their own people", "Statistics": "Charts and reports", "Churches": "Church list, map, people per church, full details", "Mobilization": "Report letters delivered, people, church mapping — whichever are switched on in App settings (works offline)",
       "Manage mobilization": "Open outreaches for reports, check all reports, give mapping work", "Admin tools": "Users, programs, import, activity log (Admins and Center Leaders only)"};
     const drawMods = () => {
       const role = $("#uf_Role").value, on = new Set(tickNow(role)), top = role === "Admin" || role === "Center Leader";
@@ -5135,7 +5196,7 @@ $("#lBody").addEventListener("click", e => {
    CHURCHES · MAPPING · MOBILIZATION — reports wait on the phone when there is no internet
    ===================================================================== */
 const CH = {q: "", area: "", denom: "", status: "", miss: "", asg: "", sel: "", tool: "", newFrom: ""};
-const MOB = {drive: "", pane: "home", sel: "", q: "", miss: "", rows: 3};
+const MOB = {drive: "", pane: "home", sel: "", q: "", miss: "", rows: 3, lead: "team", rk: "church"};
 const isNetErr = e => /offline|Could not (reach|connect)/i.test(String(e && e.message || e));
 const churchById = id => (DATA.Churches || []).find(c => c.ChurchID === id);
 const CH_ST = {"Not mapped": "p-crit", "Mapped": "p-warn", "Checked": "p-good"};
@@ -5147,6 +5208,8 @@ const churchKey = s => String(s || "").toLowerCase().replace(/\b(the|church|ch|o
 const AREA_COL = ["#2f6b1d", "#1f5f8b", "#a3541b", "#7a3e9d", "#b0306a", "#2b7d7a", "#8a6d00", "#5a5a5a", "#3f51b5", "#6d4c41"];
 const areaColor = a => AREA_COL[Math.max(0, L("Area").indexOf(a)) % AREA_COL.length];
 const fullChurch = () => !!(PERMS.churches || PERMS.mobManage);
+/** What is missing on a church, leaving out location and photo when this person does not map churches. */
+const missOf = c => (c.missing || []).filter(m => fullChurch() || PERMS.mobMap || !/^(location|photo)$/.test(m));
 
 /* ---------- reports waiting on this phone ---------- */
 const OUT = {
@@ -5158,9 +5221,24 @@ const OUT = {
   prob(msg) { try { const p = this.probs(); p.unshift({msg, at: new Date().toISOString()}); localStorage.setItem(this.key() + "-x", JSON.stringify(p.slice(0, 30))); } catch (e) {} }
 };
 const cid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+/** Quick save: the report is kept on this phone at once (the form is free again), then sent in the background.
+    With no internet it simply waits, as before. Anything the tracker refuses shows under "⚠ could not be saved". */
+function saveFirst(item) {
+  const ok = OUT.add(item);
+  if (ok && !OFFLINE.on && navigator.onLine !== false) setTimeout(() => flushOutbox(false), 0);
+  return {sent: false, queued: ok, quick: ok && !OFFLINE.on && navigator.onLine !== false};
+}
+const savedMsg = res => res.quick ? "Saved ✓ — sending to the tracker" : res.queued ? "No internet — saved on this phone. It will be sent when you are online. 📤" : "Not saved.";
+/** What the tracker said about a report sent in the background (already reported, skipped numbers). */
+function afterSent(it, r) {
+  r = r || {};
+  if (it.fn === "reportMobilized" && (r.skipped || []).length) { OUT.prob("Already reported: " + r.skipped.join("; ")); return `${r.skipped.length} already reported by someone else`; }
+  if (it.fn === "newChurchMob" && r.already) return r.letter ? `Letter recorded (the church was first reported by ${r.already})` : `${(it.label || "").split(" for ")[0]} was already reported by ${r.already}`;
+  return "";
+}
 /** Sends now; with no connection the report waits on this phone and goes by itself later. */
-function sendOrQueue(fn, args, label) {
-  if (OFFLINE.on) { const ok = OUT.add({fn, args, label}); return Promise.resolve({sent: false, queued: ok}); }
+function sendOrQueue(fn, args, label, instant) {
+  if (OFFLINE.on || instant) return Promise.resolve(saveFirst({fn, args, label}));
   return api(fn, TOKEN, ...args).then(r => ({sent: true, r}), e => { if (!isNetErr(e)) throw e; const ok = OUT.add({fn, args, label}); return {sent: false, queued: ok}; });
 }
 function runItem(it) {
@@ -5175,18 +5253,19 @@ function flushOutbox(manual) {
   const l = OUT.list();
   if (!l.length || OUT.busy) return Promise.resolve(0);
   if (OFFLINE.on || !TOKEN) { if (manual) toast("No internet yet — the reports stay on this phone and go when you are online.", true); return Promise.resolve(0); }
-  OUT.busy = true; let sent = 0, stop = "";
+  OUT.busy = true; drawOutbox(); let sent = 0, stop = ""; const notes = [];
   const step = () => {
     const q = OUT.list(); if (!q.length) return Promise.resolve();
     const it = q[0];
-    return runItem(it).then(() => { OUT.save(OUT.list().filter(x => x.id !== it.id)); sent++; return step(); }, e => {
+    return runItem(it).then(r => { OUT.save(OUT.list().filter(x => x.id !== it.id)); sent++; const n = afterSent(it, r); if (n) notes.push(n); return step(); }, e => {
       if (isNetErr(e) || /sign in again/i.test(e.message)) { stop = e.message; return; }
-      OUT.save(OUT.list().filter(x => x.id !== it.id)); OUT.prob((it.label || "A report") + " — not saved: " + e.message); return step();
+      OUT.save(OUT.list().filter(x => x.id !== it.id)); OUT.prob((it.label || "A report") + " — not saved: " + e.message);
+      toast("Not saved — " + (it.label || "a report") + ": " + e.message, true); return step();
     });
   };
   return step().then(() => {
     OUT.busy = false; drawOutbox();
-    if (sent) { toast(`${sent} waiting report${sent === 1 ? "" : "s"} sent ✓`); return reload(false, true).then(() => sent); }
+    if (sent) { toast(notes.length ? notes.join(" · ") : sent === 1 ? "✓ Sent to the tracker" : `${sent} reports sent ✓`, false); return reload(false, true).then(() => sent); }
     if (manual && stop) toast("Not sent yet — " + stop, true);
     return sent;
   }, () => { OUT.busy = false; drawOutbox(); return sent; });
@@ -5195,7 +5274,8 @@ function drawOutbox() {
   const n = USER ? OUT.list().length : 0, p = USER ? OUT.probs().length : 0;
   document.querySelectorAll(".obox").forEach(b => {
     b.hidden = !n && !p;
-    b.innerHTML = (n ? `<span>📤 <b>${n}</b> report${n === 1 ? "" : "s"} waiting to send${OFFLINE.on || navigator.onLine === false ? " — no internet yet" : ""}</span><button type="button" class="btn small" data-flush>Send now</button>` : "")
+    const going = OUT.busy && !OFFLINE.on && navigator.onLine !== false;
+    b.innerHTML = (n ? going ? `<span><span class="spin"></span> Sending <b>${n}</b> report${n === 1 ? "" : "s"} to the tracker…</span>` : `<span>📤 <b>${n}</b> report${n === 1 ? "" : "s"} waiting to send${OFFLINE.on || navigator.onLine === false ? " — no internet yet" : ""}</span><button type="button" class="btn small" data-flush>Send now</button>` : "")
       + (p ? `<details class="oprob"><summary>⚠ ${p} could not be saved — tap to see</summary>${OUT.probs().map(x => `<div>${esc(x.msg)} <small>${dstr(String(x.at).slice(0, 10))}</small></div>`).join("")}<button type="button" class="linkbtn" data-clearprob>Clear this list</button></details>` : "");
   });
   const nb = $("#tabbar [data-tab=\"mob\"] span"); if (nb) nb.textContent = "Mobilize" + (n ? ` (${n})` : "");
@@ -5206,6 +5286,17 @@ document.addEventListener("click", e => {
 });
 window.addEventListener("online", () => { if (OFFLINE.on) tryOnline(false); else flushOutbox(false); });
 setInterval(() => { if (USER && OUT.list().length && navigator.onLine !== false) { if (OFFLINE.on) tryOnline(false); else flushOutbox(false); } }, 90000);
+
+/** Quick action: the screen changes at once; the tracker is updated in the background (undone on screen if it refuses).
+    calls: one function or a list run one after another. A background refresh follows a few seconds after the last one. */
+function quickAct(change, undo, calls, okMsg) {
+  change(); renderMob(); if (okMsg) toast(okMsg);
+  const list = [].concat(calls);
+  return list.reduce((p, f) => p.then(f), Promise.resolve()).then(() => {
+    clearTimeout(quickAct.t); quickAct.t = setTimeout(() => { if (!formTyped()) reload(false, true).catch(() => {}); }, 4000);
+  }, e => { undo(); renderMob(); toast("Not saved — " + e.message, true); });
+}
+const dropFrom = (arr, x) => { const i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); return () => { if (i >= 0) arr.splice(i, 0, x); }; };
 
 /* ---------- working with no internet (mobilization only) ---------- */
 const OFFLINE = {
@@ -5226,15 +5317,16 @@ async function keepOffline(pin) {
   if (pin) { if (!same) salt = Math.random().toString(36).slice(2); hash = await pinHash(pin, salt); }
   if (!hash) return;
   const data = {Lists: DATA.Lists, ModuleInfo: DATA.ModuleInfo, Settings: DATA.Settings, today: DATA.today, Mob: DATA.Mob,
-    Churches: (DATA.Churches || []).map(c => { const o = Object.assign({}, c); if (!PERMS.mobilize || !c.mine) { delete o["Pastor Phone"]; delete o["Contact Phone"]; } delete o.History; return o; })};
-  OFFLINE.set({user: USER, token: TOKEN, hash, salt, at: new Date().toISOString(), perms: {mobilize: !!PERMS.mobilize, modules: ["Mobilization"]}, data});
+    Churches: (DATA.Churches || []).map(c => { const o = Object.assign({}, c); if (!PERMS.mobilize || !c.mine) { if (!PERMS.mobLetters) delete o["Pastor Phone"]; delete o["Contact Phone"]; } delete o.History; return o; })};
+  OFFLINE.set({user: USER, token: TOKEN, hash, salt, at: new Date().toISOString(), perms: {mobilize: !!PERMS.mobilize, mobPeople: !!PERMS.mobPeople, mobLetters: !!PERMS.mobLetters, mobMap: !!PERMS.mobMap, modules: ["Mobilization"]}, data});
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 }
 function emptyData() { return {Programs: [], Sessions: [], Assignments: [], Submissions: [], Attendance: [], Enrollments: [], Disciples: [], Leaders: [], FollowUps: [], Decisions: [], SmsLog: [],
   Directory: [], Users: [], Activity: [], Settings: {}, Lists: {}, reviewRows: 0, Me: null, ChurchNames: [], Churches: [], ModuleInfo: {list: [], byRole: {}, options: {}}}; }
 function enterOffline(p) {
   OFFLINE.on = true; TOKEN = p.token; USER = p.user;
-  PERMS = {mobilize: true, modules: ["Mobilization"], dashboard: false, stats: false, classes: false, meetings: false, disciples: false, followups: false, sms: false, markClasses: [], manageClasses: [], leads: []};
+  const pp = p.perms || {};
+  PERMS = {mobilize: true, mobPeople: !!pp.mobPeople, mobLetters: pp.mobLetters !== false, mobMap: !!pp.mobMap, modules: ["Mobilization"], dashboard: false, stats: false, classes: false, meetings: false, disciples: false, followups: false, sms: false, markClasses: [], manageClasses: [], leads: []};
   DATA = Object.assign(emptyData(), p.data); TODAY = parseD(DATA.today);
   const t = new Date(); DATA.today = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); TODAY = parseD(DATA.today);
   bootUser(); $("#login").hidden = true; VIEW = ""; showView("mob", true);
@@ -5285,38 +5377,46 @@ function mapOf(box, center, zoom) {
 }
 
 /* ---------- one church: the form (add, complete, map) ---------- */
-function churchFormHTML(c, isNew) {
-  const full = fullChurch(), mine = isNew || c.mine;
+/* Mobilizers see a short form: name, area and community. The rest waits behind "I have more details" (shown when already filled in).
+   Location and photo only when mapping is switched on (o.mapping: the Map churches screen, where they are the work itself). */
+function churchFormHTML(c, isNew, o = {}) {
+  const full = fullChurch(), mine = isNew || c.mine, simple = !full, canMap = full || !!PERMS.mobMap;
+  const has = f => c[f] !== undefined && c[f] !== "";
+  const optC = f => simple && !has(f) ? " opt" : "";
   const fixed = f => !full && !isNew && c[f] !== undefined && c[f] !== "";
   const fld = (f, label, type = "text", extra = {}) => {
     if (!full && !isNew && !mine && /Phone$/.test(f)) { const has = f === "Pastor Phone" ? c.hasPastorPhone : c.hasContactPhone;
       if (has) return `<div class="field"><label>${esc(label)}</label><div class="fixedv">✓ on file</div></div>`; }
     if (fixed(f)) return `<div class="field${extra.full ? " full" : ""}"><label>${esc(label)}</label><div class="fixedv">${esc(c[f])}</div></div>`;
+    const oc = extra.opt ? optC(f) : "";
     const v = isNew ? (extra.v || "") : (c[f] || "");
     let input;
     if (type === "area") input = `<select data-cf="${f}">${opt("", "— choose —", !v)}${L("Area").map(a => opt(a, a, a === v)).join("")}</select>`;
     else if (type === "denom") input = `<select data-cf="${f}">${opt("", "— not known —", !v)}${L("Denomination").map(a => opt(a, a, a === v)).join("")}</select>`;
     else if (type === "status") input = `<select data-cf="${f}">${["Not mapped", "Mapped", "Checked"].map(a => opt(a, a, a === (v || "Not mapped"))).join("")}</select>`;
     else input = `<input type="${type}" data-cf="${f}" value="${esc(v)}"${type === "tel" ? ' inputmode="tel" placeholder="e.g. 0776 123 456"' : ""}${f === "Community" ? ' list="commList" autocomplete="off"' : ""}${extra.ph ? ` placeholder="${esc(extra.ph)}"` : ""}>`;
-    return `<div class="field${extra.full ? " full" : ""}"><label>${esc(label)}${extra.req ? ' <span class="req">*</span>' : ""}</label>${input}</div>`;
+    return `<div class="field${extra.full ? " full" : ""}${oc}"><label>${esc(label)}${extra.req ? ' <span class="req">*</span>' : ""}</label>${input}</div>`;
   };
+  const mapOpt = simple && !o.mapping;
+  const optional = ["Address", "Denomination", "Pastor Name", "Pastor Phone", "Contact Name", "Contact Phone"].filter(f => !has(f)).length + (canMap && mapOpt ? 2 : 0);
   const loc = hasLoc(c) ? `<div class="cloc">📍 ${Number(c.Latitude).toFixed(5)}, ${Number(c.Longitude).toFixed(5)}${c["GPS Accuracy"] ? ` · ±${c["GPS Accuracy"]} m` : ""}<small>${c["Location By"] ? "by " + esc(c["Location By"]) : ""}${c["Location Date"] ? " · " + dstr(String(c["Location Date"]).slice(0, 10)) : ""}</small><a class="btn small" href="${dirLink(c)}" target="_blank" rel="noopener">🧭 Directions</a></div>` : '<div class="cloc none">No location yet</div>';
   const canLoc = full || isNew || !hasLoc(c) || c.Status !== "Checked";
-  return `<form class="form-grid cform" novalidate>
+  return `<form class="form-grid cform${simple ? " simplef" : ""}" novalidate>
     ${fld("Church Name", "Church or organisation name", "text", {req: 1, full: 1, ph: "e.g. Grace Baptist Church"})}
     <div class="full cdup" hidden></div>
-    ${fld("Area", "Area", "area")}${fld("Community", "Community", "text", {ph: "e.g. Soul Clinic"})}
-    ${fld("Address", "Address or landmark", "text", {full: 1, ph: "e.g. behind the market, opposite the clinic"})}
-    ${fld("Denomination", "Denomination (optional)", "denom")}
-    ${fld("Pastor Name", "Pastor or leader")}${fld("Pastor Phone", "Pastor's phone", "tel")}
-    ${fld("Contact Name", "Contact person")}${fld("Contact Phone", "Contact person's phone", "tel")}
-    <div class="field full"><label>Location</label>${loc}
+    ${fld("Area", "Area", "area", {req: simple && isNew ? 1 : 0})}${fld("Community", "Community", "text", {ph: "e.g. Soul Clinic"})}
+    ${simple && optional ? `<div class="full cmorebtn"><button type="button" class="btn small" data-more>+ I have more details${canMap && mapOpt ? " — pastor, phone, location, photo" : " — pastor, phone, address"}</button><span class="hint">Only if you have them. Name and area are enough.</span></div>` : ""}
+    ${fld("Address", "Address or landmark", "text", {full: 1, opt: 1, ph: "e.g. behind the market, opposite the clinic"})}
+    ${fld("Denomination", "Denomination (optional)", "denom", {opt: 1})}
+    ${fld("Pastor Name", "Pastor or leader", "text", {opt: 1})}${fld("Pastor Phone", "Pastor's phone", "tel", {opt: 1})}
+    ${fld("Contact Name", "Contact person", "text", {opt: 1})}${fld("Contact Phone", "Contact person's phone", "tel", {opt: 1})}
+    ${canMap ? `<div class="field full${mapOpt && !hasLoc(c) ? " opt" : ""}"><label>Location</label>${loc}
       ${canLoc ? `${hasLoc(c) && !isNew ? '<button type="button" class="linkbtn" data-upd="loc">↻ Update the location (e.g. the church moved or a new building)</button>' : ""}<div class="actions"${hasLoc(c) && !isNew ? ' data-updbox="loc" hidden' : ""}><button type="button" class="btn small primary" data-gps>📍 ${hasLoc(c) ? "Mark again" : "Mark the location"} (stand at the church)</button><button type="button" class="btn small" data-pick>🗺 Pick on map</button></div>` : ""}
       <div class="gpsbox" hidden></div><div class="pickmap" hidden></div></div>
-    <div class="field full"><label>Photo of the building</label>
+    <div class="field full${mapOpt && !c.Photo ? " opt" : ""}"><label>Photo of the building</label>
       ${c.Photo ? `<img class="cphoto" data-photo="${esc(c.ChurchID || "")}" alt="Photo of ${esc(c["Church Name"] || "the church")}">` : ""}
       ${canLoc || !c.Photo ? `${c.Photo ? '<button type="button" class="linkbtn" data-upd="photo">↻ Update the photo (e.g. the building changed)</button>' : ""}<label class="btn small photobtn"${c.Photo ? ' data-updbox="photo" hidden' : ""}>📷 ${c.Photo ? "Take a new photo" : "Take or choose a photo"}<input type="file" accept="image/*" capture="environment" hidden data-photo></label>` : ""}
-      <img class="cphoto newp" alt="New photo" hidden><span class="hint">The photo is made smaller on this phone before it is sent.</span></div>
+      <img class="cphoto newp" alt="New photo" hidden><span class="hint">The photo is made smaller on this phone before it is sent.</span></div>` : ""}
     ${full ? fld("Notes", "Notes", "text", {full: 1}) + (isNew ? "" : fld("Status", "Status", "status")) : ""}
     <div class="err-box full"></div>
     <div class="full actions"><button type="submit" class="btn primary">${isNew ? "Save church" : "Save"}</button><button type="button" class="btn" data-cancel>Cancel</button>
@@ -5337,6 +5437,7 @@ function wireChurchForm(box, c, isNew, done, opts = {}) {
   form.addEventListener("click", e => {
     const u = e.target.closest("[data-use]"); if (u) { if (opts.onUse) opts.onUse(u.dataset.use); return; }
     const up = e.target.closest("[data-upd]"); if (up) { const bx = form.querySelector(`[data-updbox="${up.dataset.upd}"]`); if (bx) { bx.hidden = false; up.hidden = true; } return; }
+    if (e.target.closest("[data-more]")) { form.classList.add("showmore"); e.target.closest(".cmorebtn").remove(); const f1 = form.querySelector(".opt input, .opt select"); if (f1) f1.focus(); return; }
     if (e.target.closest("[data-showdet]")) { form.classList.remove("collapsed"); e.target.closest(".detsum").remove(); return; }
     if (e.target.closest("[data-cancel]")) { if (stopGps) stopGps(); if (opts.onCancel) opts.onCancel(); return; }
     if (e.target.closest("[data-gps]")) {
@@ -5374,6 +5475,7 @@ function wireChurchForm(box, c, isNew, done, opts = {}) {
     const o = isNew ? {} : {ChurchID: c.ChurchID}, err = form.querySelector(".err-box"); err.textContent = "";
     form.querySelectorAll("[data-cf]").forEach(el => { const v = el.value.trim(); if (isNew || v !== String(c[el.dataset.cf] || "")) o[el.dataset.cf] = v; });
     if (isNew && !o["Church Name"]) { err.textContent = "Type the church name."; return; }
+    if (isNew && !fullChurch() && !o.Area) { err.textContent = "Choose the area."; return; }
     for (const f of ["Pastor Phone", "Contact Phone"]) if (o[f] && !lrPhone(o[f])) { err.textContent = `${f === "Pastor Phone" ? "The pastor's" : "The contact person's"} phone number does not look right (e.g. 0776 123 456).`; return; }
     const lp = form.dataset.loc ? JSON.parse(form.dataset.loc) : null; if (lp) Object.assign(o, lp);
     if (photo) o.photoData = photo;
@@ -5381,9 +5483,9 @@ function wireChurchForm(box, c, isNew, done, opts = {}) {
     if (stopGps) stopGps();
     const btn = form.querySelector('button[type="submit"]'); btn.disabled = true;
     const label = (isNew ? "New church " : "Church ") + (o["Church Name"] || c["Church Name"] || "");
-    (opts.send ? opts.send(o) : sendOrQueue("saveChurch", [o, cid()], label)).then(res => {
+    (opts.send ? opts.send(o) : sendOrQueue("saveChurch", [o, cid()], label, opts.instant)).then(res => {
       btn.disabled = false;
-      if (res.sent === false) toast(res.queued ? "No internet — saved on this phone. It will be sent when you are online. 📤" : "Not saved.", !res.queued);
+      if (res.sent === false) toast(savedMsg(res), !res.queued);
       else if (!opts.send) toast("Saved ✓");
       done(res);
     }, e2 => { btn.disabled = false; const m = /^DUPLICATE:([^:]+):(.*)$/.exec(e2.message); err.innerHTML = m ? `${esc(m[2])} <button type="button" class="chip" data-use="${esc(m[1])}">Open it</button>` : esc(e2.message); });
@@ -5587,7 +5689,10 @@ function drawAssign(box, list) {
 /* ---------- the Mobilization screen ---------- */
 function mobDrives() { return ((DATA.Mob && DATA.Mob.drives) || []).filter(d => d.Active !== "No" || PERMS.mobManage); }
 /* Mobilize opens on three big cards; each opens its own screen with its own form, list and totals (Back returns). */
-const MOB_TITLES = {people: "👤 Report people", church: "⛪ Report a church", map: "📍 Map churches", team: "👥 Team", results: "📊 Who came", drives: "Outreaches", all: "All reports"};
+/* leaders looking at Team reports: the newest reports come in by themselves every minute (never while typing or sending) */
+setInterval(() => { if (TOKEN && !OFFLINE.on && VIEW === "mob" && MOB.pane === "home" && MOB.lead !== "mine" && PERMS.mobManage && document.visibilityState === "visible"
+  && !OUT.busy && !formTyped() && !anyDirty() && Date.now() - LOADED_AT > 55000) reload(false, true).catch(() => {}); }, 15000);
+const MOB_TITLES = {people: "👤 Record people you invited", church: "✉ Report letters delivered", map: "📍 Map churches", team: "👥 Team", results: "📊 Who came", drives: "Outreaches", allp: "👤 All people reports", allc: "✉ All letter reports"};
 function renderMob() {
   const v = $("#v-mob"), M = DATA.Mob || {drives: [], totals: {}, people: [], churches: [], myAreas: []};
   const open = (M.drives || []).filter(d => d.Active !== "No");
@@ -5595,40 +5700,61 @@ function renderMob() {
   const dr = (M.drives || []).find(d => d.DriveID === MOB.drive), T = (M.totals || {})[MOB.drive] || {people: 0, churches: 0, mine: 0, myChurches: 0, team: []};
   const waiting = OUT.list(), wP = waiting.filter(x => x.fn === "reportMobilized" && x.args[0] === MOB.drive).reduce((t, x) => t + x.args[1].length, 0);
   const wC = waiting.filter(x => (x.fn === "reportChurchMob" && x.args[0] === MOB.drive) || (x.fn === "newChurchMob" && x.args[2] === MOB.drive)).length;
+  const wL = waiting.filter(x => x.fn === "newChurchMob" && x.args[2] === MOB.drive && x.args[6] && x.args[6].delivered).length;
   const manage = PERMS.mobManage && !OFFLINE.on;
   if (MOB.pane === "list") MOB.pane = "people";
-  if (!(MOB.pane === "home" || ["people", "church", "map", "team"].includes(MOB.pane) || (manage && ["results", "drives", "all"].includes(MOB.pane)))) MOB.pane = "home";
+  if (MOB.pane === "all") MOB.pane = "allp";
+  if (manage && (MOB.pane === "allp" || MOB.pane === "allc")) { MOB.rk = MOB.pane === "allc" ? "church" : "people"; MOB.lead = "team"; MOB.pane = "home"; }   // the reports now open on the home screen
+  const partOn = {people: !!PERMS.mobPeople, church: !!PERMS.mobLetters, map: !!PERMS.mobMap, team: true};   // App settings → Mobilization for the team
+  if (!(MOB.pane === "home" || partOn[MOB.pane] || (manage && ["results", "drives", "allp", "allc"].includes(MOB.pane)))) MOB.pane = "home";
   const home = MOB.pane === "home";
   const chs = DATA.Churches || [], givenMe = chs.filter(c => c.mine).length, needs = chs.filter(c => c.mine && (c.missing || []).length).length;
   const pick = open.length > 1 ? `<div class="filters"><label class="field"><span>Outreach</span><select id="mobDrive">${open.map(d => opt(d.DriveID, d.Name, d.DriveID === MOB.drive)).join("")}</select></label></div>` : "";
   const kpi = {
     people: `<div class="mobkpi"><div class="me"><b>${T.mine + wP}</b><span>by you</span></div><div><b>${T.people + wP}</b><span>people in all${T.checkedPeople ? ` · ✓ ${T.checkedPeople} checked` : ""}</span></div></div>`,
-    church: `<div class="mobkpi"><div class="me"><b>${(T.myChurches || 0) + wC}</b><span>by you · ✉ ${T.myLetters || 0} letter${T.myLetters === 1 ? "" : "s"}</span></div><div><b>${T.churches + wC}</b><span>churches in all · ✉ ${T.letters || 0}</span></div></div>`};
+    church: `<div class="mobkpi"><div class="me"><b>${(T.myChurches || 0) + wC}</b><span>by you · ✉ ${(T.myLetters || 0) + wL} letter${(T.myLetters || 0) + wL === 1 ? "" : "s"}</span></div><div><b>${T.churches + wC}</b><span>churches in all · ✉ ${T.letters || 0}</span></div></div>`};
+  const tasks = `<div class="mobcards">
+        ${PERMS.mobLetters ? `<button type="button" class="mobcard" data-mp="church"><span class="mi">✉</span><span><b>Report letters delivered</b><small>${dr ? `Invitation letters you gave to churches · ${(T.myLetters || 0) + wL} by you` : "Needs an open outreach"}</small></span><span class="go">›</span></button>` : ""}
+        ${PERMS.mobPeople ? `<button type="button" class="mobcard" data-mp="people"><span class="mi">👤</span><span><b>Record people you invited</b><small>${dr ? `${T.mine + wP} by you${manage ? "" : ` · ${T.people + wP} in all`}` : "Needs an open outreach"}</small></span><span class="go">›</span></button>` : ""}
+        ${PERMS.mobMap ? `<button type="button" class="mobcard" data-mp="map"><span class="mi">📍</span><span><b>Map churches</b><small>${givenMe ? `${givenMe} given to you${needs ? ` · ${needs} need details` : " · all complete"}` : `${chs.length} churches · add location, photo, pastor`}</small></span><span class="go">›</span></button>` : ""}
+        ${!PERMS.mobLetters && !PERMS.mobPeople && !PERMS.mobMap ? '<div class="notice">Nothing is switched on for mobilizers right now. Your leader switches on the work the team needs.</div>' : ""}
+      </div>`;
+  const teamTab = manage && MOB.lead !== "mine";
+  const upd = new Date(LOADED_AT || Date.now()), hhmm = String(upd.getHours()).padStart(2, "0") + ":" + String(upd.getMinutes()).padStart(2, "0");
+  const seg = (attr, cur, items) => `<div class="seg mobseg">${items.map(([v2, t]) => `<button type="button" ${attr}="${v2}" aria-pressed="${cur === v2}">${t}</button>`).join("")}</div>`;
   v.innerHTML = home
     ? `<header class="topbar"><div><h1>Mobilization</h1><p>${dr ? `For <b>${esc(dr.Name)}</b>` : "No outreach is open for reports right now."}</p></div>${pick}</header>
       <div class="obox notice" hidden></div>
-      <div class="mobcards">
-        <button type="button" class="mobcard" data-mp="people"><span class="mi">👤</span><span><b>Report people</b><small>${dr ? `${T.mine + wP} by you · ${T.people + wP} in all` : "Needs an open outreach"}</small></span><span class="go">›</span></button>
-        <button type="button" class="mobcard" data-mp="church"><span class="mi">⛪</span><span><b>Report a church</b><small>${dr ? `${(T.myChurches || 0) + wC} by you · ✉ ${T.myLetters || 0} letter${T.myLetters === 1 ? "" : "s"} delivered` : "Needs an open outreach"}</small></span><span class="go">›</span></button>
-        <button type="button" class="mobcard" data-mp="map"><span class="mi">📍</span><span><b>Map churches</b><small>${givenMe ? `${givenMe} given to you${needs ? ` · ${needs} need details` : " · all complete"}` : `${chs.length} churches · add location, photo, pastor`}</small></span><span class="go">›</span></button>
-      </div>
-      <div class="moblinks"><button type="button" class="btn small" data-mp="team">👥 How the team is doing</button>${manage ? `<button type="button" class="btn small" data-mp="results">📊 Who came</button><button type="button" class="btn small" data-mp="drives">Outreaches</button><button type="button" class="btn small" data-mp="all">All reports</button>` : ""}</div>`
-    : `<header class="topbar"><div><button type="button" class="linkbtn mobback" data-mp="home">← Mobilization</button><h1>${MOB_TITLES[MOB.pane]}</h1><p>${dr ? `For <b>${esc(dr.Name)}</b>` : "No outreach is open for reports right now."}</p></div>${["people", "church", "team"].includes(MOB.pane) ? pick : ""}</header>
+      ${manage ? seg("data-lt", teamTab ? "team" : "mine", [["team", "📋 Team reports"], ["mine", "🙋 My work"]]) : ""}
+      ${teamTab ? `<div class="moblinks"><button type="button" class="btn small" data-mp="team">👥 How the team is doing</button><button type="button" class="btn small" data-mp="results">📊 Who came</button><button type="button" class="btn small" data-mp="drives">Outreaches</button></div>
+        ${dr ? `${seg("data-rk", MOB.rk, [["church", `✉ Letters (${T.churches})`], ["people", `👤 People (${T.people})`]])}
+        <p class="note mobupd">Updated ${hhmm} — refreshes by itself every minute. <button type="button" class="linkbtn" id="mobRef">↻ Refresh now</button></p><div id="mobPane"></div>`
+          : '<div class="notice">No outreach is open for reports. Open one under <b>Outreaches</b>.</div>'}`
+      : `${tasks}${manage ? "" : '<div class="moblinks"><button type="button" class="btn small" data-mp="team">👥 How the team is doing</button></div>'}`}`
+    : `<header class="topbar"><div><button type="button" class="linkbtn mobback" data-mp="home">← Mobilization</button><h1>${MOB_TITLES[MOB.pane]}</h1><p>${dr ? `For <b>${esc(dr.Name)}</b>` : "No outreach is open for reports right now."}</p></div>${["people", "church", "team", "allp", "allc"].includes(MOB.pane) ? pick : ""}</header>
       <div class="obox notice" hidden></div>${dr && kpi[MOB.pane] ? kpi[MOB.pane] : ""}<div id="mobPane"></div>`;
   drawOutbox();
   const ds = $("#mobDrive"); if (ds) ds.onchange = () => { MOB.drive = ds.value; renderMob(); };
+  v.querySelectorAll("[data-lt]").forEach(x => x.onclick = () => { MOB.lead = x.dataset.lt; renderMob(); });
+  v.querySelectorAll("[data-rk]").forEach(x => x.onclick = () => { MOB.rk = x.dataset.rk; renderMob(); });
+  const rf = $("#mobRef"); if (rf) rf.onclick = () => reload(false, true).catch(() => {});
   v.onclick = e => { const b = e.target.closest("[data-mp]"); if (!b || !v.contains(b) || (b.closest("#mobPane"))) return;
     if (MOB.pane !== b.dataset.mp && dirtyGuard()) return;
     MOB.pane = b.dataset.mp; MOB.sel = ""; renderMob(); scrollTo(0, 0); };
-  if (home) return;
+  if (home) {
+    if (teamTab && dr) { mobAll($("#mobPane"), dr, T, MOB.rk === "people" ? "people" : "church");
+      if (Date.now() - LOADED_AT > 30000 && !MOB.fetching) { MOB.fetching = true; reload(false, true).catch(() => {}).then(() => { MOB.fetching = false; }); } }   // opening the reports: get the newest
+    return;
+  }
   const P = $("#mobPane");
   if (MOB.pane === "people") { P.innerHTML = '<div id="mpA"></div><div id="mpB"></div>'; mobHome($("#mpA"), dr); if (dr) mobListPeople($("#mpB"), dr); return; }
   if (MOB.pane === "church") { P.innerHTML = '<div id="mcA"></div><div id="mcB"></div>'; mobChurch($("#mcA"), dr); if (dr) mobListChurches($("#mcB"), dr); return; }
-  ({results: mobResults, map: mobMap, team: mobTeam, drives: mobDrivesPane, all: mobAll})[MOB.pane](P, dr, T);
+  if (MOB.pane === "allp" || MOB.pane === "allc") return mobAll(P, dr, T, MOB.pane === "allc" ? "church" : "people");
+  ({results: mobResults, map: mobMap, team: mobTeam, drives: mobDrivesPane})[MOB.pane](P, dr, T);
 }
 function mobHome(P, dr) {
-  if (!dr) { P.innerHTML = `<div class="notice">${PERMS.mobManage ? "Open an outreach for reports under <b>Outreaches</b>." : "When your leader opens an outreach for mobilization, you can report here."} You can still <b>map churches</b>.</div>`; return; }
-  P.innerHTML = `<section class="panel"><div class="hd"><h2>Add the people you mobilized</h2><span class="note">Name and phone only</span></div>
+  if (!dr) { P.innerHTML = `<div class="notice">${PERMS.mobManage ? "Open an outreach for reports under <b>Outreaches</b>." : "When your leader opens an outreach for mobilization, you can report here."} ${PERMS.mobMap ? " You can still <b>map churches</b>." : ""}</div>`; return; }
+  P.innerHTML = `<section class="panel"><div class="hd"><h2>Record the people you invited</h2><span class="note">Name and phone only</span></div>
       <form id="mpForm" novalidate><div id="mpRows">${Array.from({length: MOB.rows}, (_, i) => mpRow(i)).join("")}</div>
       <div class="actions"><button type="button" class="btn small" id="mpMore">+ Add another</button><button type="submit" class="btn primary" id="mpSave">Save people</button></div><div class="err-box" id="mpErr"></div></form></section>`;
   const rowsBox = $("#mpRows");
@@ -5641,9 +5767,9 @@ function mobHome(P, dr) {
     if (bad.length) { $("#mpErr").textContent = bad.join(" · ") + "."; return; }
     if (!ppl.length) { $("#mpErr").textContent = "Type at least one name."; return; }
     const btn = $("#mpSave"); btn.disabled = true;
-    sendOrQueue("reportMobilized", [dr.DriveID, ppl], `${ppl.length} ${ppl.length === 1 ? "person" : "people"} for ${dr.Name}`).then(res => {
+    sendOrQueue("reportMobilized", [dr.DriveID, ppl], `${ppl.length} ${ppl.length === 1 ? "person" : "people"} for ${dr.Name}`, true).then(res => {
       btn.disabled = false; MOB.rows = 3;
-      if (res.sent === false) { toast(res.queued ? `No internet — ${ppl.length} saved on this phone. They will be sent when you are online. 📤` : "Not saved.", !res.queued); renderMob(); return; }
+      if (res.sent === false) { toast(res.quick ? `${ppl.length} saved ✓ — sending to the tracker` : savedMsg(res), !res.queued); renderMob(); const f = $("#mpRows [data-n]"); if (f && res.queued) f.focus(); return; }
       const sk = res.r.skipped || []; toast(`${res.r.saved} saved ✓` + (sk.length ? ` · ${sk.length} already reported` : ""), false);
       if (sk.length) OUT.prob("Already reported: " + sk.join("; "));
       reload().catch(() => renderMob());
@@ -5651,9 +5777,9 @@ function mobHome(P, dr) {
   };
 }
 function mobChurch(P, dr) {
-  if (!dr) { P.innerHTML = `<div class="notice">${PERMS.mobManage ? "Open an outreach for reports under <b>Outreaches</b>." : "When your leader opens an outreach for mobilization, you can report churches here."} You can still <b>map churches</b>.</div>`; return; }
-  P.innerHTML = `<section class="panel"><div class="hd"><h2>Church or organisation you mobilized</h2></div>
-      <p class="note">Find the church first. If it is not in the list, you can add it — with its location and photo now or later.</p>
+  if (!dr) { P.innerHTML = `<div class="notice">${PERMS.mobManage ? "Open an outreach for reports under <b>Outreaches</b>." : "When your leader opens an outreach for mobilization, you can report the letters you deliver here."}${PERMS.mobMap ? " You can still <b>map churches</b>." : ""}</div>`; return; }
+  P.innerHTML = `<section class="panel"><div class="hd"><h2>Which church did you give the invitation letter to?</h2></div>
+      <p class="note">Find the church first. If it is not in the list, add it with its name and area — other details only if you have them.</p>
       <div class="lsearch"><input type="search" id="mcQ" placeholder="Type the church name to find it" autocomplete="off" aria-label="Find the church"></div>
       <div class="plist" id="mcFound"></div>
       <div id="mcBox"></div></section>`;
@@ -5662,31 +5788,29 @@ function mobChurch(P, dr) {
     if (q.length < 2) { box.innerHTML = ""; return; }
     const hits = (DATA.Churches || []).filter(c => churchKey(c["Church Name"]).includes(q) || String(c.Community || "").toLowerCase().includes(q)).slice(0, 8);
     box.innerHTML = hits.map(c => `<button class="prow" type="button" data-mc="${esc(c.ChurchID)}"><span class="r-main"><b>${esc(c["Church Name"])}</b><small>${esc([c.Area, c.Community].filter(Boolean).join(" · "))}</small></span><span class="go">›</span></button>`).join("")
-      + `<button class="prow" type="button" data-mcnew><span class="r-main"><b>+ It is not in the list — add “${esc($("#mcQ").value.trim())}”</b><small>You can add its location and photo now or later</small></span></button>`;
+      + `<button class="prow" type="button" data-mcnew><span class="r-main"><b>+ It is not in the list — add “${esc($("#mcQ").value.trim())}”</b><small>Name and area are enough — add other details only if you have them</small></span></button>`;
   };
   $("#mcQ").oninput = find;
   const box = $("#mcBox");
   const open = (c, name) => {   // one report: the letter, then the church's details and location (filled in or mapped right here)
       const isNew = !c; $("#mcFound").innerHTML = "";
-      box.innerHTML = `<div class="panel sub">${isNew ? "" : `<div class="notice"><b>${esc(c["Church Name"])}</b> ${esc([c.Area, c.Community].filter(Boolean).join(" · "))}${(c.missing || []).length ? `<br><small>Missing: ${esc(c.missing.join(", "))} — add them below if you can</small>` : ""}</div>`}
-        ${letterHTML()}<div class="hd" style="margin-top:12px"><h2>${isNew ? "Church details &amp; location" : (c.missing || []).length ? "Fill in what is missing" : "Church details"}</h2></div>${churchFormHTML(c || {}, isNew)}</div>`;
+      box.innerHTML = `<div class="panel sub">${isNew ? "" : `<div class="notice"><b>${esc(c["Church Name"])}</b> ${esc([c.Area, c.Community].filter(Boolean).join(" · "))}${c["Pastor Phone"] ? `<br><small>Pastor${c["Pastor Name"] ? " " + esc(c["Pastor Name"]) : ""}:</small> ${contactBar({"Orange #": c["Pastor Phone"]}, true)}` : ""}${missOf(c).length ? `<br><small>Missing: ${esc(missOf(c).join(", "))} — only if you have them, tap “I have more details” below</small>` : ""}</div>`}
+        ${letterHTML()}<div class="hd" style="margin-top:12px"><h2>${isNew ? "The church" : "The church's details"}</h2></div>${churchFormHTML(c || {}, isNew)}</div>`;
       if (isNew) box.querySelector('[data-cf="Church Name"]').value = name;
-      if (!isNew && !(c.missing || []).length) {   // everything is on file: no form to fill, just the option to update
+      if (!isNew && !missOf(c).length) {   // everything is on file: no form to fill, just the option to update
         const f = box.querySelector(".cform"); f.classList.add("collapsed");
         f.insertAdjacentHTML("afterbegin", `<div class="detsum full"><div>✓ All details on file${hasLoc(c) ? " · 📍 mapped" : ""}${c.Photo ? " · 📷 photo" : ""}${c["Pastor Name"] ? " · Pastor: " + esc(c["Pastor Name"]) : ""}</div><button type="button" class="btn small" data-showdet>✏️ Update the church's details</button></div>`);
       }
       const readLetter = wireLetter(box);
-      box.querySelector('.cform button[type="submit"]').textContent = "Save church report";
+      box.querySelector('.cform button[type="submit"]').textContent = "Save letter report";
       wireChurchForm(box, c || {}, isNew, res => {
-        if (res.sent) { const r = res.r || {}; toast(r.letter ? (r.already ? `Letter recorded (church first reported by ${r.already}) ✓` : "Church report saved — letter delivered ✓") : r.already ? `Already reported by ${r.already}${r.letterAlready ? " — letter already delivered" : ""}.` : "Church report saved ✓"); }
+        if (res.sent) { const r = res.r || {}; toast(r.letter ? (r.already ? `Letter recorded (church first reported by ${r.already}) ✓` : "Letter report saved ✓") : r.already ? `Already reported by ${r.already}${r.letterAlready ? " — letter already delivered" : ""}.` : "Church report saved ✓"); }
         $("#mcQ").value = ""; box.innerHTML = ""; if (res.sent) reload().catch(() => renderMob()); else renderMob();
       }, {
         onCancel: () => { box.innerHTML = ""; }, onUse: id => { open(churchById(id)); },
         send: o => { const letter = readLetter(); if (!letter) return Promise.reject(new Error("Type who received the letter (above)."));
           const args = [o, cid(), dr.DriveID, "", cid(), new Date().toISOString(), letter], label = `${(c && c["Church Name"]) || o["Church Name"]} for ${dr.Name}`;
-          const queue = () => ({sent: false, queued: OUT.add({fn: "newChurchMob", args, label})});
-          if (OFFLINE.on) return Promise.resolve(queue());
-          return runItem({fn: "newChurchMob", args}).then(r => ({sent: true, r}), e => { if (isNetErr(e)) return queue(); throw e; }); }});
+          return Promise.resolve(saveFirst({fn: "newChurchMob", args, label})); }});
       box.scrollIntoView({block: "start", behavior: "smooth"});
   };
   MOB.reportChurch = id => open(churchById(id));
@@ -5700,12 +5824,13 @@ function mobChurch(P, dr) {
 /* the invitation letter: the heart of a church report */
 const LETTER_ROLES = ["Pastor", "Assistant pastor", "Church secretary", "Elder", "Deacon / Deaconess", "Church member", "Other"];
 function letterHTML() {
-  return `<div class="letterbox"><label class="scheck big"><input type="checkbox" id="ltOn" checked> ✉ Invitation letter delivered</label>
+  return `<div class="letterbox"><div class="hd"><h2>✉ The invitation letter</h2></div><label class="scheck big"><input type="checkbox" id="ltOn" checked> The letter was delivered to this church</label>
+    <p class="note" id="ltOff" hidden>Not delivered yet: the church is saved as visited, and you can report the letter later.</p>
     <div class="form-grid" id="ltFields"><div class="field"><label>Received by <span class="req">*</span></label><input type="text" id="ltBy" placeholder="Name of the person who took the letter"></div>
       <div class="field"><label>Their phone (to follow up)</label><input type="tel" id="ltPhone" inputmode="tel" placeholder="e.g. 0776 123 456"></div></div></div>`;
 }
 function wireLetter(box) {
-  box.querySelector("#ltOn").onchange = e => { box.querySelector("#ltFields").hidden = !e.target.checked; };
+  box.querySelector("#ltOn").onchange = e => { box.querySelector("#ltFields").hidden = !e.target.checked; box.querySelector("#ltOff").hidden = e.target.checked; };
   return () => {   // read it; null = something to fix
     if (!box.querySelector("#ltOn").checked) return {delivered: false};
     const by = box.querySelector("#ltBy").value.trim(), ph = box.querySelector("#ltPhone").value.trim();
@@ -5720,9 +5845,9 @@ function mobMap(P) {
   if (MOB.sel) { const c = churchById(MOB.sel);
     P.innerHTML = `<section class="panel"><button type="button" class="linkbtn" id="mmBack">← Back to the list</button><div class="hd"><h2>${esc(c["Church Name"])}</h2>${chPill(c)}</div>
       <p class="note">${esc([c.Area, c.Community, c.Address].filter(Boolean).join(" · "))}</p>${c.Photo ? `<img class="cphoto" data-photo="${esc(c.ChurchID)}" alt="">` : ""}
-      ${(c.missing || []).length ? `<div class="notice">Missing: <b>${esc(c.missing.join(", "))}</b></div>` : '<div class="notice">✓ Nothing missing.</div>'}<div id="mmForm">${churchFormHTML(c, false)}</div></section>`;
+      ${(c.missing || []).length ? `<div class="notice">Missing: <b>${esc(c.missing.join(", "))}</b></div>` : '<div class="notice">✓ Nothing missing.</div>'}<div id="mmForm">${churchFormHTML(c, false, {mapping: true})}</div></section>`;
     $("#mmBack").onclick = () => { MOB.sel = ""; renderMob(); };
-    wireChurchForm($("#mmForm"), c, false, res => { MOB.sel = ""; if (res.sent) reload().catch(() => renderMob()); else renderMob(); }, {onCancel: () => { MOB.sel = ""; renderMob(); }});
+    wireChurchForm($("#mmForm"), c, false, res => { MOB.sel = ""; if (res.sent) reload().catch(() => renderMob()); else renderMob(); }, {instant: true, onCancel: () => { MOB.sel = ""; renderMob(); }});
     return; }
   const q = churchKey(MOB.q), pass = c => (!q || churchKey(c["Church Name"]).includes(q) || String(c.Community || "").toLowerCase().includes(q)) && (!MOB.miss || (c.missing || []).includes(MOB.miss));
   const mine = all.filter(c => c.mine && pass(c)), rest = all.filter(c => !c.mine && pass(c));
@@ -5737,24 +5862,60 @@ function mobMap(P) {
     ${rest.length > 200 ? '<p class="note">Search to find more.</p>' : ""}</section>`;
   $("#mmQ").oninput = e => { MOB.q = e.target.value; clearTimeout(MOB.t); MOB.t = setTimeout(() => { renderMob(); const i = $("#mmQ"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); };
   $("#mmMiss").onchange = e => { MOB.miss = e.target.value; renderMob(); };
-  $("#mmNew").onclick = () => { const nb = $("#mmNewBox"); if (nb.innerHTML) { nb.innerHTML = ""; return; } nb.innerHTML = `<div class="panel sub">${churchFormHTML({}, true)}</div>`;
-    wireChurchForm(nb, {}, true, res => { nb.innerHTML = ""; if (res.sent) reload().catch(() => renderMob()); else renderMob(); }, {onCancel: () => { nb.innerHTML = ""; }, onUse: id => { nb.innerHTML = ""; MOB.sel = id; renderMob(); }}); };
+  $("#mmNew").onclick = () => { const nb = $("#mmNewBox"); if (nb.innerHTML) { nb.innerHTML = ""; return; } nb.innerHTML = `<div class="panel sub">${churchFormHTML({}, true, {mapping: true})}</div>`;
+    wireChurchForm(nb, {}, true, res => { nb.innerHTML = ""; if (res.sent) reload().catch(() => renderMob()); else renderMob(); }, {instant: true, onCancel: () => { nb.innerHTML = ""; }, onUse: id => { nb.innerHTML = ""; MOB.sel = id; renderMob(); }}); };
   P.onclick = e => { const b = e.target.closest("[data-mm]"); if (b) churchPop(b.dataset.mm); };
 }
+/* a mobilizer's own lists: search and 50 at a time (only the list redraws, so names typed in the form above are kept) */
+const ownF = k => ((MOB.own = MOB.own || {})[k] = MOB.own[k] || {q: "", limit: 50});
+function ownSearch(P, k, n, ph, redraw) {
+  const F = ownF(k);
+  return n > 8 || F.q ? `<div class="lsearch"><input type="search" class="ownQ" placeholder="${esc(ph)}" value="${esc(F.q)}" aria-label="${esc(ph)}"></div>` : "";
+}
+function wireOwn(P, k, redraw) {
+  const F = ownF(k), q = P.querySelector(".ownQ"), m = P.querySelector(".ownMore");
+  if (q) q.oninput = e => { F.q = e.target.value; F.limit = 50; clearTimeout(MOB.ot); MOB.ot = setTimeout(() => { redraw(); const i = P.querySelector(".ownQ"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); };
+  if (m) m.onclick = () => { F.limit += 50; redraw(); };
+}
+const ownMore = (left) => left > 0 ? `<div class="actions"><button type="button" class="btn ownMore">Show ${Math.min(50, left)} more (${left} left)</button></div>` : "";
 function mobListChurches(P, dr) {
+  const F = ownF("church"), q = F.q.trim().toLowerCase();
   const myCh = ((DATA.Mob && DATA.Mob.churches) || []).filter(x => x.DriveID === MOB.drive && String(x.Reporter) === String(USER.id));
-  const chWait = OUT.list().filter(x => (x.fn === "reportChurchMob" && x.args[0] === MOB.drive) || (x.fn === "newChurchMob" && x.args[2] === MOB.drive)).length;
-  P.innerHTML = `<section class="panel"><div class="hd"><h2>Churches you reported (${myCh.length + chWait})</h2></div><div class="plist">${myCh.map(x => `<button type="button" class="prow" data-cpop="${esc(x.ChurchID)}"><span class="r-main"><b>${esc(x["Church Name"])}</b><small>${dstr(String(x.Date).slice(0, 10))}</small>${letterLine(x)}</span><span class="go">›</span></button>`).join("") || '<div class="empty">None yet. Find a church above and report it.</div>'}${chWait ? `<div class="note">📤 ${chWait} waiting to send</div>` : ""}</div></section>`;
+  // letters saved on this phone and not sent yet: shown first, marked "sending"
+  const waitL = OUT.list().filter(x => x.fn === "newChurchMob" && x.args[2] === MOB.drive).map(x => { const [c, , , , , at, lt] = x.args;
+    return {waiting: 1, ChurchID: c.ChurchID || "", "Church Name": c["Church Name"] || (churchById(c.ChurchID) || {})["Church Name"] || "", Date: at,
+      "Letter Delivered": lt && lt.delivered ? "Yes" : "No", "Received By": lt && lt.by || "", "Receiver Phone": lt && lt.phone || ""}; });
+  const chWait = waitL.length + OUT.list().filter(x => x.fn === "reportChurchMob" && x.args[0] === MOB.drive).length;
+  myCh.unshift(...waitL);
+  const list = myCh.filter(x => !q || (x["Church Name"] + " " + (x["Received By"] || "") + " " + (x["Receiver Phone"] || "")).toLowerCase().includes(q)), shown = list.slice(0, F.limit);
+  const letters = myCh.filter(x => x["Letter Delivered"] === "Yes").length;
+  P.innerHTML = `<section class="panel"><div class="hd"><h2>Letters you reported (${myCh.length})</h2><span class="note">✉ ${letters} delivered</span></div>
+    ${ownSearch(P, "church", myCh.length, "Search a church or who received the letter")}
+    ${q ? `<p class="note">${list.length} of ${myCh.length} match</p>` : ""}
+    <div class="plist">${shown.map(x => x.waiting
+      ? `<div class="prow static waitrow"><span class="r-main"><b>${esc(x["Church Name"])}</b><small>📤 ${OFFLINE.on || navigator.onLine === false ? "waiting for internet" : "sending…"}</small>${x["Letter Delivered"] === "Yes" ? `<span class="lt yes">✉ Letter delivered · received by ${esc(x["Received By"])}</span>` : '<span class="lt no">✉ Letter not delivered yet</span>'}</span></div>`
+      : `<button type="button" class="prow" data-cpop="${esc(x.ChurchID)}"><span class="r-main"><b>${esc(x["Church Name"])}</b><small>${dstr(String(x.Date).slice(0, 10))}</small>${letterLine(x)}</span><span class="go">›</span></button>`).join("")
+      || `<div class="empty">${myCh.length ? "Nothing matches your search." : "None yet. Find a church above and report the letter."}</div>`}</div>
+    ${ownMore(list.length - shown.length)}</section>`;
+  wireOwn(P, "church", () => mobListChurches(P, dr));
 }
 function mobListPeople(P, dr) {
+  const F = ownF("people"), q = F.q.trim().toLowerCase();
   const mineP = ((DATA.Mob && DATA.Mob.people) || []).filter(x => x.DriveID === MOB.drive && String(x.Reporter) === String(USER.id));
   const waiting = OUT.list().filter(x => x.fn === "reportMobilized" && x.args[0] === MOB.drive).flatMap(x => x.args[1].map(p => ({Name: p.name, Phone: p.phone, waiting: 1})));
   const all = waiting.concat(mineP), nums = [...new Set(all.map(x => lrPhone(x.Phone)).filter(Boolean))];
+  const qd = /[a-z]/.test(q) ? "" : q.replace(/\D/g, "");   // a phone typed with spaces still matches
+  const list = all.filter(x => !q || (x.Name + " " + (x.Phone || "")).toLowerCase().includes(q) || (qd.length >= 3 && String(x.Phone || "").replace(/\D/g, "").includes(qd))), shown = list.slice(0, F.limit);
   P.innerHTML = `
-    <section class="panel"><div class="hd"><h2>People you mobilized${dr ? " for " + esc(dr.Name) : ""} (${all.length})</h2></div>
+    <section class="panel"><div class="hd"><h2>People you invited${dr ? " for " + esc(dr.Name) : ""} (${all.length})</h2></div>
     ${nums.length ? `<div class="actions"><button type="button" class="btn small primary" id="mlMsg">✉ Message my list (${nums.length})</button></div><div id="mlCompose"></div>` : ""}
-    <div class="plist">${all.map(x => `<div class="prow static"><span class="r-main"><b>${esc(x.Name)}</b><small>${esc(x.Phone || "no phone")}${x.waiting ? " · 📤 waiting to send" : ""}${x.came ? ' · <b class="came">✓ came</b>' : ""}</small>${x.Phone ? contactBar({"Orange #": x.Phone}, true) : ""}</span>
-      ${x.MobID ? `<span class="actions"><button type="button" class="btn small ghost" data-mle="${esc(x.MobID)}">Correct</button><button type="button" class="btn small ghost" data-mld="${esc(x.MobID)}">Remove</button></span>` : ""}</div>`).join("") || '<div class="empty">Nobody yet. Type their names above and save.</div>'}</div></section>`;
+    ${ownSearch(P, "people", all.length, "Search a name or phone")}
+    ${q ? `<p class="note">${list.length} of ${all.length} match</p>` : ""}
+    <div class="plist">${shown.map(x => `<div class="prow static"><span class="r-main"><b>${esc(x.Name)}</b><small>${esc(x.Phone || "no phone")}${x.waiting ? (OFFLINE.on || navigator.onLine === false ? " · 📤 waiting for internet" : " · 📤 sending…") : ""}${x.came ? ' · <b class="came">✓ came</b>' : ""}</small>${x.Phone ? contactBar({"Orange #": x.Phone}, true) : ""}</span>
+      ${x.MobID ? `<span class="actions"><button type="button" class="btn small ghost" data-mle="${esc(x.MobID)}">Correct</button><button type="button" class="btn small ghost" data-mld="${esc(x.MobID)}">Remove</button></span>` : ""}</div>`).join("")
+      || `<div class="empty">${all.length ? "Nothing matches your search." : "Nobody yet. Type their names above and save."}</div>`}</div>
+    ${ownMore(list.length - shown.length)}</section>`;
+  wireOwn(P, "people", () => mobListPeople(P, dr));
   const mb = $("#mlMsg"); if (mb) mb.onclick = () => {
     const box = $("#mlCompose"); if (box.innerHTML) { box.innerHTML = ""; return; }
     box.innerHTML = `<label class="field"><span>Message</span><textarea id="mlText" rows="4" maxlength="600">Hello! This is ${esc((USER.name || "").replace(/^(Pastor|Pst\.?|Bro\.?|Sis\.?|Rev\.?)\s+/i, ""))} from LivingSeed. You are invited to ${esc(dr ? dr.Name : "our outreach")}. God bless you!</textarea></label>
@@ -5765,16 +5926,20 @@ function mobListPeople(P, dr) {
     $("#mlText").oninput = draw; draw();
   };
   P.onclick = e => {
-    const d = e.target.closest("[data-mld]"); if (d) { if (confirm("Remove this person from your list?")) act(d, () => api("mobReport", TOKEN, "person", d.dataset.mld, "delete"), "Removed.").catch(() => {}); return; }
+    const d = e.target.closest("[data-mld]"); if (d) { if (!confirm("Remove this person from your list?")) return; const x = mineP.find(y => y.MobID === d.dataset.mld); if (!x) return; let back;
+      quickAct(() => { back = dropFrom(DATA.Mob.people, x); }, () => back(), () => apiRaw("mobReport", TOKEN, "person", x.MobID, "delete"), "Removed."); return; }
     const c = e.target.closest("[data-mle]"); if (c) { const x = mineP.find(y => y.MobID === c.dataset.mle); const n = prompt("Name:", x.Name); if (n === null) return; const p = prompt("Phone:", x.Phone || ""); if (p === null) return;
-      act(c, () => api("mobReport", TOKEN, "person", x.MobID, "edit", {name: n, phone: p}), "Corrected.").catch(() => {}); }
+      if (p.trim() && !lrPhone(p)) return toast("That phone number does not look right (e.g. 0776 123 456).", true);
+      const was = {Name: x.Name, Phone: x.Phone};
+      quickAct(() => { x.Name = n.trim() || x.Name; x.Phone = p.trim() || x.Phone; }, () => Object.assign(x, was), () => apiRaw("mobReport", TOKEN, "person", x.MobID, "edit", {name: n, phone: p}), "Corrected ✓"); }
   };
 }
 function mobTeam(P, dr, T) {
   const RS = ((DATA.Mob.results || {})[MOB.drive]) || {byReporter: {}};
+  const sp = !!PERMS.mobPeople, sl = !!PERMS.mobLetters;   // only the parts switched on for the team
   P.innerHTML = `<section class="panel"><div class="hd"><h2>How the team is doing${dr ? " — " + esc(dr.Name) : ""}</h2></div>
-    ${T.team.length ? `<div class="tblwrap"><table class="rg"><thead><tr><th>Who</th><th>People</th><th>✓ Came</th><th>Churches</th><th>✉ Letters</th></tr></thead><tbody>${T.team.map(x => `<tr${x.name === USER.name ? ' class="meRow"' : ""}><td>${esc(x.name)}${x.name === USER.name ? " (you)" : ""}</td><td>${x.people}</td><td>${RS.byReporter[x.name] || 0}</td><td>${x.churches}</td><td>${x.letters || 0}</td></tr>`).join("")}
-      <tr class="tot"><td>Everyone</td><td>${T.people}</td><td>${RS.mobCame || 0}</td><td>${T.churches}</td><td>${T.letters || 0}</td></tr></tbody></table></div>
+    ${T.team.length ? `<div class="tblwrap"><table class="rg"><thead><tr><th>Who</th>${sp ? "<th>People</th><th>✓ Came</th>" : ""}${sl ? "<th>Churches</th><th>✉ Letters</th>" : ""}</tr></thead><tbody>${T.team.map(x => `<tr${x.name === USER.name ? ' class="meRow"' : ""}><td>${esc(x.name)}${x.name === USER.name ? " (you)" : ""}</td>${sp ? `<td>${x.people}</td><td>${RS.byReporter[x.name] || 0}</td>` : ""}${sl ? `<td>${x.churches}</td><td>${x.letters || 0}</td>` : ""}</tr>`).join("")}
+      <tr class="tot"><td>Everyone</td>${sp ? `<td>${T.people}</td><td>${RS.mobCame || 0}</td>` : ""}${sl ? `<td>${T.churches}</td><td>${T.letters || 0}</td>` : ""}</tr></tbody></table></div>
       <p class="note">✓ Checked by leaders: ${T.checkedPeople || 0} of ${T.people} people · ${T.checkedChurches || 0} of ${T.churches} churches. Every report counts as soon as it is saved; checking only marks it as confirmed.</p>` : '<div class="empty">No reports yet.</div>'}
     <p class="note">“Came” = someone you mobilized was marked at the outreach (matched by phone number). Counts only — the names and phone numbers each person collected stay with them and the leaders.${OFFLINE.on ? " Counts are from the last time you were online." : ""}</p></section>`;
 }
@@ -5811,22 +5976,46 @@ function mobDrivesPane(P) {
   P.querySelectorAll("[data-dr]").forEach(b => b.onclick = () => { if (b.getAttribute("aria-pressed") === "true") return; const d = M.drives.find(x => x.DriveID === b.dataset.dr);
     act(b, () => api("saveDrive", TOKEN, Object.assign({}, d, {Active: b.dataset.on, Start: String(d.Start || "").slice(0, 10), End: String(d.End || "").slice(0, 10)})), b.dataset.on === "No" ? "Closed for reports." : "Open for reports.").catch(() => {}); });
 }
-function mobAll(P) {
-  const M = DATA.Mob, by = MOB.by || "";
-  const ppl = M.people.filter(x => x.DriveID === MOB.drive && (!by || x.Reporter === by)), chs = M.churches.filter(x => x.DriveID === MOB.drive && (!by || x.Reporter === by));
-  const reporters = [...new Map(M.people.concat(M.churches).filter(x => x.DriveID === MOB.drive).map(x => [x.Reporter, x["Reporter Name"]])).entries()];
-  const st = x => x.Status === "Checked" ? '<span class="pill p-good">Checked</span>' : `<button type="button" class="btn small" data-ck="${esc(x.MobID || x.MobCID)}" data-k="${x.MobID ? "person" : "church"}">✓ Check</button>`;
-  P.innerHTML = `<section class="panel"><p class="note"><b>✓ Check</b> = you confirmed the report is genuine (for example, you called the person or the church). Reports count as soon as they are saved; <b>Remove</b> takes a wrong one out of every count.</p><div class="filters"><label class="field"><span>Reported by</span><select id="maBy">${opt("", "Everyone", !by)}${reporters.map(([id, n]) => opt(id, n, by === id)).join("")}</select></label></div>
-    <div class="hd"><h2>People (${ppl.length})</h2>${ppl.length ? `<button type="button" class="btn small" id="maDl">⬇ Download</button>` : ""}</div>
-    <div class="plist">${ppl.map(x => `<div class="prow static"><span class="r-main"><b>${esc(x.Name)}</b><small>${esc(x.Phone || "no phone")} · by ${esc(x["Reporter Name"])} · ${dstr(String(x.Date).slice(0, 10))}</small>${x.Phone ? contactBar({"Orange #": x.Phone}, true) : ""}</span><span class="actions">${st(x)}<button type="button" class="btn small ghost" data-rm="${esc(x.MobID)}" data-k="person">Remove</button></span></div>`).join("") || '<div class="empty">None.</div>'}</div>
-    <div class="hd"><h2>Churches (${chs.length}) · ✉ ${chs.filter(x => x["Letter Delivered"] === "Yes").length} letters delivered</h2>${chs.length ? '<button type="button" class="btn small" id="maDlC">⬇ Download</button>' : ""}</div>
-    <div class="plist">${chs.map(x => `<div class="prow static"><span class="r-main"><b>${esc(x["Church Name"])}</b><small>by ${esc(x["Reporter Name"])} · ${dstr(String(x.Date).slice(0, 10))}${x.Notes ? " · " + esc(x.Notes) : ""}</small>${letterLine(x)}</span><span class="actions">${st(x)}<button type="button" class="btn small ghost" data-rm="${esc(x.MobCID)}" data-k="church">Remove</button></span></div>`).join("") || '<div class="empty">None.</div>'}</div></section>`;
-  $("#maBy").onchange = e => { MOB.by = e.target.value; renderMob(); };
-  const dlc = $("#maDlC"); if (dlc) dlc.onclick = () => downloadCSV(`churches-${MOB.drive}.csv`, [["Church", "Reported by", "Date", "Letter delivered", "Delivered on", "Received by", "Role", "Their phone", "Note", "Status"]].concat(chs.map(x => [x["Church Name"], x["Reporter Name"], String(x.Date).slice(0, 10), x["Letter Delivered"] || "No", String(x["Delivered Date"] || "").slice(0, 10), x["Received By"], x["Receiver Role"], x["Receiver Phone"], x.Notes, x.Status])));
-  const dl = $("#maDl"); if (dl) dl.onclick = () => downloadCSV(`mobilized-${MOB.drive}.csv`, [["Name", "Phone", "Reported by", "Date", "Status"]].concat(ppl.map(x => [x.Name, x.Phone, x["Reporter Name"], String(x.Date).slice(0, 10), x.Status])));
+/* All reports, for leaders: people and churches on separate screens, each with search, filters, paging and download */
+function mobAll(P, dr, T, kind) {
+  const M = DATA.Mob, isP = kind !== "church", F = (MOB.f = MOB.f || {})[kind] = (MOB.f[kind] || {by: "", q: "", st: "", limit: 50});
+  const all = (isP ? M.people : M.churches).filter(x => x.DriveID === MOB.drive);
+  const reporters = [...new Map(all.map(x => [x.Reporter, x["Reporter Name"]])).entries()].sort((a, b) => String(a[1]).localeCompare(String(b[1])));
+  const q = F.q.trim().toLowerCase();
+  const list = all.filter(x => (!F.by || x.Reporter === F.by)
+    && (!F.st || (F.st === "checked" ? x.Status === "Checked" : F.st === "new" ? x.Status !== "Checked" : F.st === "letter" ? x["Letter Delivered"] === "Yes" : F.st === "noletter" ? x["Letter Delivered"] !== "Yes" : F.st === "came" ? x.came : F.st === "notcame" ? !x.came : true))
+    && (!q || (isP ? (x.Name + " " + (x.Phone || "")) : (x["Church Name"] + " " + (x["Received By"] || ""))).toLowerCase().includes(q)));
+  const unchecked = list.filter(x => x.Status !== "Checked"), shown = list.slice(0, F.limit);
+  const st = x => x.Status === "Checked" ? '<span class="pill p-good">Checked</span>' : `<button type="button" class="btn small" data-ck="${esc(x.MobID || x.MobCID)}" data-k="${isP ? "person" : "church"}">✓ Check</button>`;
+  const stOpts = isP ? [["", "All"], ["new", "Not checked yet"], ["checked", "Checked"], ["came", "✓ Came"], ["notcame", "Did not come yet"]]
+    : [["", "All"], ["new", "Not checked yet"], ["checked", "Checked"], ["letter", "✉ Letter delivered"], ["noletter", "No letter yet"]];
+  P.innerHTML = `<section class="panel"><p class="note"><b>✓ Check</b> = you confirmed the report is genuine (for example, you called ${isP ? "the person" : "the church"}). Reports count as soon as they are saved; <b>Remove</b> takes a wrong one out of every count.</p>
+    <div class="filters"><label class="field"><span>Reported by</span><select id="maBy">${opt("", `Everyone (${reporters.length})`, !F.by)}${reporters.map(([id, n]) => opt(id, n, F.by === id)).join("")}</select></label>
+      <label class="field"><span>Show</span><select id="maSt">${stOpts.map(([v, t]) => opt(v, t, F.st === v)).join("")}</select></label></div>
+    <div class="lsearch"><input type="search" id="maQ" placeholder="${isP ? "Search a name or phone" : "Search a church or who received the letter"}" value="${esc(F.q)}" aria-label="Search reports"></div>
+    <div class="hd"><h2>${list.length} ${isP ? (list.length === 1 ? "person" : "people") : (list.length === 1 ? "church" : "churches")}${list.length !== all.length ? ` of ${all.length}` : ""}${isP ? "" : ` · ✉ ${list.filter(x => x["Letter Delivered"] === "Yes").length} letters`}</h2>
+      <span class="actions">${unchecked.length && unchecked.length <= 200 ? `<button type="button" class="btn small" id="maCkAll">✓ Check all ${unchecked.length} shown</button>` : ""}${list.length ? '<button type="button" class="btn small" id="maDl">⬇ Download</button>' : ""}</span></div>
+    <div class="plist">${shown.map(x => isP
+      ? `<div class="prow static"><span class="r-main"><b>${esc(x.Name)}</b><small>${esc(x.Phone || "no phone")} · by ${esc(x["Reporter Name"])} · ${dstr(String(x.Date).slice(0, 10))}${x.came ? ' · <b class="came">✓ came</b>' : ""}</small>${x.Phone ? contactBar({"Orange #": x.Phone}, true) : ""}</span><span class="actions">${st(x)}<button type="button" class="btn small ghost" data-rm="${esc(x.MobID)}">Remove</button></span></div>`
+      : `<div class="prow static"><span class="r-main"><button type="button" class="linkbtn" data-cpop="${esc(x.ChurchID)}"><b>${esc(x["Church Name"])}</b></button><small>by ${esc(x["Reporter Name"])} · ${dstr(String(x.Date).slice(0, 10))}${x.Notes ? " · " + esc(x.Notes) : ""}</small>${letterLine(x)}</span><span class="actions">${st(x)}<button type="button" class="btn small ghost" data-rm="${esc(x.MobCID)}">Remove</button></span></div>`).join("")
+      || `<div class="empty">${all.length ? "Nothing matches. Change the filters or the search." : "No reports yet for this outreach."}</div>`}</div>
+    ${list.length > shown.length ? `<div class="actions"><button type="button" class="btn" id="maMore">Show ${Math.min(50, list.length - shown.length)} more (${list.length - shown.length} left)</button></div>` : ""}</section>`;
+  $("#maBy").onchange = e => { F.by = e.target.value; F.limit = 50; renderMob(); };
+  $("#maSt").onchange = e => { F.st = e.target.value; F.limit = 50; renderMob(); };
+  $("#maQ").oninput = e => { F.q = e.target.value; F.limit = 50; clearTimeout(MOB.t); MOB.t = setTimeout(() => { renderMob(); const i = $("#maQ"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); };
+  const more = $("#maMore"); if (more) more.onclick = () => { F.limit += 50; renderMob(); };
+  $("#maDl") && ($("#maDl").onclick = () => isP
+    ? downloadCSV(`mobilized-people-${MOB.drive}.csv`, [["Name", "Phone", "Reported by", "Date", "Came", "Status"]].concat(list.map(x => [x.Name, x.Phone, x["Reporter Name"], String(x.Date).slice(0, 10), x.came ? "Yes" : "", x.Status])))
+    : downloadCSV(`mobilized-churches-${MOB.drive}.csv`, [["Church", "Reported by", "Date", "Letter delivered", "Delivered on", "Received by", "Role", "Their phone", "Note", "Status"]].concat(list.map(x => [x["Church Name"], x["Reporter Name"], String(x.Date).slice(0, 10), x["Letter Delivered"] || "No", String(x["Delivered Date"] || "").slice(0, 10), x["Received By"], x["Receiver Role"], x["Receiver Phone"], x.Notes, x.Status]))));
+  const kind2 = isP ? "person" : "church", idOf = x => x.MobID || x.MobCID, arr = isP ? M.people : M.churches;
+  const ca = $("#maCkAll"); if (ca) ca.onclick = () => { if (!confirm(`Mark all ${unchecked.length} shown as checked? Only do this after you have confirmed them.`)) return;
+    const these = unchecked.slice();
+    quickAct(() => these.forEach(x => { x.Status = "Checked"; }), () => {}, these.map(x => () => apiRaw("mobReport", TOKEN, kind2, idOf(x), "check")), `${these.length} checked ✓`); };
   P.onclick = e => {
-    const c = e.target.closest("[data-ck]"); if (c) { act(c, () => api("mobReport", TOKEN, c.dataset.k, c.dataset.ck, "check"), "Checked.").catch(() => {}); return; }
-    const r = e.target.closest("[data-rm]"); if (r && confirm("Remove this report? A copy is kept in the Activity log.")) act(r, () => api("mobReport", TOKEN, r.dataset.k, r.dataset.rm, "delete"), "Removed.").catch(() => {});
+    const c = e.target.closest("[data-ck]"); if (c) { const x = arr.find(y => idOf(y) === c.dataset.ck); if (!x) return;
+      quickAct(() => { x.Status = "Checked"; }, () => { x.Status = "New"; }, () => apiRaw("mobReport", TOKEN, kind2, idOf(x), "check"), "Checked ✓"); return; }
+    const r = e.target.closest("[data-rm]"); if (r && confirm("Remove this report? A copy is kept in the Activity log.")) { const x = arr.find(y => idOf(y) === r.dataset.rm); if (!x) return; let back;
+      quickAct(() => { back = dropFrom(arr, x); }, () => back(), () => apiRaw("mobReport", TOKEN, kind2, idOf(x), "delete"), "Removed."); }
   };
 }
 const letterLine = x => x["Letter Delivered"] === "Yes"
@@ -5856,9 +6045,9 @@ function churchPop(id) {
       <dl class="cpdl">${row("Area", esc(c.Area || ""))}${row("Community", esc(c.Community || ""))}${row("Address", esc(c.Address || ""))}${row("Denomination", esc(c.Denomination || ""))}
         ${row("Pastor", phone(c["Pastor Name"], c["Pastor Phone"]) || (c.hasPastorPhone ? "phone on file" : ""))}${row("Contact", phone(c["Contact Name"], c["Contact Phone"]))}
         ${row("Location", hasLoc(c) ? `📍 mapped <a href="https://www.google.com/maps?q=${encodeURIComponent(c.Latitude + "," + c.Longitude)}" target="_blank" rel="noopener">Open in Maps</a>` : "not mapped yet")}</dl>
-      ${(c.missing || []).length ? `<div class="notice">Missing: <b>${esc(c.missing.join(", "))}</b></div>` : '<div class="notice good">✓ All details on file</div>'}
+      ${missOf(c).length ? `<div class="notice">Missing: <b>${esc(missOf(c).join(", "))}</b></div>` : '<div class="notice good">✓ All details on file</div>'}
       ${mineRep ? `<p class="note">Reported for ${esc(dr ? dr.Name : "this outreach")} by ${esc(mineRep["Reporter Name"] || "you")} ${letterLine(mineRep)}</p>` : ""}
-      <div class="actions">${dr ? '<button type="button" class="btn primary" data-cpgo="report">⛪ Report this church</button>' : ""}<button type="button" class="btn" data-cpgo="map">📍 Map / fill in</button></div>
+      <div class="actions">${dr && PERMS.mobLetters ? '<button type="button" class="btn primary" data-cpgo="report">✉ Report a letter delivered here</button>' : ""}${PERMS.mobMap ? '<button type="button" class="btn" data-cpgo="map">📍 Map / fill in</button>' : ""}</div>
     </div></div>`;
   document.body.appendChild(ov); document.body.classList.add("noscroll");
   ov.querySelector(".cpx").focus();
@@ -5905,7 +6094,7 @@ function renderHome() {
     const dec = (DATA.Decisions || []).filter(x => (x.Status || "New") === "New" && (isTop() || String(x.CounselorID) === String(USER.id))).length;
     card("💬", "Follow-ups", dec ? `${dec} new decision${dec === 1 ? "" : "s"} to contact` : "People to call, visit or pray with", "Open", "fu:");
   }
-  if (PERMS.mobilize) card("📣", "Mobilization", "Report people and churches mobilized, map churches", "Open", "mob:");
+  if (PERMS.mobilize) card("📣", "Mobilization", [PERMS.mobLetters && "Report letters delivered", PERMS.mobPeople && "record people you invited", PERMS.mobMap && "map churches"].filter(Boolean).join(", ") || "Mobilization", "Open", "mob:");
   if (PERMS.register && PERMS.disciples) card("👤", "Register a person", "Add someone new to the list", "Register", "dis:new");
   v.innerHTML = `<header class="topbar"><div><h1>${h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}${first ? ", " + esc(first) : ""}</h1><p>${dstr(today)} — what would you like to do?</p></div></header>
     <div class="obox notice" hidden></div>
@@ -6305,7 +6494,7 @@ $("#stStatus").addEventListener("change", e => { STAT.status = e.target.value; r
 /* =====================================================================
     NOTICES — messages to the team: in the app (the bell), and by WhatsApp / SMS from your own phone
    ===================================================================== */
-const NT = {tab: "got", to: {all: false, roles: [], areas: [], ids: []}, q: "", queue: null};
+const NT = {tab: "got", to: {all: false, mobilization: false, roles: [], areas: [], ids: []}, q: "", queue: null};
 function updateBell() {
   const n = (DATA && DATA.Notices && DATA.Notices.unread) || 0;
   [$("#bellN"), $("#navNoteN")].forEach(el => { if (!el) return; el.textContent = n > 9 ? "9+" : String(n); el.hidden = !n; });
@@ -6313,10 +6502,12 @@ function updateBell() {
 }
 const ntWho = () => (DATA.Users || []).filter(u => (u.Active || "Yes") !== "No" && String(u.LeaderID) !== String(USER.id));
 const ntAreas = u => String(u["Map Areas"] || "").split(/\s*;\s*/).filter(Boolean);
+/** Mobilizers, and anyone of another role whose own ticks include Mobilization (the same rule as the server). */
+const ntMob = u => { const own = String(u.Modules || "").trim(); return u.Role === "Mobilizer" || (!!own && own.split(/\s*[,;]\s*/).includes("Mobilization")); };
 /** The same rule as the server: everyone, or any ticked role, area (areas they work in) or person. */
 function ntMatches() {
   const t = NT.to;
-  return ntWho().filter(u => t.all || t.roles.includes(u.Role) || t.ids.includes(String(u.LeaderID)) || ntAreas(u).some(a => t.areas.includes(a)));
+  return ntWho().filter(u => t.all || (t.mobilization && ntMob(u)) || t.roles.includes(u.Role) || t.ids.includes(String(u.LeaderID)) || ntAreas(u).some(a => t.areas.includes(a)));
 }
 function renderNotices() {
   const v = $("#v-note"), N = (DATA && DATA.Notices) || {got: [], sent: [], unread: 0}, can = isTop();
@@ -6348,7 +6539,7 @@ function drawNtNew(P) {
   const ck = (attr, val, on, label, extra) => `<label><input type="checkbox" ${attr}="${esc(val)}"${on ? " checked" : ""}> ${esc(label)}${extra ? ` <small class="note">${extra}</small>` : ""}</label>`;
   P.innerHTML = `<section class="panel"><form id="ntForm" novalidate>
     <div class="hd"><h2>1 · Who gets it</h2><span class="note" id="ntCount"></span></div>
-    <div class="checks ntall">${ck("data-ntall", "1", t.all, "Everyone on the team", users.length + " people")}</div>
+    <div class="checks ntall">${ck("data-ntall", "1", t.all, "Everyone on the team", users.length + " people")}${ck("data-ntmob", "1", t.mobilization, "Everyone doing mobilization", users.filter(ntMob).length + " people — Mobilizers and anyone given the Mobilization tick on their user page")}</div>
     <div class="field"><label>Roles</label><div class="checks">${roles.map(r => ck("data-ntrole", r, t.roles.includes(r), r, users.filter(u => u.Role === r).length)).join("")}</div></div>
     <div class="field"><label>Areas they work in</label><div class="checks">${areas.map(a => ck("data-ntarea", a, t.areas.includes(a), a, users.filter(u => ntAreas(u).includes(a)).length || "")).join("")}</div><span class="hint">Users whose areas are set on their page (mobilizers and others).</span></div>
     <details class="sdet"${t.ids.length ? " open" : ""}><summary>Choose people by name${t.ids.length ? ` (${t.ids.length} ticked)` : ""}</summary>
@@ -6371,7 +6562,7 @@ function drawNtNew(P) {
   $("#ntQ").oninput = e => { NT.q = e.target.value; drawPpl(); };
   P.querySelector("#ntForm").onchange = e => { const c = e.target; if (c.type !== "checkbox" || c.dataset.via) return;
     const tog = (arr, v) => { const i = arr.indexOf(v); if (c.checked && i < 0) arr.push(v); if (!c.checked && i >= 0) arr.splice(i, 1); };
-    if (c.dataset.ntall) t.all = c.checked; else if (c.dataset.ntrole) tog(t.roles, c.dataset.ntrole); else if (c.dataset.ntarea) tog(t.areas, c.dataset.ntarea); else if (c.dataset.ntid) tog(t.ids, c.dataset.ntid);
+    if (c.dataset.ntall) t.all = c.checked; else if (c.dataset.ntmob) t.mobilization = c.checked; else if (c.dataset.ntrole) tog(t.roles, c.dataset.ntrole); else if (c.dataset.ntarea) tog(t.areas, c.dataset.ntarea); else if (c.dataset.ntid) tog(t.ids, c.dataset.ntid);
     count(); };
   P.querySelector("#ntForm").onsubmit = e => {
     e.preventDefault(); $("#ntErr").textContent = "";
@@ -6382,7 +6573,7 @@ function drawNtNew(P) {
     const text = (title ? title + "\n\n" : "") + msg;
     act($("#ntSend"), () => api("sendNotice", TOKEN, {title, message: msg, via, to: NT.to}).then(r => {
       $("#ntMsg").value = $("#ntMsg").defaultValue; $("#ntTitle").value = $("#ntTitle").defaultValue;
-      NT.to = {all: false, roles: [], areas: [], ids: []}; NT.q = "";
+      NT.to = {all: false, mobilization: false, roles: [], areas: [], ids: []}; NT.q = "";
       if (via.includes("whatsapp") || via.includes("sms")) NT.queue = {text, via, people: r.people.map(p => Object.assign(p, {done: false}))}; else NT.tab = "sent";
       return r; }), r => `Notice sent to ${r.sent} ${r.sent === 1 ? "person" : "people"}${via.includes("app") ? " in the app" : ""}.`, $("#ntErr")).catch(() => {});
   };
