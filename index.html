@@ -2117,7 +2117,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.11.29h";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.11.29i";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2296,6 +2296,11 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.11.29i", title: "Phone numbers", items: [
+    {who: () => true, i: "📞", t: "Phone numbers written with +231 work", x: "<b>+231 0775 123 456</b>, <b>0775 123 456</b> and <b>231 775 123 456</b> are all accepted now."},
+    {who: () => isMobOnly() && PERMS.mobLetters, i: "⛪", t: "Pastor's name on the letter report", x: "Type the pastor's name right under the church's name and area, if you know it."},
+    {who: () => true, i: "💬", t: "Clearer messages", x: "If a number is wrong, the app says what is wrong — for example a missing digit, or two numbers in one box."}
+  ]},
   {v: "2026.11.29h", title: "Mobilization update", items: [
     {who: () => isMobOnly() && PERMS.mobLetters, i: "✉", t: "Report letters delivered", x: "Find the church, type who received the invitation letter, save. That is the whole report.", go: () => { MOB.pane = "church"; showView("mob", true); }},
     {who: () => isMobOnly(), i: "⚡", t: "Saving is instant", x: "The form is free at once. Your report shows as <b>📤 sending…</b> and goes to the tracker in the background — even on weak internet."},
@@ -2317,7 +2322,7 @@ function showNews(force) {
   if (!USER || OFFLINE.on || (!force && (window.__NO_WELCOME__ || (DATA && DATA.pledged === false)))) return;
   let seen = ""; try { seen = localStorage.getItem(newsKey()) || ""; } catch (e) { return; }
   const rel = force ? NEWS.slice(0, 1) : NEWS.filter(r => r.v > seen);
-  const items = [].concat(...rel.map(r => r.items)).filter(x => { try { return x.who(); } catch (e) { return false; } }).slice(0, 5);
+  const items = [].concat(...rel.map(r => r.items)).filter(x => { try { return x.who(); } catch (e) { return false; } }).slice(0, 7);   // a sneak peek; two releases together can need a few more
   if (!items.length) { if (!force) newsSeen(); else toast("Nothing new for you in the latest update."); return; }
   $("#newsTitle").textContent = "What's new — " + rel[0].title;
   $("#newsList").innerHTML = items.map((x, k) => `<li><span class="ni">${x.i}</span><span><b class="nt">${esc(x.t)}</b><small>${x.x}</small>${x.go ? `<button type="button" class="linkbtn" data-news="${k}">Show me ›</button>` : ""}</span></li>`).join("");
@@ -3955,11 +3960,22 @@ const IS_ANDROID = /android/i.test(UA);
 function lrPhone(raw) {
   let d = String(raw || "").replace(/[^\d+]/g, "");
   if (d.startsWith("+")) d = d.slice(1); else if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("2310")) d = "231" + d.slice(4);   // "+231 0775 …": the country code with the 0 kept, as many people write it
   let n = "";
   if (d.length === 12 && d.startsWith("231")) n = d.slice(3);
   else if (d.length === 10 && d.startsWith("0")) n = d.slice(1);
   else if (d.length === 9) n = d;
   return /^(7\d|8\d|5\d|22)\d{7}$/.test(n) ? "+231" + n : "";   // Orange 077/076…, Lonestar 088/055…
+}
+/** Why a typed number is not accepted — in plain words, with the number as typed. "" when it is fine. */
+function phoneWhy(raw, who) {
+  const t = String(raw || "").trim(); if (!t || lrPhone(t)) return "";
+  const groups = t.split(/[\/,;&]|\bor\b/i).filter(x => x.replace(/\D/g, "").length >= 7);
+  if (groups.length > 1) return `${who || "The phone number"}: type one number only (“${t}”). Put the other one in Notes.`;
+  let d = t.replace(/\D/g, ""); if (d.startsWith("00")) d = d.slice(2); if (d.startsWith("2310")) d = "231" + d.slice(4); if (d.startsWith("231")) d = "0" + d.slice(3); else if (d.length === 9 && d[0] !== "0") d = "0" + d;
+  const want = 10;
+  if (d.length !== want) return `${who || "The phone number"} “${t}” has ${d.length} digit${d.length === 1 ? "" : "s"} — a Liberian mobile number has ${want}, like 0775 123 456. Check for a missing or extra digit.`;
+  return `${who || "The phone number"} “${t}” does not start like a Liberian mobile number (07…, 08…, 05…). Check the first digits.`;
 }
 const prettyPhone = n => n ? n.replace(/^\+231(\d{3})(\d{3})(\d{3})$/, "+231 $1 $2 $3") : "";
 const GSM7 = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
@@ -5398,17 +5414,18 @@ function churchFormHTML(c, isNew, o = {}) {
     return `<div class="field${extra.full ? " full" : ""}${oc}"><label>${esc(label)}${extra.req ? ' <span class="req">*</span>' : ""}</label>${input}</div>`;
   };
   const mapOpt = simple && !o.mapping;
-  const optional = ["Address", "Denomination", "Pastor Name", "Pastor Phone", "Contact Name", "Contact Phone"].filter(f => !has(f)).length + (canMap && mapOpt ? 2 : 0);
+  const optional = ["Address", "Denomination", "Pastor Phone", "Contact Name", "Contact Phone"].filter(f => !has(f)).length + (canMap && mapOpt ? 2 : 0);
   const loc = hasLoc(c) ? `<div class="cloc">📍 ${Number(c.Latitude).toFixed(5)}, ${Number(c.Longitude).toFixed(5)}${c["GPS Accuracy"] ? ` · ±${c["GPS Accuracy"]} m` : ""}<small>${c["Location By"] ? "by " + esc(c["Location By"]) : ""}${c["Location Date"] ? " · " + dstr(String(c["Location Date"]).slice(0, 10)) : ""}</small><a class="btn small" href="${dirLink(c)}" target="_blank" rel="noopener">🧭 Directions</a></div>` : '<div class="cloc none">No location yet</div>';
   const canLoc = full || isNew || !hasLoc(c) || c.Status !== "Checked";
   return `<form class="form-grid cform${simple ? " simplef" : ""}" novalidate>
     ${fld("Church Name", "Church or organisation name", "text", {req: 1, full: 1, ph: "e.g. Grace Baptist Church"})}
     <div class="full cdup" hidden></div>
     ${fld("Area", "Area", "area", {req: simple && isNew ? 1 : 0})}${fld("Community", "Community", "text", {ph: "e.g. Soul Clinic"})}
-    ${simple && optional ? `<div class="full cmorebtn"><button type="button" class="btn small" data-more>+ I have more details${canMap && mapOpt ? " — pastor, phone, location, photo" : " — pastor, phone, address"}</button><span class="hint">Only if you have them. Name and area are enough.</span></div>` : ""}
+    ${simple ? fld("Pastor Name", "Pastor's name (if you know it)", "text", {full: 1, ph: "e.g. Rev. John Kollie"}) : ""}
+    ${simple && optional ? `<div class="full cmorebtn"><button type="button" class="btn small" data-more>+ I have more details${canMap && mapOpt ? " — pastor's phone, address, location, photo" : " — pastor's phone, address, contact"}</button><span class="hint">Only if you have them. Name and area are enough.</span></div>` : ""}
     ${fld("Address", "Address or landmark", "text", {full: 1, opt: 1, ph: "e.g. behind the market, opposite the clinic"})}
     ${fld("Denomination", "Denomination (optional)", "denom", {opt: 1})}
-    ${fld("Pastor Name", "Pastor or leader", "text", {opt: 1})}${fld("Pastor Phone", "Pastor's phone", "tel", {opt: 1})}
+    ${simple ? "" : fld("Pastor Name", "Pastor or leader")}${fld("Pastor Phone", "Pastor's phone", "tel", {opt: 1})}
     ${fld("Contact Name", "Contact person", "text", {opt: 1})}${fld("Contact Phone", "Contact person's phone", "tel", {opt: 1})}
     ${canMap ? `<div class="field full${mapOpt && !hasLoc(c) ? " opt" : ""}"><label>Location</label>${loc}
       ${canLoc ? `${hasLoc(c) && !isNew ? '<button type="button" class="linkbtn" data-upd="loc">↻ Update the location (e.g. the church moved or a new building)</button>' : ""}<div class="actions"${hasLoc(c) && !isNew ? ' data-updbox="loc" hidden' : ""}><button type="button" class="btn small primary" data-gps>📍 ${hasLoc(c) ? "Mark again" : "Mark the location"} (stand at the church)</button><button type="button" class="btn small" data-pick>🗺 Pick on map</button></div>` : ""}
@@ -5476,7 +5493,7 @@ function wireChurchForm(box, c, isNew, done, opts = {}) {
     form.querySelectorAll("[data-cf]").forEach(el => { const v = el.value.trim(); if (isNew || v !== String(c[el.dataset.cf] || "")) o[el.dataset.cf] = v; });
     if (isNew && !o["Church Name"]) { err.textContent = "Type the church name."; return; }
     if (isNew && !fullChurch() && !o.Area) { err.textContent = "Choose the area."; return; }
-    for (const f of ["Pastor Phone", "Contact Phone"]) if (o[f] && !lrPhone(o[f])) { err.textContent = `${f === "Pastor Phone" ? "The pastor's" : "The contact person's"} phone number does not look right (e.g. 0776 123 456).`; return; }
+    for (const f of ["Pastor Phone", "Contact Phone"]) if (o[f] && !lrPhone(o[f])) { err.textContent = phoneWhy(o[f], f === "Pastor Phone" ? "The pastor's phone" : "The contact person's phone"); return; }
     const lp = form.dataset.loc ? JSON.parse(form.dataset.loc) : null; if (lp) Object.assign(o, lp);
     if (photo) o.photoData = photo;
     if (!isNew && Object.keys(o).length === 1 && !opts.send) { toast("Nothing changed."); if (opts.onCancel) opts.onCancel(); return; }
@@ -5763,8 +5780,8 @@ function mobHome(P, dr) {
     e.preventDefault(); $("#mpErr").textContent = "";
     const ppl = [], bad = [];
     rowsBox.querySelectorAll(".mprow").forEach(r => { const n = r.querySelector("[data-n]").value.trim(), p = r.querySelector("[data-p]").value.trim(); if (!n && !p) return;
-      if (!n) bad.push("a name is missing"); else if (p && !lrPhone(p)) bad.push(`${n}: the phone number does not look right`); else ppl.push({name: n, phone: p, clientId: cid(), at: new Date().toISOString()}); });
-    if (bad.length) { $("#mpErr").textContent = bad.join(" · ") + "."; return; }
+      if (!n) bad.push("a name is missing"); else if (p && !lrPhone(p)) bad.push(phoneWhy(p, n + "'s phone")); else ppl.push({name: n, phone: p, clientId: cid(), at: new Date().toISOString()}); });
+    if (bad.length) { $("#mpErr").innerHTML = bad.map(esc).join("<br>"); return; }
     if (!ppl.length) { $("#mpErr").textContent = "Type at least one name."; return; }
     const btn = $("#mpSave"); btn.disabled = true;
     sendOrQueue("reportMobilized", [dr.DriveID, ppl], `${ppl.length} ${ppl.length === 1 ? "person" : "people"} for ${dr.Name}`, true).then(res => {
@@ -5835,7 +5852,7 @@ function wireLetter(box) {
     if (!box.querySelector("#ltOn").checked) return {delivered: false};
     const by = box.querySelector("#ltBy").value.trim(), ph = box.querySelector("#ltPhone").value.trim();
     if (!by) { toast("Type the name of the person who received the letter.", true); box.querySelector("#ltBy").focus(); return null; }
-    if (ph && !lrPhone(ph)) { toast("Their phone number does not look right (e.g. 0776 123 456).", true); box.querySelector("#ltPhone").focus(); return null; }
+    if (ph && !lrPhone(ph)) { toast(phoneWhy(ph, "Their phone"), true); box.querySelector("#ltPhone").focus(); return null; }
     return {delivered: true, by, phone: ph};
   };
 }
@@ -5929,7 +5946,7 @@ function mobListPeople(P, dr) {
     const d = e.target.closest("[data-mld]"); if (d) { if (!confirm("Remove this person from your list?")) return; const x = mineP.find(y => y.MobID === d.dataset.mld); if (!x) return; let back;
       quickAct(() => { back = dropFrom(DATA.Mob.people, x); }, () => back(), () => apiRaw("mobReport", TOKEN, "person", x.MobID, "delete"), "Removed."); return; }
     const c = e.target.closest("[data-mle]"); if (c) { const x = mineP.find(y => y.MobID === c.dataset.mle); const n = prompt("Name:", x.Name); if (n === null) return; const p = prompt("Phone:", x.Phone || ""); if (p === null) return;
-      if (p.trim() && !lrPhone(p)) return toast("That phone number does not look right (e.g. 0776 123 456).", true);
+      if (p.trim() && !lrPhone(p)) return toast(phoneWhy(p, "That phone"), true);
       const was = {Name: x.Name, Phone: x.Phone};
       quickAct(() => { x.Name = n.trim() || x.Name; x.Phone = p.trim() || x.Phone; }, () => Object.assign(x, was), () => apiRaw("mobReport", TOKEN, "person", x.MobID, "edit", {name: n, phone: p}), "Corrected ✓"); }
   };
