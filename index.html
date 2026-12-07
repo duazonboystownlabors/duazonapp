@@ -972,6 +972,59 @@ body.popopen{overflow:hidden}
 .lsabox{border:2px solid var(--brand);margin:10px 0}
 .lsabox h2{font-size:16px}
 .lsadone{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+
+/* phones: one thing per screen (26-back-and-phone.js) */
+.mback{display:none}
+@media (max-width:900px){
+  body.m-detail .view:not([hidden]) > .grid > section.panel:first-of-type{display:none}
+  body.m-detail .view:not([hidden]) > .topbar{display:none}
+  body.m-detail .view:not([hidden]) > .grid > .mback{display:inline-flex;grid-column:1/-1;justify-self:start;margin-top:4px}
+  body.m-detail .view:not([hidden]) .backlist{display:none}
+}
+
+/* My settings */
+.prefhide{display:none!important}
+.prefl{display:flex;flex-direction:column;gap:6px}
+.prefrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prefchk{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}
+.prefchk input{width:20px;height:20px;accent-color:#2f6b1d}
+#v-dash.dashorder:not([hidden]){display:flex;flex-direction:column;gap:16px}
+#v-dash.dashorder > .grid{display:contents}
+#v-dash.dashorder > .topbar{order:-1}
+#v-dash.dashorder #fuPanel{order:99}
+
+/* finance: wallets and amount lines (4.1) */
+.walgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.wal{border:1px solid var(--line,#d5e2c8);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.wal span{font-size:13px;color:var(--ink-2,#4a5744);font-weight:600}
+.wal b{font-size:16px}
+.wal b.neg{color:#b3261e}
+.finline{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(70px,.6fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+.finline .fla{font-size:17px}
+.femore summary{cursor:pointer;font-weight:600;padding:6px 0}
+.fintype{flex-wrap:wrap}
+.form-grid .field[hidden],.form-grid details[hidden]{display:none!important}
+
+/* phones: smaller top and bottom bars (Samuel, 7 Dec) */
+@media (max-width:900px){
+  .rail{padding-block:6px;gap:8px;transition:transform .2s ease}
+  body.hidetop .rail{transform:translateY(-110%)}
+  .brand .logo{width:32px;height:32px;border-radius:8px}
+  .bell{width:36px;height:36px}.bell svg{width:18px;height:18px}
+  .rail .mebadge{min-height:36px;padding:2px 2px 2px 10px}
+  .rail .mebadge .avatar{width:30px;height:30px;font-size:12px}
+  .rail .mebadge .bname{font-size:12.5px}
+  .tabbar:not([hidden]){padding:2px max(4px,env(safe-area-inset-left)) calc(2px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-right))}
+  .tabbar button{min-height:44px;gap:1px;font-size:11px;border-radius:10px}
+  .tabbar button svg{width:19px;height:19px}
+  .tabbar .burger{gap:3px;padding:2px 0}.tabbar .burger i{width:17px}
+  body:has(.tabbar:not([hidden])) .main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body.navopen .nav{bottom:calc(50px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(62px + env(safe-area-inset-bottom))}
+  .updbar{bottom:calc(58px + env(safe-area-inset-bottom))}
+  .sbarfoot{bottom:calc(54px + env(safe-area-inset-bottom))}
+  .topbar h1{font-size:22px}.topbar p{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -1006,6 +1059,7 @@ body.popopen{overflow:hidden}
       <button data-view="mob" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 9.5h2l6-4v10l-6-4h-2z"/><path d="M12.5 7.5a2.5 2.5 0 0 1 0 5"/><path d="M5 11.5l1 3h1.6"/></svg>Mobilization</button>
       <button data-view="fin" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.8" y="4" width="12.4" height="8.6" rx="1.4"/><circle cx="8" cy="8.3" r="1.9"/><path d="M4 6.2v.01M12 10.4v.01"/></svg>Finance</button>
       <button data-view="chu" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1v3M6.5 2.5h3"/><path d="M3 14.5V8l5-4 5 4v6.5z"/><path d="M6.5 14.5v-3a1.5 1.5 0 0 1 3 0v3"/></svg>Churches</button>
+      <button data-view="pref"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h7M12 4h2M2 8h2M7 8h7M2 12h9M14 12h0"/><circle cx="10.5" cy="4" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="12.5" cy="12" r="1.5"/></svg>My settings</button>
       <button data-view="note"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6a4 4 0 1 1 8 0c0 4.5 2 6 2 6H2s2-1.5 2-6"/><path d="M6.8 14a1.4 1.4 0 0 0 2.4 0"/></svg>Notices <span class="bcount" id="navNoteN" hidden>0</span></button>
       <button data-view="me" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.7-3 2.8-4.6 5.5-4.6s4.8 1.6 5.5 4.6"/></svg>My profile</button>
       <button data-view="stats" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14h12"/><rect x="3" y="8" width="2.4" height="5"/><rect x="6.8" y="4" width="2.4" height="9"/><rect x="10.6" y="6.5" width="2.4" height="6.5"/></svg>Statistics</button>
@@ -1245,6 +1299,7 @@ body.popopen{overflow:hidden}
     <!-- ================= MY PROFILE ================= -->
     <div class="view" id="v-me" hidden></div>
     <div class="view" id="v-note" hidden></div>
+    <div class="view" id="v-pref" hidden></div>
     <div class="view" id="v-chu" hidden></div>
     <div class="view" id="v-home" hidden></div>
     <div class="view" id="v-mob" hidden></div>
@@ -1847,29 +1902,29 @@ function renderAttention(M) {
     cards.push(`<div class="acard ${tone}"><div class="atxt"><b>${title}</b><span>${text}</span></div><div class="actions">${btns}${key && ids ? `<button type="button" class="btn small ghost" data-done="${key}" data-ids="${esc(ids.join(","))}" title="Hide this until something new comes in">✓ Done</button>` : ""}</div></div>`); };
   const recentFU = new Set((DATA.FollowUps || []).filter(f => daysAgoOf(f.Date) <= 14).map(f => f.DiscipleID));   // contacted in the last 2 weeks
   const dnew = (V.Decisions || []).filter(x => (x.Status || "New") === "New"), noC = dnew.filter(x => !x.CounselorID);
-  if (dnew.length && PERMS.followups) card("crit", `${dnew.length} decision${dnew.length === 1 ? "" : "s"} waiting`, noC.length ? `${noC.length} still need${noC.length === 1 ? "s" : ""} a counselor` : "All have a counselor — make sure they were reached", '<button type="button" class="btn small primary" data-go="fu:dnew">Open Follow-ups</button>', "dec", dnew.map(x => x.DecisionID + ":" + (x.CounselorID || "")));
-  if (PERMS.handoff) {
+  if (attnOn("dec") && dnew.length && PERMS.followups) card("crit", `${dnew.length} decision${dnew.length === 1 ? "" : "s"} waiting`, noC.length ? `${noC.length} still need${noC.length === 1 ? "s" : ""} a counselor` : "All have a counselor — make sure they were reached", '<button type="button" class="btn small primary" data-go="fu:dnew">Open Follow-ups</button>', "dec", dnew.map(x => x.DecisionID + ":" + (x.CounselorID || "")));
+  if (PERMS.handoff && attnOn("hand")) {
     const withC = DATA.Disciples.filter(d => d.CounselorID && (d.Status || "Active") === "Active");
     const toSend = withC.filter(d => !d["Counselor Sent"] && !d["Counselor Reached"]).length, waiting = withC.filter(d => d["Counselor Sent"] && !d["Counselor Reached"]).length;
     if (toSend || waiting) card(toSend ? "crit" : "warn", "Counselor hand-off", `${toSend} to send to their counselor · ${waiting} waiting to hear back`, '<button type="button" class="btn small primary" data-go="fu:hand">Open hand-off</button>', "hand",
       withC.filter(d => !d["Counselor Reached"]).map(d => d.DiscipleID + ":" + (d["Counselor Sent"] ? "s" : "n")));
   }
   const crit = M.people.filter(p => p.flag === "crit" && !recentFU.has(p.d.DiscipleID));   // once someone is contacted (follow-up logged) they leave this card
-  if (crit.length) card("crit", `${crit.length} ${crit.length === 1 ? "person needs" : "people need"} follow-up now`, "Absent too long or rarely coming — call or message them, then log it",
+  if (attnOn("crit") && crit.length) card("crit", `${crit.length} ${crit.length === 1 ? "person needs" : "people need"} follow-up now`, "Absent too long or rarely coming — call or message them, then log it",
     `<button type="button" class="btn small" data-go="list">See the list</button>${PERMS.sms ? '<button type="button" class="btn small" data-go="msg:crit">✉ Message</button>' : ""}`, "crit", crit.map(p => p.d.DiscipleID));
   if (PERMS.markClasses && PERMS.markClasses.length) {
     const due = DATA.Programs.filter(p => isClassProg(p) && (p.Active || "Yes") !== "No" && PERMS.markClasses.includes(p.ProgramID) && classDay(p) >= 0)
       .map(p => ({p, d: lastClassDate(p)})).filter(x => !classSess(x.p.ProgramID, x.d));
-    due.slice(0, 3).forEach(x => card("warn", `${esc(x.p["Program Name"])} not marked`, `Met ${dstr(x.d)} — mark attendance, or record “no class”`, `<button type="button" class="btn small primary" data-go="cls:${esc(x.p.ProgramID)}:${x.d}">Mark now</button>`, "cls", [x.p.ProgramID + ":" + x.d]));
+    if (attnOn("cls")) due.slice(0, 3).forEach(x => card("warn", `${esc(x.p["Program Name"])} not marked`, `Met ${dstr(x.d)} — mark attendance, or record “no class”`, `<button type="button" class="btn small primary" data-go="cls:${esc(x.p.ProgramID)}:${x.d}">Mark now</button>`, "cls", [x.p.ProgramID + ":" + x.d]));
   }
   const fc = {}; DATA.Attendance.forEach(a => { if (!(a.Status === "Present" || a.Status === "Late" || a.Status === "Visitor")) return; const s = DATA.Sessions.find(x => x.SessionID === a.SessionID); if (!s) return;
     const d = String(s.Date).slice(0, 10); if (!fc[a.DiscipleID] || d < fc[a.DiscipleID]) fc[a.DiscipleID] = d; });
   const newc = V.Disciples.filter(d => fc[d.DiscipleID] && daysAgoOf(fc[d.DiscipleID]) <= 60 && !inAnyClass(d.DiscipleID) && !recentFU.has(d.DiscipleID)).map(d => d.DiscipleID);
-  if (newc.length) card("info", `${newc.length} newcomer${newc.length === 1 ? "" : "s"} not in a class`, "First came in the last 60 days — invite them to a discipleship class",
+  if (attnOn("new") && newc.length) card("info", `${newc.length} newcomer${newc.length === 1 ? "" : "s"} not in a class`, "First came in the last 60 days — invite them to a discipleship class",
     PERMS.sms ? '<button type="button" class="btn small" data-go="msg:new">✉ Invite</button>' : PERMS.disciples ? '<button type="button" class="btn small" data-go="dis">Open People</button>' : "", "new", newc);
   const due = M.fu.filter(f => parseD(f["Next Action Date"]) <= new Date(TODAY.getTime() + 2 * DAY));
-  if (due.length && PERMS.followups) card("warn", `${due.length} follow-up${due.length === 1 ? "" : "s"} due`, `${due.filter(f => parseD(f["Next Action Date"]) < TODAY).length} overdue`, '<button type="button" class="btn small" data-go="fu:">Open Follow-ups</button>', "due", due.map(f => f.FollowUpID));
-  if (PERMS.review && typeof REV !== "undefined" && REV.items) { const n = REV.items.filter(revOpen).length;
+  if (attnOn("due") && due.length && PERMS.followups) card("warn", `${due.length} follow-up${due.length === 1 ? "" : "s"} due`, `${due.filter(f => parseD(f["Next Action Date"]) < TODAY).length} overdue`, '<button type="button" class="btn small" data-go="fu:">Open Follow-ups</button>', "due", due.map(f => f.FollowUpID));
+  if (attnOn("rev") && PERMS.review && typeof REV !== "undefined" && REV.items) { const n = REV.items.filter(revOpen).length;
     if (n) card("info", "Records to check", `${n} possible duplicate${n === 1 ? "" : "s"} or missing details from imports`, '<button type="button" class="btn small" data-go="rev">Import review</button>', "rev", [String(n)]); }
   const box = $("#attnBox");
   box.innerHTML = `<div class="hd"><h2>Needs your attention</h2>${hiddenN.n ? `<button type="button" class="chip" id="attnShow">Show ${hiddenN.n} done</button>` : ""}</div>` + (cards.length ? `<div class="acards">${cards.join("")}</div>` : '<div class="notice">✓ All caught up — nothing needs action right now.</div>');
@@ -1991,6 +2046,7 @@ function renderTypes(M) {
 }
 
 function render() {
+  applyDashPrefs();   // My settings → Home: parts and their order
   const M = model();
   const mine = dashView().Programs;
   const pn = state.program ? M.progName[state.program] : fullDash() ? "All programs" : `Your ${mine.length === 1 ? "program" : mine.length + " programs"}: ${mine.map(p => p["Program Name"]).join(", ")}`;
@@ -2177,7 +2233,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.07c";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.07d";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2393,6 +2449,13 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.07d", name: "Version 5.0", date: "7 Dec 2026", title: "Easier on the phone, My settings, wallets", items: [
+    {who: () => true, i: "📱", t: "One thing at a time on the phone", x: "A person, meeting or class now opens on its own screen with <b>← Back</b>. The phone's Back button steps back one screen at a time and ends at Home. The top bar hides while you scroll."},
+    {who: () => true, i: "⚙", t: "My settings", x: "Choose your four bottom-bar screens, which reminders and Home parts you see, text size, and light or dark. In the menu: <b>My settings</b>.", go: () => showView("pref")},
+    {who: () => !!PERMS.finRecord, i: "👛", t: "Finance by wallet", x: "One entry can hold several lines, e.g. US$ 10 in the cash box and L$ 3,000 on Orange Money. Choose the program, then its date. Move money between wallets with <b>⇄ Transfer</b>.", go: () => showView("fin")},
+    {who: () => !!PERMS.finView && !PERMS.finRecord, i: "👛", t: "Finance by wallet", x: "See what each wallet holds now — cash box, Orange Money, Lonestar MoMo.", go: () => showView("fin")},
+    {who: () => isTop(), i: "🎚", t: "Switch features off for everyone", x: "<b>App settings → Features for everyone</b>: Finance, Bulk SMS, Living Seed marking, the What's new card, and each kind of reminder. Edit the wallets there too.", go: () => { SET.tab = "opts"; showView("setup"); }}
+  ]},
   {v: "2026.12.07c", name: "Version 4.0", date: "7 Dec 2026", title: "Who sees what, Living Seed marking, finance per meeting", items: [
     {who: () => (PERMS.markClasses || []).length > 0, i: "⬆", t: "Mark a class from the Living Seed register", x: "Open your class, choose the date and upload the register from Living Seed. The marks fill in; check them and tap <b>Save attendance</b>. Marking by hand still works.", go: () => showView("cls")},
     {who: () => USER.role === "Counselor", i: "🤝", t: "Counselors: only the people you counsel", x: "You see the people assigned to you: their progress, phone numbers, notes and follow-ups. Marking attendance is for class leaders and those given a class."},
@@ -2452,6 +2515,7 @@ const versionName = () => (NEWS[0].v === APP_BUILD ? NEWS[0].name : (NEWS.find(r
 /** force: from Help (the latest release, even if seen). Otherwise only releases newer than the last one this person saw on this phone. */
 function showNews(force) {
   if (!USER || OFFLINE.on || (!force && (window.__NO_WELCOME__ || (DATA && DATA.pledged === false)))) return;
+  if (!force && (!appOpt("newsOn") || PREFS.news === false)) { newsSeen(); return; }   // switched off (App settings / My settings): Help → What's new still shows it
   let seen = ""; try { seen = localStorage.getItem(newsKey()) || ""; } catch (e) { return; }
   const mine = r => r.items.some(x => { try { return x.who(); } catch (e) { return false; } });
   const rel = force || !seen ? NEWS.filter(mine).slice(0, 1) : NEWS.filter(r => r.v > seen);   // never seen a card / Help: the latest release that has something for them
@@ -2487,9 +2551,9 @@ function bootUser() {
   MEET.sel = ""; MEET.mode = "view"; CLS.prog = ""; CLS.date = ""; ASG.prog = ""; DIS.sel = ""; DIS.mode = "view"; SET.sel = ""; SET.mode = "view";
 }
 
-const VIEW_ALLOWED = v => !!PERMS && ({dash: PERMS.dashboard, cls: PERMS.classes, meet: PERMS.meetings, dis: PERMS.disciples, asg: PERMS.assignments,
+const VIEW_ALLOWED = v => !!PERMS && ({pref: true, dash: PERMS.dashboard, cls: PERMS.classes, meet: PERMS.meetings, dis: PERMS.disciples, asg: PERMS.assignments,
   fu: PERMS.followups, sms: PERMS.sms, setup: PERMS.users || PERMS.programs, rev: PERMS.review && DATA.reviewRows > 0, imp: PERMS.importLists, log: PERMS.activity, stats: "stats" in PERMS ? PERMS.stats : PERMS.dashboard, home: !PERMS.dashboard && !!(PERMS.classes || PERMS.meetings || PERMS.followups || PERMS.disciples), chu: !!(PERMS.churches || PERMS.mobManage), mob: !!(PERMS.mobilize || PERMS.mobManage), fin: !!PERMS.finView, me: true, note: true})[v];
-const RENDER = {sms: () => renderSms(), dash: () => render(), cls: () => renderCls(), meet: () => renderMeet(), dis: () => renderDis(), asg: () => renderAsg(), fu: () => renderFu(), setup: () => renderSetup(), rev: () => renderRev(), imp: () => renderImp(), log: () => renderLog(), stats: () => renderStats(), me: () => renderMe(), home: () => renderHome(), chu: () => renderChu(), mob: () => renderMob(), fin: () => renderFin(), note: () => renderNotices()};
+const RENDER = {sms: () => renderSms(), dash: () => render(), cls: () => renderCls(), meet: () => renderMeet(), dis: () => renderDis(), asg: () => renderAsg(), fu: () => renderFu(), setup: () => renderSetup(), rev: () => renderRev(), imp: () => renderImp(), log: () => renderLog(), stats: () => renderStats(), me: () => renderMe(), home: () => renderHome(), chu: () => renderChu(), mob: () => renderMob(), fin: () => renderFin(), note: () => renderNotices(), pref: () => renderPref()};
 const anyDirty = () => MEET.dirty || CLS.dirty || ASG.dirty || DIS.dirty || SET.dirty;
 
 function dirtyGuard() {
@@ -2497,13 +2561,16 @@ function dirtyGuard() {
   MEET.dirty = CLS.dirty = ASG.dirty = DIS.dirty = SET.dirty = false; return false;
 }
 /* phone: the main screens for the role sit in a bar at the bottom; "More" opens the full list */
-const TAB_LABEL = {dash: "Disciples", cls: "Class", meet: "Meetings", dis: "People", sms: "Messages", fu: "Follow-ups", stats: "Stats", asg: "Assignments", home: "Today", chu: "Churches", mob: "Mobilize", fin: "Finance", me: "Profile", setup: "Users", rev: "Review", imp: "Import", log: "Log"};
-const TABS_FOR = {"Admin": ["dash", "dis", "meet", "fu"], "Center Leader": ["dash", "dis", "meet", "fu"], "Class Leader": ["dash", "cls", "dis", "sms"],
-  "Program Leader": ["dash", "meet", "dis", "sms"], "Meeting Registrar": ["home", "meet", "cls", "help"], "Counselor": ["dash", "fu", "dis", "help"], "Mobilizer": ["mob", "help"], "Viewer": ["dash", "stats", "help"]};
+const TAB_LABEL = {pref: "Settings", dash: "Disciples", cls: "Class", meet: "Meetings", dis: "People", sms: "Messages", fu: "Follow-ups", stats: "Stats", asg: "Assignments", home: "Today", chu: "Churches", mob: "Mobilize", fin: "Finance", me: "Profile", setup: "Users", rev: "Review", imp: "Import", log: "Log"};
+const TABS_FOR = {"Admin": ["dis", "fu", "cls", "fin"], "Center Leader": ["dis", "fu", "cls", "fin"], "Class Leader": ["cls", "dis", "fu", "asg"],
+  "Program Leader": ["dis", "fin", "mob", "stats"], "Meeting Registrar": ["home", "cls", "dis", "help"], "Counselor": ["fu", "dis", "help"], "Mobilizer": ["mob", "help"], "Viewer": ["stats", "dis", "help"]};
+const TAB_NOT_DEFAULT = ["dash", "sms", "meet"];   // Samuel (7 Dec): Disciples, Messages and Meetings stay under More unless someone picks them in My settings
 const HELP_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.5"/><circle cx="8" cy="11.6" r=".5" fill="currentColor"/></svg>';
 function buildTabbar() {
-  const want = (TABS_FOR[USER.role] || ["dash", "dis", "meet", "fu"]).filter(v => v === "help" || VIEW_ALLOWED(v));
-  const others = [...document.querySelectorAll(".nav [data-view]")].map(b => b.dataset.view).filter(v => VIEW_ALLOWED(v) && !want.includes(v));
+  if (typeof loadPrefs === "function" && prefKey() !== PREFS._key) { loadPrefs(); PREFS._key = prefKey(); }
+  const mineT = (PREFS.tabs || []).filter(v => VIEW_ALLOWED(v));   // My settings → Bottom bar
+  const want = (mineT.length ? mineT.slice(0, 4) : (TABS_FOR[USER.role] || ["dash", "dis", "meet", "fu"])).filter(v => v === "help" || VIEW_ALLOWED(v));
+  const others = [...document.querySelectorAll(".nav [data-view]")].map(b => b.dataset.view).filter(v => VIEW_ALLOWED(v) && !want.includes(v) && !TAB_NOT_DEFAULT.includes(v) && !["pref", "note", "me", "log", "imp", "rev", "setup"].includes(v));
   while (want.length < 4 && others.length) want.splice(want.includes("help") ? want.length - 1 : want.length, 0, others.shift());
   const icon = v => v === "help" ? HELP_ICON : ((document.querySelector(`.nav [data-view="${v}"] svg`) || {}).outerHTML || "");
   $("#tabbar").innerHTML = want.slice(0, 4).map(v => `<button type="button" ${v === "help" ? 'data-tab="help"' : `data-tab="${v}"`}>${icon(v)}<span>${v === "help" ? "Help" : TAB_LABEL[v] || v}</span></button>`).join("")
@@ -2532,16 +2599,17 @@ function closeMenu() { document.body.classList.remove("navopen"); $("#menuBtn").
 $("#menuBtn").addEventListener("click", () => { if (document.body.classList.contains("navopen")) closeMenu(); else openMenu(); });
 $("#navMenu").addEventListener("click", e => { if (e.target.closest("button")) closeMenu(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("navopen")) { closeMenu(); $("#menuBtn").focus(); } });
-function showView(v, force) {
+function showView(v, force, back) {
   if (!force && v !== VIEW && dirtyGuard()) return;
   if (!VIEW_ALLOWED(v)) v = firstView();
-  VIEW = v;
+  const from = VIEW; VIEW = v;
   document.querySelectorAll(".view").forEach(el => el.hidden = el.id !== "v-" + v);
   document.querySelectorAll(".nav [data-view]").forEach(b => { if (b.dataset.view === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   const cur = document.querySelector(`.nav [data-view="${v}"]`); $("#menuCur").textContent = cur ? cur.textContent.trim() : "Menu"; closeMenu(); markTab();
   RENDER[v]();
   applyFolds();
   if (!force) window.scrollTo(0, 0);
+  if (typeof navNote === "function") navNote(from, v, back);
 }
 document.querySelectorAll(".nav [data-view]").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
 addEventListener("beforeunload", e => { if (anyDirty()) { e.preventDefault(); e.returnValue = ""; } });
@@ -4639,6 +4707,33 @@ function drawOptions() {
     <div class="optrow"><div><b>Assignments</b><small class="note">Class assignments and results. When off, nobody sees Assignments, whatever their ticks.</small></div>
       <div class="seg" id="optAsg"><button type="button" data-v="Yes" aria-pressed="${o.assignmentsOn !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.assignmentsOn === "No"}">Off</button></div></div>
     <p class="note">Each user's own modules are ticked on their page under <b>Users</b>.</p>
+    <div class="ptitle" style="margin-top:22px"><h2>Features for everyone</h2></div>
+    <p class="note">Switch a feature off for the whole team. What was saved stays saved; switching it on again brings it back.</p>
+    <div class="optrow"><div><b>💵 Finance</b><small class="note">Income and expenditure. When off, nobody sees Finance, whatever their ticks.</small></div>
+      <div class="seg" data-opt="finOn"><button type="button" data-v="Yes" aria-pressed="${o.finOn !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.finOn === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>✉ Bulk SMS (Messages)</b><small class="note">Sending one message to many people from the phone.</small></div>
+      <div class="seg" data-opt="smsOn"><button type="button" data-v="Yes" aria-pressed="${o.smsOn !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.smsOn === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>⬆ Mark classes from the Living Seed register</b><small class="note">The upload box at the top of each class. Marking by hand always stays.</small></div>
+      <div class="seg" data-opt="lsaOn"><button type="button" data-v="Yes" aria-pressed="${o.lsaOn !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.lsaOn === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>🆕 The What's new card after an update</b><small class="note">When off, the card does not pop up; Help → What's new still shows it.</small></div>
+      <div class="seg" data-opt="newsOn"><button type="button" data-v="Yes" aria-pressed="${o.newsOn !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.newsOn === "No"}">Off</button></div></div>
+    <div class="ptitle" style="margin-top:22px"><h2>Needs your attention — reminders for everyone</h2></div>
+    <p class="note">The reminder cards on the Disciples dashboard. Each user can also hide ones they do not need in <b>My settings</b>.</p>
+    <div class="optrow"><div><b>New decisions waiting</b><small class="note">Decisions at meetings not yet contacted or given a counselor.</small></div>
+      <div class="seg" data-opt="attnDec"><button type="button" data-v="Yes" aria-pressed="${o.attnDec !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnDec === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>Counselor hand-off</b><small class="note">People to send to their counselor, and ones not yet reached.</small></div>
+      <div class="seg" data-opt="attnHand"><button type="button" data-v="Yes" aria-pressed="${o.attnHand !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnHand === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>People who need follow-up now</b><small class="note">Absent too long or rarely coming.</small></div>
+      <div class="seg" data-opt="attnCrit"><button type="button" data-v="Yes" aria-pressed="${o.attnCrit !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnCrit === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>Classes not marked</b><small class="note">A class met but its attendance is not saved.</small></div>
+      <div class="seg" data-opt="attnCls"><button type="button" data-v="Yes" aria-pressed="${o.attnCls !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnCls === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>Newcomers not in a class</b><small class="note">First came in the last 60 days and not in a discipleship class.</small></div>
+      <div class="seg" data-opt="attnNew"><button type="button" data-v="Yes" aria-pressed="${o.attnNew !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnNew === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>Follow-ups due</b><small class="note">Follow-ups with a next step due in two days or overdue.</small></div>
+      <div class="seg" data-opt="attnDue"><button type="button" data-v="Yes" aria-pressed="${o.attnDue !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnDue === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>Records to check</b><small class="note">Possible duplicates or missing details from imports.</small></div>
+      <div class="seg" data-opt="attnRev"><button type="button" data-v="Yes" aria-pressed="${o.attnRev !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnRev === "No"}">Off</button></div></div>
+
     <div class="ptitle" style="margin-top:22px"><h2>📣 Mobilization for the team</h2></div>
     <p class="note">Which parts of <b>Mobilize</b> the mobilizers see. Switch a part on when the team needs it. People who have <b>Manage mobilization</b> always see all three. Reports already saved stay saved.</p>
     <div class="optrow"><div><b>✉ Report letters delivered</b><small class="note">Invitation letters delivered to churches: the church, who received it, their phone.</small></div>
@@ -4654,6 +4749,9 @@ function drawOptions() {
     <p class="note">Addresses typed before areas existed. The app suggests an area; check, then apply. Nothing changes until you tap <b>Apply</b>. The old text is kept on each person as “Old address”.</p>
     <div class="actions"><button type="button" class="btn" id="optSortP">Sort people's addresses</button><button type="button" class="btn" id="optSortC" hidden>Sort churches' addresses</button></div>
     <div id="optSort"></div>
+    <div class="ptitle" style="margin-top:22px"><h2>💵 Finance wallets</h2></div>
+    <p class="note">Where money is kept: cash box, mobile money, bank. Each entry's amounts say which wallet. Renaming one renames it on every entry.</p>
+    <div id="optWallets"></div>
     <div class="ptitle" style="margin-top:22px"><h2>Church denominations</h2></div>
     <p class="note">Optional on each church — used for filters and statistics.</p>
     <div id="optDenoms"></div>
@@ -4662,11 +4760,13 @@ function drawOptions() {
   drawProtection();
   listEditor($("#optAreas"), "Area", "+ Add area");
   listEditor($("#optDenoms"), "Denomination", "+ Add denomination");
+  listEditor($("#optWallets"), "Wallet", "+ Add wallet");
   $("#optSortP").onclick = () => drawSort("people");
   if (DATA.Churches) { $("#optSortC").hidden = false; $("#optSortC").onclick = () => drawSort("churches"); }
-  const OPT_NAME = {mobLetters: "Report letters delivered", mobPeople: "Record people you invited", mobMap: "Map churches"};
+  const OPT_NAME = {mobLetters: "Report letters delivered", mobPeople: "Record people you invited", mobMap: "Map churches", finOn: "Finance", smsOn: "Bulk SMS", lsaOn: "Living Seed marking", newsOn: "The What's new card",
+    attnDec: "Decisions reminder", attnHand: "Hand-off reminder", attnCrit: "Follow-up-now reminder", attnCls: "Classes-not-marked reminder", attnNew: "Newcomers reminder", attnDue: "Follow-ups-due reminder", attnRev: "Records-to-check reminder"};
   $("#uPane").querySelectorAll("[data-opt]").forEach(g => g.onclick = e => { const b = e.target.closest("button[data-v]"); if (!b || b.getAttribute("aria-pressed") === "true") return;
-    act(b, () => api("setOption", TOKEN, g.dataset.opt, b.dataset.v), `${OPT_NAME[g.dataset.opt]} switched ${b.dataset.v === "No" ? "off" : "on"} for the team.`).catch(() => {}); });
+    act(b, () => api("setOption", TOKEN, g.dataset.opt, b.dataset.v), `${OPT_NAME[g.dataset.opt]} switched ${b.dataset.v === "No" ? "off" : "on"} for everyone.`).catch(() => {}); });
   $("#optAsg").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b || b.getAttribute("aria-pressed") === "true") return;
     act(b, () => api("setOption", TOKEN, "assignmentsOn", b.dataset.v), b.dataset.v === "No" ? "Assignments switched off for everyone." : "Assignments switched on.").catch(() => {}); };
 }
@@ -6298,19 +6398,19 @@ function renderHome() {
   const v = $("#v-home"), h = new Date().getHours(), first = (USER.name || "").replace(/^(Pastor|Pst\.?|Bro\.?|Sis\.?|Rev\.?|Dr\.?|Elder|Deacon(ess)?)\s+/i, "").split(/\s+/)[0];
   const cards = [], card = (icon, title, text, btn, go) => cards.push(`<button type="button" class="tcard" data-go="${esc(go)}"><span class="ti" aria-hidden="true">${icon}</span><span class="tt"><b>${title}</b><small>${text}</small></span><span class="btn small primary">${btn}</span></button>`);
   const ds = d => String(d.Date || "").slice(0, 10), today = DATA.today;
-  (PERMS.markClasses || []).map(id => DATA.Programs.find(p => p.ProgramID === id)).filter(Boolean).forEach(p => {
+  if (homeOn("cls")) (PERMS.markClasses || []).map(id => DATA.Programs.find(p => p.ProgramID === id)).filter(Boolean).forEach(p => {
     const marked = DATA.Sessions.some(x => x.ProgramID === p.ProgramID && ds(x) === today);
     card("📘", esc(p["Program Name"]), marked ? "Today's attendance is saved — you can still change it" : `${esc(p["Meeting Day / Time"] || "")}${p["Meeting Day / Time"] ? " · " : ""}${enrolledIn(p.ProgramID).length} members`, marked ? "Open" : "Mark attendance", "cls:" + p.ProgramID);
   });
-  if (PERMS.meetings) DATA.Sessions.filter(x => !isClassProg(DATA.Programs.find(p => p.ProgramID === x.ProgramID)) && daysAgoOf(x.Date) <= 14 && daysAgoOf(x.Date) >= -7)
+  if (PERMS.meetings && homeOn("meet")) DATA.Sessions.filter(x => !isClassProg(DATA.Programs.find(p => p.ProgramID === x.ProgramID)) && daysAgoOf(x.Date) <= 14 && daysAgoOf(x.Date) >= -7)
     .sort((a, b) => ds(a).localeCompare(ds(b))).slice(0, 4).forEach(x => card("🗓", esc(x["Program Name"] || progLabel(x.ProgramID)), `${dstr(ds(x))} · ${DATA.Attendance.filter(a => a.SessionID === x.SessionID).length} marked`, "Mark / register", "meet:" + x.SessionID));
-  if (PERMS.createMeeting) card("➕", "New meeting", "Start a meeting date for a program you lead", "Start", "meet:");
-  if (PERMS.followups) {
+  if (PERMS.createMeeting && homeOn("new")) card("➕", "New meeting", "Start a meeting date for a program you lead", "Start", "meet:");
+  if (PERMS.followups && homeOn("fu")) {
     const dec = (DATA.Decisions || []).filter(x => (x.Status || "New") === "New" && (isTop() || String(x.CounselorID) === String(USER.id))).length;
     card("💬", "Follow-ups", dec ? `${dec} new decision${dec === 1 ? "" : "s"} to contact` : "People to call, visit or pray with", "Open", "fu:");
   }
-  if (PERMS.mobilize) card("📣", "Mobilization", [PERMS.mobLetters && "Report letters delivered", PERMS.mobPeople && "record people you invited", PERMS.mobMap && "map churches"].filter(Boolean).join(", ") || "Mobilization", "Open", "mob:");
-  if (PERMS.register && PERMS.disciples) card("👤", "Register a person", "Add someone new to the list", "Register", "dis:new");
+  if (PERMS.mobilize && homeOn("mob")) card("📣", "Mobilization", [PERMS.mobLetters && "Report letters delivered", PERMS.mobPeople && "record people you invited", PERMS.mobMap && "map churches"].filter(Boolean).join(", ") || "Mobilization", "Open", "mob:");
+  if (PERMS.register && PERMS.disciples && homeOn("reg")) card("👤", "Register a person", "Add someone new to the list", "Register", "dis:new");
   v.innerHTML = `<header class="topbar"><div><h1>${h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}${first ? ", " + esc(first) : ""}</h1><p>${dstr(today)} — what would you like to do?</p></div></header>
     <div class="obox notice" hidden></div>
     <div class="tcards">${cards.join("") || '<div class="notice">Nothing is given to you yet. Ask your Center Leader to add you to a class or meeting.</div>'}</div>
@@ -6824,8 +6924,21 @@ const both = e => amt(e, "USD") > 0 && amt(e, "LRD") > 0;
 const amounts = e => [amt(e, "USD") ? money(amt(e, "USD"), "USD") : "", amt(e, "LRD") ? money(amt(e, "LRD"), "LRD") : ""].filter(Boolean).join(" + ");
 /** The meeting an entry is for ("Youth Meeting · 2026-12-07"), or "" = General (not linked to a meeting). */
 const finMeet = e => e.SessionID ? String(e.Meeting || "A meeting").replace(/(\d{4}-\d{2}-\d{2})$/, d => dstr(d)) : "";
-const finProg = e => e.SessionID ? String(e.Meeting || "").split(" · ")[0] : "";
-const finTag = e => e.SessionID ? `<span class="fintag">📅 ${esc(finMeet(e))}</span>` : '<span class="fintag gen">General</span>';
+const finProg = e => e.Program || (e.SessionID ? String(e.Meeting || "").split(" · ")[0] : "");
+/** What an entry was for: the meeting (program · date), the program alone, or General; a transfer says so. */
+const finFor = e => e.Type === "Transfer" ? "Transfer between wallets" : e.SessionID ? finMeet(e) : e.Program ? e.Program : "General";
+const finTag = e => e.Type === "Transfer" ? '<span class="fintag gen">⇄ Transfer</span>' : e.SessionID ? `<span class="fintag">📅 ${esc(finMeet(e))}</span>` : e.Program ? `<span class="fintag">📁 ${esc(e.Program)}</span>` : '<span class="fintag gen">General</span>';
+const finLines = e => (e.lines && e.lines.length ? e.lines : [amt(e, "USD") ? {w: "", c: "USD", a: amt(e, "USD")} : null, amt(e, "LRD") ? {w: "", c: "LRD", a: amt(e, "LRD")} : null].filter(Boolean));
+/** "US$ 10.00 Cash box + L$ 3,000.00 Orange Money" — a transfer: "L$ 3,000.00 Orange Money → L$ 3,000.00 Cash box". */
+const linesText = e => finLines(e).map(x => money(Math.abs(x.a), x.c) + (x.w ? " " + x.w : "")).join(e.Type === "Transfer" ? " → " : " + ");
+/** Balance of each wallet in each currency, from every entry (received +, spent −, transfers move money). */
+function walletBalances() {
+  const B = {}; (DATA.Finance.wallets || []).forEach(w => { B[w] = {USD: 0, LRD: 0}; });
+  finAll().forEach(e => finLines(e).forEach(x => { const w = x.w || "Wallet not set"; B[w] = B[w] || {USD: 0, LRD: 0};
+    B[w][x.c] += e.Type === "Income" ? Math.abs(x.a) : e.Type === "Expense" ? -Math.abs(x.a) : Number(x.a) || 0; }));
+  return B;
+}
+const isMoveIn = (e, cur) => e.Type === "Transfer" && finLines(e).some(x => x.c === cur);
 const finYears = () => { const ys = new Set(finAll().map(e => String(e.Date).slice(0, 4)).filter(Boolean)); ys.add(String(TODAY ? TODAY.getFullYear() : new Date().getFullYear())); return [...ys].sort().reverse(); };
 /** Month by month for one year and one currency: received, spent, the month's net and the running balance (carried in from earlier years). */
 function finYear(year, cur) {
@@ -6847,8 +6960,8 @@ function renderFin() {
   const years = finYears(); if (!years.includes(FIN.year)) FIN.year = years.includes(String(TODAY.getFullYear())) ? String(TODAY.getFullYear()) : years[0];
   const Y = finYear(FIN.year, FIN.cur), curMonth = FIN.month && Y.months.find(m => m.key === FIN.month);
   const neg = n => n < 0 ? " neg" : "";
-  v.innerHTML = `<header class="topbar"><div><h1>Finance</h1><p>Income and expenditure. An entry can be in US$, in L$ or both; each currency is counted on its own.</p></div>
-      ${F.canRecord ? '<div class="filters finadd"><button type="button" class="btn primary" data-finnew="Income">+ Received</button><button type="button" class="btn primary" data-finnew="Expense">− Spent</button></div>' : ""}</header>
+  v.innerHTML = `<header class="topbar"><div><h1>Finance</h1><p>Income and expenditure by wallet. US$ and L$ are counted on their own.</p></div>
+      ${F.canRecord ? `<div class="filters finadd"><button type="button" class="btn primary" data-finnew="Income">+ Received</button><button type="button" class="btn primary" data-finnew="Expense">− Spent</button>${F.transfers ? '<button type="button" class="btn" data-finnew="Transfer">⇄ Transfer</button>' : ""}</div>` : ""}</header>
     <div class="finbar"><div class="seg" id="finCur">${F.currencies.map(c => `<button type="button" data-c="${c}" aria-pressed="${FIN.cur === c}">${c === "USD" ? "US$ USD" : "L$ LRD"}</button>`).join("")}</div>
       <label class="finyear">Year <select id="finYear">${years.map(y => opt(y, y, y === FIN.year)).join("")}</select></label></div>
     <div class="stats finstats">
@@ -6856,6 +6969,9 @@ function renderFin() {
       <div class="stat"><span>Spent in ${FIN.year}</span><b class="fin-out">${money(Y.spent, FIN.cur)}</b></div>
       <div class="stat"><span>Balance for ${FIN.year}</span><b class="${neg(Y.net)}">${money(Y.net, FIN.cur)}</b></div>
       <div class="stat"><span>Balance at the end${Y.before ? ` <small>(${money(Y.before, FIN.cur)} brought forward)</small>` : ""}</span><b class="${neg(Y.end)}">${money(Y.end, FIN.cur)}</b></div></div>
+    ${(() => { const B = walletBalances(), ws = Object.keys(B).filter(w => (F.wallets || []).includes(w) || B[w].USD || B[w].LRD);
+      return ws.length ? `<section class="panel finwal"><div class="hd"><h2>Wallets now</h2></div><div class="walgrid">${ws.map(w => `<div class="wal"><span>${esc(w)}</span><b class="${neg(B[w].USD)}">${money(B[w].USD, "USD")}</b><b class="${neg(B[w].LRD)}">${money(B[w].LRD, "LRD")}</b></div>`).join("")}</div>
+        <p class="note">What each wallet should hold now: everything received into it, minus everything paid from it, plus transfers.</p></section>` : ""; })()}
     <section class="panel"><div class="hd"><h2>Month by month · ${FIN.cur} · ${FIN.year}</h2><button type="button" class="btn small" id="finDlM">⬇ Download</button></div>
       <div class="tblwrap"><table class="fintbl"><thead><tr><th>Month</th><th class="num">Received</th><th class="num">Spent</th><th class="num">Balance</th><th class="num">Running balance</th></tr></thead><tbody>
       ${Y.months.map(m => `<tr class="${m.key === FIN.month ? "on" : ""}${m.n ? "" : " empty"}" data-m="${m.key}" tabindex="0"><td data-l="Month">${m.name}${m.n ? ` <small>(${m.n})</small>` : ""}</td><td class="num fin-in" data-l="Received">${m.rec ? money(m.rec, FIN.cur) : "—"}</td><td class="num fin-out" data-l="Spent">${m.spent ? money(m.spent, FIN.cur) : "—"}</td><td class="num${neg(m.net)}" data-l="Balance">${m.n ? money(m.net, FIN.cur) : "—"}</td><td class="num${neg(m.run)}" data-l="Running balance">${money(m.run, FIN.cur)}</td></tr>`).join("")}
@@ -6874,19 +6990,19 @@ function renderFin() {
 }
 function drawFinList(curMonth) {
   const P = $("#finList"), q = FIN.q.trim().toLowerCase();
-  const list = finAll().filter(e => amt(e, FIN.cur) > 0 && String(e.Date).slice(0, 4) === FIN.year && (!FIN.month || String(e.Date).slice(0, 7) === FIN.month)
-    && (!FIN.type || e.Type === FIN.type) && (!FIN.link || (FIN.link === "-gen" ? !e.SessionID : FIN.link === "-meet" ? !!e.SessionID : finProg(e) === FIN.link))
-    && (!q || [e.Name, e.Purpose, e.Category, e.Reference, e.Notes, e.Meeting].join(" ").toLowerCase().includes(q)));
+  const list = finAll().filter(e => (amt(e, FIN.cur) > 0 || isMoveIn(e, FIN.cur)) && String(e.Date).slice(0, 4) === FIN.year && (!FIN.month || String(e.Date).slice(0, 7) === FIN.month)
+    && (!FIN.type || e.Type === FIN.type) && (!FIN.link || (FIN.link === "-gen" ? !e.SessionID && !e.Program && e.Type !== "Transfer" : FIN.link === "-meet" ? !!(e.SessionID || e.Program) : finProg(e) === FIN.link))
+    && (!q || [e.Name, e.Purpose, e.Category, e.Reference, e.Notes, e.Meeting, e.Program, e.Method].join(" ").toLowerCase().includes(q)));
   const progs = [...new Set(finAll().map(finProg).filter(Boolean))].sort();
   const shown = list.slice(0, FIN.limit), tot = t => list.filter(e => e.Type === t).reduce((s, e) => s + amt(e, FIN.cur), 0);
   P.innerHTML = `<div class="hd"><h2>${curMonth ? curMonth.name + " " + FIN.year : "All of " + FIN.year} · ${list.length} entr${list.length === 1 ? "y" : "ies"}</h2>
       <span class="actions">${FIN.month ? '<button type="button" class="btn small" id="finAllYear">Whole year</button>' : ""}<button type="button" class="btn small" id="finDlE">⬇ Download</button></span></div>
     <div class="lsearch"><input type="search" id="finQ" placeholder="Search a name, purpose or receipt no." value="${esc(FIN.q)}" aria-label="Search entries">
-      <select id="finType" aria-label="Received or spent">${opt("", "Received and spent", !FIN.type)}${opt("Income", "Received only", FIN.type === "Income")}${opt("Expense", "Spent only", FIN.type === "Expense")}</select>
-      <select id="finLink" aria-label="Meeting or general">${opt("", "All meetings and general", !FIN.link)}${DATA.Finance.general ? opt("-gen", "General only (no meeting)", FIN.link === "-gen") + opt("-meet", "Linked to a meeting", FIN.link === "-meet") : ""}${progs.map(p => opt(p, p, FIN.link === p)).join("")}</select></div>
+      <select id="finType" aria-label="Received or spent">${opt("", "Received and spent", !FIN.type)}${opt("Income", "Received only", FIN.type === "Income")}${opt("Expense", "Spent only", FIN.type === "Expense")}${finAll().some(e => e.Type === "Transfer") ? opt("Transfer", "Transfers only", FIN.type === "Transfer") : ""}</select>
+      <select id="finLink" aria-label="Meeting or general">${opt("", "All programs and general", !FIN.link)}${DATA.Finance.general ? opt("-gen", "General only (no program)", FIN.link === "-gen") + opt("-meet", "Linked to a program", FIN.link === "-meet") : ""}${progs.map(p => opt(p, p, FIN.link === p)).join("")}</select></div>
     <p class="note">Received ${money(tot("Income"), FIN.cur)} · Spent ${money(tot("Expense"), FIN.cur)}</p>
-    <div class="plist">${shown.map(e => `<button type="button" class="prow finrow" data-fe="${esc(e.EntryID)}"><span class="r-main"><b>${esc(e.Name)}</b><small>${dstr(String(e.Date).slice(0, 10))} · ${esc(e.Purpose)}${e.Category ? " · " + esc(e.Category) : ""}</small>${finTag(e)}</span>
-      <span class="finamt ${e.Type === "Income" ? "fin-in" : "fin-out"}">${e.Type === "Income" ? "+" : "−"} ${money(amt(e, FIN.cur), FIN.cur)}${both(e) ? `<small>and ${money(amt(e, FIN.cur === "USD" ? "LRD" : "USD"), FIN.cur === "USD" ? "LRD" : "USD")}</small>` : ""}</span></button>`).join("")
+    <div class="plist">${shown.map(e => `<button type="button" class="prow finrow" data-fe="${esc(e.EntryID)}"><span class="r-main"><b>${esc(e.Name)}</b><small>${dstr(String(e.Date).slice(0, 10))} · ${esc(e.Purpose)}${e.Method ? " · " + esc(e.Method) : ""}</small>${finTag(e)}</span>
+      ${e.Type === "Transfer" ? `<span class="finamt">⇄ ${esc(linesText(e))}</span>` : `<span class="finamt ${e.Type === "Income" ? "fin-in" : "fin-out"}">${e.Type === "Income" ? "+" : "−"} ${money(amt(e, FIN.cur), FIN.cur)}${both(e) ? `<small>and ${money(amt(e, FIN.cur === "USD" ? "LRD" : "USD"), FIN.cur === "USD" ? "LRD" : "USD")}</small>` : ""}</span>`}</button>`).join("")
       || `<div class="empty">${finAll().length ? "No entries here." : DATA.Finance.canRecord ? "Nothing recorded yet. Tap “+ Received” or “− Spent”." : "Nothing recorded yet."}</div>`}</div>
     ${list.length > shown.length ? `<div class="actions"><button type="button" class="btn" id="finMore">Show ${Math.min(50, list.length - shown.length)} more (${list.length - shown.length} left)</button></div>` : ""}`;
   const redraw = () => drawFinList(curMonth);
@@ -6895,8 +7011,8 @@ function drawFinList(curMonth) {
   $("#finLink").onchange = e => { FIN.link = e.target.value; FIN.limit = 50; redraw(); };
   const m = $("#finMore"); if (m) m.onclick = () => { FIN.limit += 50; redraw(); };
   const a = $("#finAllYear"); if (a) a.onclick = () => { FIN.month = ""; renderFin(); };
-  $("#finDlE").onclick = () => finCsv(`Finance ${FIN.cur} ${curMonth ? curMonth.name + " " : ""}${FIN.year}`, ["Date", "Received or spent", "US$", "L$", "Meeting", "From / to", "What for / spent on", "Category", "How", "Receipt / reference", "Notes", "Recorded by"],
-    list.map(e => [String(e.Date).slice(0, 10), e.Type === "Income" ? "Received" : "Spent", amt(e, "USD") ? amt(e, "USD").toFixed(2) : "", amt(e, "LRD") ? amt(e, "LRD").toFixed(2) : "", finMeet(e) || "General", e.Name, e.Purpose, e.Category || "", e.Method || "", e.Reference || "", e.Notes || "", e["Recorded By Name"] || ""]));
+  $("#finDlE").onclick = () => finCsv(`Finance ${FIN.cur} ${curMonth ? curMonth.name + " " : ""}${FIN.year}`, ["Date", "Received / spent / transfer", "US$", "L$", "Wallets", "Program / meeting", "From / to", "What for / spent on", "Category", "Receipt / reference", "Notes", "Recorded by"],
+    list.map(e => [String(e.Date).slice(0, 10), e.Type === "Income" ? "Received" : e.Type === "Expense" ? "Spent" : "Transfer", amt(e, "USD") ? amt(e, "USD").toFixed(2) : "", amt(e, "LRD") ? amt(e, "LRD").toFixed(2) : "", linesText(e), finFor(e), e.Name, e.Purpose, e.Category || "", e.Reference || "", e.Notes || "", e["Recorded By Name"] || ""]));
   P.onclick = e => { const r = e.target.closest("[data-fe]"); if (r) finShow(finAll().find(x => x.EntryID === r.dataset.fe)); };
 }
 /** One entry: its details, with Correct / Remove for those who may. */
@@ -6904,64 +7020,111 @@ function finShow(e) {
   if (!e) return;
   const box = $("#finPop"), F = DATA.Finance, mayEdit = F.canRecord && (isTop() || String(e["Recorded By"]) === String(USER.id));
   const row = (k, val) => val ? `<dt>${k}</dt><dd>${val}</dd>` : "";
-  box.innerHTML = `<dl class="dl">${row(e.Type === "Income" ? "Received" : "Spent", `<b class="${e.Type === "Income" ? "fin-in" : "fin-out"}">${amounts(e)}</b>`)}${row("Date", dstr(String(e.Date).slice(0, 10)))}${row("Meeting", e.SessionID ? esc(finMeet(e)) : "General — not linked to a meeting")}
-      ${row(e.Type === "Income" ? "Received from" : "Paid to", esc(e.Name))}${row(e.Type === "Income" ? "What for" : "Spent on", esc(e.Purpose))}${row("Category", esc(e.Category || ""))}${row("How", esc(e.Method || ""))}
+  const lineRows = finLines(e).map(x => `${money(Math.abs(x.a), x.c)}${x.w ? " · " + esc(x.w) : ""}`).join(e.Type === "Transfer" ? " → " : "<br>");
+  box.innerHTML = `<dl class="dl">${row(e.Type === "Income" ? "Received" : e.Type === "Expense" ? "Spent" : "Moved", `<b class="${e.Type === "Income" ? "fin-in" : e.Type === "Expense" ? "fin-out" : ""}">${lineRows}</b>`)}${row("Date", dstr(String(e.Date).slice(0, 10)))}${row("For", esc(finFor(e)) + (!e.SessionID && !e.Program && e.Type !== "Transfer" ? " — not tied to a program" : ""))}
+      ${row(e.Type === "Income" ? "Received from" : "Paid to", esc(e.Name))}${row(e.Type === "Income" ? "What for" : "Spent on", esc(e.Purpose))}${row("Category", esc(e.Category || ""))}
       ${row("Receipt / reference", esc(e.Reference || ""))}${row("Notes", esc(e.Notes || ""))}${row("Recorded by", esc((e["Recorded By Name"] || "") + (e["Recorded At"] ? " · " + String(e["Recorded At"]).slice(0, 10) : "")))}
       ${row("Last corrected", e.Updated ? esc((e["Updated By"] || "") + " · " + String(e.Updated).slice(0, 10)) : "")}</dl>
     <div class="actions">${mayEdit ? '<button type="button" class="btn primary" id="feEdit">Correct</button><button type="button" class="btn" id="feDel">Remove</button>' : ""}<button type="button" class="btn" data-popcancel>Close</button></div>`;
-  popify(box, (e.Type === "Income" ? "Received · " : "Spent · ") + e.EntryID);
+  popify(box, (e.Type === "Income" ? "Received · " : e.Type === "Expense" ? "Spent · " : "Transfer · ") + e.EntryID);
   box.querySelector("[data-popcancel]").onclick = () => { box.innerHTML = ""; };
   const ed = $("#feEdit"); if (ed) ed.onclick = () => finForm(e, e.Type);
-  const dl = $("#feDel"); if (dl) dl.onclick = () => { if (!confirm(`Remove this entry (${e.Type === "Income" ? "received" : "spent"} ${amounts(e)}, ${e.Name})?\n\nA copy is kept in the Activity log and can be restored.`)) return;
+  const dl = $("#feDel"); if (dl) dl.onclick = () => { if (!confirm(`Remove this entry (${e.Type === "Income" ? "received" : e.Type === "Expense" ? "spent" : "transfer"} ${linesText(e)}, ${e.Name})?\n\nA copy is kept in the Activity log and can be restored.`)) return;
     act(dl, () => api("deleteFinance", TOKEN, e.EntryID), "Entry removed.").then(() => { box.innerHTML = ""; renderFin(); }).catch(() => {}); };
 }
-/** The pop-up form: received or spent. e = an entry to correct, or null for a new one. */
+/** The pop-up form: received, spent or a transfer between wallets. e = an entry to correct, or null for a new one.
+    Short on purpose: what happened, when, for which program (and its meeting date), the amounts by wallet, from / to, what for.
+    Category, receipt no. and notes wait under "More details". */
 function finForm(e, type) {
-  const box = $("#finPop"), isNew = !e, F = DATA.Finance;
+  const box = $("#finPop"), isNew = !e, F = DATA.Finance, W = F.wallets || [];
   let last = {}; try { last = JSON.parse(localStorage.getItem("rll-fin-last") || "{}"); } catch (x) {}
-  const d = e || {Type: type, Date: todayStr(), Method: last.method || "Cash", SessionID: F.general ? "" : (last.sess || "")};
-  const meets = F.meetings || [];
-  if (isNew && !F.general && !meets.length) { toast("Create your meeting first (Meetings), then record its money."); return; }
-  const sessOpts = (F.general ? opt("", "General — not linked to a meeting", !d.SessionID) : opt("", "Choose the meeting…", !d.SessionID))
-    + (d.SessionID && !meets.some(m => m.id === d.SessionID) ? opt(d.SessionID, d.Meeting || d.SessionID, true) : "")
-    + meets.map(m => opt(m.id, finMeet({SessionID: m.id, Meeting: m.label}), d.SessionID === m.id)).join("");
-  const a2 = c => e && amt(e, c) ? String(amt(e, c)) : "";
-  const inc = () => box.querySelector('[name="feType"]:checked').value === "Income";
+  const d = e || {Type: type, Date: todayStr(), ProgramID: F.general ? "" : (last.prog || ""), SessionID: ""};
+  const progs = F.programs || [];
+  if (isNew && !F.general && !progs.length) { toast("You lead no program yet, so there is nothing to record money for."); return; }
+  const lines = (e ? finLines(e) : []).map(x => ({w: x.w || "", c: x.c, a: Math.abs(x.a)}));
+  if (!lines.length) lines.push({w: last.w && W.includes(last.w) ? last.w : (W[0] || ""), c: last.c || FIN.cur || "USD", a: ""});
+  const tr = e && d.Type === "Transfer" && lines.length > 1 ? lines : [{w: W[0] || "", c: "USD", a: ""}, {w: W[1] || W[0] || "", c: "USD", a: ""}];
+  const kinds = [["Income", "+ Received"], ["Expense", "− Spent"]].concat(F.transfers ? [["Transfer", "⇄ Transfer"]] : []);
+  const wOpts = sel => W.map(w => opt(w, w, w === sel)).join("") + (sel && !W.includes(sel) ? opt(sel, sel, true) : "") + (!sel ? opt("", "Wallet not set", true) : "");
+  const cOpts = sel => opt("USD", "US$", sel === "USD") + opt("LRD", "L$", sel === "LRD");
+  const lineHTML = (x, i) => `<div class="finline" data-i="${i}"><select class="flw" aria-label="Wallet">${wOpts(x.w)}</select><select class="flc" aria-label="Currency">${cOpts(x.c)}</select>
+    <input type="text" class="fla" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(x.a ? String(x.a) : "")}" aria-label="Amount">${i ? '<button type="button" class="btn small ghost flx" aria-label="Remove this line">✕</button>' : ""}</div>`;
   const cats = t => [...new Set(finAll().filter(x => x.Type === t && x.Category).map(x => x.Category))].sort();
+  const more = !!(d.Category || d.Reference || d.Notes);
   box.innerHTML = `<form class="form-grid" id="feForm" novalidate>
-      <div class="field full"><label>Received or spent <span class="req">*</span></label><div class="seg fintype">
-        <label><input type="radio" name="feType" value="Income"${d.Type === "Income" ? " checked" : ""}> + Received (income)</label><label><input type="radio" name="feType" value="Expense"${d.Type === "Expense" ? " checked" : ""}> − Spent (expense)</label></div></div>
+      <div class="field full"><div class="seg fintype" role="radiogroup" aria-label="What happened">${kinds.map(([k, l]) => `<label><input type="radio" name="feType" value="${k}"${d.Type === k ? " checked" : ""}> ${l}</label>`).join("")}</div></div>
       <div class="field"><label for="feDate">Date <span class="req">*</span></label><input type="date" id="feDate" value="${esc(String(d.Date).slice(0, 10))}" max="${todayStr()}"></div>
-      <div class="field"><label for="feSess">For which meeting${F.general ? "" : ' <span class="req">*</span>'}</label><select id="feSess">${sessOpts}</select>
-        <small class="hint">${F.general ? "Link it to the meeting it was received or spent for, or keep it General." : "Only the meetings of programs you lead."}</small></div>
-      <div class="field full finamts"><label>Amount <span class="req">*</span> <small>— in US$, in L$, or both</small></label>
-        <div class="finamtrow"><label class="curbox" for="feUsd"><span>US$</span><input type="text" id="feUsd" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(a2("USD"))}" aria-label="Amount in US dollars"></label>
-        <label class="curbox" for="feLrd"><span>L$</span><input type="text" id="feLrd" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(a2("LRD"))}" aria-label="Amount in Liberian dollars"></label></div></div>
-      <div class="field"><label for="feMethod">How</label><select id="feMethod">${opt("", "—", !d.Method)}${F.methods.map(m => opt(m, m, d.Method === m)).join("")}</select></div>
-      <div class="field full"><label for="feName" id="feNameL">${d.Type === "Income" ? "Received from" : "Paid to"} <span class="req">*</span></label><input type="text" id="feName" maxlength="200" value="${esc(d.Name || "")}" placeholder="${d.Type === "Income" ? "e.g. Sunday offering, Bro. James Kollie" : "e.g. Duazon Print Shop, Sis. Mary Doe"}"></div>
-      <div class="field full"><label for="fePurpose" id="fePurposeL">${d.Type === "Income" ? "What it was for" : "What it was spent on"} <span class="req">*</span></label><input type="text" id="fePurpose" maxlength="300" value="${esc(d.Purpose || "")}" placeholder="${d.Type === "Income" ? "e.g. Outreach support, monthly pledge" : "e.g. 200 invitation letters printed"}"></div>
-      <div class="field"><label for="feCat">Category (optional)</label><input type="text" id="feCat" list="feCats" maxlength="80" value="${esc(d.Category || "")}" placeholder="e.g. Outreach, Transport"><datalist id="feCats">${cats(d.Type).map(c => `<option value="${esc(c)}">`).join("")}</datalist></div>
-      <div class="field"><label for="feRef">Receipt / reference no. (optional)</label><input type="text" id="feRef" maxlength="120" value="${esc(d.Reference || "")}"></div>
-      <div class="field full"><label for="feNotes">Notes (optional)</label><textarea id="feNotes" rows="2" maxlength="1000">${esc(d.Notes || "")}</textarea></div>
+      <div class="field fe-for"><label for="feProg">For which program${F.general ? "" : ' <span class="req">*</span>'}</label><select id="feProg">${F.general ? opt("", "General — not for one program", !d.ProgramID) : opt("", "Choose the program…", !d.ProgramID)}${progs.map(p => opt(p.id, p.name, p.id === d.ProgramID)).join("")}</select></div>
+      <div class="field fe-for" id="feSessF"><label for="feSess">Meeting date <small>(optional)</small></label><select id="feSess"></select></div>
+      <div class="field full fe-amt"><label>Amount <span class="req">*</span> <small>— one line for each wallet and currency</small></label><div id="feLines">${lines.map(lineHTML).join("")}</div>
+        <button type="button" class="btn small" id="feAddLine">+ Add line</button></div>
+      <div class="field full fe-tr"><label>From <span class="req">*</span></label><div class="finline" id="feFrom"><select class="flw" aria-label="From wallet">${wOpts(tr[0].w)}</select><select class="flc" aria-label="Currency">${cOpts(tr[0].c)}</select><input type="text" class="fla" inputmode="decimal" placeholder="0.00" value="${esc(tr[0].a ? String(tr[0].a) : "")}" aria-label="Amount that left"></div></div>
+      <div class="field full fe-tr"><label>To <span class="req">*</span></label><div class="finline" id="feTo"><select class="flw" aria-label="To wallet">${wOpts(tr[1].w)}</select><select class="flc" aria-label="Currency">${cOpts(tr[1].c)}</select><input type="text" class="fla" inputmode="decimal" placeholder="same amount" value="${esc(tr[1].a ? String(tr[1].a) : "")}" aria-label="Amount that arrived"></div>
+        <small class="hint">Changing US$ to L$? Put the L$ you got in “To”.</small></div>
+      <div class="field full fe-nt"><label for="feName" id="feNameL"></label><input type="text" id="feName" maxlength="200" value="${esc(d.Type === "Transfer" && d.Name === "Transfer" ? "" : d.Name || "")}"></div>
+      <div class="field full fe-nt"><label for="fePurpose" id="fePurposeL"></label><input type="text" id="fePurpose" maxlength="300" value="${esc(d.Purpose || "")}"></div>
+      <details class="full femore"${more ? " open" : ""}><summary>More details (optional)</summary><div class="form-grid">
+        <div class="field"><label for="feCat">Category</label><input type="text" id="feCat" list="feCats" maxlength="80" value="${esc(d.Category || "")}" placeholder="e.g. Outreach, Transport"><datalist id="feCats"></datalist></div>
+        <div class="field"><label for="feRef">Receipt / reference no.</label><input type="text" id="feRef" maxlength="120" value="${esc(d.Reference || "")}"></div>
+        <div class="field full"><label for="feNotes">Notes</label><textarea id="feNotes" rows="2" maxlength="1000">${esc(d.Notes || "")}</textarea></div></div></details>
       <div class="err-box full" id="feErr"></div>
       <div class="full actions"><button class="btn primary" type="submit" id="feSave">${isNew ? "Save" : "Save correction"}</button><button class="btn" type="button" id="feCancel">Cancel</button></div></form>`;
-  popify(box, isNew ? (d.Type === "Income" ? "Record money received" : "Record money spent") : "Correct entry " + e.EntryID);
-  box.querySelectorAll('[name="feType"]').forEach(r => r.onchange = () => {
-    $("#feNameL").innerHTML = (inc() ? "Received from" : "Paid to") + ' <span class="req">*</span>'; $("#fePurposeL").innerHTML = (inc() ? "What it was for" : "What it was spent on") + ' <span class="req">*</span>';
-    $("#feCats").innerHTML = cats(inc() ? "Income" : "Expense").map(c => `<option value="${esc(c)}">`).join(""); box.querySelector(".pophead h2").textContent = isNew ? (inc() ? "Record money received" : "Record money spent") : "Correct entry " + e.EntryID; });
+  const kind = () => box.querySelector('[name="feType"]:checked').value, title = () => isNew ? ({Income: "Record money received", Expense: "Record money spent", Transfer: "Move money between wallets"})[kind()] : "Correct entry " + e.EntryID;
+  popify(box, title());
+  /** The meeting dates of the chosen program, nearest to the entry's date first (12 at most). */
+  const drawSess = keep => {
+    const pid = $("#feProg").value, day = $("#feDate").value || todayStr(), dist = m => Math.abs(new Date(m.date) - new Date(day));
+    const ms = (F.meetings || []).filter(m => m.program === pid).sort((a, b) => dist(a) - dist(b)).slice(0, 12).sort((a, b) => b.date.localeCompare(a.date));
+    const cur = keep !== undefined ? keep : $("#feSess").value;
+    $("#feSess").innerHTML = opt("", "No date — the program only", !cur) + (cur && !ms.some(m => m.id === cur) ? opt(cur, finMeet({SessionID: cur, Meeting: d.Meeting}), true) : "") + ms.map(m => opt(m.id, dstr(m.date), m.id === cur)).join("");
+    $("#feSessF").hidden = !pid || kind() === "Transfer";
+  };
+  const drawKind = () => {
+    const k = kind(), inc = k === "Income";
+    box.querySelectorAll(".fe-amt").forEach(x => x.hidden = k === "Transfer");
+    box.querySelectorAll(".fe-tr").forEach(x => x.hidden = k !== "Transfer");
+    box.querySelectorAll(".fe-for").forEach(x => x.hidden = k === "Transfer"); if (k !== "Transfer") $("#feSessF").hidden = !$("#feProg").value;
+    $("#feNameL").innerHTML = k === "Transfer" ? "Who moved it <small>(optional)</small>" : (inc ? "Received from" : "Paid to") + ' <span class="req">*</span>';
+    $("#fePurposeL").innerHTML = k === "Transfer" ? "Why <small>(optional)</small>" : (inc ? "What it was for" : "What it was spent on") + ' <span class="req">*</span>';
+    $("#feName").placeholder = k === "Transfer" ? "e.g. Bro. James" : inc ? "e.g. Sunday offering, Bro. James Kollie" : "e.g. Duazon Print Shop, Sis. Mary Doe";
+    $("#fePurpose").placeholder = k === "Transfer" ? "e.g. MoMo cash-out, changed US$ to L$" : inc ? "e.g. Outreach support, monthly pledge" : "e.g. 200 invitation letters printed";
+    $("#feCats").innerHTML = cats(k).map(c => `<option value="${esc(c)}">`).join("");
+    const h = box.querySelector(".pophead h2"); if (h) h.textContent = title();
+  };
+  drawSess(d.SessionID || ""); drawKind();
+  box.querySelectorAll('[name="feType"]').forEach(r => r.onchange = drawKind);
+  $("#feProg").onchange = () => drawSess("");
+  $("#feDate").onchange = () => drawSess();
+  $("#feAddLine").onclick = () => { const n = $("#feLines").children.length; if (n >= 12) return;
+    const prev = $("#feLines").lastElementChild, x = {w: prev ? prev.querySelector(".flw").value : W[0], c: prev && prev.querySelector(".flc").value === "USD" ? "LRD" : "USD", a: ""};
+    $("#feLines").insertAdjacentHTML("beforeend", lineHTML(x, n)); $("#feLines").lastElementChild.querySelector(".fla").focus(); };
+  $("#feLines").onclick = ev => { const x = ev.target.closest(".flx"); if (x) x.closest(".finline").remove(); };
   $("#feCancel").onclick = () => { box.innerHTML = ""; };
-  if (isNew) setTimeout(() => $(FIN.cur === "LRD" ? "#feLrd" : "#feUsd").focus(), 50);
+  if (isNew) setTimeout(() => { const a = box.querySelector(kind() === "Transfer" ? "#feFrom .fla" : "#feLines .fla"); if (a) a.focus(); }, 50);
   $("#feForm").onsubmit = ev => {
     ev.preventDefault(); $("#feErr").textContent = "";
-    const num = v => v.replace(/[^\d.]/g, "");
-    const o = {EntryID: e ? e.EntryID : "", Type: box.querySelector('[name="feType"]:checked').value, Date: $("#feDate").value, USD: num($("#feUsd").value), LRD: num($("#feLrd").value), Name: $("#feName").value.trim(), Purpose: $("#fePurpose").value.trim(), Category: $("#feCat").value.trim(), Method: $("#feMethod").value, Reference: $("#feRef").value.trim(), Notes: $("#feNotes").value.trim(), SessionID: $("#feSess").value};
-    if (!o.SessionID && !F.general) { $("#feErr").textContent = "Choose the meeting this money is for."; return $("#feSess").focus(); }
-    if (!(Number(o.USD) > 0) && !(Number(o.LRD) > 0)) { $("#feErr").textContent = "Type the amount in US$, in L$, or both — e.g. 150 or 150.50."; return $("#feUsd").focus(); }
-    if (!o.Name) { $("#feErr").textContent = o.Type === "Income" ? "Type who or where it was received from." : "Type who it was paid to."; return $("#feName").focus(); }
-    if (!o.Purpose) { $("#feErr").textContent = o.Type === "Income" ? "Type what it was for." : "Type what it was spent on."; return $("#fePurpose").focus(); }
-    try { localStorage.setItem("rll-fin-last", JSON.stringify({method: o.Method, sess: o.SessionID})); } catch (x) {}
-    act($("#feSave"), () => api("saveFinance", TOKEN, o), `${o.Type === "Income" ? "Received" : "Spent"} ${amounts({usd: o.USD, lrd: o.LRD})} — saved ✓`, $("#feErr"))
-      .then(() => { box.innerHTML = ""; if (!(Number(o[FIN.cur === "LRD" ? "LRD" : "USD"]) > 0)) FIN.cur = Number(o.USD) > 0 ? "USD" : "LRD"; FIN.year = o.Date.slice(0, 4); renderFin(); }).catch(() => {});
+    const num = v => String(v || "").replace(/[^\d.]/g, ""), k = kind(), err = (t, el) => { $("#feErr").textContent = t; if (el) el.focus(); };
+    const row = el => ({w: el.querySelector(".flw").value, c: el.querySelector(".flc").value, a: num(el.querySelector(".fla").value)});
+    const o = {EntryID: e ? e.EntryID : "", Type: k, Date: $("#feDate").value, Name: $("#feName").value.trim(), Purpose: $("#fePurpose").value.trim(),
+      Category: $("#feCat").value.trim(), Reference: $("#feRef").value.trim(), Notes: $("#feNotes").value.trim()};
+    if (k === "Transfer") {
+      o.From = row($("#feFrom")); o.To = row($("#feTo")); if (!o.To.a && o.To.c === o.From.c) o.To.a = o.From.a;
+      if (!(Number(o.From.a) > 0)) return err("Type the amount that was moved.", $("#feFrom .fla"));
+      if (o.From.w === o.To.w && o.From.c === o.To.c) return err("Choose two different wallets (or currencies).", $("#feTo .flw"));
+      if (!(Number(o.To.a) > 0)) return err("Type the amount that arrived (after changing the money).", $("#feTo .fla"));
+    } else {
+      o.ProgramID = $("#feProg").value; o.SessionID = $("#feProg").value ? $("#feSess").value : "";
+      o.Lines = [...$("#feLines").children].map(row).filter(x => Number(x.a) > 0);
+      if (!o.ProgramID && !F.general) return err("Choose the program this money is for.", $("#feProg"));
+      if (!o.Lines.length) return err("Type the amount — e.g. 150 or 150.50.", $("#feLines .fla"));
+      if (!o.Name) return err(k === "Income" ? "Type who or where it was received from." : "Type who it was paid to.", $("#feName"));
+      if (!o.Purpose) return err(k === "Income" ? "Type what it was for." : "Type what it was spent on.", $("#fePurpose"));
+    }
+    const first = (o.Lines || [])[0] || o.From || {};
+    try { localStorage.setItem("rll-fin-last", JSON.stringify({prog: o.ProgramID || "", w: first.w, c: first.c})); } catch (x) {}
+    const said = k === "Transfer" ? `Moved ${money(o.From.a, o.From.c)} ${o.From.w} → ${o.To.w}` : `${k === "Income" ? "Received" : "Spent"} ${o.Lines.map(x => money(x.a, x.c)).join(" + ")}`;
+    act($("#feSave"), () => api("saveFinance", TOKEN, o), said + " — saved ✓", $("#feErr"))
+      .then(() => { box.innerHTML = ""; if (k !== "Transfer" && !o.Lines.some(x => x.c === FIN.cur)) FIN.cur = o.Lines[0].c; FIN.year = o.Date.slice(0, 4); renderFin(); }).catch(() => {});
   };
 }
 /** Builds a CSV file on the phone and downloads it (opens in Excel or Google Sheets). */
@@ -7056,7 +7219,7 @@ function lsaMatch(x, ids) {
 
 /** The upload box at the top of a class: date + file. */
 function lsaBox(p, locked) {
-  const box = $("#cImp"); if (!box || locked) { if (box) box.innerHTML = ""; return; }
+  const box = $("#cImp"); if (!box || locked || !appOpt("lsaOn")) { if (box) box.innerHTML = ""; return; }   // App settings can switch it off
   box.innerHTML = `<div class="panel lsabox"><div class="hd"><h2>⬆ Mark from the Living Seed register</h2><span class="note">The quickest way</span></div>
     <p class="note">Download this month's register from Living Seed, then upload it here. The marks for the date fill the list below; check them and tap <b>Save attendance</b>. You can still mark by hand.</p>
     <div class="form-grid"><div class="field"><label for="lsaDate">Class date</label><input type="date" id="lsaDate" value="${esc(CLS.date)}" max="${todayStr()}"></div>
@@ -7131,6 +7294,156 @@ function lsaApply(p, date, statuses) {
     <br>Check the marks below, then tap <b>Save attendance</b>.</span><button type="button" class="btn small" id="lsaAgain">Upload another file</button></div>`;
   $("#lsaAgain").onclick = () => lsaBox(p, false);
   $("#cMarks").scrollIntoView({behavior: "smooth", block: "start"});
+}
+/* =====================================================================
+   BACK BUTTON AND PHONE LAYOUT
+   - The phone's Back steps back one level: closes the open pop-up or menu, then the open item
+     (person, meeting, class, user) back to its list, then the previous screen, then Home.
+     At Home: "Press back again to leave".
+   - Phones show one thing per screen: a list, or the item opened from it (full screen, with ← Back).
+   ===================================================================== */
+/** Screens with a list and an item opened from it: is an item open, and how to go back to the list. */
+const DETAIL = {
+  dis: {open: () => !!(DIS.sel || DIS.mode !== "view"), close: () => { DIS.sel = ""; DIS.mode = "view"; renderDis(); }, label: "People"},
+  meet: {open: () => !!MEET.sel, close: () => { MEET.sel = ""; MEET.mode = "view"; renderMeet(); }, label: "Meetings"},
+  cls: {open: () => !!CLS.prog, close: () => { CLS.prog = ""; CLS.date = ""; renderCls(); }, label: "Classes"},
+  setup: {open: () => !!(SET.sel || SET.mode !== "view"), close: () => { SET.sel = ""; SET.mode = "view"; renderSetup(); }, label: "List"}
+};
+const NAV = {hist: [], leaveAt: 0, armed: false};
+const isPhone = () => matchMedia("(max-width: 900px)").matches;
+
+/** Phone layout: hide the list while an item is open (and put "← Back" on top). */
+function mSync() {
+  const d = DETAIL[VIEW], on = !!(d && isPhone() && d.open());
+  const was = document.body.classList.contains("m-detail");
+  document.body.classList.toggle("m-detail", on);
+  if (on && !was) setTimeout(() => window.scrollTo(0, 0), 30);   // the item opens at its top, not where the list was scrolled
+  const view = $("#v-" + VIEW); if (!view) return;
+  const grid = view.querySelector(":scope > .grid"); if (!grid) return;
+  let bar = grid.querySelector(":scope > .mback");
+  if (d && !bar) { bar = document.createElement("button"); bar.type = "button"; bar.className = "btn mback"; grid.prepend(bar); bar.onclick = () => goBack(); }
+  if (bar) bar.textContent = "← " + (d ? d.label : "Back");
+}
+/** One step back. Returns false when there is nothing left to go back to (at Home). */
+function stepBack() {
+  const pop = popsOpen().pop();
+  if (pop) { popClose(pop, true); return true; }
+  if (document.body.classList.contains("navopen")) { closeMenu(); return true; }
+  for (const [ov, btn] of [["#helpOv", "#helpClose"], ["#newsOv", "#newsOk"], ["#welcomeOv", "#wSkip"]])
+    if ($(ov) && !$(ov).hidden) { if ($(btn) && !$(btn).hidden) $(btn).click(); else $(ov).hidden = true; return true; }
+  const d = DETAIL[VIEW];
+  if (d && d.open()) { if (dirtyGuard()) return true; d.close(); window.scrollTo(0, 0); return true; }
+  const home = firstView();
+  if (VIEW !== home) {
+    let prev = NAV.hist.pop(); while (prev && (prev === VIEW || !VIEW_ALLOWED(prev))) prev = NAV.hist.pop();
+    showView(prev || home, false, true); return true;
+  }
+  return false;
+}
+function goBack() { if (NAV.armed) history.back(); else stepBack(); }
+function navArm() { if (!NAV.armed) { try { history.pushState({rll: 1}, ""); NAV.armed = true; } catch (e) {} } }
+addEventListener("popstate", () => {
+  NAV.armed = false;
+  if (!USER) return;   // signed out: let the phone do its normal Back
+  if (stepBack()) { navArm(); return; }
+  if (Date.now() - NAV.leaveAt < 2500) { history.back(); return; }   // second Back at Home: leave
+  NAV.leaveAt = Date.now(); toast("Press Back again to leave the app."); navArm();
+});
+/** Called by showView: remember where we came from (not when going back). */
+function navNote(from, to, back) {
+  if (!back && from && from !== to) { NAV.hist.push(from); if (NAV.hist.length > 30) NAV.hist.shift(); }
+  navArm(); setTimeout(mSync, 0);
+}
+addEventListener("resize", () => { clearTimeout(NAV.rz); NAV.rz = setTimeout(mSync, 150); });
+// an item opened from a list: keep the phone layout in step (lists re-render on many actions)
+document.addEventListener("click", e => { if (e.target.closest(".prow, [data-id], [data-ovopen], .backlist")) setTimeout(mSync, 0); }, true);
+// lists redraw themselves after saving and refreshing: keep the phone layout in step
+["renderDis", "renderMeet", "renderCls", "renderSetup"].forEach(n => { const f = window[n]; if (typeof f === "function") window[n] = function () { const r = f.apply(this, arguments); mSync(); return r; }; });
+
+/* phones: the top bar slides away while scrolling down and comes back when scrolling up (more room for the screen) */
+(() => { let lastY = 0;
+  addEventListener("scroll", () => {
+    const y = window.scrollY;
+    if (!isPhone() || document.body.classList.contains("popopen") || document.body.classList.contains("navopen")) { document.body.classList.remove("hidetop"); lastY = y; return; }
+    if (y > lastY + 12 && y > 90) document.body.classList.add("hidetop"); else if (y < lastY - 12 || y < 40) document.body.classList.remove("hidetop");
+    if (Math.abs(y - lastY) > 12) lastY = y;
+  }, {passive: true});
+})();
+/* =====================================================================
+   MY SETTINGS (each user, kept on this phone or computer) and the switches admins set for everyone.
+   - Home: which parts of the dashboard show, and in what order; which Today cards show.
+   - Bottom bar: the four screens.
+   - Notifications: which "Needs your attention" cards come, and the "What's new" card after updates.
+   - Text size and light / dark.
+   Admins: App settings → Features for everyone switches Finance, Bulk SMS, Living Seed marking, "What's new"
+   and each kind of attention card on or off for everyone (a user cannot switch on what is off for everyone).
+   ===================================================================== */
+const PREF_DEF = {hideDash: [], dashOrder: [], hideHome: [], hideAttn: [], tabs: [], news: true, size: "n", theme: "auto"};
+const DASH_PARTS = [["attnBox", "Needs your attention"], ["kpis", "Numbers at a glance"], ["dsFlow", "Flow into discipleship classes"], ["dsList", "Disciples list"]];
+const HOME_PARTS = [["cls", "📘 My classes"], ["meet", "🗓 Meetings"], ["new", "➕ New meeting"], ["fu", "💬 Follow-ups"], ["mob", "📣 Mobilization"], ["reg", "👤 Register a person"]];
+const ATTN_KINDS = [["dec", "attnDec", "New decisions waiting"], ["hand", "attnHand", "Counselor hand-off"], ["crit", "attnCrit", "People who need follow-up now (absent too long)"],
+  ["cls", "attnCls", "Classes not marked"], ["new", "attnNew", "Newcomers not in a class"], ["due", "attnDue", "Follow-ups due"], ["rev", "attnRev", "Records to check (imports)"]];
+const prefKey = () => "rll-prefs-" + (USER ? USER.id : "");
+let PREFS = Object.assign({}, PREF_DEF);
+function loadPrefs() { let p = {}; try { p = JSON.parse(localStorage.getItem(prefKey()) || "{}") || {}; } catch (e) {} PREFS = Object.assign({}, PREF_DEF, p); applyLook(); }
+function savePrefs() { try { localStorage.setItem(prefKey(), JSON.stringify(PREFS)); } catch (e) {} applyLook(); }
+const appOpt = k => ((DATA && DATA.ModuleInfo && DATA.ModuleInfo.options) || {})[k] !== "No";
+/** Is this kind of "Needs your attention" card on — for everyone (App settings) and for me (My settings)? */
+function attnOn(kind) { const k = ATTN_KINDS.find(x => x[0] === kind); return (!k || appOpt(k[1])) && !(PREFS.hideAttn || []).includes(kind); }
+const homeOn = k => !(PREFS.hideHome || []).includes(k);
+function applyLook() {
+  const r = document.documentElement;
+  r.style.fontSize = {n: "", l: "112.5%", xl: "125%"}[PREFS.size] || "";
+  if (PREFS.theme === "light" || PREFS.theme === "dark") r.setAttribute("data-theme", PREFS.theme); else r.removeAttribute("data-theme");
+}
+/** Dashboard: hide the parts switched off, and put them in my order. */
+function applyDashPrefs() {
+  const order = (PREFS.dashOrder || []).length ? PREFS.dashOrder : DASH_PARTS.map(x => x[0]);
+  if ($("#v-dash")) $("#v-dash").classList.toggle("dashorder", (PREFS.dashOrder || []).length > 0);   // own order: the parts become one column
+  DASH_PARTS.forEach(([id]) => { const el = $("#" + id); if (!el) return;
+    el.classList.toggle("prefhide", (PREFS.hideDash || []).includes(id)); el.style.order = String(Math.max(0, order.indexOf(id))); });
+}
+
+function renderPref() {
+  const v = $("#v-pref"), top = isTop(), seg = (name, val, opts) => `<div class="seg" data-pref="${name}">${opts.map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="${String(val) === k}">${l}</button>`).join("")}</div>`;
+  const chk = (list, key, label, extra) => `<label class="prefchk"><input type="checkbox" data-list="${list}" value="${esc(key)}"${(PREFS[list] || []).includes(key) ? "" : " checked"}${extra || ""}> ${esc(label)}</label>`;
+  const order = ((PREFS.dashOrder || []).length ? PREFS.dashOrder : DASH_PARTS.map(x => x[0])).map(id => DASH_PARTS.find(x => x[0] === id)).filter(Boolean);
+  const tabsOk = [...document.querySelectorAll(".nav [data-view]")].map(b => b.dataset.view).filter(x => x !== "pref" && VIEW_ALLOWED(x));
+  const tabs = (PREFS.tabs || []).filter(x => tabsOk.includes(x));
+  v.innerHTML = `<header class="topbar"><div><h1>My settings</h1><p>What you see and what reminds you. These settings are kept on this phone (or computer).</p></div></header>
+    <div class="grid">
+      ${PERMS.dashboard ? `<section class="panel c6"><div class="hd"><h2>Home (dashboard)</h2></div><p class="note">Untick what you do not need. ↑ moves a part up.</p>
+        <div class="prefl">${order.map(([id, l], i) => `<div class="prefrow">${chk("hideDash", id, l)}<button type="button" class="btn small ghost" data-up="${id}" aria-label="Move ${esc(l)} up"${i ? "" : " disabled"}>↑</button></div>`).join("")}</div></section>` : ""}
+      ${VIEW_ALLOWED("home") ? `<section class="panel c6"><div class="hd"><h2>Today cards</h2></div><p class="note">The big buttons on your Today screen.</p><div class="prefl">${HOME_PARTS.map(([k, l]) => chk("hideHome", k, l)).join("")}</div></section>` : ""}
+      <section class="panel c6"><div class="hd"><h2>Notifications</h2></div><p class="note">Which reminders come under <b>Needs your attention</b>. ${top ? "Ones switched off for everyone in App settings are greyed." : ""}</p>
+        <div class="prefl">${ATTN_KINDS.map(([k, o, l]) => chk("hideAttn", k, l + (appOpt(o) ? "" : " — off for everyone"), appOpt(o) ? "" : " disabled")).join("")}
+        <label class="prefchk"><input type="checkbox" id="prefNews"${PREFS.news !== false ? " checked" : ""}${appOpt("newsOn") ? "" : " disabled"}> “What's new” card after an update${appOpt("newsOn") ? "" : " — off for everyone"}</label></div>
+        <p class="note">Notices from your leaders (the bell) always come.</p></section>
+      <section class="panel c6"><div class="hd"><h2>Bottom bar (phone)</h2></div><p class="note">Choose up to four screens. None chosen = the usual ones for your role.</p>
+        <div class="prefl">${tabsOk.map(x => `<label class="prefchk"><input type="checkbox" data-tab="${x}"${tabs.includes(x) ? " checked" : ""}> ${esc(TAB_LABEL[x] || ((document.querySelector(`.nav [data-view="${x}"]`) || {}).textContent || x).trim())}</label>`).join("")}</div></section>
+      <section class="panel c6"><div class="hd"><h2>Look</h2></div>
+        <div class="optrow"><div><b>Text size</b></div>${seg("size", PREFS.size, [["n", "Normal"], ["l", "Large"], ["xl", "Larger"]])}</div>
+        <div class="optrow"><div><b>Light or dark</b></div>${seg("theme", PREFS.theme, [["auto", "Like my phone"], ["light", "Light"], ["dark", "Dark"]])}</div>
+        <div class="actions"><button type="button" class="btn small" id="prefReset">Back to the usual settings</button></div></section>
+    </div>`;
+  v.onchange = e => {
+    const t = e.target;
+    if (t.dataset.list) { const L2 = new Set(PREFS[t.dataset.list] || []); if (t.checked) L2.delete(t.value); else L2.add(t.value); PREFS[t.dataset.list] = [...L2]; }
+    else if (t.id === "prefNews") PREFS.news = t.checked;
+    else if (t.dataset.tab) {
+      const T2 = [...v.querySelectorAll("[data-tab]:checked")].map(x => x.dataset.tab);
+      if (T2.length > 4) { t.checked = false; toast("Four at most — untick one first."); return; }
+      PREFS.tabs = T2; savePrefs(); buildTabbar(); toast("Bottom bar changed."); return;
+    }
+    savePrefs(); toast("Saved on this phone.");
+  };
+  v.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const g = b.closest("[data-pref]");
+    if (g) { PREFS[g.dataset.pref] = b.dataset.v; savePrefs(); renderPref(); return; }
+    if (b.dataset.up) { const o = order.map(x => x[0]), i = o.indexOf(b.dataset.up); if (i > 0) { [o[i - 1], o[i]] = [o[i], o[i - 1]]; PREFS.dashOrder = o; savePrefs(); renderPref(); } return; }
+    if (b.id === "prefReset") { PREFS = Object.assign({}, PREF_DEF); savePrefs(); buildTabbar(); renderPref(); toast("Back to the usual settings."); }
+  };
 }
 </script>
 <script src="pwa.js"></script>
