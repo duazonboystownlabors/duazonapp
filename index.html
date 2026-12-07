@@ -2177,7 +2177,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.07b";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.07c";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2393,7 +2393,7 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
-  {v: "2026.12.07b", name: "Version 4.0", date: "7 Dec 2026", title: "Who sees what, Living Seed marking, finance per meeting", items: [
+  {v: "2026.12.07c", name: "Version 4.0", date: "7 Dec 2026", title: "Who sees what, Living Seed marking, finance per meeting", items: [
     {who: () => (PERMS.markClasses || []).length > 0, i: "⬆", t: "Mark a class from the Living Seed register", x: "Open your class, choose the date and upload the register from Living Seed. The marks fill in; check them and tap <b>Save attendance</b>. Marking by hand still works.", go: () => showView("cls")},
     {who: () => USER.role === "Counselor", i: "🤝", t: "Counselors: only the people you counsel", x: "You see the people assigned to you: their progress, phone numbers, notes and follow-ups. Marking attendance is for class leaders and those given a class."},
     {who: () => USER.role === "Class Leader", i: "📘", t: "Class leaders: your class in full", x: "For the people in your own classes you can now see phone numbers, write notes, log follow-ups and edit their details."},
@@ -3587,7 +3587,7 @@ function renderDis() {
   list.sort(byName);
   DIS.shown = list.map(d => d.DiscipleID);   // exactly what is showing: this is what Download saves
   const nD = DATA.Disciples.filter(isDisciple).length;
-  $("#dSub").textContent = `${DATA.Disciples.length} ${["Admin", "Center Leader", "Viewer"].includes(USER.role) ? "in the tracker" : "you can see (people you counsel, your class, your programs and meetings)"} · ${nD} disciples · ${DATA.Disciples.length - nD} meeting participants`;
+  $("#dSub").textContent = `${peopleWhose(DATA.Disciples.length)} · ${nD} disciples · ${DATA.Disciples.length - nD} meeting participants`;
   $("#dCount").innerHTML = `<b>${list.length}</b> ${list.length === 1 ? "person matches" : "people match"}${list.length !== DATA.Disciples.length ? ` <span class="note">of ${DATA.Disciples.length}</span>` : ""}`;
   drawDisFilters();
   $("#dList").innerHTML = list.length ? list.map(d => { const p = st[d.DiscipleID];
@@ -3836,6 +3836,19 @@ function drawDisForm() {
   });
 }
 
+
+/** Whose people this user sees, in their own words: "people you counsel and your class". */
+function peopleWhose(n) {
+  if (!USER || ["Admin", "Center Leader", "Viewer"].includes(USER.role)) return n + " in the tracker";
+  const me = String(USER.id || ""), parts = [];
+  if (DATA.Disciples.some(d => String(d.CounselorID) === me)) parts.push("people you counsel");
+  if ((PERMS.manageClasses || []).length) parts.push("your class" + ((PERMS.manageClasses || []).length > 1 ? "es" : ""));
+  if ((PERMS.markClasses || []).some(id => !(PERMS.manageClasses || []).includes(id))) parts.push("classes you were given to mark");
+  if (PERMS.meetings) parts.push("your meetings");
+  if (!parts.length) return n + " you can see";
+  const t = parts.slice(0, -1).join(", ") + (parts.length > 1 ? " and " : "") + parts[parts.length - 1];
+  return t.charAt(0).toUpperCase() + t.slice(1) + ": " + n;
+}
 /* =====================================================================
    ASSIGNMENTS
    ===================================================================== */
