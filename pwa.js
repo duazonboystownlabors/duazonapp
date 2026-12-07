@@ -3,9 +3,9 @@
    It only looks after this app's own folder: other installed apps are never touched. */
 (function () {
   "use strict";
-  var VERSION = "2026.11.29i"; /* set by build.py */
+  var VERSION = "2026.12.06"; /* set by build.py */
   var $ = function (s) { return document.querySelector(s); };
-  var ver = $("#appVer"); if (ver) ver.textContent = "App version " + VERSION;
+  var ver = $("#appVer"); if (ver && !ver.textContent) ver.textContent = "App version " + VERSION;
 
   var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   var ua = navigator.userAgent || "";
