@@ -963,6 +963,15 @@ body.popopen{overflow:hidden}
   .fintbl tr.tot td{border-top:0}
 }
 .updits{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px;color:var(--ink-2)}.updits b{display:inline!important;font-size:14px}
+.finamtrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.curbox{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);text-transform:none;letter-spacing:0}
+.curbox span{padding:0 12px;font-weight:800;color:var(--ink-2);background:var(--bg);align-self:stretch;display:flex;align-items:center}.curbox input{border:0;border-radius:0;min-width:0;flex:1}
+.curbox:focus-within{outline:3px solid var(--accent);outline-offset:1px}.finamt small{display:block;font-weight:600;font-size:12px;color:var(--ink-3);text-align:right}
+
+.fintag{display:inline-block;margin-top:3px;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink)}
+.fintag.gen{background:var(--line,#e5e5e0);color:var(--ink-2,#555)}
+.lsabox{border:2px solid var(--brand);margin:10px 0}
+.lsabox h2{font-size:16px}
+.lsadone{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 </style>
 </head>
 <body>
@@ -1991,6 +2000,14 @@ function render() {
   $("#dashFoldSum").innerHTML = `⚙ <span>${esc([sel("#fProgram"), sel("#fCat"), sel("#fPeriod")].filter(Boolean).join(" · "))}</span> <b>Change</b>`;
 }
 
+
+/** What this user may do with one person (from the server, per person): c phones, n notes, f follow-ups, e edit, k category.
+    Older saved data has no _can: the role's ticks decide, and the server checks again on saving. */
+function canDo(d, x) {
+  const role = {c: "contacts", n: "notes", f: "followups", e: "editDisciple", k: "setCategory"}[x];
+  if (!PERMS[role]) return false;
+  return !d || d._can === undefined || String(d._can).includes(x);
+}
 /* =====================================================================
    App shell: sign-in, server calls, navigation
    ===================================================================== */
@@ -2160,7 +2177,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.06";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.07b";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2376,6 +2393,18 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.07b", name: "Version 4.0", date: "7 Dec 2026", title: "Who sees what, Living Seed marking, finance per meeting", items: [
+    {who: () => (PERMS.markClasses || []).length > 0, i: "⬆", t: "Mark a class from the Living Seed register", x: "Open your class, choose the date and upload the register from Living Seed. The marks fill in; check them and tap <b>Save attendance</b>. Marking by hand still works.", go: () => showView("cls")},
+    {who: () => USER.role === "Counselor", i: "🤝", t: "Counselors: only the people you counsel", x: "You see the people assigned to you: their progress, phone numbers, notes and follow-ups. Marking attendance is for class leaders and those given a class."},
+    {who: () => USER.role === "Class Leader", i: "📘", t: "Class leaders: your class in full", x: "For the people in your own classes you can now see phone numbers, write notes, log follow-ups and edit their details."},
+    {who: () => USER.role === "Meeting Registrar", i: "📝", t: "Registrars: only what you are given", x: "You mark the classes and meeting dates you are given, see those people's numbers to message them, and can update their details."},
+    {who: () => USER.role === "Program Leader", i: "📅", t: "Program leaders: your meetings and their money", x: "Register your own meetings and record the money received or spent for them under Finance. A class only if you are given one."},
+    {who: () => !!PERMS.finView, i: "💵", t: "Finance: linked to a meeting, or General", x: "Each entry can be linked to the meeting it was for, or kept General. Lists show which, and you can filter by meeting.", go: () => showView("fin")},
+    {who: () => isTop(), i: "👥", t: "Who sees what is now per person", x: "Someone can be a counselor and a class leader at once: counselor rights for their counselees, class leader rights for their class. Given a class or a date = names and numbers, to mark and message. See <b>Users</b> for each role's notes."}
+  ]},
+  {v: "2026.12.07", name: "Version 3.1", date: "7 Dec 2026", title: "US$ and L$ in one entry", items: [
+    {who: () => !!PERMS.finView, i: "💱", t: "US$ and L$ in one entry", x: "Received or spent in both currencies? Type both amounts in one entry. Each currency is still counted on its own.", go: () => showView("fin")}
+  ]},
   {v: "2026.12.06", name: "Version 3.0", date: "6 Dec 2026", title: "Finance and pop-up forms", items: [
     {who: () => !!PERMS.finView, i: "💰", t: "Finance", x: "Record money received and spent in <b>US$</b> or <b>L$</b>, and see each month and the whole year: received, spent and balance.", go: () => showView("fin")},
     {who: () => isTop(), i: "🔐", t: "Who sees Finance", x: "Admins and Center Leaders have it. Give others <b>Finance – view</b> or <b>Finance – record</b> on their user page.", go: () => { SET.tab = "users"; showView("setup"); }},
@@ -2424,7 +2453,8 @@ const versionName = () => (NEWS[0].v === APP_BUILD ? NEWS[0].name : (NEWS.find(r
 function showNews(force) {
   if (!USER || OFFLINE.on || (!force && (window.__NO_WELCOME__ || (DATA && DATA.pledged === false)))) return;
   let seen = ""; try { seen = localStorage.getItem(newsKey()) || ""; } catch (e) { return; }
-  const rel = force || !seen ? NEWS.slice(0, 1) : NEWS.filter(r => r.v > seen);   // never seen a card: just the latest release
+  const mine = r => r.items.some(x => { try { return x.who(); } catch (e) { return false; } });
+  const rel = force || !seen ? NEWS.filter(mine).slice(0, 1) : NEWS.filter(r => r.v > seen);   // never seen a card / Help: the latest release that has something for them
   const every = [].concat(...rel.map(r => r.items)).filter(x => { try { return x.who(); } catch (e) { return false; } }), items = every.slice(0, 7);   // a sneak peek; two releases together can need a few more
   if (!items.length) { if (!force) newsSeen(); else toast("Nothing new for you in the latest update."); return; }
   $("#newsTitle").textContent = `What's new — ${rel[0].name ? rel[0].name + ": " : ""}${rel[0].title}`;
@@ -3200,6 +3230,7 @@ function drawClass() {
     <div class="ptitle"><div><h2>${esc(p["Program Name"])}</h2>
       <span class="note">${esc([p["Meeting Day / Time"], p.Location, p.LeaderID ? "Leader: " + leaderName(p.LeaderID) : ""].filter(Boolean).join(" · "))}</span></div>
       ${s && canManageClass(p.ProgramID) ? '<div class="actions"><button class="btn small" id="cDel">Delete this date</button></div>' : ""}</div>
+    <div id="cImp"></div>
     <div class="form-grid">
       <div class="field"><label for="cDate">Class date</label><input type="date" id="cDate" value="${esc(CLS.date)}" max="${todayStr()}"></div>
       <div class="field"><label for="cTopic">Lesson / topic <span class="note">(optional)</span></label><input type="text" id="cTopic" value="${esc(CLS.topic)}" placeholder="e.g. Lesson 4 — Prayer"${locked ? " disabled" : ""}></div>
@@ -3222,6 +3253,7 @@ function drawClass() {
     <div id="cNoPanel"></div>
     ${locked ? "" : `<div class="savebar"><div class="counts" id="cCounts"></div><div class="actions">${(!s || (!isNoClass(s) && !DATA.Attendance.some(a => a.SessionID === s.SessionID))) ? '<button type="button" class="btn" id="cNoCls">No class this day</button>' : ""}<button class="btn primary" id="cSave">Save attendance</button></div></div>`}`;
   drawClassMarks(p, locked);
+  lsaBox(p, locked);   // first option: marks from the Living Seed register
   if (restored && !locked) { CLS.dirty = true; drawClassCounts(); draftNotice($("#cDraft"), restored, draft.at, () => { DRAFT.clear("c", dkey); CLS.dirty = false; drawClass(); }); }
   $("#cDate").addEventListener("change", e => {
     const v = e.target.value; if (!v) return;
@@ -3555,7 +3587,7 @@ function renderDis() {
   list.sort(byName);
   DIS.shown = list.map(d => d.DiscipleID);   // exactly what is showing: this is what Download saves
   const nD = DATA.Disciples.filter(isDisciple).length;
-  $("#dSub").textContent = `${DATA.Disciples.length} ${USER.role === "Counselor" ? "assigned to you" : USER.role === "Class Leader" ? "in your classes and meetings" : USER.role === "Program Leader" ? "in your programs and meetings" : "in the tracker"} · ${nD} disciples · ${DATA.Disciples.length - nD} meeting participants`;
+  $("#dSub").textContent = `${DATA.Disciples.length} ${["Admin", "Center Leader", "Viewer"].includes(USER.role) ? "in the tracker" : "you can see (people you counsel, your class, your programs and meetings)"} · ${nD} disciples · ${DATA.Disciples.length - nD} meeting participants`;
   $("#dCount").innerHTML = `<b>${list.length}</b> ${list.length === 1 ? "person matches" : "people match"}${list.length !== DATA.Disciples.length ? ` <span class="note">of ${DATA.Disciples.length}</span>` : ""}`;
   drawDisFilters();
   $("#dList").innerHTML = list.length ? list.map(d => { const p = st[d.DiscipleID];
@@ -3707,14 +3739,14 @@ function drawDisProfile(st) {
   const personal = factsHTML([["Gender", d.Gender], ["Age", age], ["Marital status", d["Marital Status"]], ["Work / school", [d["Occupation Status"], d["Occupation / Trade"]].filter(Boolean).join(" — ")], ["School or workplace", [d["School or Workplace"], d["Grade / Class / Year (if student)"]].filter(Boolean).join(", ")], ["Education", d["Education Level"]]]);
   const church = factsHTML([["Counselor", leaderName(d.CounselorID) || d["Counselor Name"]], ["Discipler", d["Discipler's Name"]], ["Discipler's phone / email", [d["Discipler's Phone"], d["Discipler's Email"]].filter(Boolean).join(" · ")], ["Church", d["Church Name"]], ["Peace House", d["Peace House Code"]], ["How they came", d["How They Came"]],
     [isDisciple(d) ? "Became a disciple" : "Category", isDisciple(d) ? (d["Became Disciple"] ? dstr(d["Became Disciple"]) : "Date not recorded") : "Meeting participant"], ["Salvation date", d["Salvation Date"] ? dstr(d["Salvation Date"]) : ""], ["Gifts / ministry interest", d["Gifts / Ministry Interest"]], ["Consent given", d["Consent Given"]]]);
-  const empty = (PERMS.contacts ? contact.empty : 0) + personal.empty + church.empty;
+  const empty = (canDo(d, "c") ? contact.empty : 0) + personal.empty + church.empty;
   const prev = (...xs) => esc(xs.filter(Boolean).join(" · "));
   const lead = leadershipHTML(d, true);
   $("#dPane").innerHTML = `
     <button type="button" class="btn small backlist" id="dBack">← Back to the list</button>
     <div class="ptitle"><div><h2>${esc(fullName(d))}</h2><span class="note">${esc(d.DiscipleID)} · joined ${dstr(d["Date Joined"])}</span>
       <div class="pills">${catPill(d)}${leader ? `<span class="pill p-warn">${esc(leader.Role)} (${esc(leader.LeaderID)})</span>` : ""}${p.flag && p.flag !== "part" ? pill(p.flag) : ""}${d["Spiritual Stage"] ? `<span class="pill p-mute">${esc(d["Spiritual Stage"])}</span>` : ""}${(d.Status || "Active") !== "Active" ? `<span class="pill p-warn">${esc(d.Status)}</span>` : ""}</div></div>
-      <div class="actions">${PERMS.followups ? '<button class="btn" id="dFu">Log follow-up</button>' : ""}${PERMS.editDisciple ? '<button class="btn primary" id="dEdit">Edit</button>' : ""}${PERMS.deleteDisciple ? '<button class="btn" id="dDel">Delete</button>' : ""}</div></div>
+      <div class="actions">${canDo(d, "f") ? '<button class="btn" id="dFu">Log follow-up</button>' : ""}${canDo(d, "e") ? '<button class="btn primary" id="dEdit">Edit</button>' : ""}${PERMS.deleteDisciple ? '<button class="btn" id="dDel">Delete</button>' : ""}</div></div>
     <div class="stats">
       <div class="stat"><span>Attendance</span><b>${pct(p.rate)}</b></div>
       <div class="stat"><span>Last attended</span><b style="font-size:18px">${p.last ? fmtD(p.last) : "—"}</b>${p.days != null ? `<span>${p.days} days ago</span>` : ""}</div>
@@ -3722,15 +3754,15 @@ function drawDisProfile(st) {
       <div class="stat"><span>Follow-ups</span><b>${fus.length}</b>${fus[0] ? `<span>last ${dstr(fus[0].Date)}</span>` : ""}</div>
     </div>
     ${secTools(empty)}
-    ${PERMS.contacts ? secHTML("contact", "Contact", prev(d["Orange #"] || d["Lonestar #"], d.Area, d["Address / Community"]), contact.html) : ""}
+    ${canDo(d, "c") ? secHTML("contact", "Contact", prev(d["Orange #"] || d["Lonestar #"], d.Area, d["Address / Community"]), contact.html) : ""}
     ${secHTML("personal", "Personal", prev(d.Gender, d["Year of Birth"] ? (yr - d["Year of Birth"]) + " yrs" : "", d["Marital Status"], d["Occupation Status"]), personal.html)}
     ${secHTML("church", "Church & discipleship", prev(leaderName(d.CounselorID) ? "Counselor: " + leaderName(d.CounselorID) : "", d["Church Name"]), church.html)}
-    ${PERMS.notes ? secHTML("notes", "Private notes", d.Notes ? "has notes" : "none", d.Notes ? `<p style="margin:0;white-space:pre-wrap">${esc(d.Notes)}</p>` : '<div class="empty">No notes.</div>') : ""}
+    ${canDo(d, "n") ? secHTML("notes", "Private notes", d.Notes ? "has notes" : "none", d.Notes ? `<p style="margin:0;white-space:pre-wrap">${esc(d.Notes)}</p>` : '<div class="empty">No notes.</div>') : ""}
     ${lead ? secHTML("lead", "Leadership", esc(leader ? leader.Role : ""), lead) : ""}
     ${(() => { const ds = decisionsOf(d.DiscipleID); return ds.length ? secHTML("dec", "Decisions", esc(ds[0].Decision + " · " + (ds[0].Status || "New")), `<div class="list">${ds.map(x => `<div class="row"><div class="r-main"><b>✝ ${esc(x.Decision)}</b><small>${esc(x.Meeting || dstr(x.Date))}${x.Notes ? " · " + esc(x.Notes) : ""} · counselor: ${esc(leaderName(x.CounselorID) || "not assigned")}${x["Last Follow-up"] ? " · last contact " + dstr(x["Last Follow-up"]) : ""}</small></div>${decPill(x)}</div>`).join("")}</div>`, ds.length) : ""; })()}
     ${secHTML("progs", "Classes & programs", prev(progs.filter(e => (e.Status || "Enrolled") === "Enrolled").map(e => e.name).join(", ")), `<div class="pills">${progs.length ? progs.map(e => `<span class="pill ${e.Status === "Enrolled" || !e.Status ? "p-good" : "p-mute"}">${esc(e.name)}${e.Status && e.Status !== "Enrolled" ? " · " + esc(e.Status) : ""}</span>`).join("") : '<span class="empty">Not enrolled in a class.</span>'}</div>`, progs.length)}
     ${secHTML("att", "Recent attendance", att[0] ? esc("last: " + att[0].Status + " · " + dstr(sess[att[0].SessionID].Date)) : "", `<div class="list">${att.length ? att.map(a => { const s = sess[a.SessionID]; return `<div class="row"><div class="r-main"><b>${esc(s["Program Name"] || s.ProgramID)}</b><small>${dstr(s.Date)} · ${esc(meetingType(s))}${a.Notes ? " · " + esc(a.Notes) : ""}</small></div><span class="pill ${sp[a.Status] || "p-mute"}">${esc(a.Status)}</span></div>`; }).join("") + (attAll.length > 8 ? `<div class="note">+ ${attAll.length - 8} older records</div>` : "") : '<div class="empty">No attendance recorded yet.</div>'}</div>`, attAll.length)}
-    ${PERMS.followups ? secHTML("fu", "Follow-up history", fus[0] ? esc("last " + dstr(fus[0].Date)) : "", `<div class="list">${fus.length ? fus.slice(0, 6).map(f => `<div class="row"><div class="r-main"><b>${esc(f.Type || "Follow-up")} · ${dstr(f.Date)}</b><small>${esc(f["Outcome / Notes"] || "")}${f["Next Action"] ? ` — next: ${esc(f["Next Action"])}${f["Next Action Date"] ? " (" + dstr(f["Next Action Date"]) + ")" : ""}` : ""}</small></div><small class="note">${esc(leaderName(f["By (LeaderID)"]))}</small></div>`).join("") : '<div class="empty">No follow-ups logged yet.</div>'}</div>`, fus.length) : ""}`;
+    ${canDo(d, "f") ? secHTML("fu", "Follow-up history", fus[0] ? esc("last " + dstr(fus[0].Date)) : "", `<div class="list">${fus.length ? fus.slice(0, 6).map(f => `<div class="row"><div class="r-main"><b>${esc(f.Type || "Follow-up")} · ${dstr(f.Date)}</b><small>${esc(f["Outcome / Notes"] || "")}${f["Next Action"] ? ` — next: ${esc(f["Next Action"])}${f["Next Action Date"] ? " (" + dstr(f["Next Action Date"]) + ")" : ""}` : ""}</small></div><small class="note">${esc(leaderName(f["By (LeaderID)"]))}</small></div>`).join("") : '<div class="empty">No follow-ups logged yet.</div>'}</div>`, fus.length) : ""}`;
   wireSections($("#dPane"), () => drawDisProfile(st));
   const ed = $("#dEdit"); if (ed) ed.addEventListener("click", () => { DIS.mode = "edit"; renderDis(); });
   const fu = $("#dFu"); if (fu) fu.addEventListener("click", () => { FU.who = d.DiscipleID; showView("fu"); fuChoose(d.DiscipleID); });
@@ -3740,9 +3772,9 @@ function drawDisProfile(st) {
   });
 }
 
-function discForm(isNew) {
+function discForm(isNew, d) {
   const counselors = DATA.Leaders.filter(l => l.Role === "Counselor" || l.Role === "Admin" || l.Role === "Center Leader").sort((a, b) => a["Full Name"].localeCompare(b["Full Name"]));
-  const showContact = isNew || PERMS.contacts;
+  const showContact = isNew || canDo(d, "c");
   const spec = [
     ["sec", "Personal"],
     ["First Name", "First name", "text", {req: 1}], ["Last Name", "Last name", "text", {req: 1}],
@@ -3766,16 +3798,16 @@ function discForm(isNew) {
     ["sec", "Discipler (from the form — who takes spiritual oversight)", null, {adv: 1}],
     ["Discipler's Name", "Discipler's name", "text", {full: 1, adv: 1}], ["Discipler's Email", "Discipler's email", "email", {adv: 1}], ["Discipler's Phone", "Discipler's phone", "tel", {adv: 1}],
     ["sec", "Record"]);
-  if (PERMS.setCategory) spec.push(["Category", "Category", "select", {options: [["Meeting Participant", "Meeting participant"], ["Disciple", "Disciple"]], hint: "Enrolling someone in a discipleship class makes them a Disciple automatically."}]);
+  if (canDo(d, "k")) spec.push(["Category", "Category", "select", {options: [["Meeting Participant", "Meeting participant"], ["Disciple", "Disciple"]], hint: "Enrolling someone in a discipleship class makes them a Disciple automatically."}]);
   spec.push(["Status", "Status", "list:Disciple Status", {noBlank: 1}], ["Consent Given", "Consent to keep their details", "list:Yes/No", {hint: "Required before saving phone numbers or email."}]);
-  if (isNew || PERMS.notes) spec.push(["Notes", "Private notes", "textarea", {full: 1}]);
+  if (isNew || canDo(d, "n")) spec.push(["Notes", "Private notes", "textarea", {full: 1}]);
   return spec;
 }
 
 function drawDisForm() {
   const isNew = DIS.mode === "new";
   const d = isNew ? {Status: "Active", "Date Joined": todayStr(), Category: "Meeting Participant"} : Object.assign({Category: "Meeting Participant"}, DATA.Disciples.find(x => x.DiscipleID === DIS.sel) || {});
-  const spec = discForm(isNew);
+  const spec = discForm(isNew, isNew ? null : d);
   // only discipleship classes are chosen here; outreaches and other programs are recorded by marking their meetings
   const progChoices = (PERMS.enrolAny ? DATA.Programs : DATA.Programs.filter(p => PERMS.leads.includes(p.ProgramID))).filter(p => (p.Active || "Yes") !== "No" && isClassProg(p) && !wrongGender(p, d));
   const showProgs = (isNew || PERMS.enrolAny) && progChoices.length;
@@ -4034,7 +4066,7 @@ const phoneOf = d => d["Orange #"] || d["Lonestar #"] || "";
 const decPill = x => `<span class="pill ${{"New": "p-crit", "Contacted": "p-warn", "Not reachable": "p-warn", "Joined a class": "p-good", "Closed": "p-mute"}[x.Status || "New"] || "p-mute"}">${esc(x.Status || "New")}</span>`;
 
 function fuGroups() {
-  const st = allStats(), people = DATA.Disciples.filter(d => (d.Status || "Active") === "Active");
+  const st = allStats(), people = DATA.Disciples.filter(d => (d.Status || "Active") === "Active" && canDo(d, "f"));   // only people they follow up (counselees, their own class)
   const rank = {crit: 0, warn: 1, none: 2};
   const D = (DATA.Decisions || []).filter(x => DATA.Disciples.some(d => d.DiscipleID === x.DiscipleID) || PERMS.followups);
   return {st, people,
@@ -4728,8 +4760,8 @@ function drawSetupForm() {
   if (users && isNew) $("#uErr").insertAdjacentHTML("beforebegin", '<p class="note full">🔑 The app makes a 6-digit PIN for this person when you tap <b>Add</b>, and opens it ready to send by WhatsApp or SMS. Nobody types or chooses PINs.</p>');
   if (users) {   // what each role is for
     const ROLE_HELP = {"Admin": "Everything, including deleting records and managing Admins.", "Center Leader": "Runs the whole field: all people, classes, meetings, users and programs.",
-      "Class Leader": "Leads discipleship classes: marks class attendance, adds people to the class, gives assignments.", "Program Leader": "Leads outreaches, fellowships and other meetings: creates their meetings, picks registrars, marks attendance.",
-      "Counselor": "Follows up the people assigned to them; sees and edits their details and private notes.", "Meeting Registrar": "Marks attendance and registers newcomers at meetings or classes they are assigned to.",
+      "Class Leader": "Leads discipleship classes: marks attendance, and sees, calls, follows up and edits the people in their own classes.", "Program Leader": "Leads outreaches, fellowships and other meetings: creates and registers their own meetings, records finance for them. Marks a class only if given one.",
+      "Counselor": "Sees only the people assigned to them to counsel: their progress, phone numbers, notes and follow-ups. Does not edit details or mark attendance.", "Meeting Registrar": "Marks attendance only for the classes and meeting dates they are given; sees, messages and updates those people.",
       "Mobilizer": "Reports people and churches mobilized for an outreach and maps churches — sees no other records. Works without internet in the installed app.",
       "Viewer": "Sees totals and charts only — no names or phone numbers."};
     const hint = $("#uf_Role").parentElement.querySelector(".hint"), show = () => { hint.textContent = ROLE_HELP[$("#uf_Role").value] || ""; };
@@ -4738,9 +4770,9 @@ function drawSetupForm() {
     const MI = DATA.ModuleInfo || {list: [], byRole: {}}, own = String(rec.Modules || "").trim();
     let custom = !!own;
     const tickNow = role => custom ? (own === "None" ? [] : own.split(/\s*[,;]\s*/)) : (MI.byRole[role] || []);
-    const MOD_NOTE = {"Disciples": "Home: the disciples, what each is doing now, how to reach them, and the flow into classes", "Class attendance": "Mark the classes they lead or are given", "Meetings": "Meetings they lead or register at",
-      "People": "See and edit their own people", "Follow-ups": "Decisions and follow-up log", "Counselor hand-off": "Send people to counselors (needs Follow-ups)",
-      "Assignments": "Class assignments and results", "Messages": "Bulk SMS to their own people", "Statistics": "Charts and reports", "Churches": "Church list, map, people per church, full details", "Mobilization": "Report letters delivered, people, church mapping — whichever are switched on in App settings (works offline)",
+    const MOD_NOTE = {"Disciples": "Home: the disciples, what each is doing now, how to reach them, and the flow into classes", "Class attendance": "Mark the discipleship classes they lead (as class leader). A class or date they are given can always be marked: names and phone numbers, to send them messages", "Meetings": "Register the meetings of programs they lead. A meeting date they are named registrar of can always be marked, names only",
+      "People": "See people: those they counsel, their own classes, and the programs they lead (what they may do with each person depends on how they are linked)", "Follow-ups": "Decisions and follow-up log", "Counselor hand-off": "Send people to counselors (needs Follow-ups)",
+      "Assignments": "Class assignments and results", "Messages": "Bulk SMS to the people whose phone numbers they can see", "Statistics": "Charts and reports", "Churches": "Church list, map, people per church, full details", "Mobilization": "Report letters delivered, people, church mapping — whichever are switched on in App settings (works offline)",
       "Manage mobilization": "Open outreaches for reports, check all reports, give mapping work",
       "Finance – view": "See income and expenditure: month by month and the whole year", "Finance – record": "Record money received and spent, correct and remove entries (includes view)", "Admin tools": "Users, programs, import, activity log (Admins and Center Leaders only)"};
     const drawMods = () => {
@@ -5213,6 +5245,7 @@ function drawImpStep1() {
     rd.onload = () => {
       try {
         if (csv) { IMP.wb = null; IMP.grid = parseCSV(String(rd.result)); }
+        else if (/Excel Workbook Frameset/i.test(new TextDecoder().decode(rd.result.slice(0, 4000)))) { toast("This file was saved again by Excel as a web page, so the names are not inside it. Upload it as it came from Living Seed, or save it in Excel as an Excel Workbook (.xlsx).", true); return; }
         else { IMP.wb = XLSX.read(rd.result, {type: "array"}); IMP.sheet = IMP.wb.SheetNames.find(n => gridOf(IMP.wb.Sheets[n]).length > 1) || IMP.wb.SheetNames[0]; IMP.grid = gridOf(IMP.wb.Sheets[IMP.sheet]); }
         if (IMP.wb && IMP.wb.SheetNames.some(n => gridOf(IMP.wb.Sheets[n]).some(r => r.some(c => /DISCIPLESHIP CLASS ATTENDANCE REPORT/i.test(String(c)))))) {
           // a Living Seed register comes as several tables (title, class details, register): read them as one list
@@ -6767,20 +6800,28 @@ $("#bellBtn").addEventListener("click", () => { NT.tab = "got"; showView("note")
    Year → month by month: received, spent, the month's balance and the running balance; the entries behind each month.
    "Finance – view" sees it; "Finance – record" also adds, corrects and removes entries (in a pop-up form).
    ===================================================================== */
-const FIN = {year: "", cur: "USD", month: "", type: "", q: "", limit: 50, sel: "", form: null};
+const FIN = {year: "", cur: "USD", month: "", type: "", link: "", q: "", limit: 50, sel: "", form: null};
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const curSign = c => c === "LRD" ? "L$" : "US$";
 const money = (n, c) => curSign(c) + " " + (Number(n) || 0).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const finAll = () => ((DATA && DATA.Finance && DATA.Finance.entries) || []);
+/** An entry's amount in one currency (an entry can have both: usd and lrd). */
+const amt = (e, cur) => (cur === "LRD" ? Number(e.lrd) : Number(e.usd)) || 0;
+const both = e => amt(e, "USD") > 0 && amt(e, "LRD") > 0;
+const amounts = e => [amt(e, "USD") ? money(amt(e, "USD"), "USD") : "", amt(e, "LRD") ? money(amt(e, "LRD"), "LRD") : ""].filter(Boolean).join(" + ");
+/** The meeting an entry is for ("Youth Meeting · 2026-12-07"), or "" = General (not linked to a meeting). */
+const finMeet = e => e.SessionID ? String(e.Meeting || "A meeting").replace(/(\d{4}-\d{2}-\d{2})$/, d => dstr(d)) : "";
+const finProg = e => e.SessionID ? String(e.Meeting || "").split(" · ")[0] : "";
+const finTag = e => e.SessionID ? `<span class="fintag">📅 ${esc(finMeet(e))}</span>` : '<span class="fintag gen">General</span>';
 const finYears = () => { const ys = new Set(finAll().map(e => String(e.Date).slice(0, 4)).filter(Boolean)); ys.add(String(TODAY ? TODAY.getFullYear() : new Date().getFullYear())); return [...ys].sort().reverse(); };
 /** Month by month for one year and one currency: received, spent, the month's net and the running balance (carried in from earlier years). */
 function finYear(year, cur) {
-  const es = finAll().filter(e => e.Currency === cur), signed = e => e.Type === "Income" ? Number(e.Amount) : -Number(e.Amount);
+  const es = finAll().filter(e => amt(e, cur) > 0), signed = e => e.Type === "Income" ? amt(e, cur) : -amt(e, cur);
   const before = es.filter(e => String(e.Date).slice(0, 4) < year).reduce((t, e) => t + signed(e), 0);
   let run = before;
   const months = MONTHS.map((name, i) => {
     const key = year + "-" + String(i + 1).padStart(2, "0"), m = es.filter(e => String(e.Date).slice(0, 7) === key);
-    const rec = m.filter(e => e.Type === "Income").reduce((t, e) => t + Number(e.Amount), 0), spent = m.filter(e => e.Type === "Expense").reduce((t, e) => t + Number(e.Amount), 0);
+    const rec = m.filter(e => e.Type === "Income").reduce((t, e) => t + amt(e, cur), 0), spent = m.filter(e => e.Type === "Expense").reduce((t, e) => t + amt(e, cur), 0);
     run += rec - spent;
     return {key, name, rec, spent, net: rec - spent, run, n: m.length};
   });
@@ -6793,7 +6834,7 @@ function renderFin() {
   const years = finYears(); if (!years.includes(FIN.year)) FIN.year = years.includes(String(TODAY.getFullYear())) ? String(TODAY.getFullYear()) : years[0];
   const Y = finYear(FIN.year, FIN.cur), curMonth = FIN.month && Y.months.find(m => m.key === FIN.month);
   const neg = n => n < 0 ? " neg" : "";
-  v.innerHTML = `<header class="topbar"><div><h1>Finance</h1><p>Income and expenditure — US dollars and Liberian dollars are kept apart.</p></div>
+  v.innerHTML = `<header class="topbar"><div><h1>Finance</h1><p>Income and expenditure. An entry can be in US$, in L$ or both; each currency is counted on its own.</p></div>
       ${F.canRecord ? '<div class="filters finadd"><button type="button" class="btn primary" data-finnew="Income">+ Received</button><button type="button" class="btn primary" data-finnew="Expense">− Spent</button></div>' : ""}</header>
     <div class="finbar"><div class="seg" id="finCur">${F.currencies.map(c => `<button type="button" data-c="${c}" aria-pressed="${FIN.cur === c}">${c === "USD" ? "US$ USD" : "L$ LRD"}</button>`).join("")}</div>
       <label class="finyear">Year <select id="finYear">${years.map(y => opt(y, y, y === FIN.year)).join("")}</select></label></div>
@@ -6820,25 +6861,29 @@ function renderFin() {
 }
 function drawFinList(curMonth) {
   const P = $("#finList"), q = FIN.q.trim().toLowerCase();
-  const list = finAll().filter(e => e.Currency === FIN.cur && String(e.Date).slice(0, 4) === FIN.year && (!FIN.month || String(e.Date).slice(0, 7) === FIN.month)
-    && (!FIN.type || e.Type === FIN.type) && (!q || [e.Name, e.Purpose, e.Category, e.Reference, e.Notes].join(" ").toLowerCase().includes(q)));
-  const shown = list.slice(0, FIN.limit), tot = t => list.filter(e => e.Type === t).reduce((s, e) => s + Number(e.Amount), 0);
+  const list = finAll().filter(e => amt(e, FIN.cur) > 0 && String(e.Date).slice(0, 4) === FIN.year && (!FIN.month || String(e.Date).slice(0, 7) === FIN.month)
+    && (!FIN.type || e.Type === FIN.type) && (!FIN.link || (FIN.link === "-gen" ? !e.SessionID : FIN.link === "-meet" ? !!e.SessionID : finProg(e) === FIN.link))
+    && (!q || [e.Name, e.Purpose, e.Category, e.Reference, e.Notes, e.Meeting].join(" ").toLowerCase().includes(q)));
+  const progs = [...new Set(finAll().map(finProg).filter(Boolean))].sort();
+  const shown = list.slice(0, FIN.limit), tot = t => list.filter(e => e.Type === t).reduce((s, e) => s + amt(e, FIN.cur), 0);
   P.innerHTML = `<div class="hd"><h2>${curMonth ? curMonth.name + " " + FIN.year : "All of " + FIN.year} · ${list.length} entr${list.length === 1 ? "y" : "ies"}</h2>
       <span class="actions">${FIN.month ? '<button type="button" class="btn small" id="finAllYear">Whole year</button>' : ""}<button type="button" class="btn small" id="finDlE">⬇ Download</button></span></div>
     <div class="lsearch"><input type="search" id="finQ" placeholder="Search a name, purpose or receipt no." value="${esc(FIN.q)}" aria-label="Search entries">
-      <select id="finType" aria-label="Received or spent">${opt("", "Received and spent", !FIN.type)}${opt("Income", "Received only", FIN.type === "Income")}${opt("Expense", "Spent only", FIN.type === "Expense")}</select></div>
+      <select id="finType" aria-label="Received or spent">${opt("", "Received and spent", !FIN.type)}${opt("Income", "Received only", FIN.type === "Income")}${opt("Expense", "Spent only", FIN.type === "Expense")}</select>
+      <select id="finLink" aria-label="Meeting or general">${opt("", "All meetings and general", !FIN.link)}${DATA.Finance.general ? opt("-gen", "General only (no meeting)", FIN.link === "-gen") + opt("-meet", "Linked to a meeting", FIN.link === "-meet") : ""}${progs.map(p => opt(p, p, FIN.link === p)).join("")}</select></div>
     <p class="note">Received ${money(tot("Income"), FIN.cur)} · Spent ${money(tot("Expense"), FIN.cur)}</p>
-    <div class="plist">${shown.map(e => `<button type="button" class="prow finrow" data-fe="${esc(e.EntryID)}"><span class="r-main"><b>${esc(e.Name)}</b><small>${dstr(String(e.Date).slice(0, 10))} · ${esc(e.Purpose)}${e.Category ? " · " + esc(e.Category) : ""}</small></span>
-      <span class="finamt ${e.Type === "Income" ? "fin-in" : "fin-out"}">${e.Type === "Income" ? "+" : "−"} ${money(e.Amount, e.Currency)}</span></button>`).join("")
+    <div class="plist">${shown.map(e => `<button type="button" class="prow finrow" data-fe="${esc(e.EntryID)}"><span class="r-main"><b>${esc(e.Name)}</b><small>${dstr(String(e.Date).slice(0, 10))} · ${esc(e.Purpose)}${e.Category ? " · " + esc(e.Category) : ""}</small>${finTag(e)}</span>
+      <span class="finamt ${e.Type === "Income" ? "fin-in" : "fin-out"}">${e.Type === "Income" ? "+" : "−"} ${money(amt(e, FIN.cur), FIN.cur)}${both(e) ? `<small>and ${money(amt(e, FIN.cur === "USD" ? "LRD" : "USD"), FIN.cur === "USD" ? "LRD" : "USD")}</small>` : ""}</span></button>`).join("")
       || `<div class="empty">${finAll().length ? "No entries here." : DATA.Finance.canRecord ? "Nothing recorded yet. Tap “+ Received” or “− Spent”." : "Nothing recorded yet."}</div>`}</div>
     ${list.length > shown.length ? `<div class="actions"><button type="button" class="btn" id="finMore">Show ${Math.min(50, list.length - shown.length)} more (${list.length - shown.length} left)</button></div>` : ""}`;
   const redraw = () => drawFinList(curMonth);
   $("#finQ").oninput = e => { FIN.q = e.target.value; FIN.limit = 50; clearTimeout(FIN.t); FIN.t = setTimeout(() => { redraw(); const i = $("#finQ"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); };
   $("#finType").onchange = e => { FIN.type = e.target.value; FIN.limit = 50; redraw(); };
+  $("#finLink").onchange = e => { FIN.link = e.target.value; FIN.limit = 50; redraw(); };
   const m = $("#finMore"); if (m) m.onclick = () => { FIN.limit += 50; redraw(); };
   const a = $("#finAllYear"); if (a) a.onclick = () => { FIN.month = ""; renderFin(); };
-  $("#finDlE").onclick = () => finCsv(`Finance ${FIN.cur} ${curMonth ? curMonth.name + " " : ""}${FIN.year}`, ["Date", "Received or spent", "Currency", "Amount", "From / to", "What for / spent on", "Category", "How", "Receipt / reference", "Notes", "Recorded by"],
-    list.map(e => [String(e.Date).slice(0, 10), e.Type === "Income" ? "Received" : "Spent", e.Currency, Number(e.Amount).toFixed(2), e.Name, e.Purpose, e.Category || "", e.Method || "", e.Reference || "", e.Notes || "", e["Recorded By Name"] || ""]));
+  $("#finDlE").onclick = () => finCsv(`Finance ${FIN.cur} ${curMonth ? curMonth.name + " " : ""}${FIN.year}`, ["Date", "Received or spent", "US$", "L$", "Meeting", "From / to", "What for / spent on", "Category", "How", "Receipt / reference", "Notes", "Recorded by"],
+    list.map(e => [String(e.Date).slice(0, 10), e.Type === "Income" ? "Received" : "Spent", amt(e, "USD") ? amt(e, "USD").toFixed(2) : "", amt(e, "LRD") ? amt(e, "LRD").toFixed(2) : "", finMeet(e) || "General", e.Name, e.Purpose, e.Category || "", e.Method || "", e.Reference || "", e.Notes || "", e["Recorded By Name"] || ""]));
   P.onclick = e => { const r = e.target.closest("[data-fe]"); if (r) finShow(finAll().find(x => x.EntryID === r.dataset.fe)); };
 }
 /** One entry: its details, with Correct / Remove for those who may. */
@@ -6846,7 +6891,7 @@ function finShow(e) {
   if (!e) return;
   const box = $("#finPop"), F = DATA.Finance, mayEdit = F.canRecord && (isTop() || String(e["Recorded By"]) === String(USER.id));
   const row = (k, val) => val ? `<dt>${k}</dt><dd>${val}</dd>` : "";
-  box.innerHTML = `<dl class="dl">${row(e.Type === "Income" ? "Received" : "Spent", `<b class="${e.Type === "Income" ? "fin-in" : "fin-out"}">${money(e.Amount, e.Currency)}</b>`)}${row("Date", dstr(String(e.Date).slice(0, 10)))}
+  box.innerHTML = `<dl class="dl">${row(e.Type === "Income" ? "Received" : "Spent", `<b class="${e.Type === "Income" ? "fin-in" : "fin-out"}">${amounts(e)}</b>`)}${row("Date", dstr(String(e.Date).slice(0, 10)))}${row("Meeting", e.SessionID ? esc(finMeet(e)) : "General — not linked to a meeting")}
       ${row(e.Type === "Income" ? "Received from" : "Paid to", esc(e.Name))}${row(e.Type === "Income" ? "What for" : "Spent on", esc(e.Purpose))}${row("Category", esc(e.Category || ""))}${row("How", esc(e.Method || ""))}
       ${row("Receipt / reference", esc(e.Reference || ""))}${row("Notes", esc(e.Notes || ""))}${row("Recorded by", esc((e["Recorded By Name"] || "") + (e["Recorded At"] ? " · " + String(e["Recorded At"]).slice(0, 10) : "")))}
       ${row("Last corrected", e.Updated ? esc((e["Updated By"] || "") + " · " + String(e.Updated).slice(0, 10)) : "")}</dl>
@@ -6854,22 +6899,31 @@ function finShow(e) {
   popify(box, (e.Type === "Income" ? "Received · " : "Spent · ") + e.EntryID);
   box.querySelector("[data-popcancel]").onclick = () => { box.innerHTML = ""; };
   const ed = $("#feEdit"); if (ed) ed.onclick = () => finForm(e, e.Type);
-  const dl = $("#feDel"); if (dl) dl.onclick = () => { if (!confirm(`Remove this entry (${e.Type === "Income" ? "received" : "spent"} ${money(e.Amount, e.Currency)}, ${e.Name})?\n\nA copy is kept in the Activity log and can be restored.`)) return;
+  const dl = $("#feDel"); if (dl) dl.onclick = () => { if (!confirm(`Remove this entry (${e.Type === "Income" ? "received" : "spent"} ${amounts(e)}, ${e.Name})?\n\nA copy is kept in the Activity log and can be restored.`)) return;
     act(dl, () => api("deleteFinance", TOKEN, e.EntryID), "Entry removed.").then(() => { box.innerHTML = ""; renderFin(); }).catch(() => {}); };
 }
 /** The pop-up form: received or spent. e = an entry to correct, or null for a new one. */
 function finForm(e, type) {
   const box = $("#finPop"), isNew = !e, F = DATA.Finance;
   let last = {}; try { last = JSON.parse(localStorage.getItem("rll-fin-last") || "{}"); } catch (x) {}
-  const d = e || {Type: type, Date: todayStr(), Currency: FIN.cur || last.cur || "USD", Method: last.method || "Cash"};
+  const d = e || {Type: type, Date: todayStr(), Method: last.method || "Cash", SessionID: F.general ? "" : (last.sess || "")};
+  const meets = F.meetings || [];
+  if (isNew && !F.general && !meets.length) { toast("Create your meeting first (Meetings), then record its money."); return; }
+  const sessOpts = (F.general ? opt("", "General — not linked to a meeting", !d.SessionID) : opt("", "Choose the meeting…", !d.SessionID))
+    + (d.SessionID && !meets.some(m => m.id === d.SessionID) ? opt(d.SessionID, d.Meeting || d.SessionID, true) : "")
+    + meets.map(m => opt(m.id, finMeet({SessionID: m.id, Meeting: m.label}), d.SessionID === m.id)).join("");
+  const a2 = c => e && amt(e, c) ? String(amt(e, c)) : "";
   const inc = () => box.querySelector('[name="feType"]:checked').value === "Income";
   const cats = t => [...new Set(finAll().filter(x => x.Type === t && x.Category).map(x => x.Category))].sort();
   box.innerHTML = `<form class="form-grid" id="feForm" novalidate>
       <div class="field full"><label>Received or spent <span class="req">*</span></label><div class="seg fintype">
         <label><input type="radio" name="feType" value="Income"${d.Type === "Income" ? " checked" : ""}> + Received (income)</label><label><input type="radio" name="feType" value="Expense"${d.Type === "Expense" ? " checked" : ""}> − Spent (expense)</label></div></div>
       <div class="field"><label for="feDate">Date <span class="req">*</span></label><input type="date" id="feDate" value="${esc(String(d.Date).slice(0, 10))}" max="${todayStr()}"></div>
-      <div class="field"><label>Currency <span class="req">*</span></label><div class="seg fincur">${F.currencies.map(c => `<label><input type="radio" name="feCur" value="${c}"${d.Currency === c ? " checked" : ""}> ${c === "USD" ? "US$ USD" : "L$ LRD"}</label>`).join("")}</div></div>
-      <div class="field"><label for="feAmt">Amount <span class="req">*</span></label><input type="text" id="feAmt" inputmode="decimal" autocomplete="off" placeholder="e.g. 150.00" value="${e ? esc(String(e.Amount)) : ""}"></div>
+      <div class="field"><label for="feSess">For which meeting${F.general ? "" : ' <span class="req">*</span>'}</label><select id="feSess">${sessOpts}</select>
+        <small class="hint">${F.general ? "Link it to the meeting it was received or spent for, or keep it General." : "Only the meetings of programs you lead."}</small></div>
+      <div class="field full finamts"><label>Amount <span class="req">*</span> <small>— in US$, in L$, or both</small></label>
+        <div class="finamtrow"><label class="curbox" for="feUsd"><span>US$</span><input type="text" id="feUsd" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(a2("USD"))}" aria-label="Amount in US dollars"></label>
+        <label class="curbox" for="feLrd"><span>L$</span><input type="text" id="feLrd" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(a2("LRD"))}" aria-label="Amount in Liberian dollars"></label></div></div>
       <div class="field"><label for="feMethod">How</label><select id="feMethod">${opt("", "—", !d.Method)}${F.methods.map(m => opt(m, m, d.Method === m)).join("")}</select></div>
       <div class="field full"><label for="feName" id="feNameL">${d.Type === "Income" ? "Received from" : "Paid to"} <span class="req">*</span></label><input type="text" id="feName" maxlength="200" value="${esc(d.Name || "")}" placeholder="${d.Type === "Income" ? "e.g. Sunday offering, Bro. James Kollie" : "e.g. Duazon Print Shop, Sis. Mary Doe"}"></div>
       <div class="field full"><label for="fePurpose" id="fePurposeL">${d.Type === "Income" ? "What it was for" : "What it was spent on"} <span class="req">*</span></label><input type="text" id="fePurpose" maxlength="300" value="${esc(d.Purpose || "")}" placeholder="${d.Type === "Income" ? "e.g. Outreach support, monthly pledge" : "e.g. 200 invitation letters printed"}"></div>
@@ -6883,18 +6937,18 @@ function finForm(e, type) {
     $("#feNameL").innerHTML = (inc() ? "Received from" : "Paid to") + ' <span class="req">*</span>'; $("#fePurposeL").innerHTML = (inc() ? "What it was for" : "What it was spent on") + ' <span class="req">*</span>';
     $("#feCats").innerHTML = cats(inc() ? "Income" : "Expense").map(c => `<option value="${esc(c)}">`).join(""); box.querySelector(".pophead h2").textContent = isNew ? (inc() ? "Record money received" : "Record money spent") : "Correct entry " + e.EntryID; });
   $("#feCancel").onclick = () => { box.innerHTML = ""; };
-  if (isNew) setTimeout(() => $("#feAmt").focus(), 50);
+  if (isNew) setTimeout(() => $(FIN.cur === "LRD" ? "#feLrd" : "#feUsd").focus(), 50);
   $("#feForm").onsubmit = ev => {
     ev.preventDefault(); $("#feErr").textContent = "";
-    const o = {EntryID: e ? e.EntryID : "", Type: box.querySelector('[name="feType"]:checked').value, Date: $("#feDate").value, Currency: (box.querySelector('[name="feCur"]:checked') || {}).value || "",
-      Amount: $("#feAmt").value.replace(/[^\d.]/g, ""), Name: $("#feName").value.trim(), Purpose: $("#fePurpose").value.trim(), Category: $("#feCat").value.trim(), Method: $("#feMethod").value, Reference: $("#feRef").value.trim(), Notes: $("#feNotes").value.trim()};
-    if (!o.Currency) return void ($("#feErr").textContent = "Choose USD or LRD.");
-    if (!(Number(o.Amount) > 0)) { $("#feErr").textContent = "Type the amount, e.g. 150 or 150.50."; return $("#feAmt").focus(); }
+    const num = v => v.replace(/[^\d.]/g, "");
+    const o = {EntryID: e ? e.EntryID : "", Type: box.querySelector('[name="feType"]:checked').value, Date: $("#feDate").value, USD: num($("#feUsd").value), LRD: num($("#feLrd").value), Name: $("#feName").value.trim(), Purpose: $("#fePurpose").value.trim(), Category: $("#feCat").value.trim(), Method: $("#feMethod").value, Reference: $("#feRef").value.trim(), Notes: $("#feNotes").value.trim(), SessionID: $("#feSess").value};
+    if (!o.SessionID && !F.general) { $("#feErr").textContent = "Choose the meeting this money is for."; return $("#feSess").focus(); }
+    if (!(Number(o.USD) > 0) && !(Number(o.LRD) > 0)) { $("#feErr").textContent = "Type the amount in US$, in L$, or both — e.g. 150 or 150.50."; return $("#feUsd").focus(); }
     if (!o.Name) { $("#feErr").textContent = o.Type === "Income" ? "Type who or where it was received from." : "Type who it was paid to."; return $("#feName").focus(); }
     if (!o.Purpose) { $("#feErr").textContent = o.Type === "Income" ? "Type what it was for." : "Type what it was spent on."; return $("#fePurpose").focus(); }
-    try { localStorage.setItem("rll-fin-last", JSON.stringify({cur: o.Currency, method: o.Method})); } catch (x) {}
-    act($("#feSave"), () => api("saveFinance", TOKEN, o), `${o.Type === "Income" ? "Received" : "Spent"} ${money(o.Amount, o.Currency)} — saved ✓`, $("#feErr"))
-      .then(() => { box.innerHTML = ""; FIN.cur = o.Currency; FIN.year = o.Date.slice(0, 4); renderFin(); }).catch(() => {});
+    try { localStorage.setItem("rll-fin-last", JSON.stringify({method: o.Method, sess: o.SessionID})); } catch (x) {}
+    act($("#feSave"), () => api("saveFinance", TOKEN, o), `${o.Type === "Income" ? "Received" : "Spent"} ${amounts({usd: o.USD, lrd: o.LRD})} — saved ✓`, $("#feErr"))
+      .then(() => { box.innerHTML = ""; if (!(Number(o[FIN.cur === "LRD" ? "LRD" : "USD"]) > 0)) FIN.cur = Number(o.USD) > 0 ? "USD" : "LRD"; FIN.year = o.Date.slice(0, 4); renderFin(); }).catch(() => {});
   };
 }
 /** Builds a CSV file on the phone and downloads it (opens in Excel or Google Sheets). */
@@ -6904,6 +6958,166 @@ function finCsv(name, head, rows) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
   a.download = name.replace(/[^\w\- ]+/g, " ").replace(/\s+/g, " ").trim() + ".csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   toast("Downloaded: " + a.download);
+}
+/* =====================================================================
+   LIVING SEED ATTENDANCE: the first way to mark a discipleship class.
+   Upload the Living Seed Ecosystem register (.xls), choose the class date (or use the date in the file),
+   and the marks fill this screen — nothing is saved until "Save attendance" (regular marking stays as it is).
+   The register: "# | Surname | First Name | PH Code | Gender | [one column per session] | Present | Late | Absent | Rate %".
+   A session column holds P / L / A (or Present, Late, Absent, ✓, ✗). A file with no session columns can only be used
+   when it covers one class (each person's Present + Late + Absent is at most 1).
+   ===================================================================== */
+const LSA = {grid: null, reg: null, file: "", cols: [], col: -1};
+
+/** "P", "Present", "✓" … → the status we keep; "" = not marked in the file. */
+function lsaStatus(v) {
+  const s = String(v ?? "").trim().toLowerCase();
+  if (!s || /^[-–—.]$/.test(s) || /unmarked|not marked/.test(s)) return "";
+  // Living Seed writes "✓ Present", "❌ Absent", "⏰ Late" …
+  if (/\bpresent\b/.test(s)) return "Present";
+  if (/\blate\b/.test(s)) return "Late";
+  if (/\babsent\b/.test(s)) return "Absent";
+  if (/\bexcused\b/.test(s)) return "Excused";
+  if (/^(p|present|✓|✔|1|y|yes)$/.test(s)) return "Present";
+  if (/^(l|late)$/.test(s)) return "Late";
+  if (/^(a|absent|✗|✘|x|0|n|no)$/.test(s)) return "Absent";
+  if (/^(e|excused)$/.test(s)) return "Excused";
+  return "";
+}
+/** The date a session heading names, using the register's month and year ("December 2026") when the heading has only a day. */
+function lsaDate(head, period) {
+  const t = String(head || "").trim(); if (!t) return "";
+  const M = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  if (/^\d{5}$/.test(t)) { const d = new Date(Date.UTC(1899, 11, 30) + Number(t) * 864e5); return d.toISOString().slice(0, 10); }   // an Excel date number
+  const dmy3 = t.match(/^(\d{1,2})[-\s]([A-Za-z]{3,})[-\s,]*(\d{2,4})$/);   // 7-Dec-26, 7 Dec 2026
+  if (dmy3) { const mm = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(dmy3[2].slice(0, 3).toLowerCase());
+    if (mm >= 0) { const y = dmy3[3].length === 2 ? "20" + dmy3[3] : dmy3[3]; return `${y}-${String(mm + 1).padStart(2, "0")}-${dmy3[1].padStart(2, "0")}`; } }
+  const iso = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/); if (iso) return `${iso[1]}-${iso[2].padStart(2, "0")}-${iso[3].padStart(2, "0")}`;
+  const py = (String(period).match(/(\d{4})/) || [])[1] || String(TODAY.getFullYear());
+  const pm = M.findIndex(m => String(period).toLowerCase().includes(m));
+  const dmy = t.match(/(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?/);   // 05/12 or 05/12/2026 (day first, as in Liberia)
+  if (dmy) { const y = dmy[3] ? (dmy[3].length === 2 ? "20" + dmy[3] : dmy[3]) : py; return `${y}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`; }
+  const lo = t.toLowerCase(), mi = M.findIndex(m => new RegExp("\\b" + m).test(lo)), day = (lo.match(/\b(\d{1,2})(st|nd|rd|th)?\b/) || [])[1];
+  const mon = mi >= 0 ? mi : pm;
+  if (day && mon >= 0) return `${py}-${String(mon + 1).padStart(2, "0")}-${day.padStart(2, "0")}`;
+  return "";
+}
+/** Reads the register: the people, the session columns and the totals. */
+function lsaRead(grid) {
+  const reg = impRegister(grid); if (!reg || reg.head < 0) return null;
+  const h = grid[reg.head].map(c => String(c ?? "").trim()), at = re => h.findIndex(c => re.test(c));
+  const cSur = at(/^surname$/i), cFirst = at(/^first ?name$/i), cPh = at(/^ph ?code$/i), cG = at(/^gender$/i), cPres = at(/^present$/i), cLate = at(/^late$/i), cAbs = at(/^absent$/i);
+  const from = Math.max(cSur, cFirst, cPh, cG) + 1, to = cPres > 0 ? cPres : h.length;
+  // the class dates: in the heading ("Fri 13 Nov"), in the row under it ("Week 1" over "7-Dec-26"), or in Section 1 (Session | Date)
+  const under = grid[reg.head + 1] || [], underIsDates = !String(under[0] ?? "").trim();
+  const s1 = {}; grid.slice(0, reg.head).forEach((r, k, all) => {
+    const hi = all.findIndex(x => x.some(c => /^session$/i.test(String(c).trim())) && x.some(c => /^date$/i.test(String(c).trim())));
+    if (hi < 0 || k <= hi) return; const hs = all[hi].map(c => String(c).trim().toLowerCase());
+    const ses = String(r[hs.indexOf("session")] ?? "").trim(), dt = lsaDate(r[hs.indexOf("date")], reg.period); if (ses && dt) s1[ses.toLowerCase()] = dt; });
+  const cols = []; for (let i = from; i < to; i++) if (h[i]) {
+    const sub = underIsDates ? String(under[i] ?? "").trim() : "";
+    cols.push({i, head: h[i] + (sub ? " (" + sub + ")" : ""), date: lsaDate(sub, reg.period) || s1[h[i].toLowerCase()] || lsaDate(h[i], reg.period)});
+  }
+  const people = [];
+  for (const r of grid.slice(reg.head + 1)) {
+    if (!/^\d+$/.test(String(r[0] ?? "").trim())) continue;   // numbered rows only (not the summary)
+    const n = k => Number(String(r[k] ?? "").replace(/[^\d.]/g, "")) || 0;
+    people.push({sur: String(r[cSur] ?? "").trim(), first: String(r[cFirst] ?? "").trim(), ph: cPh >= 0 ? String(r[cPh] ?? "").trim() : "",
+      cells: cols.map(c => r[c.i]), pres: cPres >= 0 ? n(cPres) : 0, late: cLate >= 0 ? n(cLate) : 0, abs: cAbs >= 0 ? n(cAbs) : 0});
+  }
+  return {reg, cols, people};
+}
+const lsaKey = s => String(s || "").toLowerCase().replace(/^\s*((pastor|pst|bro|sis|rev|dr|elder|mr|mrs|ms|deacon|deaconess)\.?\s+)+/, "").replace(/[^a-z0-9]+/g, " ").trim();
+/** The person in our class: same PH code and name, else the same name (either order). */
+function lsaMatch(x, ids) {
+  const want = [lsaKey(x.first + " " + x.sur), lsaKey(x.sur + " " + x.first)];
+  const byName = ids.filter(id => { const d = person(id); return d && want.includes(lsaKey(d["First Name"] + " " + d["Last Name"])); });
+  if (byName.length === 1) return byName[0];
+  if (!byName.length && !(x.first && x.sur)) {   // only one name in the register ("Doyah"): the one person in this class with that name
+    const one = lsaKey(x.first || x.sur), hit = ids.filter(id => { const d = person(id) || {}; return [d["First Name"], d["Last Name"]].some(n => lsaKey(n) === one); });
+    if (hit.length === 1) return hit[0];
+  }
+  if (byName.length > 1 && x.ph) { const p = byName.filter(id => String((person(id) || {})["Peace House Code"] || "").toLowerCase() === x.ph.toLowerCase()); if (p.length === 1) return p[0]; }
+  return "";
+}
+
+/** The upload box at the top of a class: date + file. */
+function lsaBox(p, locked) {
+  const box = $("#cImp"); if (!box || locked) { if (box) box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="panel lsabox"><div class="hd"><h2>⬆ Mark from the Living Seed register</h2><span class="note">The quickest way</span></div>
+    <p class="note">Download this month's register from Living Seed, then upload it here. The marks for the date fill the list below; check them and tap <b>Save attendance</b>. You can still mark by hand.</p>
+    <div class="form-grid"><div class="field"><label for="lsaDate">Class date</label><input type="date" id="lsaDate" value="${esc(CLS.date)}" max="${todayStr()}"></div>
+      <div class="field"><label for="lsaIn">Living Seed register (.xls)</label><input type="file" id="lsaIn" accept=".xls,.xlsx,.html,application/vnd.ms-excel"></div>
+      <div class="field full"><details><summary>Or paste the register (select all in Living Seed or Excel, copy, paste here)</summary>
+        <textarea id="lsaPaste" rows="4" placeholder="LIVING SEED ECOSYSTEM — DISCIPLESHIP CLASS ATTENDANCE REPORT …"></textarea>
+        <div class="actions"><button type="button" class="btn" id="lsaPasteGo">Read the pasted register</button></div></details></div></div>
+    <div id="lsaPick"></div><div class="err-box" id="lsaErr"></div></div>`;
+  const useGrid = grid => { const R = lsaRead(grid);
+    if (!R) { $("#lsaErr").textContent = "This is not a Living Seed class attendance register. Download it again from Living Seed (Attendance → Export)."; return; }
+    LSA.R = R; lsaChoose(p); };
+  $("#lsaPasteGo").onclick = () => { const t = $("#lsaPaste").value; $("#lsaErr").textContent = "";
+    if (!t.trim()) { $("#lsaErr").textContent = "Paste the register first."; return; }
+    LSA.file = "pasted register"; useGrid(t.split(/\r?\n/).map(l => l.split("\t"))); };
+  $("#lsaIn").onchange = e => { const f = e.target.files[0]; if (!f) return; LSA.file = f.name;
+    loadXLSX().then(() => new Promise((ok, bad) => { const rd = new FileReader(); rd.onload = () => ok(rd.result); rd.onerror = () => bad(new Error("The file could not be read.")); rd.readAsArrayBuffer(f); }))
+      .then(buf => {
+        const head = new TextDecoder().decode(buf.slice(0, 4000));
+        if (/Excel Workbook Frameset/i.test(head)) {   // opened in Excel and saved as "Web Page": the names are in a separate folder, not in this file
+          $("#lsaErr").textContent = "This copy was saved again by Excel as a web page, so the names are not inside it. Upload the file exactly as it came from Living Seed (do not open and save it first) — or in Excel use File → Save As → Excel Workbook (.xlsx) and upload that.";
+          return;
+        }
+        const wb = XLSX.read(buf, {type: "array", raw: true});   // raw: keep "7-Dec-26" as written
+        const grid = [].concat(...wb.SheetNames.map(n => gridOf(wb.Sheets[n]))).map(r => r.map(c => String(c).replace(/&bull;/g, "•").replace(/&mdash;/g, "—").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ")));
+        useGrid(grid); })
+      .catch(err => { $("#lsaErr").textContent = "Could not read this file — " + err.message; });
+  };
+}
+/** Which session in the file is the class date: the date in the file if there is one; else the date chosen here. */
+function lsaChoose(p) {
+  const R = LSA.R, want = $("#lsaDate").value || CLS.date, pick = $("#lsaPick"); $("#lsaErr").textContent = "";
+  const other = R.reg.className && lsaKey(R.reg.className) !== lsaKey(p["Program Name"]) ? `<p class="notice">This register is for <b>${esc(R.reg.className)}</b>; you are marking <b>${esc(p["Program Name"])}</b>. Make sure it is the right class.</p>` : "";
+  if (R.cols.length) {
+    const dated = R.cols.filter(c => c.date);
+    let col = R.cols.find(c => c.date === want);
+    if (!col && R.cols.length === 1) col = R.cols[0];
+    pick.innerHTML = other + `<div class="field"><label for="lsaCol">Which class in the file</label><select id="lsaCol">${opt("", "Choose…", !col)}${R.cols.map(c => opt(String(c.i), c.head + (c.date ? " — " + dstr(c.date) : ""), col === c)).join("")}</select>
+      <small class="hint">${dated.length ? "Picked by the date. The marks go on the class date you chose (or the date of the column)." : "The file's columns have no dates: choose the one for this class date."}</small></div>
+      <div class="actions"><button type="button" class="btn primary" id="lsaGo">Fill the marks</button></div>`;
+    $("#lsaGo").onclick = () => { const c = R.cols.find(x => String(x.i) === $("#lsaCol").value); if (!c) { $("#lsaErr").textContent = "Choose the class in the file."; return; }
+      lsaApply(p, c.date || want, R.people.map(x => lsaStatus(x.cells[R.cols.indexOf(c)]))); };
+    if (col && col.date && dated.length) $("#lsaGo").click();
+    return;
+  }
+  // no session columns: only the month's totals
+  if (R.people.some(x => x.pres + x.late + x.abs > 1)) {
+    pick.innerHTML = other; $("#lsaErr").textContent = `This file has only the month's totals (several classes), without the dates of each class. Export the register again with the class dates, or mark ${dstr(want)} by hand.`; return;
+  }
+  pick.innerHTML = other;
+  lsaApply(p, want, R.people.map(x => x.pres ? "Present" : x.late ? "Late" : x.abs ? "Absent" : ""));
+}
+/** Puts the marks on the screen for that date (not saved yet). */
+function lsaApply(p, date, statuses) {
+  const R = LSA.R;
+  if (date > todayStr()) { $("#lsaErr").textContent = "That date is in the future."; return; }
+  if (CLS.dirty && date !== CLS.date && !confirm("You have marks that are not saved yet for " + dstr(CLS.date) + ". Open " + dstr(date) + " anyway? (They stay on this phone.)")) return;
+  if (date !== CLS.date) { CLS.dirty = false; CLS.date = date; drawClass(); }
+  const ids = [...new Set([...enrolledIn(p.ProgramID), ...Object.keys(CLS.marks)])];
+  const n = {Present: 0, Late: 0, Absent: 0, Excused: 0}, missing = [], blank = [];
+  R.people.forEach((x, k) => {
+    const st = statuses[k], name = (x.first + " " + x.sur).trim();
+    if (!st) { blank.push(name); return; }
+    const id = lsaMatch(x, ids); if (!id) { missing.push(name + (x.ph ? " (" + x.ph + ")" : "")); return; }
+    CLS.marks[id] = Object.assign(CLS.marks[id] || {notes: ""}, {status: st, saved: false}); n[st]++;
+  });
+  CLS.dirty = true; drawClassMarks(p, false); drawClassCounts(); classDraft();
+  const left = enrolledIn(p.ProgramID).filter(id => !CLS.marks[id] || !CLS.marks[id].status).length;
+  $("#cImp").innerHTML = `<div class="notice lsadone"><span><b>From the Living Seed register (${esc(LSA.file)}) for ${dstr(date)}:</b> ${n.Present} present, ${n.Late} late, ${n.Absent} absent${n.Excused ? ", " + n.Excused + " excused" : ""}.
+    ${missing.length ? `<br>Not on this class list here (not marked): ${esc(missing.join(", "))} — add them with “Add someone to this class”, or bring the class list in with Import list.` : ""}
+    ${blank.length ? `<br>Not marked in the file: ${esc(blank.join(", "))}.` : ""}
+    ${left ? `<br>${left} on our list ${left === 1 ? "is" : "are"} still not marked — ${left === 1 ? "they are" : "they will be"} counted absent when you save.` : ""}
+    <br>Check the marks below, then tap <b>Save attendance</b>.</span><button type="button" class="btn small" id="lsaAgain">Upload another file</button></div>`;
+  $("#lsaAgain").onclick = () => lsaBox(p, false);
+  $("#cMarks").scrollIntoView({behavior: "smooth", block: "start"});
 }
 </script>
 <script src="pwa.js"></script>
