@@ -3,7 +3,7 @@
    It only looks after this app's own folder: other installed apps are never touched. */
 (function () {
   "use strict";
-  var VERSION = "2026.12.07d"; /* set by build.py */
+  var VERSION = "2026.12.07f"; /* set by build.py */
   var $ = function (s) { return document.querySelector(s); };
   var ver = $("#appVer"); if (ver && !ver.textContent) ver.textContent = "App version " + VERSION;
 

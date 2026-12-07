@@ -1025,6 +1025,47 @@ body.popopen{overflow:hidden}
   .sbarfoot{bottom:calc(54px + env(safe-area-inset-bottom))}
   .topbar h1{font-size:22px}.topbar p{font-size:14px}
 }
+
+/* messages: the simpler flow (28-messages-flow.js) */
+.whogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.whocard{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.whocard .wi{grid-row:1/3;font-size:26px;text-align:center}
+.whocard b{font-size:16px}.whocard small{color:var(--ink-3);font-size:13px}
+.whocard:hover,.whocard:focus-visible{border-color:var(--brand);outline:none;background:var(--brand-soft)}
+.schosen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--brand-soft);margin:6px 0 10px}
+.pickl{display:flex;flex-direction:column;gap:6px}
+.pickrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;min-height:48px}
+.pickrow:hover,.pickrow:focus-visible{border-color:var(--brand);outline:none}
+.sstep.popform .sheetnav{position:sticky;bottom:0;background:var(--panel);padding-top:8px}
+.prefsaved{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:var(--brand-soft);font-weight:600;font-size:14px}
+@keyframes prefflash{from{box-shadow:0 0 0 3px var(--brand)}to{box-shadow:0 0 0 0 transparent}}
+.prefsaved.flash{animation:prefflash 1s ease}
+.sstep.popform > .hd > h2{display:none}
+#sListArea.grp #sReset,#sListArea.grp #sTickAll,#sListArea.grp #sUntickAll{display:none}
+#sFoot[hidden]{display:none!important}
+
+/* picture guides in Help (29-picture-guides.js) */
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.gcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.gcard .gi{font-size:24px}.gcard b{display:block;font-size:15px}.gcard small{color:var(--ink-3)}
+.gcard:hover,.gcard:focus-visible{border-color:var(--brand);background:var(--brand-soft);outline:none}
+.guideov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.guideov[hidden]{display:none}
+.guidebox{background:var(--panel);width:min(560px,100vw);height:min(100dvh,900px);display:flex;flex-direction:column;border-radius:16px;overflow:hidden}
+@media (max-width:600px){.guidebox{border-radius:0;height:100dvh}}
+.guidehd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.guidehd small{display:block;color:var(--ink-3);font-size:13px}.guidehd b{font-size:15px}
+.guidepic{flex:1 1 auto;min-height:0;background:var(--panel-2,#eef4e6);display:flex;align-items:flex-start;justify-content:center;overflow:hidden;position:relative}
+.guidepic img{max-width:100%;max-height:100%;object-fit:contain;object-position:top}
+.guidepic .nopictext{display:none}.guidepic.nopic img{display:none}.guidepic.nopic .nopictext{display:block;margin:auto;color:var(--ink-3)}
+.guidetxt{padding:12px 16px 4px}
+.guidetxt h2{margin:0 0 6px;font-size:21px;display:flex;gap:10px;align-items:center}
+.guidetxt .gnum{flex:0 0 32px;height:32px;border-radius:16px;background:#d9ec5b;color:#14290d;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+.guidetxt p{margin:0;font-size:17px;line-height:1.45}
+.gtip{margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--brand-soft);font-size:15px}
+.guidenav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.gdots{display:flex;gap:6px}.gdots button{all:unset;width:9px;height:9px;border-radius:5px;background:var(--line);cursor:pointer}
+.gdots button[aria-current]{background:var(--brand);width:20px}
 </style>
 </head>
 <body>
@@ -1192,13 +1233,16 @@ body.popopen{overflow:hidden}
 
     <!-- ================= FOLLOW-UPS ================= -->
     <div class="view" id="v-sms" hidden>
-      <header class="topbar"><div><h1>Messages</h1><p>Send an SMS from your own phone to the people you choose.</p></div></header>
+      <header class="topbar"><div><h1>Messages</h1><p>Send an SMS from your own phone: choose who, write, send.</p></div><div class="filters"><button type="button" class="btn" id="sLogOpen">🕑 Sent messages</button></div></header>
       <nav class="ssteps" id="sSteps" aria-label="Steps"><button type="button" data-step="1">① Choose people</button><button type="button" data-step="2">② Write</button><button type="button" data-step="3">③ Send</button></nav>
       <div class="grid">
         <section class="panel c12 sstep" id="sStep1">
           <div id="sFrom"></div>
-          <details class="qfold" id="sQuickFold"><summary>⚡ Quick picks <span class="note" id="sQuickN"></span><span class="note qhint">ready-made groups and your saved lists</span></summary>
+          <div id="sWho"></div>
+          <div id="sChosen"></div>
+          <details class="qfold" id="sQuickFold" hidden><summary>⚡ Quick picks <span class="note" id="sQuickN"></span><span class="note qhint">ready-made groups and your saved lists</span></summary>
             <p class="note">Tap to tick everyone in it — tap again to untick.</p><div class="chips" id="sQuick"></div></details>
+          <div id="sFilters" hidden>
           <div class="hd" style="margin-top:12px"><h2>Find people</h2></div>
           <div class="sfilt">
             <div class="field"><span>Class or program</span><div class="msel" id="sfProg"></div></div>
@@ -1219,15 +1263,18 @@ body.popopen{overflow:hidden}
             <label class="field"><span>First came up to</span><input type="date" id="sfFTo"></label>
             <label class="field"><span>Status</span><select id="sfStatus"><option value="Active">Active only</option><option value="">Active and inactive</option></select></label>
           </div></details>
+          </div>
+          <div id="sListArea" hidden>
           <div class="slisttools"><input type="search" id="sQ" placeholder="Search a name or phone" aria-label="Search" autocomplete="off">
             <button type="button" class="btn small" id="sTickAll">Tick all shown</button><button type="button" class="btn small" id="sUntickAll">Untick all shown</button>
             <label class="scheck"><input type="checkbox" id="sOnlySel"> Show only ticked</label><button type="button" class="btn small" id="sReset">Reset filters</button></div>
           <div class="note" id="sShown"></div>
           <div class="sppl" id="msList"></div>
-          <details class="sdet"><summary>Paste phone numbers</summary>
+          <details class="sdet" id="sPasteBox"><summary>Paste phone numbers</summary>
             <p class="note">Paste numbers from WhatsApp, Excel or a notebook — one per line, or separated by commas. They are changed to +231 and matched to people where possible.</p>
             <textarea id="sPaste" rows="4" aria-label="Phone numbers to add"></textarea><div class="actions"><button type="button" class="btn small" id="sPasteAdd">Add these numbers</button></div><div id="sPasteRes" class="note"></div></details>
           <div class="actions"><button type="button" class="btn small" id="sSaveList">★ Save ticked people as a list</button><button type="button" class="btn small" id="sClearSel">Untick everyone</button></div>
+          </div>
         </section>
         <section class="panel c12 sstep" id="sStep2" hidden>
           <div class="hd"><h2>Write the message</h2><select id="sTpl" aria-label="Start from a template"></select></div>
@@ -1247,7 +1294,7 @@ body.popopen{overflow:hidden}
           <div class="actions"><button type="button" class="btn primary" id="sStart">Prepare to send</button></div>
           <div id="sRun"></div>
         </section>
-        <section class="panel c12"><details class="sdet" id="sLogBox"><summary>Sent messages</summary><div id="sLog"></div></details></section>
+        <section class="panel c12" id="sLogPop" hidden><details class="sdet" id="sLogBox" open><summary>Sent messages</summary><div id="sLog"></div></details></section>
       </div>
       <div class="sbarfoot" id="sFoot"><span id="sSelN"></span><span class="actions"><button type="button" class="btn small" id="sBack">← Back</button><button type="button" class="btn small primary" id="sNext">Next →</button></span></div>
     </div>
@@ -1285,8 +1332,8 @@ body.popopen{overflow:hidden}
     </div>
     <!-- ================= USERS & PROGRAMS ================= -->
     <div class="view" id="v-setup" hidden>
-      <header class="topbar"><div><h1>Users &amp; programs</h1><p>Who can sign in, and the classes and meetings you run.</p></div>
-        <div class="filters"><div class="seg" role="tablist" id="uTabs"><button type="button" data-t="users" aria-pressed="true">Users</button><button type="button" data-t="progs" aria-pressed="false">Programs</button><button type="button" data-t="opts" aria-pressed="false" id="uOptsTab">App settings</button></div></div></header>
+      <header class="topbar"><div><h1>Users &amp; programs</h1><p>Who can sign in, the discipleship classes, and the other programs (outreaches, fellowships, services).</p></div>
+        <div class="filters"><div class="seg" role="tablist" id="uTabs"><button type="button" data-t="users" aria-pressed="true">Users</button><button type="button" data-t="classes" aria-pressed="false">Classes</button><button type="button" data-t="progs" aria-pressed="false">Programs</button><button type="button" data-t="opts" aria-pressed="false" id="uOptsTab">App settings</button></div></div></header>
       <div class="grid">
         <section class="panel c5">
           <div class="hd"><h2 id="uListTitle">Users</h2><button class="btn small" id="uNew">+ Add</button></div>
@@ -2073,7 +2120,8 @@ const todayStr = () => DATA && DATA.today ? DATA.today : new Date().toISOString(
 const fullName = d => d ? (`${d["First Name"] || ""} ${d["Last Name"] || ""}`.trim() || d.DiscipleID) : "";
 const leaderName = id => ((DATA.Leaders.find(l => l.LeaderID === id) || DATA.Users.find(l => l.LeaderID === id) || {})["Full Name"]) || "";
 const opt = (v, label, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(label ?? v)}</option>`;
-const options = (list, cur, blank = "— choose —") => (blank !== null ? opt("", blank, !cur) : "") + list.map(v => opt(v, v, v === cur)).join("");
+const options = (list, cur, blank = "— choose —") => (blank !== null ? opt("", blank, !cur) : "") + list.map(v => opt(v, v, v === cur)).join("")
+  + (cur && !list.includes(cur) ? opt(cur, cur, true) : "");   // a value not in the list (yet) still shows and is kept
 const dstr = s => s ? parseD(s).toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric"}) : "—";
 const person = id => DATA.Disciples.find(d => d.DiscipleID === id) || DATA.Directory.find(d => d.DiscipleID === id);
 
@@ -2233,7 +2281,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.07d";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.07f";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2449,6 +2497,15 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.07f", name: "Version 5.2", date: "7 Dec 2026", title: "Picture guides in the app", items: [
+    {who: () => true, i: "📷", t: "Picture guides in Help", x: "Open <b>Help</b> (in More): the <b>Picture guides</b> show each task step by step with pictures of the app — one step at a time, with Back and Next.", go: () => openHelp("h-guides")}
+  ]},
+  {v: "2026.12.07e", name: "Version 5.1", date: "7 Dec 2026", title: "Simpler messages", items: [
+    {who: () => !!PERMS.sms, i: "✉", t: "Messages: choose who, write, send", x: "Start with <b>Who do you want to message?</b> — a class, people who need care, mobilization, your lists, or search. Writing and sending open as pop-ups. Past messages: <b>🕑 Sent messages</b> at the top.", go: () => showView("sms")},
+    {who: () => !!PERMS.sms && !!DATA.Mob, i: "📣", t: "Message everyone mobilized", x: "Messages → Mobilization: churches that got letters (receiver and pastor), people invited, or both together."},
+    {who: () => !!(PERMS.users || PERMS.programs), i: "📘", t: "Classes have their own tab", x: "<b>Users &amp; programs → Classes</b> lists the discipleship classes; <b>Programs</b> lists outreaches, fellowships and other meetings.", go: () => { SET.tab = "classes"; showView("setup"); }},
+    {who: () => true, i: "📱", t: "Bottom bar: Disciples and Messages first", x: "Meetings moved to More when there are other screens. Change yours in <b>My settings</b> — it says “✓ Saved” after each change."}
+  ]},
   {v: "2026.12.07d", name: "Version 5.0", date: "7 Dec 2026", title: "Easier on the phone, My settings, wallets", items: [
     {who: () => true, i: "📱", t: "One thing at a time on the phone", x: "A person, meeting or class now opens on its own screen with <b>← Back</b>. The phone's Back button steps back one screen at a time and ends at Home. The top bar hides while you scroll."},
     {who: () => true, i: "⚙", t: "My settings", x: "Choose your four bottom-bar screens, which reminders and Home parts you see, text size, and light or dark. In the menu: <b>My settings</b>.", go: () => showView("pref")},
@@ -2562,9 +2619,9 @@ function dirtyGuard() {
 }
 /* phone: the main screens for the role sit in a bar at the bottom; "More" opens the full list */
 const TAB_LABEL = {pref: "Settings", dash: "Disciples", cls: "Class", meet: "Meetings", dis: "People", sms: "Messages", fu: "Follow-ups", stats: "Stats", asg: "Assignments", home: "Today", chu: "Churches", mob: "Mobilize", fin: "Finance", me: "Profile", setup: "Users", rev: "Review", imp: "Import", log: "Log"};
-const TABS_FOR = {"Admin": ["dis", "fu", "cls", "fin"], "Center Leader": ["dis", "fu", "cls", "fin"], "Class Leader": ["cls", "dis", "fu", "asg"],
-  "Program Leader": ["dis", "fin", "mob", "stats"], "Meeting Registrar": ["home", "cls", "dis", "help"], "Counselor": ["fu", "dis", "help"], "Mobilizer": ["mob", "help"], "Viewer": ["stats", "dis", "help"]};
-const TAB_NOT_DEFAULT = ["dash", "sms", "meet"];   // Samuel (7 Dec): Disciples, Messages and Meetings stay under More unless someone picks them in My settings
+const TABS_FOR = {"Admin": ["dash", "sms", "dis", "fu"], "Center Leader": ["dash", "sms", "dis", "fu"], "Class Leader": ["dash", "sms", "cls", "dis"],
+  "Program Leader": ["dash", "sms", "dis", "fin"], "Meeting Registrar": ["home", "cls", "dis", "help"], "Counselor": ["dash", "sms", "fu", "dis"], "Mobilizer": ["mob", "help"], "Viewer": ["dash", "stats", "dis", "help"]};
+const TAB_NOT_DEFAULT = ["meet"];   // Samuel (7 Dec): Disciples and Messages first; Meetings only when nothing else fits (else under More)
 const HELP_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.5"/><circle cx="8" cy="11.6" r=".5" fill="currentColor"/></svg>';
 function buildTabbar() {
   if (typeof loadPrefs === "function" && prefKey() !== PREFS._key) { loadPrefs(); PREFS._key = prefKey(); }
@@ -2572,6 +2629,7 @@ function buildTabbar() {
   const want = (mineT.length ? mineT.slice(0, 4) : (TABS_FOR[USER.role] || ["dash", "dis", "meet", "fu"])).filter(v => v === "help" || VIEW_ALLOWED(v));
   const others = [...document.querySelectorAll(".nav [data-view]")].map(b => b.dataset.view).filter(v => VIEW_ALLOWED(v) && !want.includes(v) && !TAB_NOT_DEFAULT.includes(v) && !["pref", "note", "me", "log", "imp", "rev", "setup"].includes(v));
   while (want.length < 4 && others.length) want.splice(want.includes("help") ? want.length - 1 : want.length, 0, others.shift());
+  if (want.length < 4 && VIEW_ALLOWED("meet") && !want.includes("meet")) want.splice(want.includes("help") ? want.length - 1 : want.length, 0, "meet");   // Meetings last
   const icon = v => v === "help" ? HELP_ICON : ((document.querySelector(`.nav [data-view="${v}"] svg`) || {}).outerHTML || "");
   $("#tabbar").innerHTML = want.slice(0, 4).map(v => `<button type="button" ${v === "help" ? 'data-tab="help"' : `data-tab="${v}"`}>${icon(v)}<span>${v === "help" ? "Help" : TAB_LABEL[v] || v}</span></button>`).join("")
     + '<button type="button" data-tab="more" id="tabMore" aria-expanded="false" aria-controls="navMenu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span>More</span></button>';
@@ -4257,8 +4315,20 @@ function smsQuick() {
     const byA = {}; DATA.Churches.forEach(c => { const n = [c["Pastor Phone"], c["Contact Phone"]].map(lrPhone).filter(Boolean); if (!n.length) return; const a = c.Area || "Area not set"; (byA[a] = byA[a] || []).push(...n); });
     Object.keys(byA).sort().forEach(a => q.push({k: "cp" + a, label: `⛪ Pastors & contacts · ${a}`, ids: [], extra: [...new Set(byA[a])]}));
   }
-  if (DATA.Mob && (DATA.Mob.people || []).length) (DATA.Mob.drives || []).forEach(dr => { const n = [...new Set(DATA.Mob.people.filter(x => x.DriveID === dr.DriveID).map(x => lrPhone(x.Phone)).filter(Boolean))];
-    if (n.length) q.push({k: "mb" + dr.DriveID, label: `📣 Mobilized for ${dr.Name}`, ids: [], extra: n}); });
+  // mobilization: for each outreach, the churches that got letters (receiver + pastor), the people invited, and both together
+  if (DATA.Mob) {
+    const chPh = {}; (DATA.Churches || []).forEach(c => { chPh[c.ChurchID] = [c["Pastor Phone"], c["Contact Phone"]].map(lrPhone).filter(Boolean); });
+    const allL = [], allP = [];
+    (DATA.Mob.drives || []).forEach(dr => {
+      const L_ = [...new Set((DATA.Mob.churches || []).filter(x => x.DriveID === dr.DriveID && x["Letter Delivered"] === "Yes").flatMap(x => [lrPhone(x["Receiver Phone"])].concat(chPh[x.ChurchID] || [])).filter(Boolean))];
+      const P_ = [...new Set((DATA.Mob.people || []).filter(x => x.DriveID === dr.DriveID).map(x => lrPhone(x.Phone)).filter(Boolean))];
+      allL.push(...L_); allP.push(...P_);
+      if (L_.length && P_.length) q.push({k: "mba" + dr.DriveID, label: `📣 ${dr.Name}: everyone mobilized (letters + people)`, ids: [], extra: [...new Set(L_.concat(P_))]});
+      if (L_.length) q.push({k: "mbl" + dr.DriveID, label: `✉ ${dr.Name}: churches that got letters`, ids: [], extra: L_});
+      if (P_.length) q.push({k: "mb" + dr.DriveID, label: `👤 ${dr.Name}: people invited`, ids: [], extra: P_});
+    });
+    if ((DATA.Mob.drives || []).length > 1 && allL.length + allP.length) q.push({k: "mball", label: "📣 Everyone mobilized — all outreaches", ids: [], extra: [...new Set(allL.concat(allP))]});
+  }
   smsLists().forEach((l, i) => q.push({k: "s" + i, label: "★ " + l.name, ids: keep(l.ids || []), saved: i, extra: l.extra || []}));
   return q.filter(x => x.ids.length || (x.extra && x.extra.length) || x.saved != null);
 }
@@ -4680,17 +4750,18 @@ function renderSetup() {
   $("#uOptsTab").hidden = !isTop();
   document.querySelectorAll("#uTabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === SET.tab)));
   if (SET.tab === "opts") { drawOptions(); return; }
-  $("#uListTitle").textContent = users ? "Users" : "Programs";
-  $("#uNew").textContent = users ? "+ Add user" : "+ Add program";
+  const cls = SET.tab === "classes";   // discipleship classes on their own tab; other programs (outreaches, fellowships…) on Programs
+  $("#uListTitle").textContent = users ? "Users" : cls ? "Discipleship classes" : "Programs (meetings, outreaches)";
+  $("#uNew").textContent = users ? "+ Add user" : cls ? "+ Add class" : "+ Add program";
   if (users) {
     const list = DATA.Users.slice().sort((a, b) => (a.Active === "No") - (b.Active === "No") || String(a["Full Name"]).localeCompare(String(b["Full Name"])));
     $("#uList").innerHTML = list.map(u => `<button class="prow" data-id="${esc(u.LeaderID)}" aria-current="${u.LeaderID === SET.sel}"><span class="r-main"><b>${esc(u["Full Name"])}</b><small>${esc(u.LeaderID)} · ${esc(u.Role || "No role")}${u.DiscipleID ? " · " + esc(u.DiscipleID) : ""}${String(u.Modules || "").trim() ? " · own modules" : ""}</small><span hidden>${esc([u["Orange #"], u["Lonestar #"]].filter(Boolean).join(" "))}</span></span>${u.Active === "No" ? '<span class="pill p-mute">Inactive</span>' : u.hasPin ? (u["PIN Short"] === "Yes" ? '<span class="pill p-warn" title="Shorter than 6 digits: share a new PIN">Short PIN</span>' : '<span class="pill p-good">Can sign in</span>') : '<span class="pill p-warn">No PIN</span>'}</button>`).join("") || '<div class="empty">No users yet.</div>';
   } else {
-    const list = DATA.Programs.slice().sort((a, b) => (a.Active === "No") - (b.Active === "No") || String(a["Program Name"]).localeCompare(String(b["Program Name"])));
+    const list = DATA.Programs.filter(p => isClassProg(p) === cls).sort((a, b) => (a.Active === "No") - (b.Active === "No") || String(a["Program Name"]).localeCompare(String(b["Program Name"])));
     $("#uList").innerHTML = list.map(p => `<button class="prow" data-id="${esc(p.ProgramID)}" aria-current="${p.ProgramID === SET.sel}"><span class="r-main"><b>${esc(p["Program Name"])}</b><small>${esc(p.ProgramID)} · ${esc(p.Type || "")} · ${esc(leaderName(p.LeaderID) || "no leader")}</small></span>${p.Active === "No" ? '<span class="pill p-mute">Inactive</span>' : isClassProg(p) ? `<span class="pill p-good">${enrolledIn(p.ProgramID).length} members</span>` : `<span class="pill p-mute">${DATA.Sessions.filter(s => s.ProgramID === p.ProgramID).length} meetings</span>`}</button>`).join("") || '<div class="empty">No programs yet.</div>';
   }
   $("#uNew").hidden = users ? !PERMS.users : !PERMS.programs;
-  listSearch("set-" + SET.tab, $("#uList"), users ? "Search users — name, role, ID or phone" : "Search programs — name, type or leader");
+  listSearch("set-" + SET.tab, $("#uList"), users ? "Search users — name, role, ID or phone" : cls ? "Search classes — name or leader" : "Search programs — name, type or leader");
   drawSetupForm();
 }
 $("#uTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || (SET.dirty && dirtyGuard())) return; if (b.dataset.t === "users" && !PERMS.users) return; if (b.dataset.t === "opts" && !isTop()) return; SET.tab = b.dataset.t; SET.sel = ""; SET.mode = "view"; renderSetup(); });
@@ -4820,7 +4891,7 @@ function drawSort(what) {
 }
 function drawSetupForm() {
   const pane = $("#uPane"), users = SET.tab === "users";
-  if (SET.mode === "view") { pane.innerHTML = `<div class="empty">Choose ${users ? "a user" : "a program"} to edit, or add a new one.</div>`; return; }
+  if (SET.mode === "view") { pane.innerHTML = `<div class="empty">Choose ${users ? "a user" : SET.tab === "classes" ? "a class" : "a program"} to edit, or add a new one.</div>`; return; }
   const isNew = SET.mode === "new";
   let spec, rec, title;
   if (users) {
@@ -4835,7 +4906,7 @@ function drawSetupForm() {
     title = isNew ? "Add a user" : esc(rec["Full Name"]);
     if (lockedAdmin) { pane.innerHTML = `<div class="ptitle"><h2>${title}</h2></div><div class="notice">Only an Admin can change Admin users.</div>`; return; }
   } else {
-    rec = isNew ? {Active: "Yes"} : DATA.Programs.find(p => p.ProgramID === SET.sel) || {};
+    rec = isNew ? (SET.tab === "classes" ? {Active: "Yes", Type: CLASS_TYPE} : {Active: "Yes"}) : DATA.Programs.find(p => p.ProgramID === SET.sel) || {};
     const leaders = DATA.Leaders.filter(l => l.Role !== "Viewer").sort((a, b) => a["Full Name"].localeCompare(b["Full Name"]));
     spec = [["Program Name", "Program name", "text", {req: 1, full: 1, ph: "e.g. Discipleship Class C — Youth"}],
       ["Type", "Meeting type", "list:Program Type", {req: 1}], ["Frequency", "How often", "list:Frequency"],
@@ -4843,7 +4914,7 @@ function drawSetupForm() {
       ["LeaderID", "Leader", "select", {options: [["", "— none —"], ...leaders.map(l => [l.LeaderID, `${l["Full Name"]} (${l.Role})`])]}],
       ["Open To", "Who can attend", "select", {options: [["Everyone", "Everyone"], ["Women only", "Women only"], ["Men only", "Men only"]], hint: "Women only / Men only: people of the other gender cannot be marked, registered or added."}],
       ["Active", "Active", "select", {options: [["Yes", "Yes"], ["No", "No — hide from new meetings"]]}]];
-    title = isNew ? "Add a program" : esc(rec["Program Name"]);
+    title = isNew ? (SET.tab === "classes" ? "Add a discipleship class" : "Add a program") : esc(rec["Program Name"]);
   }
   const canDel = !isNew && (users ? PERMS.deleteUsers && rec.LeaderID !== USER.id : PERMS.deletePrograms);
   const linkBox = users ? `<div class="field full" style="position:relative"><label for="uFind">Choose from People <span class="note">(optional — fills in name and phone, and links their record)</span></label>
@@ -7329,6 +7400,7 @@ function stepBack() {
   const pop = popsOpen().pop();
   if (pop) { popClose(pop, true); return true; }
   if (document.body.classList.contains("navopen")) { closeMenu(); return true; }
+  if ($("#guideOv") && !$("#guideOv").hidden) { closeGuide(); return true; }
   for (const [ov, btn] of [["#helpOv", "#helpClose"], ["#newsOv", "#newsOk"], ["#welcomeOv", "#wSkip"]])
     if ($(ov) && !$(ov).hidden) { if ($(btn) && !$(btn).hidden) $(btn).click(); else $(ov).hidden = true; return true; }
   const d = DETAIL[VIEW];
@@ -7386,7 +7458,11 @@ const ATTN_KINDS = [["dec", "attnDec", "New decisions waiting"], ["hand", "attnH
 const prefKey = () => "rll-prefs-" + (USER ? USER.id : "");
 let PREFS = Object.assign({}, PREF_DEF);
 function loadPrefs() { let p = {}; try { p = JSON.parse(localStorage.getItem(prefKey()) || "{}") || {}; } catch (e) {} PREFS = Object.assign({}, PREF_DEF, p); applyLook(); }
-function savePrefs() { try { localStorage.setItem(prefKey(), JSON.stringify(PREFS)); } catch (e) {} applyLook(); }
+function savePrefs() {
+  PREFS._at = new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+  try { localStorage.setItem(prefKey(), JSON.stringify(PREFS)); } catch (e) {} applyLook();
+  const el = $("#prefSaved"); if (el) { el.textContent = "✓ Saved " + PREFS._at + " — on this phone"; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+}
 const appOpt = k => ((DATA && DATA.ModuleInfo && DATA.ModuleInfo.options) || {})[k] !== "No";
 /** Is this kind of "Needs your attention" card on — for everyone (App settings) and for me (My settings)? */
 function attnOn(kind) { const k = ATTN_KINDS.find(x => x[0] === kind); return (!k || appOpt(k[1])) && !(PREFS.hideAttn || []).includes(kind); }
@@ -7410,7 +7486,9 @@ function renderPref() {
   const order = ((PREFS.dashOrder || []).length ? PREFS.dashOrder : DASH_PARTS.map(x => x[0])).map(id => DASH_PARTS.find(x => x[0] === id)).filter(Boolean);
   const tabsOk = [...document.querySelectorAll(".nav [data-view]")].map(b => b.dataset.view).filter(x => x !== "pref" && VIEW_ALLOWED(x));
   const tabs = (PREFS.tabs || []).filter(x => tabsOk.includes(x));
-  v.innerHTML = `<header class="topbar"><div><h1>My settings</h1><p>What you see and what reminds you. These settings are kept on this phone (or computer).</p></div></header>
+  v.innerHTML = `<header class="topbar"><div><h1>My settings</h1><p>What you see and what reminds you. Every change is saved at once on this phone (or computer) — there is no Save button.</p></div>
+      <div class="filters"><button type="button" class="btn primary" id="prefDone">✓ Done</button></div></header>
+    <div class="prefsaved" id="prefSaved" aria-live="polite">${PREFS._at ? "✓ Saved " + esc(PREFS._at) : "Nothing changed yet — the usual settings are on."}</div>
     <div class="grid">
       ${PERMS.dashboard ? `<section class="panel c6"><div class="hd"><h2>Home (dashboard)</h2></div><p class="note">Untick what you do not need. ↑ moves a part up.</p>
         <div class="prefl">${order.map(([id, l], i) => `<div class="prefrow">${chk("hideDash", id, l)}<button type="button" class="btn small ghost" data-up="${id}" aria-label="Move ${esc(l)} up"${i ? "" : " disabled"}>↑</button></div>`).join("")}</div></section>` : ""}
@@ -7433,18 +7511,531 @@ function renderPref() {
     else if (t.dataset.tab) {
       const T2 = [...v.querySelectorAll("[data-tab]:checked")].map(x => x.dataset.tab);
       if (T2.length > 4) { t.checked = false; toast("Four at most — untick one first."); return; }
-      PREFS.tabs = T2; savePrefs(); buildTabbar(); toast("Bottom bar changed."); return;
+      PREFS.tabs = T2; savePrefs(); buildTabbar(); return;
     }
-    savePrefs(); toast("Saved on this phone.");
+    savePrefs();
   };
   v.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
     const g = b.closest("[data-pref]");
     if (g) { PREFS[g.dataset.pref] = b.dataset.v; savePrefs(); renderPref(); return; }
     if (b.dataset.up) { const o = order.map(x => x[0]), i = o.indexOf(b.dataset.up); if (i > 0) { [o[i - 1], o[i]] = [o[i], o[i - 1]]; PREFS.dashOrder = o; savePrefs(); renderPref(); } return; }
+    if (b.id === "prefDone") { toast("✓ Your settings are saved."); showView(firstView()); return; }
     if (b.id === "prefReset") { PREFS = Object.assign({}, PREF_DEF); savePrefs(); buildTabbar(); renderPref(); toast("Back to the usual settings."); }
   };
 }
+/* =====================================================================
+   MESSAGES — a simpler flow (Samuel, 7 Dec):
+   1. "Who do you want to message?" — big choices: a class, a meeting or program, people who need care,
+      mobilization (churches that got letters, people invited), my saved lists, search anyone, paste numbers.
+      A group ticks everyone in it at once; the list below shows only who is ticked, to untick anyone.
+      The filters appear only for "Search anyone" or "A meeting or program".
+   2. Write and 3. Send open as pop-ups over the list.
+   Sent messages: the button at the top.
+   ===================================================================== */
+SMS.how = "";   // "" = the choices; "group" = a group ticked; "find" = search and filters; "paste"
+const SMS_CATS = [
+  {k: "class", i: "📘", t: "A discipleship class", x: "Everyone in a class", is: q => q.k[0] === "c" && q.k.slice(0, 2) !== "cp"},
+  {k: "meet", i: "🗓", t: "A meeting or program", x: "Who came on a date, or everyone in a program", find: true},
+  {k: "care", i: "💬", t: "People who need care", x: "Newcomers, decisions, missed classes", is: q => ["m", "d30", "miss", "new"].includes(q.k)},
+  {k: "mob", i: "📣", t: "Mobilization", x: "Churches that got letters, people invited, pastors", is: q => /^(mb|cp)/.test(q.k)},
+  {k: "saved", i: "★", t: "My saved lists", x: "Lists you saved on this phone", is: q => q.saved != null},
+  {k: "find", i: "🔍", t: "Search anyone", x: "By name, area, church, gender, age…", find: true},
+  {k: "paste", i: "📋", t: "Paste numbers", x: "From WhatsApp, Excel or a notebook"}
+];
+function drawSmsWho() {
+  if (!$("#sWho")) return;
+  SMS.quick = smsQuick();
+  const any = SMS.sel.size + SMS.extra.length;
+  if (any && !SMS.how) SMS.how = "group";
+  const cats = SMS_CATS.filter(c => !c.is || SMS.quick.some(c.is));
+  $("#sWho").innerHTML = SMS.how ? "" : `<div class="hd"><h2>Who do you want to message?</h2></div><div class="whogrid">${cats.map(c => `<button type="button" class="whocard" data-cat="${c.k}"><span class="wi" aria-hidden="true">${c.i}</span><b>${esc(c.t)}</b><small>${esc(c.x)}</small></button>`).join("")}</div>`;
+  const nums = any ? smsRecipients().list.length : 0;
+  $("#sChosen").innerHTML = SMS.how ? `<div class="schosen"><span><b>${any}</b> chosen · <b>${nums}</b> number${nums === 1 ? "" : "s"} will get it${SMS.how === "find" ? " — tick the people below" : ""}</span><span class="actions">
+      <button type="button" class="btn small" id="sAddMore">+ Add more people</button><button type="button" class="btn small" id="sStartOver">Start over</button>${any ? '<button type="button" class="btn small primary" id="sToWrite">Next: write →</button>' : ""}</span></div>` : "";
+  $("#sFilters").hidden = SMS.how !== "find";
+  $("#sListArea").hidden = !SMS.how;
+  $("#sListArea").classList.toggle("grp", SMS.how === "group");
+  $("#sFoot").hidden = true;   // the green bar above does it
+  if ($("#sPasteBox")) $("#sPasteBox").open = SMS.how === "paste";
+  if (SMS.how === "group" && !SMS.onlySel) { SMS.onlySel = true; $("#sOnlySel").checked = true; }
+}
+/** A group category: a small pop-up with its groups; tapping one ticks everyone in it. */
+function smsPick(cat) {
+  const c = SMS_CATS.find(x => x.k === cat); if (!c) return;
+  if (c.k === "find" || c.k === "meet") { SMS.how = "find"; SMS.onlySel = false; $("#sOnlySel").checked = false; drawSmsPeople(); if (c.k === "meet") setTimeout(() => { const b = $("#sfProg .mselb"); if (b) b.focus(); }, 50); return; }
+  if (c.k === "paste") { SMS.how = "paste"; drawSmsPeople(); setTimeout(() => $("#sPaste").focus(), 50); return; }
+  let box = $("#sPick"); if (!box) { box = document.createElement("div"); box.id = "sPick"; $("#v-sms").appendChild(box); }
+  const groups = SMS.quick.map((q, i) => [q, i]).filter(([q]) => c.is(q));
+  box.innerHTML = `<p class="note">Tap a group to tick everyone in it. You can untick anyone on the next screen.</p><div class="pickl">${groups.map(([q, i]) => `<button type="button" class="pickrow" data-qi="${i}"><b>${esc(q.label.replace(/^★ /, ""))}</b><span class="pill p-mute">${q.ids.length + (q.extra || []).length}</span></button>`).join("") || '<div class="empty">Nothing here yet.</div>'}</div>
+    <div class="actions"><button type="button" class="btn" data-popcancel>Cancel</button></div>`;
+  popify(box, c.t);
+  box.querySelector("[data-popcancel]").onclick = () => { box.innerHTML = ""; };
+  box.querySelector(".pickl").onclick = e => { const b = e.target.closest("[data-qi]"); if (!b) return; const q = SMS.quick[+b.dataset.qi];
+    q.ids.forEach(id => SMS.sel.add(id)); (q.extra || []).forEach(n => { if (!SMS.extra.includes(n)) SMS.extra.push(n); });
+    SMS.from = q.label.replace(/^★ /, ""); box.innerHTML = ""; SMS.how = "group"; SMS.f = {status: ""}; if ($("#sQ")) $("#sQ").value = ""; if (typeof smsFilterOpts === "function") smsFilterOpts(); SMS.onlySel = true; $("#sOnlySel").checked = true;
+    toast(`Ticked ${q.ids.length + (q.extra || []).length}: ${SMS.from}`); drawSmsPeople(); };
+}
+/** Write (2) and Send (3) as pop-ups: Back closes them, ✕ too. */
+function smsSheets() {
+  [2, 3].forEach(n => {
+    const el = $("#sStep" + n); if (!el) return;
+    if (!el.querySelector(".pophead")) {
+      el.insertAdjacentHTML("afterbegin", `<div class="pophead"><h2>${n === 2 ? "② Write the message" : "③ Send from your phone"}</h2><button type="button" class="popx" aria-label="Close">✕</button></div>`);
+      el.insertAdjacentHTML("beforeend", `<div class="actions sheetnav"><button type="button" class="btn" data-sback>← Back</button>${n === 2 ? '<button type="button" class="btn primary" data-snext>Next: send →</button>' : ""}</div>`);
+      el.querySelector("[data-sback]").onclick = () => smsGo(n - 1);
+      const nx = el.querySelector("[data-snext]"); if (nx) nx.onclick = () => smsGo(n + 1);
+      el._close = () => smsGo(n - 1);
+    }
+    el.classList.toggle("popform", SMS.step === n);
+  });
+  $("#sStep1").hidden = false;   // the list stays underneath
+  $("#sFoot").hidden = true;
+  popSync();
+}
+function smsLogOpen() {
+  const el = $("#sLogPop"); el.hidden = false; el.classList.add("popform");
+  if (!el.querySelector(".pophead")) el.insertAdjacentHTML("afterbegin", '<div class="pophead"><h2>🕑 Sent messages</h2><button type="button" class="popx" aria-label="Close">✕</button></div>');
+  el._close = () => { el.hidden = true; el.classList.remove("popform"); popSync(); };
+  $("#sLogBox").open = true; popSync();
+}
+// wire once the screen exists
+(() => {
+  const go0 = smsGo; smsGo = function (step) { go0(step); smsSheets(); };
+  const dp0 = drawSmsPeople; drawSmsPeople = function () { const r = dp0.apply(this, arguments); drawSmsWho(); return r; };
+  const df0 = drawSmsFoot; drawSmsFoot = function () { df0(); if (SMS.how) drawSmsWho(); };   // a tick in the list updates "N chosen"
+  const r0 = renderSms; renderSms = function () { const r = r0.apply(this, arguments); drawSmsWho(); smsSheets(); return r; };
+  document.addEventListener("click", e => {
+    if (!$("#v-sms") || $("#v-sms").hidden) return;
+    const c = e.target.closest("#sWho [data-cat]"); if (c) return smsPick(c.dataset.cat);
+    if (e.target.closest("#sAddMore")) { SMS.how = ""; drawSmsWho(); window.scrollTo(0, 0); return; }
+    if (e.target.closest("#sStartOver")) { if ((SMS.sel.size || SMS.extra.length) && !confirm("Untick everyone and start again?")) return;
+      SMS.sel.clear(); SMS.extra = []; SMS.how = ""; SMS.from = ""; SMS.f = {status: "Active"}; if ($("#sQ")) $("#sQ").value = ""; if (typeof smsFilterOpts === "function") smsFilterOpts(); SMS.onlySel = false; $("#sOnlySel").checked = false; if ($("#sFrom")) $("#sFrom").innerHTML = ""; drawSmsPeople(); return; }
+    if (e.target.closest("#sToWrite")) return smsGo(2);
+    if (e.target.closest("#sLogOpen")) return smsLogOpen();
+  });
+})();
+/* Picture guides shown inside the app (Help → Picture guides). Made from the picture-guides canvas; pictures in pwa/help/guides/. */
+const GUIDES = [
+{
+"id": "phone",
+"i": "📱",
+"title": "Back button and My settings",
+"sub": "Find your way back easily, and choose what you see.",
+"who": "all",
+"steps": [
+{
+"t": "One screen at a time",
+"x": "A person opens on its own screen. Tap <b>← People</b> or your phone’s Back button to go back.",
+"img": "phone-1.jpg",
+"alt": "A person on its own screen"
+},
+{
+"t": "Open My settings",
+"x": "Tap <b>More</b> at the bottom, then <b>My settings</b>.",
+"img": "phone-2.jpg",
+"alt": "The menu with My settings"
+},
+{
+"t": "Choose your bottom bar",
+"x": "Tick up to four screens you use most. They appear at the bottom.",
+"img": "phone-3.jpg",
+"alt": "Bottom bar choices"
+},
+{
+"t": "It saves by itself",
+"x": "Each change shows <b>✓ Saved</b>. Tap <b>✓ Done</b> to go back Home.",
+"img": "phone-4.jpg",
+"alt": "My settings saved"
+}
+],
+"tips": [
+"Back at Home asks “Press Back again to leave”, so the app never closes by mistake."
+]
+},
+{
+"id": "messages",
+"i": "✉",
+"title": "Send a message in 4 steps",
+"sub": "Choose who, write, send. The app opens your phone’s SMS for you.",
+"who": "sms",
+"steps": [
+{
+"t": "Choose who",
+"x": "Tap <b>Messages</b>. Pick who: a class, people who need care, mobilization, your lists — or search.",
+"img": "messages-1.jpg",
+"alt": "Who do you want to message?"
+},
+{
+"t": "Pick the group",
+"x": "Tap the group. Everyone in it is ticked. Untick anyone you want to leave out, then tap <b>Next: write</b>.",
+"img": "messages-2.jpg",
+"alt": "Choosing a class"
+},
+{
+"t": "Write",
+"x": "Type your message, or start from a template. Tap <b>Next: send</b>.",
+"img": "messages-3.jpg",
+"alt": "Writing the message"
+},
+{
+"t": "Send",
+"x": "Check how many will get it, then tap <b>Prepare to send</b>. Your phone’s SMS opens with the numbers.",
+"img": "messages-4.jpg",
+"alt": "Send from your phone"
+}
+],
+"tips": [
+"Past messages are under <b>🕑 Sent messages</b> at the top. The phone’s Back button goes back one step."
+]
+},
+{
+"id": "classls",
+"i": "⬆",
+"title": "Mark a class from the Living Seed register",
+"sub": "Mark on Living Seed as usual. Then bring the marks here in one step — no need to mark twice.",
+"who": "mark",
+"steps": [
+{
+"t": "Open your class",
+"x": "Tap <b>Class</b> at the bottom, then tap your discipleship class.",
+"img": "classls-1.jpg",
+"alt": "Class attendance screen with the discipleship classes"
+},
+{
+"t": "Choose the date",
+"x": "The first box is <b>Mark from the Living Seed register</b>. Pick the class date.",
+"img": "classls-2.jpg",
+"alt": "The Living Seed box with the class date"
+},
+{
+"t": "Upload or paste",
+"x": "Choose the register file from Living Seed — or copy the register and paste it, then tap <b>Read the pasted register</b>.",
+"img": "classls-3.jpg",
+"alt": "Pasted register text"
+},
+{
+"t": "Read the summary",
+"x": "The app says how many are present, late and absent, and names anyone not on our class list.",
+"img": "classls-4.jpg",
+"alt": "Summary of the marks from the register"
+},
+{
+"t": "Check the marks",
+"x": "Each person now has their mark. Change any mark by tapping it. Then tap <b>Save attendance</b>.",
+"img": "classls-5.jpg",
+"alt": "Class list with the marks filled in"
+},
+{
+"t": "Done",
+"x": "The class shows the date as marked. Nothing is saved until you tap Save.",
+"img": "classls-6.jpg",
+"alt": "Class list showing the date marked"
+}
+],
+"tips": [
+"Upload the file <b>as it came from Living Seed</b>. A copy opened and saved by Excel as a web page has no names in it.",
+"Someone missing from our list? Tap <b>Add someone to this class</b>, then upload again.",
+"You can still mark by hand, as before."
+]
+},
+{
+"id": "counsel",
+"i": "🤝",
+"title": "Follow up the people you counsel",
+"sub": "You see only the people assigned to you: their progress, phone numbers, notes and follow-ups.",
+"who": "counsel",
+"steps": [
+{
+"t": "Your people",
+"x": "Tap <b>People</b>. The list shows only the people you counsel.",
+"img": "counsel-1.jpg",
+"alt": "People list showing the people you counsel"
+},
+{
+"t": "Open a person",
+"x": "Tap a name to see their progress. Tap <b>Log follow-up</b> after you reach them.",
+"img": "counsel-2.jpg",
+"alt": "A person’s page with Log follow-up"
+},
+{
+"t": "Call or message",
+"x": "Their phone number is under Contact. Tap it to call, or use SMS or WhatsApp.",
+"img": "counsel-3.jpg",
+"alt": "Contact details with the phone number"
+},
+{
+"t": "Private notes",
+"x": "Notes only counselors and leaders can see. Keep them short and kind.",
+"img": "counsel-4.jpg",
+"alt": "Private notes on the person’s page"
+},
+{
+"t": "Log the follow-up",
+"x": "Choose how you reached them, write what happened, tap <b>Save follow-up</b>.",
+"img": "counsel-5.jpg",
+"alt": "Follow-up form"
+},
+{
+"t": "See who needs you",
+"x": "<b>Follow-ups</b> lists new decisions, absent disciples and new participants — who to contact first.",
+"img": "counsel-6.jpg",
+"alt": "Follow-ups screen with groups"
+}
+],
+"tips": [
+"You no longer mark class attendance. Class leaders, and people given a class, do that.",
+"You cannot change a person’s details. Tell their class leader or an admin.",
+"Stuck? Open <b>Help</b> in the menu, or ask your leader."
+]
+},
+{
+"id": "finance",
+"i": "👛",
+"title": "Record money by wallet",
+"sub": "Say which program the money was for, and which wallet it went into or came from.",
+"who": "fin",
+"steps": [
+{
+"t": "Received or spent",
+"x": "Tap <b>+ Received</b> or <b>− Spent</b>. Choose the program, then its date if you know it.",
+"img": "finance-1.jpg",
+"alt": "The finance form"
+},
+{
+"t": "One line per wallet",
+"x": "Cash box, Orange Money, Lonestar MoMo — US$ or L$. Tap <b>+ Add line</b> for a second wallet. Then <b>Save</b>.",
+"img": "finance-2.jpg",
+"alt": "Amount lines by wallet"
+},
+{
+"t": "Move money",
+"x": "<b>⇄ Transfer</b>: MoMo cash-out or changing US$ to L$. It is not counted as received or spent.",
+"img": "finance-3.jpg",
+"alt": "A transfer between wallets"
+},
+{
+"t": "Wallets now",
+"x": "See what each wallet should hold now, in US$ and L$.",
+"img": "finance-4.jpg",
+"alt": "Wallet balances"
+}
+],
+"tips": [
+"Made a mistake? Tap the entry, then <b>Correct</b> or <b>Remove</b>. Every change is kept in the activity log."
+]
+},
+{
+"id": "letters",
+"i": "✉",
+"title": "How to report a letter delivered",
+"sub": "Every invitation letter you give to a church is one short report. It takes less than a minute.",
+"who": "mobLetters",
+"steps": [
+{
+"t": "Sign in",
+"x": "Open the LivingSeed app and type the PIN your leader sent you. Tap <b>Sign in</b>.",
+"img": "letters-1.jpg",
+"alt": "Sign-in screen with the Access PIN box"
+},
+{
+"t": "Open the letters card",
+"x": "Tap <b>Mobilize</b> at the bottom, then <b>Report letters delivered</b>.",
+"img": "letters-2.jpg",
+"alt": "Mobilize screen with the Report letters delivered card"
+},
+{
+"t": "Find the church",
+"x": "Type part of the church’s name, then tap the church in the list.",
+"img": "letters-3.jpg",
+"alt": "Search box with churches found"
+},
+{
+"t": "Check the church",
+"x": "You see the pastor and can call first. Tap <b>Report a letter delivered here</b>.",
+"img": "letters-4.jpg",
+"alt": "Church card with the pastor’s phone and the report button"
+},
+{
+"t": "Who received it",
+"x": "Type the name of the person who took the letter and their phone. Tap <b>Save letter report</b>.",
+"img": "letters-5.jpg",
+"alt": "Letter form with Received by and phone"
+},
+{
+"t": "Done",
+"x": "It shows under <b>Letters you reported</b>. “Sending…” means it is on its way.",
+"img": "letters-6.jpg",
+"alt": "List of letters you reported"
+}
+],
+"tips": [
+"Church not in the list? Tap <b>+ It is not in the list</b>. Its name and area are enough.",
+"No internet? Keep reporting. Reports wait on your phone and send by themselves.",
+"Stuck? Open <b>Help</b> in the menu, or ask your leader."
+]
+},
+{
+"id": "team",
+"i": "📣",
+"title": "How to follow the team’s reports",
+"sub": "Every letter and person your mobilizers report comes to one screen. Check them, call, and see who came.",
+"who": "mobManage",
+"steps": [
+{
+"t": "Open Mobilize",
+"x": "It opens on <b>Team reports</b>. Choose <b>Letters</b> or <b>People</b>.",
+"img": "team-1.jpg",
+"alt": "Team reports with the Letters and People switch"
+},
+{
+"t": "Find a report",
+"x": "Choose who reported it or its status, or search a name.",
+"img": "team-2.jpg",
+"alt": "Filters and search box"
+},
+{
+"t": "Confirm or remove",
+"x": "Called the church or person? Tap <b>Check</b>. A wrong report? Tap <b>Remove</b>.",
+"img": "team-3.jpg",
+"alt": "Reports with Check and Remove buttons"
+},
+{
+"t": "Call the people",
+"x": "Each person has call, SMS and WhatsApp. <b>Download</b> the list for follow-up.",
+"img": "team-4.jpg",
+"alt": "People reports with call buttons"
+},
+{
+"t": "See the team",
+"x": "<b>How the team is doing</b>: each mobilizer’s letters, people and who came.",
+"img": "team-5.jpg",
+"alt": "Team table with counts per mobilizer"
+},
+{
+"t": "Your own work",
+"x": "Mobilizing too? Your own cards are on the <b>My work</b> tab.",
+"img": "team-6.jpg",
+"alt": "My work tab with the task cards"
+}
+],
+"tips": [
+"The list updates by itself every minute. Tap Refresh now for the newest.",
+"<b>Who came</b> matches the people invited with the outreach attendance, by phone number.",
+"Check means you confirmed it. Every report counts as soon as it is saved."
+]
+},
+{
+"id": "setup",
+"i": "🎚",
+"title": "How to set up mobilization",
+"sub": "Choose what mobilizers see, add them, open the outreach and tell the team.",
+"who": "top",
+"steps": [
+{
+"t": "Choose what they see",
+"x": "<b>App settings</b> → <b>Mobilization for the team</b>. Switch letters, people and mapping on or off.",
+"img": "setup-1.jpg",
+"alt": "App settings switches"
+},
+{
+"t": "Add a mobilizer",
+"x": "<b>Users</b> → <b>+ Add user</b>. Name, role <b>Mobilizer</b>, phone. Tap <b>Add</b>.",
+"img": "setup-2.jpg",
+"alt": "New user form with role Mobilizer"
+},
+{
+"t": "Send their PIN",
+"x": "The app makes a PIN. Tap <b>WhatsApp</b> or <b>SMS</b> to send it with the install link.",
+"img": "setup-3.jpg",
+"alt": "PIN and message to share"
+},
+{
+"t": "Open the outreach",
+"x": "<b>Mobilize</b> → <b>Outreaches</b>. Choose the program and tap <b>Open for reports</b>.",
+"img": "setup-4.jpg",
+"alt": "Outreaches screen"
+},
+{
+"t": "Tell the team",
+"x": "The bell → <b>New notice</b> → <b>Everyone doing mobilization</b>. Send it.",
+"img": "setup-5.jpg",
+"alt": "New notice to everyone doing mobilization"
+},
+{
+"t": "Follow the reports",
+"x": "<b>Team reports</b> fills up as they save. See the leaders’ guide.",
+"img": "setup-6.jpg",
+"alt": "Team reports screen"
+}
+],
+"tips": [
+"Close an outreach when mobilization ends. Reports stop; nothing is deleted.",
+"A PIN shows only once. Lost? <b>Share sign-in details</b> makes a new one.",
+"After each update, send a notice so everyone opens the app and sees what is new."
+]
+}
+];
+
+/* ---------- the viewer: one step per screen, big picture, Back / Next, swipe ---------- */
+const GV = {g: null, i: 0};
+function guideMine(g) {
+  if (HELP.all) return true;
+  const P = PERMS || {};
+  return !!({all: true, sms: P.sms, mark: (P.markClasses || []).length, counsel: P.followups, fin: P.finView, mobLetters: P.mobLetters || P.mobilize, mobManage: P.mobManage, top: isTop()})[g.who];
+}
+const guideImg = fn => (VIA_GOOGLE ? APP_LINK : "") + "help/guides/" + fn;
+/** The "Picture guides" cards at the top of Help. */
+function drawGuideList() {
+  const body = $("#helpBody"); if (!body) return;
+  let sec = $("#h-guides");
+  if (!sec) { sec = document.createElement("section"); sec.className = "hs"; sec.id = "h-guides"; body.prepend(sec); }
+  const mine = GUIDES.filter(guideMine);
+  sec.hidden = !mine.length;
+  sec.innerHTML = `<h2>📷 Picture guides</h2><p class="note">Step by step, with pictures of the app. Tap one to start.</p>
+    <div class="gcards">${mine.map(g => `<button type="button" class="gcard" data-guide="${g.id}"><span class="gi" aria-hidden="true">${g.i}</span><span><b>${esc(g.title)}</b><small>${g.steps.length} steps</small></span></button>`).join("")}</div>`;
+}
+function openGuide(id, i) {
+  const g = GUIDES.find(x => x.id === id); if (!g) return;
+  GV.g = g; GV.i = i || 0;
+  let ov = $("#guideOv");
+  if (!ov) {
+    ov = document.createElement("div"); ov.id = "guideOv"; ov.className = "guideov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); document.body.appendChild(ov);
+    ov.addEventListener("click", e => {
+      if (e.target.closest("#guideClose")) return closeGuide();
+      if (e.target.closest("[data-gnext]")) return guideStep(1);
+      if (e.target.closest("[data-gback]")) return guideStep(-1);
+      const d = e.target.closest("[data-gdot]"); if (d) { GV.i = +d.dataset.gdot; drawGuide(); }
+    });
+    let x0 = null;
+    ov.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive: true});
+    ov.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) guideStep(dx < 0 ? 1 : -1); }, {passive: true});
+  }
+  ov.hidden = false; document.body.classList.add("noscroll"); drawGuide();
+}
+function guideStep(d) {
+  const n = GV.g.steps.length;
+  if (GV.i + d >= n) { closeGuide(); toast("✓ Guide finished."); return; }
+  GV.i = Math.max(0, GV.i + d); drawGuide();
+}
+function drawGuide() {
+  const g = GV.g, s = g.steps[GV.i], n = g.steps.length, last = GV.i === n - 1;
+  $("#guideOv").innerHTML = `<div class="guidebox">
+    <div class="guidehd"><div><small>${esc(g.i + " " + g.title)}</small><b>Step ${GV.i + 1} of ${n}</b></div><button type="button" class="btn small" id="guideClose" aria-label="Close the guide">✕ Close</button></div>
+    <div class="guidepic"><img src="${esc(guideImg(s.img))}" alt="${esc(s.alt)}" onerror="this.closest('.guidepic').classList.add('nopic')"><span class="nopictext">The picture needs the internet once.</span></div>
+    <div class="guidetxt"><h2><span class="gnum">${GV.i + 1}</span>${esc(s.t)}</h2><p>${s.x}</p>
+      ${last && g.tips.length ? `<div class="gtip">💡 ${g.tips.join("<br>💡 ")}</div>` : ""}</div>
+    <div class="guidenav"><button type="button" class="btn" data-gback${GV.i ? "" : " disabled"}>← Back</button>
+      <span class="gdots">${g.steps.map((x, k) => `<button type="button" data-gdot="${k}" aria-label="Step ${k + 1}"${k === GV.i ? ' aria-current="step"' : ""}></button>`).join("")}</span>
+      <button type="button" class="btn primary" data-gnext>${last ? "Done ✓" : "Next →"}</button></div></div>`;
+  const nx = g.steps[GV.i + 1]; if (nx) { const im = new Image(); im.src = guideImg(nx.img); }   // the next picture is ready when they tap Next
+}
+function closeGuide() { const ov = $("#guideOv"); if (ov) ov.hidden = true; if ($("#helpOv").hidden) document.body.classList.remove("noscroll"); }
+(() => {
+  const o0 = openHelp; openHelp = function () { const r = o0.apply(this, arguments); drawGuideList(); return r; };
+  const d0 = drawHelp; drawHelp = function () { const r = d0.apply(this, arguments); drawGuideList(); return r; };
+  document.addEventListener("click", e => { const c = e.target.closest("[data-guide]"); if (c) openGuide(c.dataset.guide); });
+})();
 </script>
 <script src="pwa.js"></script>
 </body>
