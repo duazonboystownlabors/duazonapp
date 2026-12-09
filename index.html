@@ -2281,7 +2281,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.07f";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.09";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2497,6 +2497,9 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.09", name: "Version 5.3", date: "9 Dec 2026", title: "Messages fixed", items: [
+    {who: () => !!PERMS.sms, i: "✉", t: "Messages: adding people and sending work again", x: "<b>+ Add more people</b> now shows the choices again and keeps everyone already ticked. If some people are left out, the green bar says why (no consent recorded, or no valid number) — untick <b>Only people who gave consent</b> in ② Write to include them.", go: () => showView("sms")}
+  ]},
   {v: "2026.12.07f", name: "Version 5.2", date: "7 Dec 2026", title: "Picture guides in the app", items: [
     {who: () => true, i: "📷", t: "Picture guides in Help", x: "Open <b>Help</b> (in More): the <b>Picture guides</b> show each task step by step with pictures of the app — one step at a time, with Back and Next.", go: () => openHelp("h-guides")}
   ]},
@@ -4438,8 +4441,14 @@ function drawSmsFoot() {
   $("#sSteps").querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(+b.dataset.step === SMS.step)));
 }
 function smsGo(step) {
-  if (step > 1 && !smsRecipients().list.length) { toast("Tick at least one person with a valid number first.", true); step = 1; }
+  if (step > 1 && !SMS.sel.size && !SMS.extra.length) { toast("Tick at least one person first.", true); step = 1; }
   if (step === 3 && !$("#sText").value.trim()) { toast("Write the message first.", true); step = 2; }
+  if (step === 3 && !smsRecipients().list.length) {   // say why nobody is left, instead of "tick people"
+    const r = smsRecipients();
+    toast(r.noConsent.length ? `The ${r.noConsent.length} ticked ${r.noConsent.length === 1 ? "person has" : "people have"} no consent recorded. Untick “Only people who gave consent” below, or record their consent first.`
+      : `None of the ticked people has a valid phone number.`, true);
+    step = 2;
+  }
   SMS.step = step; [1, 2, 3].forEach(n => { $("#sStep" + n).hidden = n !== step; });
   if (step === 3) drawSmsSummary();
   if (step === 2) drawSmsCount();
@@ -7547,11 +7556,12 @@ function drawSmsWho() {
   if (!$("#sWho")) return;
   SMS.quick = smsQuick();
   const any = SMS.sel.size + SMS.extra.length;
-  if (any && !SMS.how) SMS.how = "group";
+  if (any && !SMS.how && !SMS.adding) SMS.how = "group";   // "+ Add more people" shows the choices again, keeping the ticks
   const cats = SMS_CATS.filter(c => !c.is || SMS.quick.some(c.is));
-  $("#sWho").innerHTML = SMS.how ? "" : `<div class="hd"><h2>Who do you want to message?</h2></div><div class="whogrid">${cats.map(c => `<button type="button" class="whocard" data-cat="${c.k}"><span class="wi" aria-hidden="true">${c.i}</span><b>${esc(c.t)}</b><small>${esc(c.x)}</small></button>`).join("")}</div>`;
-  const nums = any ? smsRecipients().list.length : 0;
-  $("#sChosen").innerHTML = SMS.how ? `<div class="schosen"><span><b>${any}</b> chosen · <b>${nums}</b> number${nums === 1 ? "" : "s"} will get it${SMS.how === "find" ? " — tick the people below" : ""}</span><span class="actions">
+  $("#sWho").innerHTML = SMS.how ? "" : `<div class="hd"><h2>${SMS.adding ? `Add more people <small class="note">— ${any} already ticked stay ticked</small>` : "Who do you want to message?"}</h2>${SMS.adding ? '<button type="button" class="btn small" id="sAddDone">← Back to the list</button>' : ""}</div><div class="whogrid">${cats.map(c => `<button type="button" class="whocard" data-cat="${c.k}"><span class="wi" aria-hidden="true">${c.i}</span><b>${esc(c.t)}</b><small>${esc(c.x)}</small></button>`).join("")}</div>`;
+  const rr = any ? smsRecipients() : {list: [], noConsent: [], noNum: []}, nums = rr.list.length;
+  const why = [rr.noConsent.length ? `${rr.noConsent.length} without consent` : "", rr.noNum.length ? `${rr.noNum.length} without a valid number` : ""].filter(Boolean).join(", ");
+  $("#sChosen").innerHTML = SMS.how ? `<div class="schosen"><span><b>${any}</b> chosen · <b>${nums}</b> number${nums === 1 ? "" : "s"} will get it${why ? ` <small class="warnt">(left out: ${why}${rr.noConsent.length ? " — see “Only people who gave consent” in ② Write" : ""})</small>` : ""}${SMS.how === "find" ? " — tick the people below" : ""}</span><span class="actions">
       <button type="button" class="btn small" id="sAddMore">+ Add more people</button><button type="button" class="btn small" id="sStartOver">Start over</button>${any ? '<button type="button" class="btn small primary" id="sToWrite">Next: write →</button>' : ""}</span></div>` : "";
   $("#sFilters").hidden = SMS.how !== "find";
   $("#sListArea").hidden = !SMS.how;
@@ -7563,8 +7573,8 @@ function drawSmsWho() {
 /** A group category: a small pop-up with its groups; tapping one ticks everyone in it. */
 function smsPick(cat) {
   const c = SMS_CATS.find(x => x.k === cat); if (!c) return;
-  if (c.k === "find" || c.k === "meet") { SMS.how = "find"; SMS.onlySel = false; $("#sOnlySel").checked = false; drawSmsPeople(); if (c.k === "meet") setTimeout(() => { const b = $("#sfProg .mselb"); if (b) b.focus(); }, 50); return; }
-  if (c.k === "paste") { SMS.how = "paste"; drawSmsPeople(); setTimeout(() => $("#sPaste").focus(), 50); return; }
+  if (c.k === "find" || c.k === "meet") { SMS.adding = false; SMS.how = "find"; SMS.onlySel = false; $("#sOnlySel").checked = false; drawSmsPeople(); if (c.k === "meet") setTimeout(() => { const b = $("#sfProg .mselb"); if (b) b.focus(); }, 50); return; }
+  if (c.k === "paste") { SMS.adding = false; SMS.how = "paste"; drawSmsPeople(); setTimeout(() => $("#sPaste").focus(), 50); return; }
   let box = $("#sPick"); if (!box) { box = document.createElement("div"); box.id = "sPick"; $("#v-sms").appendChild(box); }
   const groups = SMS.quick.map((q, i) => [q, i]).filter(([q]) => c.is(q));
   box.innerHTML = `<p class="note">Tap a group to tick everyone in it. You can untick anyone on the next screen.</p><div class="pickl">${groups.map(([q, i]) => `<button type="button" class="pickrow" data-qi="${i}"><b>${esc(q.label.replace(/^★ /, ""))}</b><span class="pill p-mute">${q.ids.length + (q.extra || []).length}</span></button>`).join("") || '<div class="empty">Nothing here yet.</div>'}</div>
@@ -7573,7 +7583,7 @@ function smsPick(cat) {
   box.querySelector("[data-popcancel]").onclick = () => { box.innerHTML = ""; };
   box.querySelector(".pickl").onclick = e => { const b = e.target.closest("[data-qi]"); if (!b) return; const q = SMS.quick[+b.dataset.qi];
     q.ids.forEach(id => SMS.sel.add(id)); (q.extra || []).forEach(n => { if (!SMS.extra.includes(n)) SMS.extra.push(n); });
-    SMS.from = q.label.replace(/^★ /, ""); box.innerHTML = ""; SMS.how = "group"; SMS.f = {status: ""}; if ($("#sQ")) $("#sQ").value = ""; if (typeof smsFilterOpts === "function") smsFilterOpts(); SMS.onlySel = true; $("#sOnlySel").checked = true;
+    SMS.from = q.label.replace(/^★ /, ""); box.innerHTML = ""; SMS.how = "group"; SMS.adding = false; SMS.f = {status: ""}; if ($("#sQ")) $("#sQ").value = ""; if (typeof smsFilterOpts === "function") smsFilterOpts(); SMS.onlySel = true; $("#sOnlySel").checked = true;
     toast(`Ticked ${q.ids.length + (q.extra || []).length}: ${SMS.from}`); drawSmsPeople(); };
 }
 /** Write (2) and Send (3) as pop-ups: Back closes them, ✕ too. */
@@ -7604,13 +7614,15 @@ function smsLogOpen() {
   const go0 = smsGo; smsGo = function (step) { go0(step); smsSheets(); };
   const dp0 = drawSmsPeople; drawSmsPeople = function () { const r = dp0.apply(this, arguments); drawSmsWho(); return r; };
   const df0 = drawSmsFoot; drawSmsFoot = function () { df0(); if (SMS.how) drawSmsWho(); };   // a tick in the list updates "N chosen"
+  document.addEventListener("change", e => { if (e.target.id === "sConsent" || e.target.id === "sLine") { if (SMS.how) drawSmsWho(); if (SMS.step === 3) drawSmsSummary(); } });
   const r0 = renderSms; renderSms = function () { const r = r0.apply(this, arguments); drawSmsWho(); smsSheets(); return r; };
   document.addEventListener("click", e => {
     if (!$("#v-sms") || $("#v-sms").hidden) return;
     const c = e.target.closest("#sWho [data-cat]"); if (c) return smsPick(c.dataset.cat);
-    if (e.target.closest("#sAddMore")) { SMS.how = ""; drawSmsWho(); window.scrollTo(0, 0); return; }
+    if (e.target.closest("#sAddMore")) { SMS.how = ""; SMS.adding = true; drawSmsWho(); window.scrollTo(0, 0); return; }
+    if (e.target.closest("#sAddDone")) { SMS.adding = false; SMS.how = "group"; drawSmsWho(); return; }
     if (e.target.closest("#sStartOver")) { if ((SMS.sel.size || SMS.extra.length) && !confirm("Untick everyone and start again?")) return;
-      SMS.sel.clear(); SMS.extra = []; SMS.how = ""; SMS.from = ""; SMS.f = {status: "Active"}; if ($("#sQ")) $("#sQ").value = ""; if (typeof smsFilterOpts === "function") smsFilterOpts(); SMS.onlySel = false; $("#sOnlySel").checked = false; if ($("#sFrom")) $("#sFrom").innerHTML = ""; drawSmsPeople(); return; }
+      SMS.sel.clear(); SMS.extra = []; SMS.how = ""; SMS.adding = false; SMS.from = ""; SMS.f = {status: "Active"}; if ($("#sQ")) $("#sQ").value = ""; if (typeof smsFilterOpts === "function") smsFilterOpts(); SMS.onlySel = false; $("#sOnlySel").checked = false; if ($("#sFrom")) $("#sFrom").innerHTML = ""; drawSmsPeople(); return; }
     if (e.target.closest("#sToWrite")) return smsGo(2);
     if (e.target.closest("#sLogOpen")) return smsLogOpen();
   });
