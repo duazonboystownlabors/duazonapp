@@ -1066,6 +1066,76 @@ body.popopen{overflow:hidden}
 .guidenav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .gdots{display:flex;gap:6px}.gdots button{all:unset;width:9px;height:9px;border-radius:5px;background:var(--line);cursor:pointer}
 .gdots button[aria-current]{background:var(--brand);width:20px}
+/* Version 6.0: self-updates review, the self-update link and QR code, Limits, the "updating the app" screen */
+.btn.danger{color:var(--crit);border-color:var(--crit)}
+.pchoose{display:flex;flex-direction:column;gap:4px;margin:8px 0 10px}
+.pcmp th{text-align:left;white-space:nowrap}
+.pcmp td input[type=text],.pcmp td select{width:100%;min-width:140px}
+.pcmp td small{display:block}
+.pcmp tr.pdiff td,.pcmp tr.pdiff th{background:var(--warn-soft)}
+.pcmp .pnow{color:var(--ink-2)}
+.sharelink input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--ink);margin:8px 0 2px}
+.qrcard{display:inline-flex;flex-direction:column;align-items:center;gap:4px;background:#fff;color:#16230f;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:10px;text-align:center}
+.qrcard .qrimg svg{width:220px;height:220px;display:block}
+.qrcard small{color:#4b5a42;word-break:break-all;max-width:240px}
+.limh{margin:14px 0 2px;font-size:14px;color:var(--ink-2)}
+.limset{display:flex;gap:6px;align-items:center}
+.limset input{width:100px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--ink)}
+.updov{position:fixed;inset:0;z-index:9999;background:var(--rail,#0f2e0c);color:#f0f7e4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
+.updov b{font:800 24px/1.2 var(--f-display);color:var(--accent,#d9ea5e)}
+.updov .spin{width:34px;height:34px;border-width:4px}
+.pcmp .puse label{display:flex;align-items:center;gap:6px}
+.pcmp .puse span{display:none}
+.pchoose .scheck{align-items:flex-start}
+@media (max-width:700px){
+  .pcmp,.pcmp tbody,.pcmp tr,.pcmp th,.pcmp td{display:block;width:100%}
+  .pcmp thead{display:none}
+  .pcmp tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;position:relative}
+  .pcmp th,.pcmp td{border:0;padding:2px 0}
+  .pcmp th{padding-right:70px}
+  .pcmp .pnow::before{content:attr(data-l) ": ";color:var(--ink-3)}
+  .pcmp .puse{position:absolute;top:8px;right:10px;width:auto}
+  .pcmp .puse span{display:inline;font-weight:600}
+}
+.sbatchpick{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+.sbatchpick .seg button{min-width:58px}
+.sbatchpick input[type=number]{width:110px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--ink)}
+.snext{margin-bottom:8px}
+.notice.good{background:var(--good-soft)}
+/* Version 6.0: a person opens as a pop-up over the People list on screens where they are not side by side */
+@media (max-width:1179px){
+  body.dpop{overflow:hidden}
+  #dPopBack{position:fixed;inset:0;z-index:48;background:rgba(10,20,8,.55)}
+  body.dpop #dPane{position:fixed;z-index:50;left:0;right:0;bottom:0;top:auto;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;margin:0;
+    border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3);padding-top:0;padding-bottom:calc(24px + env(safe-area-inset-bottom));animation:dpopup .18s ease-out}
+  .dpophd{position:sticky;top:0;z-index:7;display:flex;align-items:center;justify-content:flex-end;gap:8px;background:var(--panel);margin:0 -18px 8px;padding:8px 14px;border-bottom:1px solid var(--line)}
+  .dpopgrip{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:44px;height:5px;border-radius:3px;background:var(--line)}
+  @media (min-width:700px){ body.dpop #dPane{left:calc(50% - min(360px, 47vw));right:auto;width:min(720px,94vw);bottom:4vh;border-radius:20px;max-height:88vh} }
+}
+@media (min-width:1180px){ .dpophd{display:none} #dPopBack{display:none} }
+@keyframes dpopup{from{opacity:.3}to{opacity:1}}   /* no transform: forms opened from the person must stay full-screen pop-ups */
+@media (max-width:1179px){ body.dpop #dPane .backlist{display:none} }
+/* Version 6.0: Disciples now — group buttons stay in view, one line per name, filters behind 🔍 Filter */
+.dsbar{position:sticky;top:0;z-index:6;background:var(--panel);padding:6px 0 4px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.dsbar .stchips{margin:0;flex:1 1 auto}
+.dsfbtn{flex:0 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsfilt{display:none}.dsfilt.open{display:grid}
+.dshead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;min-height:36px}
+.dshead .dsname{font-weight:700}
+.dshead .dsshort{color:var(--ink-3);font-size:12.5px;flex:1 1 auto}
+.dschev{color:var(--ink-3);margin-left:auto}
+.dsrow{padding:8px 12px}.dsrow.open{padding-bottom:10px}
+.dsrow .dsmain{margin:6px 0 8px}
+.dsmore{align-items:center}
+@media (max-width:700px){ .stchips .chip{padding:6px 9px;font-size:13px} }
+.fbtext{white-space:pre-wrap;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.fbmine{border-top:1px solid var(--line);padding:8px 0}.fbreply{margin-top:4px;color:var(--ink-2);background:var(--panel-2);border-radius:10px;padding:6px 10px}
+.prow.fberr{cursor:default}
+.dqchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dqchips .chip[disabled]{opacity:.5}
+/* 6.0: Send to — four network choices that fit a phone */
+#sNetSeg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+#sNetSeg button{white-space:normal;line-height:1.2;padding:8px 6px}
 </style>
 </head>
 <body>
@@ -1107,6 +1177,7 @@ body.popopen{overflow:hidden}
       <button data-view="rev" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 2.5h7l3 3v8H3z"/><path d="M5.5 9l1.8 1.8L11 7"/></svg>Import review<span class="navcount" id="revCount"></span></button>
       <button data-view="imp" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5"/><path d="M2.5 11v2.5h11V11"/></svg>Import list</button>
       <button data-view="log" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>Activity log</button>
+      <button type="button" id="fbNav" class="helpnav-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/><path d="M8 5.5v2.2"/><circle cx="8" cy="9.2" r=".5" fill="currentColor"/></svg>Report a problem</button>
       <button type="button" id="helpBtn" class="helpnav-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.5"/><circle cx="8" cy="11.6" r=".5" fill="currentColor"/></svg>Help</button>
       <button class="only-m" id="signoutM">Sign out</button>
     </nav>
@@ -1129,7 +1200,7 @@ body.popopen{overflow:hidden}
   <main class="main" id="main">
     <div class="offbar errbar" id="errBar" hidden role="alert">⚠️ <b>Could not load the latest data.</b> <span id="errTxt"></span> <button type="button" class="linkbtn" id="errRetry">Try again</button></div>
     <div class="offbar" id="archBar" hidden>📦 <b>The tracker is getting large</b> (<span id="archN"></span> attendance rows). Archiving older years keeps it fast. <button type="button" class="linkbtn" id="archGo">Open archive</button> <button type="button" class="linkbtn" id="archLater">Later</button></div>
-    <div class="offbar" id="verBar" hidden>⚠️ <b>The server is older than the app.</b> Some changes (such as mobilizer areas) are not saved. In Apps Script, paste the new <b>Code.gs</b>, then <b>Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy</b>.</div>
+    <div class="offbar" id="verBar" hidden><span id="verOld">⚠️ <b>The tracker (Code.gs) is older than the app.</b> Some changes are not saved. In Apps Script, paste the new <b>Code.gs</b> and <b>Index.html</b>, then <b>Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy</b>.</span><span id="verNew" hidden>⚠️ <b>The phone app is older than the tracker</b> (<span id="verNums"></span>). Upload the new <b>rll-app.zip</b> to the app's GitHub Pages site, so phones get the same version. (If you just uploaded it, the app updates itself in a few minutes.)</span> See the <b>📘 Read me</b> tab in the Sheet.</div>
     <div class="offbar" id="offBar" hidden>📵 <b>No internet</b> — you can report and map. Everything is kept on this phone and sent when you are online. <button type="button" class="linkbtn" data-flush>Try now</button></div>
     <div class="mestrip" id="meStrip"><button type="button" class="me-link" id="meStripBtn" aria-label="Open my profile"><span class="avatar" id="avatarM">?</span><span class="me-txt"><b id="whoNameM">—</b><small>Signed in as <span id="whoRoleM"></span></small></span></button><button type="button" class="signout-m" id="signoutTop">Sign out</button></div>
     <!-- ================= DASHBOARD ================= -->
@@ -1286,8 +1357,7 @@ body.popopen{overflow:hidden}
           <div class="hd"><h2>Send from your phone</h2></div>
           <p class="note privnote">🔒 Use people's numbers only for ministry messages, and never pass the list on.</p>
           <div id="sSummary"></div>
-          <label class="sline">Phone line <select id="sLine"><option value="orange">Orange first, else Lonestar</option><option value="lonestar">Lonestar first, else Orange</option><option value="both">Both numbers</option></select></label>
-          <label class="scheck"><input type="checkbox" id="sConsent" checked> Only people who gave consent</label>
+          <select id="sLine" hidden aria-hidden="true"><option value="one">One number each</option><option value="orange">Orange only</option><option value="lonestar">Lonestar only</option><option value="both">Both</option></select>
           <div class="seg" role="group" aria-label="How to send" id="sMode"><button type="button" data-v="batch" aria-pressed="true">Group batches</button><button type="button" data-v="one" aria-pressed="false">One by one</button></div>
           <div id="sModeNote"></div>
           <div class="err-box" id="msErr"></div>
@@ -1333,7 +1403,7 @@ body.popopen{overflow:hidden}
     <!-- ================= USERS & PROGRAMS ================= -->
     <div class="view" id="v-setup" hidden>
       <header class="topbar"><div><h1>Users &amp; programs</h1><p>Who can sign in, the discipleship classes, and the other programs (outreaches, fellowships, services).</p></div>
-        <div class="filters"><div class="seg" role="tablist" id="uTabs"><button type="button" data-t="users" aria-pressed="true">Users</button><button type="button" data-t="classes" aria-pressed="false">Classes</button><button type="button" data-t="progs" aria-pressed="false">Programs</button><button type="button" data-t="opts" aria-pressed="false" id="uOptsTab">App settings</button></div></div></header>
+        <div class="filters"><div class="seg" role="tablist" id="uTabs"><button type="button" data-t="users" aria-pressed="true">Users</button><button type="button" data-t="classes" aria-pressed="false">Classes</button><button type="button" data-t="progs" aria-pressed="false">Programs</button><button type="button" data-t="pend" aria-pressed="false" id="uPendTab" hidden>📥 Self-updates <span id="uPendN"></span></button><button type="button" data-t="fb" aria-pressed="false" id="uFbTab" hidden>💬 Feedback <span id="uFbN"></span></button><button type="button" data-t="opts" aria-pressed="false" id="uOptsTab">App settings</button></div></div></header>
       <div class="grid">
         <section class="panel c5">
           <div class="hd"><h2 id="uListTitle">Users</h2><button class="btn small" id="uNew">+ Add</button></div>
@@ -1359,6 +1429,7 @@ body.popopen{overflow:hidden}
           <div class="field"><label for="stCat">People</label><select id="stCat"><option value="Disciple">Disciples</option><option value="Meeting Participant">Meeting participants</option><option value="">Everyone</option></select></div>
           <div class="field"><label for="stStatus">Status</label><select id="stStatus"><option value="Active">Active</option><option value="">All</option></select></div>
         </div></header>
+      <section class="panel" id="stDq" aria-label="Records to fix" hidden></section>
       <section id="stInsights" aria-label="Insights"></section>
       <p class="section-title">Who we have</p>
       <section class="kpis" id="stKpis"></section>
@@ -1591,8 +1662,9 @@ body.popopen{overflow:hidden}
   <p>Type the message or start from a template. Long messages are fine — they arrive as one message — but the counter shows how many SMS each costs (160 letters each; emojis and curly quotes make it 70). <b>{first name}</b> works only when sending One by one.</p>
   <h3>③ Send</h3>
   <ol class="hsteps">
-    <li>Check the numbers that will receive it and who is left out (no valid number, no consent).</li>
-    <li>Choose <b>Group batches</b> (Android, up to 100 numbers at a time) or <b>One by one</b> (iPhone, or personal messages).</li>
+    <li><b>Send to</b>: <b>Orange only</b> (numbers starting 077), <b>Lonestar only</b> (088 or 0555), <b>Both</b> (every number a person has), or <b>One number each</b> (their Orange number, else the other). The app goes by how the number starts, whichever box it was typed in. Each button shows how many numbers it gives.</li>
+    <li>Check the numbers that will receive it and who is left out: no valid number, no number on that network, or <b>🔕 Do not message</b> (ticked on the person's record).</li>
+    <li>Choose <b>Group batches</b> (Android) with <b>50, 100, 150, 500</b> or <b>Other</b> per batch — the Admin sets the largest batch allowed in <b>App settings → Limits</b> — or <b>One by one</b> (iPhone, or personal messages).</li>
     <li>Tap <b>Prepare to send</b>, then <b>Open Messages</b>. Tap <b>Send</b> in Messages, come back, and tap <b>✓ Sent</b>.</li>
   </ol>
   <div class="htip"><b>Group batches need one phone setting first</b> so nobody sees the other numbers. Google Messages: profile picture → Messages settings → Advanced → Group messaging → <b>Mass text</b>. Samsung Messages: ⋮ → Settings → More settings → Multimedia messages → <b>Group conversations</b> off.</div>
@@ -1631,7 +1703,7 @@ body.popopen{overflow:hidden}
   <ul>
     <li><b>Search</b> by name, ID, phone or Peace House code. Choose <b>Everyone / Disciples / Participants</b> and <b>All / Active / Inactive</b>.</li>
     <li><b>⚙ Filters</b> narrows the list further: class or program, area, gender, age group, counselor, date joined, attendance, last attended, decision, or a meeting they came to. Each filter shows as a chip; tap it to remove.</li>
-    <li><b>⬇ Download</b> saves exactly the people showing: <b>Contact list</b>, <b>Full details</b> (only if allowed), or <b>Choose columns</b>. Phone numbers are only included for people who gave consent.</li>
+    <li><b>⬇ Download</b> saves exactly the people showing: <b>Contact list</b>, <b>Full details</b> (only if allowed), or <b>Choose columns</b>.</li>
     <li><span class="hrole">Center leaders and counselors:</span> open a person and tap <b>Edit</b> to correct their details. On the People form you can only put someone in a <b>discipleship class</b>; outreaches are recorded by marking meetings.</li>
   </ul>
 </section>
@@ -1645,10 +1717,17 @@ body.popopen{overflow:hidden}
     <li><b>Areas</b> — <b>Users &amp; programs → App settings</b>: the fixed list of areas (rename, reorder, add). Every person and church picks an area and types the community. <b>Sort old addresses into areas</b> suggests an area for each address typed before; check them and tap <b>Apply</b>. The old text is kept as “Old address”.</li>
     <li><b>Mobilizer</b> role — for people who only report mobilization and map churches. They see nothing else. On their page, tick the <b>areas they work in</b> (or All areas).</li>
     <li><b>📤 Share sign-in details</b> — on a user's page under <b>Users</b>. The app makes a <b>new PIN</b> (the old one stops working — for safety the app never shows a saved PIN) and writes a message with the app link, how to install it, the PIN and the help guide for their role. Send it by <b>WhatsApp</b> or <b>SMS</b> to their number, or <b>Copy</b> it. When you add a new user, this opens straight away with the PIN you typed. The Activity log notes that it was sent, never the PIN.</li>
+    <li><b>Upload meeting attendance</b> — <b>App settings</b>: Program Leaders may upload attendance for their own programs (On by default); Meeting Registrars may upload for the programs of their meetings (Off by default). Classes are never uploaded this way — class leaders mark them. Each uploader sees and can undo only their own uploads.</li>
+    <li><b>💬 Feedback</b> — a tab in Users &amp; programs: problems and suggestions people sent with <b>💬 Report a problem</b>, and <b>⚠ Errors</b> the app caught on phones. Set a status (New, Doing, Done, Won't do) and write a reply; the sender sees it.</li>
+    <li><b>📘 Read me</b> — a tab in the Sheet with the links, how to put out a new version and how to restore. In the Sheet menu, <b>Restore from a backup…</b> brings back chosen tabs from a backup (a safety backup is made first).</li>
+    <li><b>🧹 Records to fix</b> — in Statistics, and in People under <b>⚙ Filters → Needs fixing</b>.</li>
     <li><b>Import list</b> — bring in an Excel or CSV list. The app shows who already exists, who might be the same person and who is new before anything is saved. You can undo an import.</li>
     <li><b>Import review</b> — check possible duplicates and <b>merge</b> them, or fix missing details in one tap.</li>
     <li><b>Activity log</b> — every change, with who made it. Deleted records can be <b>restored</b> from here.</li>
     <li>In People, <b>⚙ Filters → Counselor → Counselor of the other gender</b> finds old assignments to correct.</li>
+    <li id="h-self"><b>📝 Self-update form</b> — one open link anyone can fill in (newcomers, disciples, participants). Share it from <b>App settings → Self-update form</b>: copy, WhatsApp, SMS, or a <b>QR code</b> to print or show at a meeting. The form shows nobody's details; sending it is their consent (the form says so).</li>
+    <li><b>📥 Self-updates</b> (a tab in Users &amp; programs) — every form waits here. The app matches it to someone in People by <b>phone number</b>, then by name. Each line shows what People has now beside what the form says; changed lines are ticked. Edit any value, untick what should stay, then <b>Accept</b>. No match = <b>Add as a new person</b>. Wrong person? Choose another, or search. <b>Reject</b> changes nothing.</li>
+    <li><b>🎚 Limits</b> (App settings) — numbers the app used to fix: SMS batch size, how long people stay signed in, wrong PINs allowed, newcomer days, days absent before follow-up, the attendance warning, self-update forms per phone and per hour, and more. Type a number and tap <b>Save</b>; <b>Reset</b> goes back to the starting value.</li>
   </ul>
 </section>
 
@@ -1704,6 +1783,37 @@ body.popopen{overflow:hidden}
   </ul>
 </section>
 
+<section class="hs" id="h-defs" data-roles="all">
+  <h2>📖 What the words mean</h2>
+  <p>Every screen and report counts the same way. These are the rules the app uses.</p>
+  <h3>People</h3>
+  <ul>
+    <li><b>Meeting participant</b> — someone who came to a meeting or outreach, or was registered. Not yet a disciple.</li>
+    <li><b>Disciple</b> — someone in a discipleship class (enrolling someone in a class makes them a Disciple), or set as Disciple by an Admin.</li>
+    <li><b>Active / Inactive</b> — the person's Status. Inactive people stay in the records but are left out of most lists and counts.</li>
+    <li><b>Newcomer</b> — first came within the last <b data-limit="newcomerDays">60</b> days (App settings → Limits).</li>
+    <li><b>🔕 Do not message</b> — left out of every bulk SMS; calls still work.</li>
+  </ul>
+  <h3>Disciples now (dashboard)</h3>
+  <ul>
+    <li><b>Attending</b> — came to their class in the last 14 days (or joined the class in the last 14 days).</li>
+    <li><b>Missing class</b> — last came 15 to 35 days ago.</li>
+    <li><b>Absent</b> — last came more than 35 days ago, or has not come since joining (more than 14 days ago).</li>
+    <li><b>Not in a class</b> — a disciple with no discipleship class.</li>
+  </ul>
+  <h3>Attendance and follow-up</h3>
+  <ul>
+    <li><b>Came</b> — marked Present, Late or Visitor. <b>Classes:</b> not marked on a class day = absent. <b>Meetings:</b> not marked present = absent.</li>
+    <li><b>Attendance rate</b> — of the class days and meetings where they were marked in the chosen period, the share where they came. Excused marks are not counted.</li>
+    <li><b>Needs follow-up now</b> (red) — a disciple absent <b data-limit="daysAbsent">21</b> days or more, or with attendance under <b data-limit="minAttendance">60</b>%.</li>
+    <li><b>Watch</b> (amber) — assignment completion under <b data-limit="minCompletion">60</b>%.</li>
+  </ul>
+  <h3>Messages and records</h3>
+  <ul>
+    <li><b>Orange number</b> — starts 077…; <b>Lonestar number</b> — starts 088… or 0555…, whichever box it was typed in.</li>
+    <li><b>Records to fix</b> (Statistics) — an active person with no area, no phone, a number that is not valid, no gender, no church; or a disciple with no counselor or no class.</li>
+  </ul>
+</section>
 <section class="hs" id="h-rules" data-roles="all">
   <h2>Good to know</h2>
   <ul>
@@ -1711,7 +1821,7 @@ body.popopen{overflow:hidden}
     <li><b>Visitors</b> are never counted absent and are not added to the class list unless they join.</li>
     <li><b>No class this day</b> keeps everyone's attendance fair when a class could not meet.</li>
     <li><b>Women only / Men only</b> meetings accept only that gender. <b>Women counsel women, men counsel men.</b></li>
-    <li><b>Phone numbers</b> are shared in downloads only when the person gave consent.</li>
+    <li><b>Phone numbers</b> were all given with consent; downloads include them for those allowed to see them.</li>
     <li>Registering or marking someone does <b>not</b> make you their counselor — a center leader assigns counselors.</li>
   </ul>
 </section>
@@ -1966,13 +2076,17 @@ function renderAttention(M) {
   }
   const fc = {}; DATA.Attendance.forEach(a => { if (!(a.Status === "Present" || a.Status === "Late" || a.Status === "Visitor")) return; const s = DATA.Sessions.find(x => x.SessionID === a.SessionID); if (!s) return;
     const d = String(s.Date).slice(0, 10); if (!fc[a.DiscipleID] || d < fc[a.DiscipleID]) fc[a.DiscipleID] = d; });
-  const newc = V.Disciples.filter(d => fc[d.DiscipleID] && daysAgoOf(fc[d.DiscipleID]) <= 60 && !inAnyClass(d.DiscipleID) && !recentFU.has(d.DiscipleID)).map(d => d.DiscipleID);
-  if (attnOn("new") && newc.length) card("info", `${newc.length} newcomer${newc.length === 1 ? "" : "s"} not in a class`, "First came in the last 60 days — invite them to a discipleship class",
+  const newc = V.Disciples.filter(d => fc[d.DiscipleID] && daysAgoOf(fc[d.DiscipleID]) <= limit("newcomerDays") && !inAnyClass(d.DiscipleID) && !recentFU.has(d.DiscipleID)).map(d => d.DiscipleID);
+  if (attnOn("new") && newc.length) card("info", `${newc.length} newcomer${newc.length === 1 ? "" : "s"} not in a class`, `First came in the last ${limit("newcomerDays")} days — invite them to a discipleship class`,
     PERMS.sms ? '<button type="button" class="btn small" data-go="msg:new">✉ Invite</button>' : PERMS.disciples ? '<button type="button" class="btn small" data-go="dis">Open People</button>' : "", "new", newc);
   const due = M.fu.filter(f => parseD(f["Next Action Date"]) <= new Date(TODAY.getTime() + 2 * DAY));
   if (attnOn("due") && due.length && PERMS.followups) card("warn", `${due.length} follow-up${due.length === 1 ? "" : "s"} due`, `${due.filter(f => parseD(f["Next Action Date"]) < TODAY).length} overdue`, '<button type="button" class="btn small" data-go="fu:">Open Follow-ups</button>', "due", due.map(f => f.FollowUpID));
   if (attnOn("rev") && PERMS.review && typeof REV !== "undefined" && REV.items) { const n = REV.items.filter(revOpen).length;
     if (n) card("info", "Records to check", `${n} possible duplicate${n === 1 ? "" : "s"} or missing details from imports`, '<button type="button" class="btn small" data-go="rev">Import review</button>', "rev", [String(n)]); }
+  if (attnOn("pend") && PERMS.users && DATA.feedback && DATA.feedback.open) { const n = DATA.feedback.open;
+    card("info", `${n} report${n === 1 ? "" : "s"} from the team`, "Problems or suggestions sent with 💬 Report a problem — read and reply", '<button type="button" class="btn small" data-go="fb">Read</button>', "fb", [String(n)]); }
+  if (attnOn("pend") && PERMS.users && DATA.pendingUpdates) { const n = DATA.pendingUpdates;
+    card("info", `${n} self-update${n === 1 ? "" : "s"} waiting`, "People filled in the open form — check each one, then accept, edit or reject", '<button type="button" class="btn small primary" data-go="pend">Review</button>', "pend", [String(n)]); }
   const box = $("#attnBox");
   box.innerHTML = `<div class="hd"><h2>Needs your attention</h2>${hiddenN.n ? `<button type="button" class="chip" id="attnShow">Show ${hiddenN.n} done</button>` : ""}</div>` + (cards.length ? `<div class="acards">${cards.join("")}</div>` : '<div class="notice">✓ All caught up — nothing needs action right now.</div>');
   box.onclick = e => {
@@ -1985,6 +2099,8 @@ function renderAttention(M) {
     else if (k === "list") { $("#fuPanel").hidden = false; $("#fuPanel").scrollIntoView({behavior: "smooth", block: "start"}); }
     else if (k === "msg") messagePeople(a === "crit" ? crit.map(p => p.d.DiscipleID) : newc, a === "crit" ? "people who need follow-up now" : "newcomers not in a class");
     else if (k === "cls") { CLS.prog = a; CLS.date = c; CLS.mode = "mark"; showView("cls"); }
+    else if (k === "pend") { SET.tab = "pend"; PEND.sel = ""; showView("setup"); }
+    else if (k === "fb") { SET.tab = "fb"; FB.sel = ""; FB.items = null; showView("setup"); }
     else showView(k);
   };
 }
@@ -2142,7 +2258,7 @@ function workLabel(fn, args) {
   if (fn === "previewArchive" || (fn === "tidySheet" && !args[1])) return ["Checking…", ""];
   if (fn === "archiveBefore") return ["Archiving…", "✓ Archived"];
   if (fn === "tidySheet") return ["Tidying…", "✓ Tidied"];
-  if (fn === "login") return ["Signing in…", ""];
+  if (fn === "login" || fn === "loginAnd") return ["Signing in…", ""];
   if (fn === "logout") return ["Signing out…", ""];
   if (fn === "exportPeople") return ["Preparing the file…", ""];
   if (/^(delete|remove|undo)/.test(fn)) return ["Deleting…", "✓ Deleted"];
@@ -2227,12 +2343,19 @@ function apiCall(fn, label, ...args) {
   });
 }
 /** Runs a save/delete, shows the result, reloads data. */
+/* Saving (Version 6.0, Samuel 11 Dec: "saving should be fast and close"): a pop-up form closes the moment Save is tapped
+   and the save carries on in the background ("💾 Saving…" at the bottom). If it fails, the same form comes back with what
+   was typed and the reason. Only a form's submit button does this; data-keepopen on it keeps the form open. */
 function act(btn, call, okMsg, errEl) {
   if (btn) btn.disabled = true; if (errEl) errEl.textContent = "";
-  const ctx = {}; SAVE_CTX = ctx; let p; try { p = call(); } finally { SAVE_CTX = null; }
+  // only a form's own Save (its submit button): small buttons inside a pop-up (record a decision, send a batch…) keep it open
+  const pop = btn && btn.closest ? btn.closest(".popform") : null, fast = !!(pop && !pop.hidden && btn.type === "submit" && !btn.hasAttribute("data-keepopen"));
+  if (fast) { pop.hidden = true; pop.dataset.saving = "1"; toast("💾 Saving…"); }
+  const back = () => { if (fast && pop.isConnected) { delete pop.dataset.saving; pop.hidden = false; } };
+  const ctx = {}; SAVE_CTX = ctx; let p; try { p = call(); } catch (e) { p = Promise.reject(e); } finally { SAVE_CTX = null; }
   return p.then(r => { toast(typeof okMsg === "function" ? okMsg(r) : okMsg); return (ctx.fresh ? Promise.resolve(applyData(ctx.fresh, false)) : reload()).then(() => r); })
-    .catch(err => { if (errEl) errEl.textContent = err.message; toast("Not saved — " + err.message, true); throw err; })
-    .finally(() => { if (btn) btn.disabled = false; });
+    .catch(err => { back(); if (errEl) errEl.textContent = err.message; toast("Not saved — " + err.message, true); throw err; })
+    .finally(() => { if (btn) btn.disabled = false; if (fast) setTimeout(() => { if (pop.isConnected && pop.dataset.saving) back(); }, 250); });   // a form the screen kept (e.g. "register the next one") comes back
 }
 
 function showLogin(msg) {
@@ -2246,9 +2369,11 @@ $("#loginForm").addEventListener("submit", e => {
   e.preventDefault();
   const b = $("#loginBtn"); b.disabled = true; $("#loginErr").textContent = "";
   const pin = $("#pin").value.trim();
-  api("login", pin, deviceId()).then(r => {
+  // one trip: sign in and get the data together (Version 6.0); an older tracker answers "Unknown request" → sign in the old way
+  api("loginAnd", pin, deviceId()).catch(err => /unknown request|not found|is not a function/i.test(err.message) ? api("login", pin, deviceId()) : Promise.reject(err)).then(r => {
     TOKEN = r.token; try { sessionStorage.setItem("rll-token", TOKEN); } catch (e) {}
     OFFLINE.on = false; $("#offBar").hidden = true;
+    if (r.fresh && r.fresh.data) return applyData(r.fresh, true);
     const c = r.user && readCache(r.user);
     if (c && startFromCache(c)) return reload(false, true).catch(refreshFailed);
     return reload(true);
@@ -2281,7 +2406,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.09";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.11b";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2297,7 +2422,9 @@ function applyData(r, first, bg) {
     // fresh data arrived while the person had started typing or marking on the saved copy: keep their screen, use the new data from the next action
     const typing = el => el && /INPUT|TEXTAREA|SELECT/.test(el.tagName) && !!el.closest("#main");
     if (!first && (wasStale || bg) && (anyDirty() || formTyped() || typing(document.activeElement))) { TODAY = parseD(DATA.today); saveCache(r); return; }
-    { const vb = $("#verBar"); if (vb) vb.hidden = !(isTop() && String(DATA.serverVersion || "") < APP_BUILD); }
+    { const vb = $("#verBar"), sv = String(DATA.serverVersion || ""), older = sv < APP_BUILD, newer = !VIA_GOOGLE && sv > APP_BUILD;   // Version 6.0: both ways
+      if (isTop() && typeof noteAppLinkOnce === "function") setTimeout(noteAppLinkOnce, 3000);
+      if (vb) { vb.hidden = !(isTop() && (older || newer)); $("#verOld").hidden = !older; $("#verNew").hidden = !newer || older; $("#verNums").textContent = `tracker ${sv}, this app ${APP_BUILD}`; } }
     { const ab = $("#archBar"), h = DATA.archiveHint; let later = false; try { later = Date.now() - Number(localStorage.getItem("rll-arch-later") || 0) < 14 * 864e5; } catch (e) {}
       if (ab) { ab.hidden = !(h && h.due && !later); if (h) $("#archN").textContent = Number(h.attendance).toLocaleString(); } }
     if (!first) keepOffline("");
@@ -2429,6 +2556,7 @@ function drawHelp() {
   $("#helpJump").innerHTML = secs.filter(x => !x.hidden).map(x => `<a href="#${x.id}" data-go="${x.id}">${esc(x.querySelector("h2").textContent)}</a>`).join("");
 }
 function openHelp(section) {
+  try { document.querySelectorAll("#helpBody [data-limit]").forEach(b => { b.textContent = limit(b.dataset.limit); }); } catch (e) {}   // 📖 What the words mean shows the numbers set in Limits
   drawHelp();
   const ov = $("#helpOv"); ov.hidden = false; document.body.classList.add("noscroll");
   const target = section && $("#" + section) && !$("#" + section).hidden ? $("#" + section) : null;
@@ -2444,6 +2572,9 @@ $("#helpWelcome").addEventListener("click", () => { closeHelp(); showWelcome(tru
 $("#helpNews").addEventListener("click", () => { closeHelp(); showNews(true); });
 $("#helpUpd").addEventListener("click", () => { closeHelp(); showUpdates(); });
 setTimeout(() => { const av = $("#appVer"); if (av) av.textContent = "LivingSeed app · " + versionName(); }, 0);   // after NEWS (below) is defined
+/* the installed app just updated itself (pwa.js showed "Updating the app…"): say so once it is open again */
+setTimeout(() => { let u = ""; try { u = sessionStorage.getItem("rll-updated"); sessionStorage.removeItem("rll-updated"); } catch (e) {}
+  if (u) toast("✓ Updated to " + NEWS[0].name + ". See what's new in Help."); }, 600);
 $("#helpJump").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault(); $("#" + a.dataset.go).scrollIntoView({behavior: "smooth", block: "start"}); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#helpOv").hidden) closeHelp(); else if (!$("#welcomeOv").hidden) $("#wSkip").click(); } });
 
@@ -2497,6 +2628,22 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.11b", name: "Version 6.0", date: "11 Dec 2026", title: "Self-update link, quicker saving, Orange or Lonestar, report a problem", items: [
+    {who: () => !!PERMS.users, i: "📝", t: "One link everyone can fill in", x: "Newcomers, disciples and participants give or correct their own details. Share the link or a <b>QR code</b> from <b>App settings → Self-update form</b>. It shows nobody's data.", go: () => { SET.tab = "opts"; showView("setup"); setTimeout(() => { const a = $("#optSelfLink"); if (a) a.scrollIntoView({block: "center"}); }, 300); }},
+    {who: () => !!PERMS.users, i: "📥", t: "Self-updates: Accept, Edit or Reject", x: "Each form is matched by phone number to someone in People and waits in <b>Users &amp; programs → 📥 Self-updates</b>: what People has now beside what they wrote. Nothing changes until you accept.", go: () => { SET.tab = "pend"; showView("setup"); }},
+    {who: () => true, i: "💾", t: "Faster: saving closes at once", x: "Tap <b>Save</b> and the form closes straight away; it saves in the background (<b>💾 Saving…</b>). If something goes wrong, the form comes back with what you typed. Signing in and saving also read less from the Sheet."},
+    {who: () => !!PERMS.disciples, i: "📋", t: "Disciples: a short list you unfold", x: "Each person is one line — tap to see their details and Call, SMS or WhatsApp. You see 10 at first on a phone (20 on a computer), then <b>Show 10 more</b> or <b>Show all</b>. The group buttons stay at the top; search, class and area are under <b>🔍 Filter</b>.", go: () => showView("dash")},
+    {who: () => !!PERMS.sms, i: "✉", t: "Messages: Orange, Lonestar or both — in batches", x: "In ③ Send choose <b>Orange only</b> (077…), <b>Lonestar only</b> (088…, 0555…), <b>Both</b> or <b>One number each</b>, then <b>50, 100, 150, 500</b> or <b>Other</b> per batch. Send a batch, come back, tap <b>✓ Sent — next batch</b>. People marked <b>🔕 Do not message</b> are left out.", go: () => showView("sms")},
+    {who: () => true, i: "👤", t: "A person opens as a pop-up", x: "On phones and tablets, tapping a person in People opens their details in a pop-up over the list. ✕ or Back closes it and you are where you were."},
+    {who: () => true, i: "💬", t: "Report a problem or suggest something", x: "Tap <b>💬 Report a problem</b> (in the menu, beside Help). The Admin sees it with the screen and app version, and their reply comes back to you. Errors on your phone are also sent by themselves.", go: () => openFeedback()},
+    {who: () => (PERMS.uploadProgs || []).length > 0, i: "⬆", t: "Upload attendance for your programs", x: "Attendance taken on paper or in another app? <b>Upload attendance</b>: choose your program and date, paste or upload the list, and everyone on it is marked present. You can undo your own uploads.", go: () => showView("imp")},
+    {who: () => isTop(), i: "⬆", t: "Program Leaders can upload attendance", x: "Program Leaders upload attendance for their own programs (not classes). Meeting Registrars can too if you switch it on. <b>App settings → Upload meeting attendance</b>.", go: () => { SET.tab = "opts"; showView("setup"); }},
+    {who: () => !!PERMS.disciples, i: "🧹", t: "Records to fix", x: "<b>Statistics → 🧹 Records to fix</b> counts people with no area, no phone, a wrong phone, no gender, no counselor, no class or no church. Tap one to open those people. In Help, <b>📖 What the words mean</b> explains Attending, Absent, Missing class and the rest.", go: () => showView("stats")},
+    {who: () => isTop(), i: "📘", t: "Read me tab and Restore in the Sheet", x: "The Sheet now has a <b>📘 Read me</b> tab: links, how to put out a new version and how to restore. The Sheet menu has <b>Restore from a backup…</b>. Users &amp; programs has a <b>💬 Feedback</b> tab for reports and errors."},
+    {who: () => true, i: "✅", t: "No more consent questions", x: "Everyone who gives us their details gives them with consent: the consent box is gone from the forms, downloads and Messages, and nobody is left out."},
+    {who: () => isTop(), i: "🎚", t: "Limits you can change", x: "<b>App settings → Limits</b>: how long people stay signed in, wrong PINs allowed, newcomer days, days absent before follow-up, the starting SMS batch size, and more.", go: () => { SET.tab = "opts"; showView("setup"); setTimeout(() => { const a = $("#optLimits"); if (a) a.scrollIntoView({block: "center"}); }, 300); }},
+    {who: () => true, i: "🔄", t: "You see when the app updates", x: "When a new version arrives, the installed app says <b>Updating the app…</b>, opens again by itself and tells you it was updated."}
+  ]},
   {v: "2026.12.09", name: "Version 5.3", date: "9 Dec 2026", title: "Messages fixed", items: [
     {who: () => !!PERMS.sms, i: "✉", t: "Messages: adding people and sending work again", x: "<b>+ Add more people</b> now shows the choices again and keeps everyone already ticked. If some people are left out, the green bar says why (no consent recorded, or no valid number) — untick <b>Only people who gave consent</b> in ② Write to include them.", go: () => showView("sms")}
   ]},
@@ -2600,6 +2747,7 @@ function bootUser() {
   $("#avatar").textContent = $("#avatarM").textContent = $("#avatarB").textContent = $("#avatarMM").textContent = ((USER.name || "").replace(/\(.*?\)/g, "").replace(/^(Pastor|Bro\.?|Sis\.?|Rev\.?|Dr\.?|Elder)\s+/i, "").match(/[A-Za-z]+/g) || ["?"]).map(w => w[0]).slice(0, 2).join("").toUpperCase();
   $("#modeBadge").textContent = "Live · " + USER.role;
   document.querySelectorAll(".nav [data-view]").forEach(b => b.hidden = !VIEW_ALLOWED(b.dataset.view));
+  { const ib = document.querySelector('.nav [data-view="imp"]'); if (ib && ib.lastChild && ib.lastChild.nodeType === 3) ib.lastChild.textContent = !PERMS.importLists && (PERMS.uploadProgs || []).length ? "Upload attendance" : "Import list"; }
   buildTabbar();
   $("#dNew").hidden = !PERMS.register; $("#mNew").hidden = !PERMS.createMeeting; $("#dDl").hidden = !PERMS.download; $("#dMsg").hidden = !PERMS.sms;
   const sel = $("#fProgram"); sel.innerHTML = opt("", fullDash() ? "All programs" : "All my programs") + dashView().Programs.map(p => opt(p.ProgramID, p["Program Name"])).join("");
@@ -2612,7 +2760,7 @@ function bootUser() {
 }
 
 const VIEW_ALLOWED = v => !!PERMS && ({pref: true, dash: PERMS.dashboard, cls: PERMS.classes, meet: PERMS.meetings, dis: PERMS.disciples, asg: PERMS.assignments,
-  fu: PERMS.followups, sms: PERMS.sms, setup: PERMS.users || PERMS.programs, rev: PERMS.review && DATA.reviewRows > 0, imp: PERMS.importLists, log: PERMS.activity, stats: "stats" in PERMS ? PERMS.stats : PERMS.dashboard, home: !PERMS.dashboard && !!(PERMS.classes || PERMS.meetings || PERMS.followups || PERMS.disciples), chu: !!(PERMS.churches || PERMS.mobManage), mob: !!(PERMS.mobilize || PERMS.mobManage), fin: !!PERMS.finView, me: true, note: true})[v];
+  fu: PERMS.followups, sms: PERMS.sms, setup: PERMS.users || PERMS.programs, rev: PERMS.review && DATA.reviewRows > 0, imp: PERMS.importLists || (PERMS.uploadProgs || []).length > 0, log: PERMS.activity, stats: "stats" in PERMS ? PERMS.stats : PERMS.dashboard, home: !PERMS.dashboard && !!(PERMS.classes || PERMS.meetings || PERMS.followups || PERMS.disciples), chu: !!(PERMS.churches || PERMS.mobManage), mob: !!(PERMS.mobilize || PERMS.mobManage), fin: !!PERMS.finView, me: true, note: true})[v];
 const RENDER = {sms: () => renderSms(), dash: () => render(), cls: () => renderCls(), meet: () => renderMeet(), dis: () => renderDis(), asg: () => renderAsg(), fu: () => renderFu(), setup: () => renderSetup(), rev: () => renderRev(), imp: () => renderImp(), log: () => renderLog(), stats: () => renderStats(), me: () => renderMe(), home: () => renderHome(), chu: () => renderChu(), mob: () => renderMob(), fin: () => renderFin(), note: () => renderNotices(), pref: () => renderPref()};
 const anyDirty = () => MEET.dirty || CLS.dirty || ASG.dirty || DIS.dirty || SET.dirty;
 
@@ -3129,7 +3277,6 @@ const QUICK = [
   ["Gender", "Gender", "list:Gender", {req: 1}], ["Year of Birth", "Year of birth", "year"],
   ["Orange #", "Orange number", "tel"], ["Lonestar #", "Lonestar number", "tel"],
   ["Area", "Area", "list:Area"], ["Address / Community", "Community", "text", {dl: "commList", ph: "e.g. Soul Clinic"}],
-  ["Consent Given", "Consent to keep their details", "list:Yes/No", {hint: "Required before saving phone numbers."}],
   ["ChurchID", "Their church (did a church send them?)", "churchpick"],
   ["Marital Status", "Marital status", "list:Marital Status", {adv: 1}], ["Peace House Code", "Peace House code", "text", {adv: 1}],
   ["Occupation Status", "Work / school status", "list:Occupation Status", {adv: 1}],
@@ -3153,7 +3300,6 @@ function drawQuickReg(s) {
     e.preventDefault();
     const d = readFields($("#qForm")), miss = missingReq(QUICK, d);
     if (miss.length) { $("#qErr").textContent = "Please fill in: " + miss.join(", ") + "."; return; }
-    if ((d["Orange #"] || d["Lonestar #"]) && d["Consent Given"] !== "Yes") { $("#qErr").textContent = "Ask for consent and set it to Yes before saving phone numbers."; return; }
     const same = DATA.Directory.filter(x => fullName(x).toLowerCase().replace(/\s+/g, " ") === `${d["First Name"]} ${d["Last Name"]}`.toLowerCase().replace(/\s+/g, " "));
     if (same.length && !confirm(`${same.map(x => `${fullName(x)} (${x.DiscipleID})`).join(", ")} is already in People.\n\nCancel and use “Find a returning person” to pick them, or OK to register a different person with the same name.`)) return;
     const pending = Object.entries(MEET.marks).filter(([, m]) => !m.saved && m.status);
@@ -3258,7 +3404,7 @@ function classOverview(list) {
   const avgRate = rates.length ? Math.round(100 * rates.reduce((a, b) => a + b, 0) / rates.length) : null;
   const missing = info.flatMap(x => x.missing).sort((a, b) => b.n - a.n);
   // visitors in the last 60 days who are not on any class list yet
-  const vis = {}; DATA.Sessions.filter(s => active.some(p => p.ProgramID === s.ProgramID) && daysAgoOf(s.Date) <= 60).forEach(s => Object.entries(att[s.SessionID] || {}).forEach(([id, st]) => {
+  const vis = {}; DATA.Sessions.filter(s => active.some(p => p.ProgramID === s.ProgramID) && daysAgoOf(s.Date) <= limit("newcomerDays")).forEach(s => Object.entries(att[s.SessionID] || {}).forEach(([id, st]) => {
     if (st === "Visitor" && !inAnyClass(id) && (!vis[id] || vis[id].date < String(s.Date).slice(0, 10))) vis[id] = {id, date: String(s.Date).slice(0, 10), pid: s.ProgramID}; }));
   const visitors = Object.values(vis).sort((a, b) => b.date.localeCompare(a.date));
   pane.innerHTML = `<div class="ptitle"><div><h2>Your classes at a glance</h2><span class="note">Tap a class to mark attendance or see its register.</span></div></div>
@@ -3266,7 +3412,7 @@ function classOverview(list) {
       : '<div class="notice">✓ Every class is marked up to its last meeting day.</div>'}
     <div class="stats">${ovTile("Classes", active.length, list.length > active.length ? `${list.length - active.length} inactive` : "")}${ovTile("On class lists", everyone.size, "people")}
       ${ovTile("Attendance", avgRate == null ? "—" : avgRate + "%", "last 4 dates, class members", avgRate != null && avgRate < 60 ? "stat-warn" : "")}${ovTile("Missed 3+ in a row", new Set(missing.map(x => x.id)).size, "need a call", missing.length ? "stat-crit" : "")}
-      ${ovTile("Visitors to invite", visitors.length, "last 60 days")}</div>
+      ${ovTile("Visitors to invite", visitors.length, `last ${limit("newcomerDays")} days`)}</div>
     <div class="ovcards">${info.map(x => {
       const lastD = x.sess[0] ? String(x.sess[0].Date).slice(0, 10) : "";
       return `<button type="button" class="ovcard" data-ovopen="${esc(x.p.ProgramID)}"><span class="ovh"><b>${esc(x.p["Program Name"])}</b><small>${esc([x.p["Meeting Day / Time"], x.p.Location].filter(Boolean).join(" · "))}</small></span>
@@ -3296,7 +3442,7 @@ function meetOverview(sessions) {
   const decs = recent.flatMap(decAt_), decNew = (DATA.Decisions || []).filter(x => (x.Status || "New") === "New"), noCoun = decNew.filter(x => !x.CounselorID);
   const todays = byDate.filter(s => String(s.Date).slice(0, 10) === today);
   // newcomers (last 60 days) not yet in a discipleship class
-  const newcomers = Object.entries(first).filter(([id, f]) => sessions.some(s => s.SessionID === f.s) && daysAgoOf(f.d) <= 60 && !inAnyClass(id))
+  const newcomers = Object.entries(first).filter(([id, f]) => sessions.some(s => s.SessionID === f.s) && daysAgoOf(f.d) <= limit("newcomerDays") && !inAnyClass(id))
     .map(([id, f]) => ({id, why: `first came ${dstr(f.d)} · ${(sessions.find(s => s.SessionID === f.s) || {})["Program Name"] || ""}`, d: f.d})).sort((a, b) => b.d.localeCompare(a.d));
   // per program: last 4 meetings, and regulars who stopped coming
   const progs = [...new Set(sessions.map(s => s.ProgramID))].map(pid => {
@@ -3320,7 +3466,7 @@ function meetOverview(sessions) {
     <div class="ovsec"><h3>Each outreach and program — last 4 meetings</h3><div class="ovcards">${progs.map(x => `<div class="ovcard static"><span class="ovh"><b>${esc(progLabel(x.pid))}</b><small>${esc(progOf(x.pid).Type || "")}${progGender(progOf(x.pid)) ? " · " + forWord(progGender(progOf(x.pid))) + " only" : ""}</small></span>
       <span class="ovnums"><span><b>${x.last}</b> came last time ${trendTxt(x.last, x.before)}</span>${x.stopped.length ? `<span class="crit"><b>${x.stopped.length}</b> stopped coming</span>` : ""}</span>
       ${miniBars(x.ss.slice(0, 4).reverse().map((s, i, a) => { const c = cameAt(s).length; return {h: c / maxC, top: c, lab: dstr(s.Date).replace(/, \d{4}$/, ""), title: `${dstr(s.Date)}: ${c} came`}; }))}</div>`).join("")}</div></div>
-    ${ovPeople("new", "Newcomers not yet in a discipleship class", "First came in the last 60 days. Invite them to a class and give them a counselor.", newcomers)}
+    ${ovPeople("new", "Newcomers not yet in a discipleship class", `First came in the last ${limit("newcomerDays")} days. Invite them to a class and give them a counselor.`, newcomers)}
     ${ovPeople("stop", "Regulars who stopped coming", "Came at least twice but missed the last 2 meetings or more of that outreach.", stopped)}`;
   pane.onclick = e => {
     if (e.target.closest("#ovNew")) { $("#mNew").click(); return; }
@@ -3578,7 +3724,6 @@ function drawClassReg(p) {
     e.preventDefault();
     const d = readFields($("#cqForm")), miss = missingReq(QUICK, d);
     if (miss.length) { $("#cqErr").textContent = "Please fill in: " + miss.join(", ") + "."; return; }
-    if ((d["Orange #"] || d["Lonestar #"]) && d["Consent Given"] !== "Yes") { $("#cqErr").textContent = "Ask for consent and set it to Yes before saving phone numbers."; return; }
     const same = DATA.Directory.filter(x => fullName(x).toLowerCase().replace(/\s+/g, " ") === `${d["First Name"]} ${d["Last Name"]}`.toLowerCase().replace(/\s+/g, " "));
     if (same.length && !confirm(`${same.map(x => `${fullName(x)} (${x.DiscipleID})`).join(", ")} is already in People.\n\nCancel and use “Add someone to this class” to pick them, or OK to register a different person with the same name.`)) return;
     $("#cqSave").disabled = true;
@@ -3592,7 +3737,19 @@ function drawClassReg(p) {
    ===================================================================== */
 const DIS = {q: "", status: "", cat: "", sel: "", mode: "view", dirty: false, f: {}};
 /* ---------- People filters: every filter narrows the same list; Download saves exactly what is showing ---------- */
-const DF_KEYS = ["prog", "area", "gender", "age", "counselor", "joinedFrom", "joinedTo", "rate", "seen", "decision", "meeting"];
+const DF_KEYS = ["prog", "area", "gender", "age", "counselor", "joinedFrom", "joinedTo", "rate", "seen", "decision", "meeting", "fix"];
+/* Version 6.0: data quality — records that need fixing (People → ⚙ Filters → Needs fixing, and the 🧹 card in Statistics). */
+const DQ_CHECKS = [
+  ["area", "No area", d => !d.Area],
+  ["phone", "No phone number", d => !String(d["Orange #"] || d["Lonestar #"] || "").trim()],
+  ["badphone", "Phone number not valid", d => [d["Orange #"], d["Lonestar #"]].some(x => String(x || "").trim() && !lrPhone(x))],
+  ["gender", "No gender", d => !genderOf(d.Gender)],
+  ["counselor", "Disciple without a counselor", d => isDisciple(d) && !dfCounsel(d)],
+  ["class", "Disciple not in a class", (d, C) => isDisciple(d) && !(C.inProg[d.DiscipleID] && [...C.inProg[d.DiscipleID]].some(x => C.classes.has(x)))],
+  ["church", "No church", d => !String(d["Church Name"] || d.ChurchID || "").trim()]];
+function dqCounts() { const C = dfCtx(), out = {}; DQ_CHECKS.forEach(([k]) => out[k] = 0); let any = 0;
+  DATA.Disciples.filter(d => (d.Status || "Active") === "Active").forEach(d => { let bad = false; DQ_CHECKS.forEach(([k, , f]) => { if (f(d, C)) { out[k]++; bad = true; } }); if (bad) any++; });
+  return {by: out, any}; }
 try { DIS.f = JSON.parse(localStorage.getItem("rll-dis-f") || "{}") || {}; } catch (e) { DIS.f = {}; }
 const dfSave = () => { try { localStorage.setItem("rll-dis-f", JSON.stringify(DIS.f)); } catch (e) {} };
 const dfNorm = v => String(v || "").trim().replace(/\s+/g, " ");
@@ -3632,6 +3789,7 @@ function dfPass(d, f, st, C) {
   }
   for (const [k, field] of [["area", "Area"], ["comm", "Address / Community"], ["gender", "Gender"], ["age", "Age Group"]])
     if (f[k] && (f[k] === NOT_SET ? dfNorm(dfGet(d, field)) !== "" : dfKey(dfGet(d, field)) !== dfKey(f[k]))) return false;
+  if (f.fix) { const chk = DQ_CHECKS.find(x => x[0] === f.fix); if (chk ? !chk[2](d, C) : !DQ_CHECKS.some(x => x[2](d, C))) return false; }
   if (f.counselor && (f.counselor === "-none" ? dfCounsel(d) !== "" : f.counselor === "-mismatch" ? !counselorMismatch(d) : dfCounsel(d) !== f.counselor)) return false;
   if (f.joinedFrom || f.joinedTo) { const j = String(d["Date Joined"] || "").slice(0, 10);
     if (!j || (f.joinedFrom && j < f.joinedFrom) || (f.joinedTo && j > f.joinedTo)) return false; }
@@ -3651,6 +3809,7 @@ function dfLabels() {
   const f = DIS.f, out = [];
   const cn = v => v === "-none" ? "no counselor" : v === "-mismatch" ? "other gender" : v.startsWith("name:") ? v.slice(5) : leaderName(v) || v;
   if (f.prog) out.push(["prog", f.prog === "-none" ? "Not in any class" : progLabel(f.prog)]);
+  if (f.fix) out.push(["fix", "Needs fixing: " + ((DQ_CHECKS.find(x => x[0] === f.fix) || [0, "anything"])[1]).toLowerCase()]);
   if (f.area) out.push(["area", "Area: " + f.area]);
   if (f.gender) out.push(["gender", f.gender]);
   if (f.age) out.push(["age", "Age " + f.age]);
@@ -3691,6 +3850,7 @@ function drawDisFilters() {
       ${sel("seen", "Last attended", [["14", "Not seen in 2 weeks"], ["28", "Not seen in 4 weeks"], ["56", "Not seen in 8 weeks"], ["never", "Never attended"]])}
       ${sel("decision", "Decision", [["-any", "Made any decision"], ["-new", "Decision not followed up yet"]].concat(Object.keys(DEC_LABEL).map(k => [k, DEC_LABEL[k]])))}
       ${sel("meeting", "Came to (meeting or class date)", sessions.map(x => [x.SessionID, sessLabel(x)]))}
+      ${sel("fix", "🧹 Needs fixing", [["-any", "Anything below"]].concat(DQ_CHECKS.map(([k, l]) => [k, l])))}
     </div>
     <div class="dfdone"><button type="button" class="btn small" id="dFClear">Clear all</button><button type="button" class="btn small primary" id="dFClose">Done</button></div>`;
 }
@@ -3734,7 +3894,7 @@ $("#dCat").addEventListener("change", e => { DIS.cat = e.target.value; renderDis
 $("#dList").addEventListener("click", e => {
   const b = e.target.closest(".prow"); if (!b || (DIS.dirty && dirtyGuard())) return;
   DIS.sel = b.dataset.id; DIS.mode = "view"; renderDis();
-  if (innerWidth < 1180) $("#dPane").scrollIntoView({behavior: "smooth"});
+  // narrow screens: the person opens as a pop-up over the list (26-back-and-phone.js), no scrolling away
 });
 $("#dNew").addEventListener("click", () => { if (DIS.dirty && dirtyGuard()) return; DIS.mode = "new"; renderDis(); if (innerWidth < 1180) $("#dPane").scrollIntoView({behavior: "smooth"}); });
 
@@ -3745,7 +3905,7 @@ function saveCSV(name, head, rows) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type: "text/csv;charset=utf-8"}));
   a.download = name + ".csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
-/** Asks the server for the file (it checks permission, consent and logs the download), then saves it. */
+/** Asks the server for the file (it checks permission and logs the download), then saves it. */
 function downloadPeople(kind, ids, label, btn, cols) {
   if (!ids.length) { toast("Nobody to download.", true); return; }
   let seen = false; try { seen = !!sessionStorage.getItem("rll-dl-ok"); } catch (e) {}
@@ -3754,12 +3914,11 @@ function downloadPeople(kind, ids, label, btn, cols) {
   if (btn) btn.disabled = true;
   api("exportPeople", TOKEN, kind, ids, label, cols || null).then(r => {
     saveCSV(r.filename, r.head, r.rows);
-    toast(`Downloaded ${r.rows.length} ${r.rows.length === 1 ? "person" : "people"} — opens in Excel or Google Sheets.${r.withheld ? ` Phone numbers left out for ${r.withheld} without consent.` : ""}`);
+    toast(`Downloaded ${r.rows.length} ${r.rows.length === 1 ? "person" : "people"} — opens in Excel or Google Sheets.`);
   }).catch(err => toast("Not downloaded — " + err.message, true)).finally(() => { if (btn) btn.disabled = false; });
 }
-const consentCount = ids => ids.map(person).filter(d => d && d["Consent Given"] === "Yes").length;
 /** Columns a user may pick for "Choose columns" (full-detail columns only with permission). */
-const DL_CONTACT = ["Name", "PersonID", "Orange #", "Lonestar #", "Category", "Status", "Classes & programs", "Counselor", "Consent Given"];
+const DL_CONTACT = ["Name", "PersonID", "Orange #", "Lonestar #", "Category", "Status", "Classes & programs", "Counselor"];
 const DL_FULL = ["First Name", "Last Name", "Gender", "Year of Birth", "Age", "Age Group", "Marital Status", "Email", "Address / Community", "Peace House Code",
   "Occupation Status", "Occupation / Trade", "School or Workplace", "Education Level", "Church Name", "Discipler's Name", "Date Joined", "Became Disciple",
   "How They Came", "Salvation Date", "Spiritual Stage", "Decisions", "Attendance rate", "Last attended"];
@@ -3780,7 +3939,7 @@ $("#dDl").addEventListener("click", e => {
       <div class="dlcols">${cols.map(c => `<label><input type="checkbox" value="${esc(c)}"${picked.has(c) ? " checked" : ""}> ${esc(c)}</label>`).join("")}</div>
       <button type="button" class="btn primary small" data-k="custom">Download these columns</button></details>
     ${PERMS.fullDownload ? "" : '<div class="note">More columns (gender, area, age…) and Full details: ask an Admin to allow full downloads for you.</div>'}
-    <div class="note" style="margin-top:6px">Phone numbers are included only for people who gave consent (${consentCount(ids)} of ${ids.length}). Private notes are never included. Every download is recorded in the activity log.</div>`;
+    <div class="note" style="margin-top:6px">Private notes are never included. Every download is recorded in the activity log.</div>`;
   m.hidden = false; $("#dDl").setAttribute("aria-expanded", "true");
   m.onclick = ev => { const b = ev.target.closest("button[data-k]"); if (!b) return;
     let pick = null;
@@ -3874,7 +4033,7 @@ function drawDisProfile(st) {
   $("#dPane").innerHTML = `
     <button type="button" class="btn small backlist" id="dBack">← Back to the list</button>
     <div class="ptitle"><div><h2>${esc(fullName(d))}</h2><span class="note">${esc(d.DiscipleID)} · joined ${dstr(d["Date Joined"])}</span>
-      <div class="pills">${catPill(d)}${leader ? `<span class="pill p-warn">${esc(leader.Role)} (${esc(leader.LeaderID)})</span>` : ""}${p.flag && p.flag !== "part" ? pill(p.flag) : ""}${d["Spiritual Stage"] ? `<span class="pill p-mute">${esc(d["Spiritual Stage"])}</span>` : ""}${(d.Status || "Active") !== "Active" ? `<span class="pill p-warn">${esc(d.Status)}</span>` : ""}</div></div>
+      <div class="pills">${catPill(d)}${/^yes$/i.test(String(d["Do Not Message"] || "")) ? '<span class="pill p-mute" title="Left out of bulk SMS">🔕 Do not message</span>' : ""}${leader ? `<span class="pill p-warn">${esc(leader.Role)} (${esc(leader.LeaderID)})</span>` : ""}${p.flag && p.flag !== "part" ? pill(p.flag) : ""}${d["Spiritual Stage"] ? `<span class="pill p-mute">${esc(d["Spiritual Stage"])}</span>` : ""}${(d.Status || "Active") !== "Active" ? `<span class="pill p-warn">${esc(d.Status)}</span>` : ""}</div></div>
       <div class="actions">${canDo(d, "f") ? '<button class="btn" id="dFu">Log follow-up</button>' : ""}${canDo(d, "e") ? '<button class="btn primary" id="dEdit">Edit</button>' : ""}${PERMS.deleteDisciple ? '<button class="btn" id="dDel">Delete</button>' : ""}</div></div>
     <div class="stats">
       <div class="stat"><span>Attendance</span><b>${pct(p.rate)}</b></div>
@@ -3928,7 +4087,7 @@ function discForm(isNew, d) {
     ["Discipler's Name", "Discipler's name", "text", {full: 1, adv: 1}], ["Discipler's Email", "Discipler's email", "email", {adv: 1}], ["Discipler's Phone", "Discipler's phone", "tel", {adv: 1}],
     ["sec", "Record"]);
   if (canDo(d, "k")) spec.push(["Category", "Category", "select", {options: [["Meeting Participant", "Meeting participant"], ["Disciple", "Disciple"]], hint: "Enrolling someone in a discipleship class makes them a Disciple automatically."}]);
-  spec.push(["Status", "Status", "list:Disciple Status", {noBlank: 1}], ["Consent Given", "Consent to keep their details", "list:Yes/No", {hint: "Required before saving phone numbers or email."}]);
+  spec.push(["Status", "Status", "list:Disciple Status", {noBlank: 1}], ["Do Not Message", "🔕 Do not message", "list:Yes/No", {hint: "Yes = left out of every bulk SMS (they asked not to get messages). Calls still work."}]);
   if (isNew || canDo(d, "n")) spec.push(["Notes", "Private notes", "textarea", {full: 1}]);
   return spec;
 }
@@ -3958,7 +4117,6 @@ function drawDisForm() {
     const pr = $("#dfProgs"); if (pr) out.programs = [...pr.querySelectorAll("input:checked")].map(i => i.value);
     const miss = missingReq(spec, out);
     if (miss.length) { $("#dErr").textContent = "Please fill in: " + miss.join(", ") + "."; return; }
-    if (isNew && (out["Orange #"] || out["Lonestar #"] || out.Email) && out["Consent Given"] !== "Yes") { $("#dErr").textContent = "Ask for consent and set “Consent to keep their details” to Yes before saving phone numbers or email."; return; }
     DIS.dirty = false;
     act($("#dSave"), () => api("saveDisciple", TOKEN, out), r => r.created ? `${out["First Name"]} registered as ${r.discipleId}.` : "Changes saved.", $("#dErr"))
       .then(r => { DIS.mode = "view"; DIS.sel = r.discipleId; DIS.status = ""; $("#dStatus").value = ""; DIS.cat = ""; $("#dCat").value = ""; renderDis(); }).catch(() => { DIS.dirty = true; });
@@ -4231,11 +4389,34 @@ function decisionRow(x) {
 }
 /* =====================================================================
    MESSAGES — bulk SMS sent from the user's own phone through its Messages app.
-   The tracker chooses the people, cleans the numbers, splits them into batches (at most 100)
+   The tracker chooses the people, cleans the numbers, splits them into batches (the size your phone takes)
    and keeps a record; the phone does the sending.
    ===================================================================== */
-const SMS_MAX_BATCH = 100;
-const SMS = {sel: new Set(), extra: [], step: 1, mode: "", batch: 100, run: null, f: {status: "Active"}, from: ""};
+/* Numbers per batch (Version 6.0, Samuel 11 Dec): choose 50 / 100 / 150 / 500 or Other, within the range the Admin sets
+   (App settings → Limits: starting size and largest size). The phone remembers the choice. Then batch after batch until the list is done. */
+const SMS_BATCH_STEPS = [50, 100, 150, 500];
+const smsBatchCap = () => Math.max(5, limit("smsBatchMax"));
+const smsSteps = () => SMS_BATCH_STEPS.filter(n => n <= smsBatchCap());
+const smsBatchOk = n => Number.isFinite(n) && n >= 5 && n <= smsBatchCap();
+function smsBatchStart() { let v = 0; try { v = Number(localStorage.getItem("rll-sms-batch")); } catch (e) {} return smsBatchOk(v) ? v : Math.min(limit("smsBatch"), smsBatchCap()); }
+/* Which network (Version 6.0, Samuel 11 Dec): by how the number starts, not by the box it was typed in.
+   Orange: 077…  Lonestar (MTN): 088… and 0555…  Any other start goes only with "Both" or "One number each". */
+const NET_PREFIX = {orange: ["77"], lonestar: ["88", "555"]};
+function netOf(num) { const n = String(num || "").replace(/^\+231/, ""); return NET_PREFIX.orange.some(p => n.startsWith(p)) ? "orange" : NET_PREFIX.lonestar.some(p => n.startsWith(p)) ? "lonestar" : "other"; }
+const SMS_NETS = [["orange", "Orange only"], ["lonestar", "Lonestar only"], ["both", "Both"], ["one", "One number each"]];
+const SMS_NET_NAME = {orange: "Orange", lonestar: "Lonestar"};
+function smsNet() {
+  const sl = $("#sLine"); if (!sl) return "one";
+  if (!sl.dataset.init) { sl.dataset.init = "1"; let v = ""; try { v = localStorage.getItem("rll-sms-net") || ""; } catch (e) {} if (SMS_NETS.some(x => x[0] === v)) sl.value = v; }   // this phone's last choice
+  return SMS_NETS.some(x => x[0] === sl.value) ? sl.value : "one";
+}
+function smsSetNet(v) { const sl = $("#sLine"); if (sl) sl.value = v; try { localStorage.setItem("rll-sms-net", v); } catch (e) {} }
+/** 🔕 Do not message (Version 6.0): asked not to get bulk messages — left out of every send. */
+const noMsg = d => /^yes$/i.test(String(d && d["Do Not Message"] || "").trim());
+function smsSetBatch(n) { n = Math.round(Number(n)); if (!smsBatchOk(n)) return false; SMS.batch = n; try { localStorage.setItem("rll-sms-batch", String(n)); } catch (e) {} return true; }
+const smsMaxBatch = () => SMS.batch || smsBatchStart();
+/* Version 6.0 (Samuel, 9 + 11 Dec 2026): every number was given with consent — nobody is left out for consent */
+const SMS = {sel: new Set(), extra: [], step: 1, mode: "", batch: 0, run: null, f: {status: "Active"}, from: ""};
 const UA = navigator.userAgent || "";
 const IS_IOS = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const IS_ANDROID = /android/i.test(UA);
@@ -4421,8 +4602,8 @@ function drawSmsPeople() {
   SMS.shownIds = shown.map(d => d.DiscipleID);
   $("#sShown").innerHTML = `${shown.length} shown · <b>${SMS.sel.size}</b> ticked${SMS.extra.length ? ` · ${SMS.extra.length} pasted number${SMS.extra.length === 1 ? "" : "s"}` : ""}`;
   const show = shown.slice(0, 600);
-  $("#msList").innerHTML = (show.length ? show.map(d => { const n = smsNumOf(d), cons = String(d["Consent Given"] || "") === "Yes";
-    const why = !n ? "no valid number" : !cons ? "no consent" : (d.Status || "Active") !== "Active" ? "inactive" : "";
+  $("#msList").innerHTML = (show.length ? show.map(d => { const n = smsNumOf(d);
+    const why = noMsg(d) ? "🔕 asked not to be messaged" : !n ? "no valid number" : (d.Status || "Active") !== "Active" ? "inactive" : "";
     return `<label class="sp${why ? " off" : ""}"><input type="checkbox" data-id="${esc(d.DiscipleID)}"${SMS.sel.has(d.DiscipleID) ? " checked" : ""}>
       <span class="r-main"><b>${esc(fullName(d))}</b><small>${n ? esc(prettyPhone(n)) : esc([d["Orange #"], d["Lonestar #"]].filter(Boolean).join(" / ") || "no number")}${why ? ` · <span class="warnt">${why}</span>` : ""}${(() => { const c = DATA.Enrollments.find(e => e.DiscipleID === d.DiscipleID && (e.Status || "Enrolled") === "Enrolled" && isClassProg(progOf(e.ProgramID))); return c ? " · " + esc(progLabel(c.ProgramID)) : ""; })()}</small></span></label>`; }).join("")
     : '<div class="empty">Nobody matches. Change the filters or search.</div>') + (shown.length > show.length ? `<p class="note">Showing the first ${show.length}. “Tick all shown” still ticks all ${shown.length}.</p>` : "");
@@ -4444,9 +4625,7 @@ function smsGo(step) {
   if (step > 1 && !SMS.sel.size && !SMS.extra.length) { toast("Tick at least one person first.", true); step = 1; }
   if (step === 3 && !$("#sText").value.trim()) { toast("Write the message first.", true); step = 2; }
   if (step === 3 && !smsRecipients().list.length) {   // say why nobody is left, instead of "tick people"
-    const r = smsRecipients();
-    toast(r.noConsent.length ? `The ${r.noConsent.length} ticked ${r.noConsent.length === 1 ? "person has" : "people have"} no consent recorded. Untick “Only people who gave consent” below, or record their consent first.`
-      : `None of the ticked people has a valid phone number.`, true);
+    toast("None of the ticked people has a valid phone number.", true);
     step = 2;
   }
   SMS.step = step; [1, 2, 3].forEach(n => { $("#sStep" + n).hidden = n !== step; });
@@ -4454,28 +4633,33 @@ function smsGo(step) {
   if (step === 2) drawSmsCount();
   drawSmsFoot(); $("#v-sms").scrollIntoView({block: "start"});
 }
-function smsRecipients() {
-  const list = [], noNum = [], noConsent = [], inactive = [], seen = {}; let shared = 0;
-  const line = $("#sLine").value, cons = $("#sConsent").checked;
+function smsRecipients(net) {
+  const list = [], noNum = [], noConsent = [], noNet = [], optOut = [], inactive = [], seen = {}; let shared = 0, extraOff = 0;
+  net = net || smsNet();
+  const want = n => net === "both" || net === "one" || netOf(n) === net;
   [...SMS.sel].map(person).filter(Boolean).sort(byName).forEach(d => {
-    if (cons && String(d["Consent Given"] || "") !== "Yes") return noConsent.push(d);
-    const o = lrPhone(d["Orange #"]), l = lrPhone(d["Lonestar #"]);
-    const nums = [...new Set((line === "both" ? [o, l] : line === "lonestar" ? [l || o] : [o || l]).filter(Boolean))];
-    if (!nums.length) return noNum.push(d);
+    if (noMsg(d)) return optOut.push(d);
+    const all = [...new Set([lrPhone(d["Orange #"]), lrPhone(d["Lonestar #"])].filter(Boolean))];
+    if (!all.length) return noNum.push(d);
+    const nums = net === "one" ? [all.find(n => netOf(n) === "orange") || all[0]] : all.filter(want);
+    if (!nums.length) return noNet.push(d);
     if ((d.Status || "Active") !== "Active") inactive.push(d);
     nums.forEach(n => { if (seen[n]) { shared++; return; } seen[n] = 1; list.push({id: d.DiscipleID, d, num: n}); });
   });
-  SMS.extra.forEach(n => { if (seen[n]) { shared++; return; } seen[n] = 1; list.push({id: "", d: {DiscipleID: "", "First Name": ""}, num: n}); });
-  return {list, people: new Set(list.filter(x => x.id).map(x => x.id)).size, noNum, noConsent, inactive, shared};
+  SMS.extra.forEach(n => { if (!want(n)) { extraOff++; return; } if (seen[n]) { shared++; return; } seen[n] = 1; list.push({id: "", d: {DiscipleID: "", "First Name": ""}, num: n}); });
+  return {list, people: new Set(list.filter(x => x.id).map(x => x.id)).size, noNum, noConsent, noNet, optOut, extraOff, net, inactive, shared};
 }
 function drawSmsSummary() {
   const r = smsRecipients(), t = $("#sText").value, c = smsParts(t);
   const det = (title, arr, show) => arr.length ? `<details class="sdet"><summary>${title}</summary><div class="slist">${arr.slice(0, 400).map(show).join("")}</div></details>` : "";
+  const out = r.noNum.length + r.noNet.length + r.optOut.length;
   $("#sSummary").innerHTML = `<div class="stats sstats">${ovTile("Will receive", r.list.length, `number${r.list.length === 1 ? "" : "s"}`)}${ovTile("SMS used", c.parts * r.list.length, c.parts > 1 ? `${c.parts} per person` : "1 per person")}
-      ${ovTile("Left out", r.noNum.length + r.noConsent.length, `${r.noNum.length} no valid number · ${r.noConsent.length} no consent`, r.noNum.length + r.noConsent.length ? "stat-warn" : "")}</div>
+      ${ovTile("Left out", out, [r.noNum.length ? `${r.noNum.length} no valid number` : "", r.noNet.length ? `${r.noNet.length} no ${SMS_NET_NAME[r.net]} number` : "", r.optOut.length ? `${r.optOut.length} asked not to be messaged` : ""].filter(Boolean).join(" · ") || "nobody", out ? "stat-warn" : "")}</div>
     ${det(`Show who will receive it (${r.list.length})`, r.list, x => `<div class="row"><span>${esc(x.id ? fullName(x.d) : "Pasted number")}</span><span class="num">${esc(prettyPhone(x.num))}</span></div>`)}
     ${det(`Left out — no valid number (${r.noNum.length})`, r.noNum, d => `<div class="row"><span>${esc(fullName(d))}</span><span class="num warnt">${esc([d["Orange #"], d["Lonestar #"]].filter(Boolean).join(" / ") || "no number")}</span></div>`)}
-    ${det(`Left out — no consent (${r.noConsent.length})`, r.noConsent, d => `<div class="row"><span>${esc(fullName(d))}</span></div>`)}
+    ${r.noNet.length ? det(`Left out — no ${SMS_NET_NAME[r.net]} number (${r.noNet.length})`, r.noNet, d => `<div class="row"><span>${esc(fullName(d))}</span><span class="num">${esc([d["Orange #"], d["Lonestar #"]].map(lrPhone).filter(Boolean).map(prettyPhone).join(" / "))}</span></div>`) : ""}
+    ${det(`Left out — 🔕 asked not to be messaged (${r.optOut.length})`, r.optOut, d => `<div class="row"><span>${esc(fullName(d))}</span></div>`)}
+    ${r.extraOff ? `<p class="note">${r.extraOff} pasted number${r.extraOff === 1 ? " is" : "s are"} not ${SMS_NET_NAME[r.net]} — left out.</p>` : ""}
     ${r.shared ? `<p class="note">${r.shared} number${r.shared === 1 ? " is" : "s are"} shared by more than one person — sent once.</p>` : ""}
     <div class="spreview">${esc(t)}</div>`;
 }
@@ -4500,20 +4684,32 @@ function drawSmsTpls() {
   $("#sTpl").innerHTML = opt("", "Start from a template…") + SMS_TEMPLATES.map((x, i) => opt("b" + i, x[0])).join("") + u.map((x, i) => opt("u" + i, "★ " + x[0])).join("") + (u.length ? opt("del", "Delete one of my templates…") : "");
 }
 function drawSmsMode() {
+  if (!SMS.batch) SMS.batch = smsBatchStart();
+  if (SMS.batch > smsBatchCap()) SMS.batch = smsBatchCap();
+  const other = SMS.batchOther || smsSteps().indexOf(SMS.batch) < 0, n = smsRecipients().list.length, sets = Math.max(1, Math.ceil(n / SMS.batch));
   if (!SMS.mode) SMS.mode = IS_IOS ? "one" : "batch";
   $("#sMode").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.v === SMS.mode); b.disabled = IS_IOS && b.dataset.v === "batch"; });
   let mass = false; try { mass = localStorage.getItem("rll-sms-mass") === "1"; } catch (e) {}
   const where = !IS_ANDROID && !IS_IOS ? '<div class="htip">Open the app <b>on your phone</b> to send. On a computer you can still copy the numbers and the message.</div>' : "";
   $("#sModeNote").innerHTML = where + (SMS.mode === "batch" ? `
-    <p class="note">Messages opens with up to <b>${SMS.batch}</b> numbers at a time. Everyone gets the same text as a <b>separate SMS</b>.</p>
-    <label class="sline">Numbers per batch <select id="sBatch">${[25, 50, 100].map(n => opt(String(n), String(n), n === SMS.batch)).join("")}</select></label>
+    <div class="snetpick"><b>Send to</b>
+      <div class="seg" id="sNetSeg">${SMS_NETS.map(([k, l]) => `<button type="button" data-net="${k}" aria-pressed="${smsNet() === k}">${l} <b>${smsRecipients(k).list.length}</b></button>`).join("")}</div>
+      <p class="note">${{orange: "Only Orange numbers (077…), from either box — send these from your Orange SIM.", lonestar: "Only Lonestar numbers (088…, 0555…), from either box — send these from your Lonestar SIM.", both: "Every number each person has: someone with two numbers gets it twice.", one: "One number per person: their Orange number, else their other number."}[smsNet()]}</p></div>
+    <div class="sbatchpick"><b>Numbers per batch</b> <small class="note">— how many numbers your phone's Messages app takes at once</small>
+      <div class="seg" id="sBatchSeg">${smsSteps().map(k => `<button type="button" data-n="${k}" aria-pressed="${!other && SMS.batch === k}">${k}</button>`).join("")}<button type="button" data-n="other" aria-pressed="${other}">Other</button></div>
+      ${other ? `<label class="sline">Your number <input type="number" id="sBatchN" inputmode="numeric" min="5" max="${smsBatchCap()}" step="1" value="${SMS.batch}" data-nodirty> <small class="note">5 to ${smsBatchCap()}</small></label>` : ""}
+      <p class="note">${n ? `<b>${n}</b> numbers → <b>${sets}</b> batch${sets === 1 ? "" : "es"} of up to ${SMS.batch}. You send one batch, come back, and the app gives you the next until the list is done.` : `Batches of up to ${SMS.batch} numbers.`} Everyone gets the same text as a <b>separate SMS</b>. If Messages opens empty or refuses, choose a smaller number — this phone remembers it.</p></div>
     <details class="sdet"${mass ? "" : " open"}><summary>One-time phone setting (so nobody sees the other numbers)</summary>
       <ol class="hsteps"><li><b>Google Messages:</b> tap your profile picture → <b>Messages settings</b> → <b>Advanced</b> → <b>Group messaging</b> → choose <b>Mass text</b> (“Send an SMS reply to all recipients and get individual replies”).</li>
       <li><b>Samsung Messages:</b> ⋮ → <b>Settings</b> → <b>More settings</b> → <b>Multimedia messages</b> → turn <b>Group conversations</b> off.</li>
       <li>Optional: turn on <b>Get SMS delivery reports</b> in the same settings to see which arrived.</li></ol></details>
     <label class="scheck"><input type="checkbox" id="sMass"${mass ? " checked" : ""}> My phone is set to send separate messages (Mass text)</label>`
     : `<p class="note">Messages opens for one person at a time, with their name filled in. Tap Send, come back, and tap <b>Next</b>.${IS_IOS ? " On iPhone this is the only safe way: several numbers at once would make a group chat." : ""}</p>`);
-  const b = $("#sBatch"); if (b) b.onchange = () => { SMS.batch = Math.min(SMS_MAX_BATCH, Number(b.value) || SMS_MAX_BATCH); drawSmsMode(); };
+  const sg = $("#sBatchSeg"); if (sg) sg.onclick = e => { const b = e.target.closest("[data-n]"); if (!b) return;
+    if (b.dataset.n === "other") { SMS.batchOther = true; drawSmsMode(); const i = $("#sBatchN"); if (i) { i.focus(); i.select(); } return; }
+    SMS.batchOther = false; smsSetBatch(+b.dataset.n); drawSmsMode(); };
+  const bn = $("#sBatchN"); if (bn) bn.onchange = () => { if (!smsSetBatch(bn.value)) { toast(`Numbers per batch: choose from 5 to ${smsBatchCap()}.`, true); bn.value = SMS.batch; return; } drawSmsMode(); };
+  const ns = $("#sNetSeg"); if (ns) ns.onclick = e => { const b = e.target.closest("[data-net]"); if (!b) return; smsSetNet(b.dataset.net); drawSmsSummary(); drawSmsMode(); drawSmsFoot(); if (SMS.how && typeof drawSmsWho === "function") drawSmsWho(); };
   const m = $("#sMass"); if (m) m.onchange = () => { try { localStorage.setItem("rll-sms-mass", m.checked ? "1" : "0"); } catch (e) {} };
   drawSmsCount();
 }
@@ -4526,10 +4722,17 @@ function drawSmsRun() {
   const head = `<div class="srunhd"><b>${done} of ${total} ${R_.mode === "batch" ? "batches" : "people"} sent</b><span class="sbar"><i style="width:${Math.round(100 * done / Math.max(1, total))}%"></i></span></div>`;
   let body;
   if (R_.mode === "batch") {
-    body = R_.items.map((b, i) => `<div class="sbatch ${b.st}" data-i="${i}"><div class="r-main"><b>Batch ${i + 1}</b><small>${b.nums.length} numbers${b.st === "sent" ? " · sent ✓" : b.st === "failed" ? " · not sent — open again" : b.st === "opened" ? " · did it send?" : ""}</small></div>
-      <div class="actions">${b.st === "sent" ? "" : `<a class="btn small primary" href="${esc(smsLink(b.nums, R_.text))}" data-open="${i}">Open Messages</a>`}
-      ${b.st === "opened" ? `<button type="button" class="btn small" data-ok="${i}">✓ Sent</button><button type="button" class="btn small" data-bad="${i}">✗ Didn't send</button>` : ""}
-      <button type="button" class="btn small" data-copy="${i}" title="Copy these numbers">Copy numbers</button></div></div>`).join("");
+    // one batch at a time (Version 6.0): the next one not yet sent, big; all batches listed below
+    const i = R_.items.findIndex(x => x.st !== "sent" && x.st !== "skipped");
+    let from = 1; const ranges = R_.items.map(b => { const a = from; from += b.nums.length; return [a, from - 1]; });
+    const cur = i < 0 ? '<div class="notice good">✓ All batches sent. Tap <b>Finish</b> to record it.</div>'
+      : `<div class="sone snext"><div class="r-main"><b>Batch ${i + 1} of ${total}</b><small>${R_.items[i].nums.length} numbers (numbers ${ranges[i][0]}–${ranges[i][1]} of ${ranges[total - 1][1]})${R_.items[i].st === "failed" ? " · did not send — try again, or choose fewer numbers per batch" : ""}</small></div>
+        <div class="actions"><a class="btn primary" href="${esc(smsLink(R_.items[i].nums, R_.text))}" data-open="${i}">${R_.items[i].st === "opened" || R_.items[i].st === "failed" ? "Open Messages again" : "Open Messages"}</a>
+        ${R_.items[i].st === "opened" ? `<button type="button" class="btn primary" data-ok="${i}">✓ Sent${i + 1 < total ? " — next batch" : ""}</button><button type="button" class="btn" data-bad="${i}">✗ Didn't send</button>` : ""}
+        <button type="button" class="btn small" data-copy="${i}" title="Copy these numbers">Copy numbers</button></div>
+        ${R_.items[i].st === "opened" ? '<p class="note">Sent it in Messages? Come back here and tap <b>✓ Sent</b> to get the next batch.</p>' : ""}</div>`;
+    body = cur + `<details class="sdet"><summary>All batches (${done} of ${total} sent)</summary>` + R_.items.map((b, k) => `<div class="sbatch ${b.st}" data-i="${k}"><div class="r-main"><b>Batch ${k + 1}</b><small>${b.nums.length} numbers${b.st === "sent" ? " · sent ✓" : b.st === "failed" ? " · not sent" : b.st === "opened" ? " · opened" : ""}</small></div>
+      <div class="actions">${b.st === "sent" ? "" : `<a class="btn small" href="${esc(smsLink(b.nums, R_.text))}" data-open="${k}">Open</a>`}<button type="button" class="btn small" data-copy="${k}">Copy numbers</button></div></div>`).join("") + "</details>";
   } else {
     const i = R_.items.findIndex(x => x.st !== "sent" && x.st !== "skipped");
     if (i < 0) body = '<div class="notice">Everyone has been done.</div>';
@@ -4588,7 +4791,7 @@ function renderSms() {
     $("#sSteps").onclick = e => { const b = e.target.closest("[data-step]"); if (b) smsGo(+b.dataset.step); };
     $("#sNext").onclick = () => smsGo(SMS.step + 1);
     $("#sBack").onclick = () => smsGo(SMS.step - 1);
-    ["sConsent", "sLine"].forEach(id => $("#" + id).onchange = () => { drawSmsSummary(); drawSmsFoot(); });
+    ["sLine"].forEach(id => $("#" + id).onchange = () => { drawSmsSummary(); drawSmsFoot(); });
     $("#sText").oninput = drawSmsCount;
     $("#sTpl").onchange = () => { const v = $("#sTpl").value, u = smsUserTpls(); $("#sTpl").value = "";
       if (v === "del") { const n = prompt("Which of your templates should be deleted? Type its number:\n" + u.map((x, i) => (i + 1) + ". " + x[0]).join("\n")); const k = Number(n) - 1;
@@ -4609,7 +4812,7 @@ function renderSms() {
       if (SMS.mode === "batch" && hasPersonal(text)) return err.textContent = "{first name} and {class} only work One by one. Choose One by one, or remove them.";
       if (SMS.mode === "batch" && !$("#sMass").checked) return err.textContent = "First set your phone to send separate messages (Mass text), then tick the box — otherwise everyone would see each other's numbers.";
       const items = SMS.mode === "batch"
-        ? Array.from({length: Math.ceil(r.list.length / SMS.batch)}, (_, i) => ({nums: r.list.slice(i * SMS.batch, (i + 1) * SMS.batch).map(x => x.num), st: ""}))
+        ? Array.from({length: Math.ceil(r.list.length / (SMS.batch || smsMaxBatch()))}, (_, i) => ({nums: r.list.slice(i * (SMS.batch || smsMaxBatch()), (i + 1) * (SMS.batch || smsMaxBatch())).map(x => x.num), st: ""}))
         : r.list.map(x => ({id: x.id, num: x.num, st: ""}));
       const f = SMS.f, aud = SMS.from || [fArr(f.prog).length ? fArr(f.prog).map(progLabel).join(", ") + (f.date ? " · " + dstr(f.date) : "") : "", r.people + " people", SMS.extra.length ? SMS.extra.length + " pasted numbers" : ""].filter(Boolean).join(" · ");
       if (!confirm(`Send to ${r.list.length} number${r.list.length === 1 ? "" : "s"} (${SMS.mode === "batch" ? items.length + " batch" + (items.length === 1 ? "" : "es") : "one by one"})?\nAbout ${smsParts(text).parts * r.list.length} SMS from your phone's credit.`)) return;
@@ -4634,7 +4837,6 @@ function renderSms() {
     };
   }
   if (!SMS.run) { try { const x = JSON.parse(localStorage.getItem(smsRunKey()) || "null"); if (x && x.items) { SMS.run = x; SMS.step = 3; } } catch (e) {} }   // carry on after the phone closed the app
-  $("#sConsent").disabled = !PERMS.smsNoConsent; if (!PERMS.smsNoConsent) $("#sConsent").checked = true;
   $("#sFrom").innerHTML = SMS.from ? `<div class="notice">Ticked from <b>${esc(SMS.from)}</b>: ${SMS.sel.size} ${SMS.sel.size === 1 ? "person" : "people"}. Untick anyone you want to leave out, or add more below.</div>` : "";
   $("#sQ").value = SMS.f.q || ""; $("#sOnlySel").checked = !!SMS.onlySel;
   smsFilterOpts(); drawSmsTpls(); drawSmsPeople(); drawSmsMode(); drawSmsRun(); smsGo(SMS.step);
@@ -4757,8 +4959,13 @@ function renderSetup() {
   document.querySelectorAll("#uTabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === SET.tab));
   const users = SET.tab === "users";
   $("#uOptsTab").hidden = !isTop();
+  if ((SET.tab === "pend" || SET.tab === "fb") && !PERMS.users) SET.tab = "progs";
+  $("#uFbTab").hidden = !PERMS.users; $("#uFbN").textContent = DATA.feedback && DATA.feedback.open ? `(${DATA.feedback.open})` : "";
+  $("#uPendTab").hidden = !PERMS.users; $("#uPendN").textContent = DATA.pendingUpdates ? `(${DATA.pendingUpdates})` : "";
   document.querySelectorAll("#uTabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === SET.tab)));
   if (SET.tab === "opts") { drawOptions(); return; }
+  if (SET.tab === "pend") { drawPending(); return; }
+  if (SET.tab === "fb") { if (FB.items && FB.items.filter(x => (x.Status || "New") === "New").length !== ((DATA.feedback || {}).open || 0) && !FB.loading) FB.items = null; drawFeedbackAdmin(); return; }
   const cls = SET.tab === "classes";   // discipleship classes on their own tab; other programs (outreaches, fellowships…) on Programs
   $("#uListTitle").textContent = users ? "Users" : cls ? "Discipleship classes" : "Programs (meetings, outreaches)";
   $("#uNew").textContent = users ? "+ Add user" : cls ? "+ Add class" : "+ Add program";
@@ -4773,8 +4980,10 @@ function renderSetup() {
   listSearch("set-" + SET.tab, $("#uList"), users ? "Search users — name, role, ID or phone" : cls ? "Search classes — name or leader" : "Search programs — name, type or leader");
   drawSetupForm();
 }
-$("#uTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || (SET.dirty && dirtyGuard())) return; if (b.dataset.t === "users" && !PERMS.users) return; if (b.dataset.t === "opts" && !isTop()) return; SET.tab = b.dataset.t; SET.sel = ""; SET.mode = "view"; renderSetup(); });
-$("#uList").addEventListener("click", e => { const b = e.target.closest(".prow"); if (!b || (SET.dirty && dirtyGuard())) return; SET.sel = b.dataset.id; SET.mode = "edit"; renderSetup(); if (innerWidth < 1180) $("#uPane").scrollIntoView({behavior: "smooth"}); });
+$("#uTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || (SET.dirty && dirtyGuard())) return; if (b.dataset.t === "users" && !PERMS.users) return; if (b.dataset.t === "opts" && !isTop()) return; if ((b.dataset.t === "pend" || b.dataset.t === "fb") && !PERMS.users) return; SET.tab = b.dataset.t; SET.sel = ""; SET.mode = "view"; renderSetup(); });
+$("#uList").addEventListener("click", e => { const b = e.target.closest(".prow"); if (!b || (SET.dirty && dirtyGuard())) return;
+  if (SET.tab === "fb") { FB.sel = b.dataset.id; drawFeedbackAdmin(); if (innerWidth < 1180) $("#uPane").scrollIntoView({behavior: "smooth"}); return; }
+  if (SET.tab === "pend") { PEND.sel = b.dataset.id; drawPending(); if (innerWidth < 1180) $("#uPane").scrollIntoView({behavior: "smooth"}); return; } SET.sel = b.dataset.id; SET.mode = "edit"; renderSetup(); if (innerWidth < 1180) $("#uPane").scrollIntoView({behavior: "smooth"}); });
 $("#uNew").addEventListener("click", () => { if (SET.dirty && dirtyGuard()) return; SET.sel = ""; SET.mode = "new"; renderSetup(); });
 
 /** App settings: switch whole modules on or off for everyone. */
@@ -4807,7 +5016,7 @@ function drawOptions() {
       <div class="seg" data-opt="attnCrit"><button type="button" data-v="Yes" aria-pressed="${o.attnCrit !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnCrit === "No"}">Off</button></div></div>
     <div class="optrow"><div><b>Classes not marked</b><small class="note">A class met but its attendance is not saved.</small></div>
       <div class="seg" data-opt="attnCls"><button type="button" data-v="Yes" aria-pressed="${o.attnCls !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnCls === "No"}">Off</button></div></div>
-    <div class="optrow"><div><b>Newcomers not in a class</b><small class="note">First came in the last 60 days and not in a discipleship class.</small></div>
+    <div class="optrow"><div><b>Newcomers not in a class</b><small class="note">First came in the last ${limit("newcomerDays")} days and not in a discipleship class.</small></div>
       <div class="seg" data-opt="attnNew"><button type="button" data-v="Yes" aria-pressed="${o.attnNew !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnNew === "No"}">Off</button></div></div>
     <div class="optrow"><div><b>Follow-ups due</b><small class="note">Follow-ups with a next step due in two days or overdue.</small></div>
       <div class="seg" data-opt="attnDue"><button type="button" data-v="Yes" aria-pressed="${o.attnDue !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnDue === "No"}">Off</button></div></div>
@@ -4822,6 +5031,22 @@ function drawOptions() {
       <div class="seg" data-opt="mobPeople"><button type="button" data-v="Yes" aria-pressed="${o.mobPeople === "Yes"}">On</button><button type="button" data-v="No" aria-pressed="${o.mobPeople !== "Yes"}">Off</button></div></div>
     <div class="optrow"><div><b>📍 Map churches</b><small class="note">Mark a church's location and take its photo.</small></div>
       <div class="seg" data-opt="mobMap"><button type="button" data-v="Yes" aria-pressed="${o.mobMap === "Yes"}">On</button><button type="button" data-v="No" aria-pressed="${o.mobMap !== "Yes"}">Off</button></div></div>
+    <div class="ptitle" style="margin-top:22px"><h2>📝 Self-update form</h2></div>
+    <p class="note">One open link anyone can fill in — newcomers, disciples, participants — to give or correct their details. It shows nobody's data. Each form waits under <b>Users &amp; programs → 📥 Self-updates</b> until you accept it.</p>
+    <div class="optrow"><div><b>Form open</b><small class="note">When off, the link says the form is closed.</small></div>
+      <div class="seg" data-opt="selfUpOn"><button type="button" data-v="Yes" aria-pressed="${o.selfUpOn !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.selfUpOn === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>Reminder card</b><small class="note">“Self-updates waiting” on the Disciples dashboard.</small></div>
+      <div class="seg" data-opt="attnPend"><button type="button" data-v="Yes" aria-pressed="${o.attnPend !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.attnPend === "No"}">Off</button></div></div>
+    <div id="optSelfLink"></div>
+    <div class="ptitle" style="margin-top:22px"><h2>⬆ Upload meeting attendance</h2></div>
+    <p class="note">Admins and Center Leaders can always upload. Others upload only for the meetings of their own programs (not classes); everyone on the list is marked present, and they can undo their own uploads.</p>
+    <div class="optrow"><div><b>Program Leaders</b><small class="note">For the programs they lead.</small></div>
+      <div class="seg" data-opt="upPL"><button type="button" data-v="Yes" aria-pressed="${o.upPL !== "No"}">On</button><button type="button" data-v="No" aria-pressed="${o.upPL === "No"}">Off</button></div></div>
+    <div class="optrow"><div><b>Meeting Registrars</b><small class="note">For the programs of meetings they were given.</small></div>
+      <div class="seg" data-opt="upReg"><button type="button" data-v="Yes" aria-pressed="${o.upReg === "Yes"}">On</button><button type="button" data-v="No" aria-pressed="${o.upReg !== "Yes"}">Off</button></div></div>
+    <div class="ptitle" style="margin-top:22px"><h2>🎚 Limits</h2></div>
+    <p class="note">Numbers the app used to fix by itself. Change one and tap <b>Save</b>; <b>Reset</b> goes back to the starting value. They apply to everyone.</p>
+    <div id="optLimits"></div>
     <div class="ptitle" style="margin-top:22px"><h2>Areas</h2></div>
     <p class="note">The fixed list people and churches choose from. Rename an area here and every record using it changes too. The community is typed on each record.</p>
     <div id="optAreas"></div>
@@ -4837,14 +5062,14 @@ function drawOptions() {
     <div id="optDenoms"></div>
     <div class="ptitle" style="margin-top:22px"><h2>🔒 Data protection</h2></div>
     <div id="optProt"><p class="note">Loading…</p></div>`;
-  drawProtection();
+  drawProtection(); drawSelfLink($("#optSelfLink")); drawLimits($("#optLimits"));
   listEditor($("#optAreas"), "Area", "+ Add area");
   listEditor($("#optDenoms"), "Denomination", "+ Add denomination");
   listEditor($("#optWallets"), "Wallet", "+ Add wallet");
   $("#optSortP").onclick = () => drawSort("people");
   if (DATA.Churches) { $("#optSortC").hidden = false; $("#optSortC").onclick = () => drawSort("churches"); }
   const OPT_NAME = {mobLetters: "Report letters delivered", mobPeople: "Record people you invited", mobMap: "Map churches", finOn: "Finance", smsOn: "Bulk SMS", lsaOn: "Living Seed marking", newsOn: "The What's new card",
-    attnDec: "Decisions reminder", attnHand: "Hand-off reminder", attnCrit: "Follow-up-now reminder", attnCls: "Classes-not-marked reminder", attnNew: "Newcomers reminder", attnDue: "Follow-ups-due reminder", attnRev: "Records-to-check reminder"};
+    attnDec: "Decisions reminder", attnHand: "Hand-off reminder", attnCrit: "Follow-up-now reminder", attnCls: "Classes-not-marked reminder", attnNew: "Newcomers reminder", attnDue: "Follow-ups-due reminder", attnRev: "Records-to-check reminder", selfUpOn: "The self-update form", attnPend: "Self-updates reminder", upPL: "Program Leaders uploading attendance", upReg: "Registrars uploading attendance"};
   $("#uPane").querySelectorAll("[data-opt]").forEach(g => g.onclick = e => { const b = e.target.closest("button[data-v]"); if (!b || b.getAttribute("aria-pressed") === "true") return;
     act(b, () => api("setOption", TOKEN, g.dataset.opt, b.dataset.v), `${OPT_NAME[g.dataset.opt]} switched ${b.dataset.v === "No" ? "off" : "on"} for everyone.`).catch(() => {}); });
   $("#optAsg").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b || b.getAttribute("aria-pressed") === "true") return;
@@ -5420,7 +5645,12 @@ function impGuessByContent(i) {
   return "";
 }
 
+/** Version 6.0: Program Leaders (and Registrars when switched on) only upload attendance for their own programs' meetings. */
+const impUploadOnly = () => !PERMS.importLists && (PERMS.uploadProgs || []).length > 0;
 function renderImp() {
+  if (impUploadOnly()) { IMP.mode = "meeting"; if (IMP.prog && PERMS.uploadProgs.indexOf(IMP.prog) < 0) IMP.prog = ""; }
+  { const h = document.querySelector("#v-imp .topbar h1"), p = document.querySelector("#v-imp .topbar p");
+    if (h && impUploadOnly()) { h.textContent = "Upload attendance"; if (p) p.textContent = "Upload the Excel or CSV list of who came to a meeting of your program. Everyone on the list is marked present; new names are added to People. You can undo an upload."; } }
   if (!IMP.imports) { IMP.imports = []; api("getImports", TOKEN).then(r => { IMP.imports = r.imports || []; drawImpHistory(); }).catch(() => {}); api("getImportTemplates", TOKEN).then(r => { IMP.templates = r.templates || {}; if (IMP.grid.length) drawImpMap(); }).catch(() => {}); }
   drawImpStep1(); drawImpMap(); drawImpHistory();
 }
@@ -5447,7 +5677,7 @@ function drawImpStep1() {
         }
         IMP.reg = impRegister(IMP.grid);
         IMP.headRow = IMP.reg && IMP.reg.head >= 0 ? IMP.reg.head : findHeadRow(IMP.grid); impAutoMap();
-        if (IMP.reg) { IMP.mode = "class"; IMP.prog = regClass(IMP.reg); IMP.date = ""; }
+        if (IMP.reg && !impUploadOnly()) { IMP.mode = "class"; IMP.prog = regClass(IMP.reg); IMP.date = ""; }
         renderImp();
       } catch (err) { toast("Could not read this file — " + err.message, true); }
     };
@@ -5487,7 +5717,7 @@ function drawImpMap() {
   if (!IMP.grid.length) { box.innerHTML = '<div class="hd"><h2>2. Match the columns</h2></div><div class="empty">Choose a file first.</div>'; $("#impPlan").innerHTML = ""; return; }
   const heads = impHeads(), sample = IMP.grid.slice(IMP.headRow + 1, IMP.headRow + 4);
   IMP.gender = IMP.gender || "";
-  const progs = DATA.Programs.filter(p => (p.Active || "Yes") !== "No");
+  const progs = DATA.Programs.filter(p => (p.Active || "Yes") !== "No" && (!impUploadOnly() || PERMS.uploadProgs.indexOf(p.ProgramID) >= 0));
   const R = IMP.reg, regCls = R && IMP.prog ? DATA.Programs.find(p => p.ProgramID === IMP.prog) : null;
   box.innerHTML = `${R ? `<div class="notice regnote"><b>Living Seed Ecosystem class register</b><br>${esc(R.className || "Class")}${R.period ? " · " + esc(R.period) : ""}${R.leader ? " · Leader " + esc(R.leader) : ""}${R.meeting ? " · " + esc(R.meeting) : ""}${R.field ? "<br><small>Field " + esc(R.field) + (R.zone ? " · Zone " + esc(R.zone) : "") + (R.region ? " · Region " + esc(R.region) : "") + "</small>" : ""}
       <br>${regCls ? `✓ Goes to our class <b>${esc(regCls["Program Name"])}</b>.` : "Choose which of our classes this is (step 3) — the app remembers it for next month."} The disciples join that class. The month's Present / Late / Absent totals are not imported (they have no dates) — mark attendance in Class attendance.</div>` : ""}
@@ -5501,11 +5731,11 @@ function drawImpMap() {
     </div>
     <div class="hd" style="margin-top:6px"><h2>3. What is this list?</h2></div>
     <div class="form-grid">
-      <div class="field full"><div class="seg" id="impMode">${[["people", "Just people"], ["meeting", "Attendance at a meeting"], ["class", "Members of a class"]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${IMP.mode === v}">${l}</button>`).join("")}</div></div>
+      <div class="field full"><div class="seg" id="impMode">${(impUploadOnly() ? [["meeting", "Attendance at a meeting of your program"]] : [["people", "Just people"], ["meeting", "Attendance at a meeting"], ["class", "Members of a class"]]).map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${IMP.mode === v}">${l}</button>`).join("")}</div></div>
       ${IMP.mode !== "people" ? `<div class="field"><label for="impProg">${IMP.mode === "class" ? "Class" : "Program / meeting"}</label><select id="impProg">${opt("", "— choose —")}${progs.filter(p => IMP.mode === "class" ? isClassProg(p) : !isClassProg(p)).map(p => opt(p.ProgramID, p["Program Name"], p.ProgramID === IMP.prog)).join("")}</select></div>
         <div class="field"><label for="impDate">${IMP.mode === "class" ? "Also mark present on (optional)" : "Date of the meeting"}</label><input type="date" id="impDate" value="${esc(IMP.date)}" max="${todayStr()}"></div>` : ""}
       <div class="field"><label for="impGender">Gender for anyone without one in the list</label><select id="impGender">${opt("", "Leave blank", !IMP.gender)}${opt("Female", "Female (e.g. a women's list)", IMP.gender === "Female")}${opt("Male", "Male (e.g. a men's list)", IMP.gender === "Male")}</select></div>
-      <p class="hint full">${IMP.mode === "people" ? "Everyone is added to People as a Meeting Participant (or linked if already there)." : IMP.mode === "meeting" ? "Everyone is added if new and marked present at that meeting. The meeting is created if it does not exist." : "Everyone joins the class list and becomes a Disciple."} New people get Consent = Yes unless the file has a consent column.</p>
+      <p class="hint full">${IMP.mode === "people" ? "Everyone is added to People as a Meeting Participant (or linked if already there)." : IMP.mode === "meeting" ? "Everyone is added if new and marked present at that meeting. The meeting is created if it does not exist." : "Everyone joins the class list and becomes a Disciple."}</p>
     </div>
     <div class="actions"><button class="btn primary" id="impCheck">Check the list</button></div>`;
   box.querySelectorAll("select[data-col]").forEach(s => s.onchange = () => { IMP.map[s.dataset.col] = s.value; IMP.plan = null; $("#impPlan").innerHTML = ""; });
@@ -6507,7 +6737,9 @@ function renderHome() {
 /* =====================================================================
    DISCIPLES (home): each disciple — what they are doing now, how to reach them — and the flow into classes
    ===================================================================== */
-const DS = {q: "", cls: "", area: "", st: "", n: 40};
+const DS = {q: "", cls: "", area: "", st: "", n: 0, open: "", showF: false};
+/* Version 6.0 (Samuel, 11 Dec): the list starts short — 10 names on a phone, 20 on a computer — each folded to one line. */
+const dsPage = () => innerWidth < 700 ? 10 : 20;
 const DS_ST = {absent: ["Absent", "p-crit", "Call or visit — find out what happened"], missing: ["Missing class", "p-warn", "Check on them before it becomes a habit"],
   noclass: ["Not in a class", "p-blue", "Invite them to a discipleship class"], attending: ["Attending", "p-good", "Encourage them; keep in touch"]};
 function discRows() {
@@ -6539,25 +6771,36 @@ function renderDisciples(M) {
   const classes = DATA.Programs.filter(p => isClassProg(p) && (p.Active || "Yes") !== "No");
   const now = r => r.st === "noclass" ? `Not in a class yet${r.d["Became Disciple"] ? " · disciple since " + dstr(r.d["Became Disciple"]) : ""}`
     : `${esc(r.classes.join(", "))} · ${r.lastClass ? (r.days === 0 ? "came today" : `last came ${r.days} day${r.days === 1 ? "" : "s"} ago`) : "has not come since joining"}${r.rate != null ? ` · ${Math.round(r.rate * 100)}% of classes` : ""}`;
-  lb.innerHTML = `<div class="hd"><h2>Disciples now <span class="note">${rows.length}</span></h2></div>
-    <div class="stchips" role="group" aria-label="Show">${[["", "All", rows.length]].concat(Object.keys(DS_ST).map(k => [k, DS_ST[k][0], cnt(k)])).map(([k, t, n]) => `<button type="button" class="chip" data-dsst="${k}" aria-pressed="${DS.st === k}">${t} <b>${n}</b></button>`).join("")}</div>
-    <div class="dsfilt"><input type="search" id="dsQ" placeholder="Search a name, phone or community" value="${esc(DS.q)}" aria-label="Search disciples">
+  if (!DS.n) DS.n = dsPage();
+  const fOn = [DS.q ? `“${DS.q}”` : "", DS.cls ? ((DATA.Programs.find(p => p.ProgramID === DS.cls) || {})["Program Name"] || "class") : "", DS.area ? (DS.area === "-" ? "area not set" : DS.area) : ""].filter(Boolean);
+  const short = r => r.st === "noclass" ? "not in a class" : !r.lastClass ? "not come since joining" : r.days === 0 ? "came today" : `last came ${r.days} day${r.days === 1 ? "" : "s"} ago`;
+  lb.innerHTML = `<div class="hd"><h2>Disciples now <span class="note">${rows.length}</span></h2><a href="#" class="note" data-help="h-defs">What do these mean?</a></div>
+    <div class="dsbar"><div class="stchips" role="group" aria-label="Show">${[["", "All", rows.length]].concat(Object.keys(DS_ST).map(k => [k, DS_ST[k][0], cnt(k)])).map(([k, t, n]) => `<button type="button" class="chip" data-dsst="${k}" aria-pressed="${DS.st === k}">${t} <b>${n}</b></button>`).join("")}</div>
+    <button type="button" class="btn small dsfbtn" id="dsFBtn" aria-expanded="${DS.showF || !!fOn.length}">🔍 Filter${fOn.length ? " · " + esc(fOn.join(" · ")) : ""}</button></div>
+    <div class="dsfilt${DS.showF || fOn.length ? " open" : ""}" id="dsFilt"><input type="search" id="dsQ" placeholder="Search a name, phone or community" value="${esc(DS.q)}" aria-label="Search disciples">
       <select id="dsCls" aria-label="Class">${opt("", "All classes", !DS.cls)}${classes.map(p => opt(p.ProgramID, p["Program Name"], DS.cls === p.ProgramID)).join("")}</select>
       <select id="dsArea" aria-label="Area">${opt("", "All areas", !DS.area)}${L("Area").map(a => opt(a, a, DS.area === a)).join("")}${opt("-", "Area not set", DS.area === "-")}</select></div>
-    <div class="dslist">${list.slice(0, DS.n).map(r => `<div class="dsrow st-${r.st}">
-      <div class="dsmain"><button type="button" class="linkbtn dsname" data-open="${esc(r.id)}">${esc(fullName(r.d))}</button> <span class="pill ${DS_ST[r.st][1]}">${DS_ST[r.st][0]}</span>
-        <small>${now(r)}</small>
+    <div class="dslist">${list.slice(0, DS.n).map(r => { const op = DS.open === r.id; return `<div class="dsrow st-${r.st}${op ? " open" : ""}">
+      <div class="dshead" data-fold="${esc(r.id)}" role="button" tabindex="0" aria-expanded="${op}"><button type="button" class="linkbtn dsname" data-open="${esc(r.id)}">${esc(fullName(r.d))}</button>
+        <span class="pill ${DS_ST[r.st][1]}">${DS_ST[r.st][0]}</span><small class="dsshort">${short(r)}</small><span class="dschev" aria-hidden="true">${op ? "▴" : "▾"}</span></div>
+      ${op ? `<div class="dsmain"><small>${now(r)}</small>
         <small class="dsmeta">${esc([r.d.Area, r.d["Address / Community"]].filter(Boolean).join(" · ") || "area not set")}${r.counselor ? " · counselor " + esc(r.counselor) : ""} · ${r.lastFu ? "last contact " + dstr(r.lastFu) : "no contact logged"}</small>
         <small class="dsnext">➜ ${DS_ST[r.st][2]}</small></div>
-      ${contactBar(r.d, true)}</div>`).join("") || '<div class="empty">No disciples match.</div>'}</div>
-    ${list.length > DS.n ? `<div class="actions"><button type="button" class="btn small" id="dsMore">Show more (${list.length - DS.n})</button></div>` : ""}`;
+      ${contactBar(r.d, true)}` : ""}</div>`; }).join("") || '<div class="empty">No disciples match.</div>'}</div>
+    ${list.length > DS.n ? `<div class="actions dsmore"><span class="note">Showing ${DS.n} of ${list.length}</span><button type="button" class="btn small" id="dsMore">Show ${Math.min(dsPage(), list.length - DS.n)} more</button><button type="button" class="btn small ghost" id="dsAll">Show all ${list.length}</button></div>` : ""}`;
   $("#dsQ").oninput = e => { DS.q = e.target.value; clearTimeout(DS.t); DS.t = setTimeout(() => { renderDisciples(M); const i = $("#dsQ"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); };
-  $("#dsCls").onchange = e => { DS.cls = e.target.value; renderDisciples(M); };
-  $("#dsArea").onchange = e => { DS.area = e.target.value; renderDisciples(M); };
+  $("#dsCls").onchange = e => { DS.cls = e.target.value; DS.n = dsPage(); renderDisciples(M); };
+  $("#dsArea").onchange = e => { DS.area = e.target.value; DS.n = dsPage(); renderDisciples(M); };
+  lb.onkeydown = e => { const f = e.target.closest && e.target.closest("[data-fold]"); if (f && (e.key === "Enter" || e.key === " ") && e.target === f) { e.preventDefault(); f.click(); } };
   lb.onclick = e => {
-    const c = e.target.closest("[data-dsst]"); if (c) { DS.st = c.dataset.dsst; DS.n = 40; renderDisciples(M); return; }
+    const hl = e.target.closest("[data-help]"); if (hl) { e.preventDefault(); openHelp(hl.dataset.help); return; }
+    const c = e.target.closest("[data-dsst]"); if (c) { DS.st = c.dataset.dsst; DS.n = dsPage(); DS.open = ""; renderDisciples(M); return; }
     const o = e.target.closest("[data-open]"); if (o && VIEW_ALLOWED("dis")) { DIS.sel = o.dataset.open; DIS.mode = "view"; showView("dis"); return; }
-    if (e.target.closest("#dsMore")) { DS.n += 60; renderDisciples(M); }
+    if (e.target.closest("#dsFBtn")) { DS.showF = !DS.showF; $("#dsFilt").classList.toggle("open", DS.showF || !!fOn.length); $("#dsFBtn").setAttribute("aria-expanded", String(DS.showF || !!fOn.length)); if (DS.showF) $("#dsQ").focus(); return; }
+    if (e.target.closest("#dsMore")) { DS.n += dsPage(); renderDisciples(M); return; }
+    if (e.target.closest("#dsAll")) { DS.n = 100000; renderDisciples(M); return; }
+    const f = e.target.closest("[data-fold]"); if (f && !e.target.closest("a,button")) { DS.open = DS.open === f.dataset.fold ? "" : f.dataset.fold; renderDisciples(M);
+      const row = lb.querySelector(`[data-fold="${CSS.escape(f.dataset.fold)}"]`); if (row && row.getBoundingClientRect().top < 60) row.scrollIntoView({block: "start"}); }
   };
 }
 /** The flow into discipleship classes over the chosen period, and each class. */
@@ -6801,7 +7044,7 @@ function renderStatCharts() {
 function renderStats() {
   setTimeout(renderStatCharts, 0);
   try { const M = model(); renderTrend(M); renderPrograms(M); } catch (e) {}
-  renderInsights();
+  renderInsights(); renderDq();
   $("#stSub").textContent = fullDash() ? "Who we have — by area, church, age, gender, program and counselor. Every table can be downloaded or copied."
     : `Only the people in what you lead: ${dashView().Programs.map(p => p["Program Name"]).join(", ")}. Every table can be downloaded or copied.`;
   $("#stCat").value = STAT.cat; $("#stStatus").value = STAT.status;
@@ -6837,7 +7080,7 @@ function renderStats() {
   // completeness
   const compRows = KEY.map(([k, f]) => { const c = P.filter(d => f(d)).length; return [k, c, n - c, n ? pct(c / n) : "—"]; });
   // missing list
-  const missRows = missing.sort((a, b) => b.miss.length - a.miss.length || byName(a.d, b.d)).map(({d, miss}) => [fullName(d), d.DiscipleID, miss.join(", ")].concat(PERMS.contacts ? [d["Consent Given"] === "Yes" ? d["Orange #"] || d["Lonestar #"] || "" : (d["Orange #"] || d["Lonestar #"] ? "(no consent)" : "")] : []).concat([leaderName(d.CounselorID) || ""]));
+  const missRows = missing.sort((a, b) => b.miss.length - a.miss.length || byName(a.d, b.d)).map(({d, miss}) => [fullName(d), d.DiscipleID, miss.join(", ")].concat(PERMS.contacts ? [d["Orange #"] || d["Lonestar #"] || ""] : []).concat([leaderName(d.CounselorID) || ""]));
 
   $("#stGrid").innerHTML =
     statTable("area", "By area / community", "Addresses grouped into known areas (Duazon, Boystown, Marshall, R2, Harbel…).", ["Area"].concat(GROUP_HEAD.slice(1)), groupBy(P, areaOf)) +
@@ -6886,6 +7129,18 @@ $("#stGrid").addEventListener("click", e => {
 $("#stCat").addEventListener("change", e => { STAT.cat = e.target.value; renderStats(); });
 $("#stStatus").addEventListener("change", e => { STAT.status = e.target.value; renderStats(); });
 
+
+/* Version 6.0: 🧹 records to fix — counts of active people missing something; each opens People with that filter. */
+function renderDq() {
+  const box = $("#stDq"); if (!box) return;
+  box.hidden = !PERMS.disciples || !VIEW_ALLOWED("dis"); if (box.hidden) return;
+  const q = dqCounts(), n = DATA.Disciples.filter(d => (d.Status || "Active") === "Active").length;
+  box.innerHTML = `<div class="hd"><h2>🧹 Records to fix</h2><span class="note">${q.any ? `${q.any} of ${n} active people (${pct(q.any / Math.max(1, n))}) miss something` : "✓ Every active record is complete"}</span></div>
+    <div class="dqchips">${DQ_CHECKS.map(([k, l]) => `<button type="button" class="chip" data-dq="${k}"${q.by[k] ? "" : " disabled"}>${esc(l)} <b>${q.by[k]}</b></button>`).join("")}</div>
+    <p class="note">Tap one to open those people in People, then fix each record. <a href="#" data-help="h-defs">What do the words mean?</a></p>`;
+  box.onclick = e => { const b = e.target.closest("[data-dq]"); if (b) { DIS.f = {fix: b.dataset.dq}; DIS.status = "Active"; DIS.cat = ""; DIS.sel = ""; try { dfSave(); } catch (x) {} showView("dis"); return; }
+    const h = e.target.closest("[data-help]"); if (h) { e.preventDefault(); openHelp(h.dataset.help); } };
+}
 /* =====================================================================
     NOTICES — messages to the team: in the app (the bell), and by WhatsApp / SMS from your own phone
    ===================================================================== */
@@ -7392,9 +7647,27 @@ const DETAIL = {
 const NAV = {hist: [], leaveAt: 0, armed: false};
 const isPhone = () => matchMedia("(max-width: 900px)").matches;
 
+/** A person opens as a pop-up over the People list (Version 6.0, Samuel 11 Dec) on phones, tablets and narrow screens
+    (where the list and the person are not side by side). The list stays where it was underneath. */
+const dPopOn = () => VIEW === "dis" && innerWidth < 1180 && !!DIS.sel && DIS.mode === "view" && !($("#dPane") && $("#dPane").querySelector(".popform"));   // a form (Edit…) shows as its own pop-up
+function dPopSync() {
+  const on = dPopOn(), was = document.body.classList.contains("dpop");
+  document.body.classList.toggle("dpop", on);
+  let bk = $("#dPopBack");
+  if (on && !bk) { bk = document.createElement("div"); bk.id = "dPopBack"; document.body.appendChild(bk); bk.onclick = () => { if (!dirtyGuard()) DETAIL.dis.close(); }; }
+  if (bk) bk.hidden = !on;
+  const pane = $("#dPane");
+  if (on && pane && !pane.querySelector(":scope > .dpophd")) {
+    const hd = document.createElement("div"); hd.className = "dpophd";
+    hd.innerHTML = '<span class="dpopgrip" aria-hidden="true"></span><button type="button" class="btn small" id="dPopClose" aria-label="Close">✕ Close</button>';
+    pane.prepend(hd); hd.querySelector("button").onclick = () => goBack();
+  }
+  if (on && !was && pane) pane.scrollTop = 0;
+}
 /** Phone layout: hide the list while an item is open (and put "← Back" on top). */
 function mSync() {
-  const d = DETAIL[VIEW], on = !!(d && isPhone() && d.open());
+  dPopSync();
+  const d = DETAIL[VIEW], on = !!(d && isPhone() && d.open() && !dPopOn());
   const was = document.body.classList.contains("m-detail");
   document.body.classList.toggle("m-detail", on);
   if (on && !was) setTimeout(() => window.scrollTo(0, 0), 30);   // the item opens at its top, not where the list was scrolled
@@ -7463,7 +7736,7 @@ const PREF_DEF = {hideDash: [], dashOrder: [], hideHome: [], hideAttn: [], tabs:
 const DASH_PARTS = [["attnBox", "Needs your attention"], ["kpis", "Numbers at a glance"], ["dsFlow", "Flow into discipleship classes"], ["dsList", "Disciples list"]];
 const HOME_PARTS = [["cls", "📘 My classes"], ["meet", "🗓 Meetings"], ["new", "➕ New meeting"], ["fu", "💬 Follow-ups"], ["mob", "📣 Mobilization"], ["reg", "👤 Register a person"]];
 const ATTN_KINDS = [["dec", "attnDec", "New decisions waiting"], ["hand", "attnHand", "Counselor hand-off"], ["crit", "attnCrit", "People who need follow-up now (absent too long)"],
-  ["cls", "attnCls", "Classes not marked"], ["new", "attnNew", "Newcomers not in a class"], ["due", "attnDue", "Follow-ups due"], ["rev", "attnRev", "Records to check (imports)"]];
+  ["cls", "attnCls", "Classes not marked"], ["new", "attnNew", "Newcomers not in a class"], ["due", "attnDue", "Follow-ups due"], ["rev", "attnRev", "Records to check (imports)"], ["pend", "attnPend", "Self-updates waiting"]];
 const prefKey = () => "rll-prefs-" + (USER ? USER.id : "");
 let PREFS = Object.assign({}, PREF_DEF);
 function loadPrefs() { let p = {}; try { p = JSON.parse(localStorage.getItem(prefKey()) || "{}") || {}; } catch (e) {} PREFS = Object.assign({}, PREF_DEF, p); applyLook(); }
@@ -7472,6 +7745,9 @@ function savePrefs() {
   try { localStorage.setItem(prefKey(), JSON.stringify(PREFS)); } catch (e) {} applyLook();
   const el = $("#prefSaved"); if (el) { el.textContent = "✓ Saved " + PREFS._at + " — on this phone"; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 }
+/** A number from App settings → Limits (Version 6.0), else its starting value. */
+const LIMIT_DEF = {smsBatch: 100, smsLogShown: 60, activityShown: 300, sessionHours: 6, pinTries: 10, archiveRows: 15000, newcomerDays: 60, daysAbsent: 21, minAttendance: 60, minCompletion: 60, selfUpPerPhone: 5, selfUpPerHour: 300};
+function limit(k) { const x = ((DATA && DATA.ModuleInfo && DATA.ModuleInfo.limits) || {})[k]; return x && isFinite(x.value) ? Number(x.value) : LIMIT_DEF[k]; }
 const appOpt = k => ((DATA && DATA.ModuleInfo && DATA.ModuleInfo.options) || {})[k] !== "No";
 /** Is this kind of "Needs your attention" card on — for everyone (App settings) and for me (My settings)? */
 function attnOn(kind) { const k = ATTN_KINDS.find(x => x[0] === kind); return (!k || appOpt(k[1])) && !(PREFS.hideAttn || []).includes(kind); }
@@ -7560,8 +7836,8 @@ function drawSmsWho() {
   const cats = SMS_CATS.filter(c => !c.is || SMS.quick.some(c.is));
   $("#sWho").innerHTML = SMS.how ? "" : `<div class="hd"><h2>${SMS.adding ? `Add more people <small class="note">— ${any} already ticked stay ticked</small>` : "Who do you want to message?"}</h2>${SMS.adding ? '<button type="button" class="btn small" id="sAddDone">← Back to the list</button>' : ""}</div><div class="whogrid">${cats.map(c => `<button type="button" class="whocard" data-cat="${c.k}"><span class="wi" aria-hidden="true">${c.i}</span><b>${esc(c.t)}</b><small>${esc(c.x)}</small></button>`).join("")}</div>`;
   const rr = any ? smsRecipients() : {list: [], noConsent: [], noNum: []}, nums = rr.list.length;
-  const why = [rr.noConsent.length ? `${rr.noConsent.length} without consent` : "", rr.noNum.length ? `${rr.noNum.length} without a valid number` : ""].filter(Boolean).join(", ");
-  $("#sChosen").innerHTML = SMS.how ? `<div class="schosen"><span><b>${any}</b> chosen · <b>${nums}</b> number${nums === 1 ? "" : "s"} will get it${why ? ` <small class="warnt">(left out: ${why}${rr.noConsent.length ? " — see “Only people who gave consent” in ② Write" : ""})</small>` : ""}${SMS.how === "find" ? " — tick the people below" : ""}</span><span class="actions">
+  const why = [rr.noNum.length ? `${rr.noNum.length} without a valid number` : "", rr.noNet && rr.noNet.length ? `${rr.noNet.length} with no ${SMS_NET_NAME[rr.net]} number` : "", rr.optOut && rr.optOut.length ? `${rr.optOut.length} 🔕 asked not to be messaged` : ""].filter(Boolean).join(", ");
+  $("#sChosen").innerHTML = SMS.how ? `<div class="schosen"><span><b>${any}</b> chosen · <b>${nums}</b> number${nums === 1 ? "" : "s"} will get it${why ? ` <small class="warnt">(left out: ${why})</small>` : ""}${SMS.how === "find" ? " — tick the people below" : ""}</span><span class="actions">
       <button type="button" class="btn small" id="sAddMore">+ Add more people</button><button type="button" class="btn small" id="sStartOver">Start over</button>${any ? '<button type="button" class="btn small primary" id="sToWrite">Next: write →</button>' : ""}</span></div>` : "";
   $("#sFilters").hidden = SMS.how !== "find";
   $("#sListArea").hidden = !SMS.how;
@@ -7614,7 +7890,7 @@ function smsLogOpen() {
   const go0 = smsGo; smsGo = function (step) { go0(step); smsSheets(); };
   const dp0 = drawSmsPeople; drawSmsPeople = function () { const r = dp0.apply(this, arguments); drawSmsWho(); return r; };
   const df0 = drawSmsFoot; drawSmsFoot = function () { df0(); if (SMS.how) drawSmsWho(); };   // a tick in the list updates "N chosen"
-  document.addEventListener("change", e => { if (e.target.id === "sConsent" || e.target.id === "sLine") { if (SMS.how) drawSmsWho(); if (SMS.step === 3) drawSmsSummary(); } });
+  document.addEventListener("change", e => { if (e.target.id === "sLine") { if (SMS.how) drawSmsWho(); if (SMS.step === 3) drawSmsSummary(); } });
   const r0 = renderSms; renderSms = function () { const r = r0.apply(this, arguments); drawSmsWho(); smsSheets(); return r; };
   document.addEventListener("click", e => {
     if (!$("#v-sms") || $("#v-sms").hidden) return;
@@ -7637,8 +7913,8 @@ const GUIDES = [
 "who": "all",
 "steps": [
 {
-"t": "One screen at a time",
-"x": "A person opens on its own screen. Tap <b>← People</b> or your phone’s Back button to go back.",
+"t": "A person pops up",
+"x": "Tap a person in People: their details open in a pop-up over the list. Tap <b>✕ Close</b>, outside it, or your phone’s Back button to close it.",
 "img": "phone-1.jpg",
 "alt": "A person on its own screen"
 },
@@ -7668,7 +7944,7 @@ const GUIDES = [
 {
 "id": "messages",
 "i": "✉",
-"title": "Send a message in 4 steps",
+"title": "Send a message",
 "sub": "Choose who, write, send. The app opens your phone’s SMS for you.",
 "who": "sms",
 "steps": [
@@ -7691,13 +7967,26 @@ const GUIDES = [
 "alt": "Writing the message"
 },
 {
-"t": "Send",
-"x": "Check how many will get it, then tap <b>Prepare to send</b>. Your phone’s SMS opens with the numbers.",
+"t": "Orange, Lonestar or both",
+"x": "In <b>③ Send</b>, under <b>Send to</b>, choose <b>Orange only</b> (077…), <b>Lonestar only</b> (088…, 0555…), <b>Both</b> or <b>One number each</b>. Each shows how many numbers it gives. Send from the SIM of that network.",
 "img": "messages-4.jpg",
-"alt": "Send from your phone"
+"alt": "Send to: Orange only, Lonestar only, Both, One number each"
+},
+{
+"t": "Numbers per batch",
+"x": "Choose <b>50, 100, 150, 500</b> or <b>Other</b> — what your phone takes (it remembers). Check who is left out, then tap <b>Prepare to send</b>.",
+"img": "messages-6.jpg",
+"alt": "Numbers per batch"
+},
+{
+"t": "Batch after batch",
+"x": "Tap <b>Open Messages</b> and send. Come back and tap <b>✓ Sent — next batch</b>. Repeat until the list is done, then <b>Finish</b>.",
+"img": "messages-5.jpg",
+"alt": "Batch 1 of 3, then the next"
 }
 ],
 "tips": [
+"People marked <b>🔕 Do not message</b> on their record are always left out.",
 "Past messages are under <b>🕑 Sent messages</b> at the top. The phone’s Back button goes back one step."
 ]
 },
@@ -7986,6 +8275,195 @@ const GUIDES = [
 "A PIN shows only once. Lost? <b>Share sign-in details</b> makes a new one.",
 "After each update, send a notice so everyone opens the app and sees what is new."
 ]
+},
+{
+"id": "selfupdate",
+"i": "📝",
+"title": "Share the self-update link",
+"sub": "One link anyone can fill in to give or correct their details.",
+"who": "top",
+"steps": [
+{
+"t": "Open App settings",
+"x": "<b>More</b> → <b>Users &amp; programs</b> → <b>App settings</b>. Under <b>📝 Self-update form</b>, keep <b>Form open</b> on.",
+"img": "selfupdate-1.jpg",
+"alt": "Self-update form in App settings"
+},
+{
+"t": "Send the link",
+"x": "Tap <b>Copy link</b>, <b>WhatsApp</b> or <b>💬 SMS</b> and send it to a group or to one person.",
+"img": "selfupdate-2.jpg",
+"alt": "Copy, WhatsApp and SMS buttons"
+},
+{
+"t": "Or show the QR code",
+"x": "Tap <b>▦ QR code</b>. Show it on your phone at a meeting, or tap <b>🖨 Print</b> to put it on the wall.",
+"img": "selfupdate-3.jpg",
+"alt": "The QR code to scan"
+},
+{
+"t": "They fill in the form",
+"x": "Name, phone, area, church, work or school. The form shows nobody else’s details.",
+"img": "selfupdate-4.jpg",
+"alt": "The self-update form on a phone"
+},
+{
+"t": "They send it",
+"x": "Sending is their agreement that LivingSeed keeps the details. The form comes to you for checking.",
+"img": "selfupdate-5.jpg",
+"alt": "Sending the form"
+}
+],
+"tips": [
+"Nothing changes in People until you accept a form.",
+"Helpers can fill in the form for others at a meeting: <b>Fill in another form</b> starts a new one."
+]
+},
+{
+"id": "pending",
+"i": "📥",
+"title": "Accept, edit or reject self-updates",
+"sub": "Check each form before it changes People.",
+"who": "top",
+"steps": [
+{
+"t": "See what is waiting",
+"x": "The <b>Needs your attention</b> card says how many forms came in. Tap <b>Review</b>.",
+"img": "pending-1.jpg",
+"alt": "Self-updates waiting card"
+},
+{
+"t": "Choose a form",
+"x": "<b>Users &amp; programs → 📥 Self-updates</b>. Each form says <b>Update</b> (matched by phone) or <b>New person</b>.",
+"img": "pending-2.jpg",
+"alt": "The list of forms"
+},
+{
+"t": "Check who it is",
+"x": "The app found them by phone number, then by name. Wrong person? Choose another, search by name, or <b>Add as a new person</b>.",
+"img": "pending-3.jpg",
+"alt": "Who the form is for"
+},
+{
+"t": "Check what changed",
+"x": "Changed details are yellow and ticked. Edit a value if needed. Untick a line to keep what People has now.",
+"img": "pending-4.jpg",
+"alt": "Now beside the new value"
+},
+{
+"t": "Accept or Reject",
+"x": "<b>✓ Accept</b> saves the ticked lines. <b>✕ Reject</b> changes nothing.",
+"img": "pending-5.jpg",
+"alt": "Accept and Reject buttons"
+}
+],
+"tips": [
+"<b>Done</b> lists every reviewed form, who reviewed it and when.",
+"Every review is written in the Activity log."
+]
+},
+{
+"id": "limits",
+"i": "🎚",
+"title": "Change a limit",
+"sub": "SMS batch size, sign-in time, reminders and more.",
+"who": "top",
+"steps": [
+{
+"t": "Open Limits",
+"x": "<b>Users &amp; programs → App settings → 🎚 Limits</b>. Each line says what it does and the numbers allowed.",
+"img": "limits-1.jpg",
+"alt": "The Limits section"
+},
+{
+"t": "Type and save",
+"x": "Type the new number and tap <b>Save</b>. It applies to everyone. <b>Reset</b> goes back to the starting value.",
+"img": "limits-2.jpg",
+"alt": "Typing a new SMS batch size"
+},
+{
+"t": "The app uses it",
+"x": "This sets where each phone starts. In Messages, each sender picks 50, 100, 150, 500 or Other for their own phone.",
+"img": "limits-3.jpg",
+"alt": "Numbers per batch in Messages"
+}
+],
+"tips": [
+"If Messages opens empty or refuses, choose fewer numbers per batch in Messages: that phone remembers it."
+]
+},
+{
+"id": "upload",
+"i": "⬆",
+"title": "Upload attendance for your program",
+"sub": "Attendance taken on paper or in another app? Bring it in — everyone on the list is marked present.",
+"who": "upload",
+"steps": [
+{
+"t": "Open Upload attendance",
+"x": "Tap <b>More</b> → <b>Upload attendance</b>.",
+"img": "upload-1.jpg",
+"alt": "Upload attendance in the menu"
+},
+{
+"t": "Choose the file",
+"x": "Tap <b>Choose File</b> and pick the Excel or CSV list. Check the row with the headings.",
+"img": "upload-2.jpg",
+"alt": "Choosing the list"
+},
+{
+"t": "Your program and the date",
+"x": "Check the columns the app matched. Then choose your <b>program</b> and the <b>date of the meeting</b>. The meeting is made if it does not exist.",
+"img": "upload-3.jpg",
+"alt": "Program and date of the meeting"
+},
+{
+"t": "Check, then upload",
+"x": "Tap <b>Check the list</b>: you see who is already in People and who is new. Then tap the green button to upload.",
+"img": "upload-4.jpg",
+"alt": "Who is new, who is already there"
+},
+{
+"t": "Undo if needed",
+"x": "Your uploads are under <b>Recent imports</b>. <b>Undo</b> removes what that upload added.",
+"img": "upload-5.jpg",
+"alt": "Recent imports with Undo"
+}
+],
+"tips": [
+"Only programs you lead show — not classes; class leaders mark classes.",
+"Uploading the same list again does not add anyone twice."
+]
+},
+{
+"id": "feedback",
+"i": "💬",
+"title": "Report a problem or suggest something",
+"sub": "Tell the Admin what went wrong or what would help — and see their reply.",
+"who": "all",
+"steps": [
+{
+"t": "Open Report a problem",
+"x": "Tap <b>More</b> → <b>💬 Report a problem</b>.",
+"img": "feedback-1.jpg",
+"alt": "Report a problem in the menu"
+},
+{
+"t": "Write and send",
+"x": "Choose <b>Problem</b>, <b>Suggestion</b> or <b>Question</b>, say what happened, and tap <b>Send</b>. The screen and app version go with it.",
+"img": "feedback-2.jpg",
+"alt": "Writing a report"
+},
+{
+"t": "See the reply",
+"x": "Open it again and tap <b>My reports</b>: the status (Doing, Done…) and the Admin’s reply.",
+"img": "feedback-3.jpg",
+"alt": "My reports with the reply"
+}
+],
+"tips": [
+"If the app hits an error, it tells the Admin by itself — you do not need to report every message."
+]
 }
 ];
 
@@ -7994,7 +8472,7 @@ const GV = {g: null, i: 0};
 function guideMine(g) {
   if (HELP.all) return true;
   const P = PERMS || {};
-  return !!({all: true, sms: P.sms, mark: (P.markClasses || []).length, counsel: P.followups, fin: P.finView, mobLetters: P.mobLetters || P.mobilize, mobManage: P.mobManage, top: isTop()})[g.who];
+  return !!({all: true, sms: P.sms, mark: (P.markClasses || []).length, counsel: P.followups, fin: P.finView, mobLetters: P.mobLetters || P.mobilize, mobManage: P.mobManage, top: isTop(), upload: (P.uploadProgs || []).length > 0 && !P.importLists})[g.who];
 }
 const guideImg = fn => (VIA_GOOGLE ? APP_LINK : "") + "help/guides/" + fn;
 /** The "Picture guides" cards at the top of Help. */
@@ -8048,6 +8526,270 @@ function closeGuide() { const ov = $("#guideOv"); if (ov) ov.hidden = true; if (
   const d0 = drawHelp; drawHelp = function () { const r = d0.apply(this, arguments); drawGuideList(); return r; };
   document.addEventListener("click", e => { const c = e.target.closest("[data-guide]"); if (c) openGuide(c.dataset.guide); });
 })();
+/* =====================================================================
+   SELF-UPDATES (Version 6.0)
+   - The open form (pwa/update.html, or the Apps Script address with ?f=update): anyone fills in their details.
+   - Users & programs → 📥 Self-updates: each form beside the person it matched. Accept (as it is or edited), or Reject.
+   - App settings → Self-update form: the link to share (copy, WhatsApp, QR code to print or show at meetings).
+   - App settings → Limits: numbers that used to be fixed in the code.
+   ===================================================================== */
+const PEND = {items: null, sel: "", loading: null, show: "pending"};
+const SELF_LABEL = {"First Name": "First name", "Last Name": "Last name", Gender: "Gender", "Orange #": "Phone", "Lonestar #": "Second phone", Email: "Email",
+  "Year of Birth": "Year of birth", Area: "Area", "Address / Community": "Community", "Church Name": "Church", "Marital Status": "Marital status",
+  "Occupation / Trade": "Work or trade", "School or Workplace": "School or workplace"};
+const SELF_FIELDS_C = Object.keys(SELF_LABEL);
+const selfLink = () => APP_LINK + "update.html";
+const selfLinkGoogle = () => DATA && DATA.execUrl ? DATA.execUrl + "?f=update" : "";
+
+/** Fetches the forms; while a fetch is under way, everyone waits for that same one (never a second, never a loop). */
+function loadPending(force) {
+  if (PEND.loading) return PEND.loading;
+  if (PEND.items && !force) return Promise.resolve();
+  PEND.loading = apiRaw("getPending", TOKEN).then(r => { PEND.items = r.items || []; DATA.pendingUpdates = PEND.items.filter(x => (x.Status || "Pending") === "Pending").length; },
+    err => { PEND.items = PEND.items || []; toast(err.message, true); }).finally(() => { PEND.loading = null; });
+  return PEND.loading;
+}
+const pendName = x => `${x["First Name"] || ""} ${x["Last Name"] || ""}`.trim() || "(no name)";
+function pendMatchPill(x) {
+  if ((x.Status || "Pending") !== "Pending") return `<span class="pill ${x.Status === "Accepted" ? "p-good" : "p-mute"}">${esc(x.Status)}</span>`;
+  if (x["Match PersonID"]) return `<span class="pill p-warn" title="${esc(x["Match How"] || "")}">Update · ${esc(x["Match PersonID"])}</span>`;
+  if (x["Match How"]) return '<span class="pill p-warn">Phone shared — choose</span>';
+  return '<span class="pill p-good">New person</span>';
+}
+function drawPending() {
+  $("#uListTitle").textContent = "Self-updates"; $("#uNew").hidden = true;
+  { const w = $("#uList").previousElementSibling; if (w && w.classList.contains("lsearch")) w.remove(); }
+  if (PEND.items && !PEND.loading && PEND.items.filter(x => (x.Status || "Pending") === "Pending").length !== (DATA.pendingUpdates || 0)) PEND.items = null;   // new forms came in since
+  if (!PEND.items) { $("#uList").innerHTML = '<p class="note">Loading…</p>'; $("#uPane").innerHTML = ""; loadPending().then(() => { if (SET.tab === "pend") drawPending(); }); return; }
+  const open = PEND.items.filter(x => (x.Status || "Pending") === "Pending"), done = PEND.items.filter(x => (x.Status || "Pending") !== "Pending");
+  const list = PEND.show === "done" ? done : open;
+  $("#uPendN").textContent = open.length ? `(${open.length})` : "";
+  $("#uList").innerHTML = `<div class="seg" id="pendShow" style="margin-bottom:8px"><button type="button" data-s="pending" aria-pressed="${PEND.show !== "done"}">Waiting (${open.length})</button><button type="button" data-s="done" aria-pressed="${PEND.show === "done"}">Done (${done.length})</button></div>`
+    + (list.length ? list.map(x => `<button class="prow" data-id="${esc(x.UpdateID)}" aria-current="${x.UpdateID === PEND.sel}"><span class="r-main"><b>${esc(pendName(x))}</b><small>${esc(String(x.Received || "").slice(0, 16))}${x["Says They Are"] ? " · " + esc(x["Says They Are"]) : ""}${x.current ? " · now: " + esc(fullName(x.current)) : ""}</small></span>${pendMatchPill(x)}</button>`).join("")
+      : `<div class="empty">${PEND.show === "done" ? "Nothing reviewed yet." : "✓ No forms waiting. Share the link in <b>App settings → Self-update form</b>."}</div>`);
+  $("#pendShow").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; PEND.show = b.dataset.s; PEND.sel = ""; drawPending(); };
+  listSearch("set-pend", $("#uList"), "Search forms — name or phone");
+  const x = PEND.items.find(i => i.UpdateID === PEND.sel);
+  $("#uPane").innerHTML = x ? pendPane(x) : `<div class="ptitle"><h2>Self-updates</h2></div>
+    <p class="note">People fill in the open form themselves. Each form is matched to someone already in People by <b>phone number</b> (then by name), or comes as a <b>new person</b>.
+    Nothing changes in People until you accept it. Choose a form on the left.</p>
+    <div class="actions"><button type="button" class="btn" id="pendLink">Share the link</button><button type="button" class="btn ghost" id="pendRe">↻ Check for new forms</button></div>`;
+  const pl = $("#pendLink"); if (pl) pl.onclick = () => { SET.tab = "opts"; renderSetup(); setTimeout(() => { const a = $("#optSelfLink"); if (a) a.scrollIntoView({block: "center", behavior: "smooth"}); }, 200); };
+  const pr = $("#pendRe"); if (pr) pr.onclick = () => loadPending(true).then(drawPending);
+  if (x) wirePend(x);
+}
+/** One form: who it is for, then each field — what People has now, and what the form says (editable). */
+function pendPane(x) {
+  const pending = (x.Status || "Pending") === "Pending", cur = x.current;
+  const targets = [cur].concat(x.others || []).filter(Boolean);
+  PEND.target = PEND.targetFor === x.UpdateID ? PEND.target : (cur ? cur.DiscipleID : "");
+  PEND.targetFor = x.UpdateID;
+  const tgt = targets.find(t => t.DiscipleID === PEND.target) || (PEND.target ? person(PEND.target) : null);
+  const head = `<div class="ptitle"><div><h2>${esc(pendName(x))}</h2><span class="note">Sent ${esc(String(x.Received || "").slice(0, 16))}${x["Says They Are"] ? " · says: " + esc(x["Says They Are"]) : ""}${x.Source && x.Source !== "Form" ? " · " + esc(x.Source) : ""} · consent: Yes</span></div></div>`
+    + (x.Message ? `<div class="notice"><b>Their message:</b> ${esc(x.Message)}</div>` : "");
+  if (!pending) return head + `<div class="notice">${esc(x.Status)} by ${esc(x["Reviewed By"] || "—")} on ${esc(String(x["Reviewed At"] || "").slice(0, 16))}${x["Result PersonID"] ? ` · person <b>${esc(x["Result PersonID"])}</b>` : ""}${x["Review Note"] ? ` · note: ${esc(x["Review Note"])}` : ""}</div>`;
+  const how = x["Match PersonID"] ? `Matched by <b>${esc(String(x["Match How"] || "").toLowerCase())}</b> to <b>${esc(fullName(cur) || x["Match PersonID"])}</b> (${esc(x["Match PersonID"])}).`
+    : x["Match How"] ? "This phone number belongs to several people. Choose who this is, or add a new person." : "Nobody in People has this phone number or name: it comes as a <b>new person</b>.";
+  const opts = targets.map(t => `<label class="scheck"><input type="radio" name="pTgt" value="${esc(t.DiscipleID)}"${PEND.target === t.DiscipleID ? " checked" : ""}><span>Update <b>${esc(fullName(t))}</b> (${esc(t.DiscipleID)} · ${esc(t.Category || "")})</span></label>`).join("")
+    + (PEND.target && !targets.some(t => t.DiscipleID === PEND.target) ? `<label class="scheck"><input type="radio" name="pTgt" value="${esc(PEND.target)}" checked><span>Update <b>${esc(fullName(tgt) || PEND.target)}</b> (${esc(PEND.target)})</span></label>` : "")
+    + `<label class="scheck"><input type="radio" name="pTgt" value=""${!PEND.target ? " checked" : ""}><span>Add as a <b>new person</b></span></label>`;
+  const cmp = SELF_FIELDS_C.map(f => {   // the lines that differ show first; the same ones are folded away
+    const now = tgt ? String(tgt[f] ?? "") : "", form = String(x[f] ?? "");
+    const same = /#$/.test(f) ? (lrPhone(form) || form) === (lrPhone(now) || now) : form.trim().toLowerCase() === now.trim().toLowerCase();   // 0776… and +231 776… are the same number
+    const differs = !!form && !same;
+    const input = f === "Gender" ? `<select data-pf="${esc(f)}">${options(["Male", "Female"], form || now, "—")}</select>`
+      : f === "Area" ? `<select data-pf="${esc(f)}">${options(L("Area"), form || now, "—")}</select>`
+      : `<input type="text" data-pf="${esc(f)}" value="${esc(form || now)}">`;
+    return `<tr class="${differs ? "pdiff" : tgt ? "psame" : ""}"${tgt && !differs && !PEND.showSame ? " hidden" : ""}><th>${esc(SELF_LABEL[f])}</th>${tgt ? `<td class="pnow" data-l="Now">${esc(now) || '<span class="note">—</span>'}</td>` : ""}<td class="pnew">${input}${differs && tgt ? '<small class="note">changed</small>' : ""}</td><td class="puse"><label><input type="checkbox" data-use="${esc(f)}" aria-label="Use ${esc(SELF_LABEL[f])}"${differs || (!tgt && form) ? " checked" : ""}><span>Use</span></label></td></tr>`;
+  }).join("");
+  return head + `<p class="note">${how}</p><div class="pchoose">${opts}
+      <label class="field" style="margin-top:6px"><span>Or another person (search by name)</span><input type="search" id="pFind" list="pFindList" placeholder="Type a name, then choose" data-nodirty><datalist id="pFindList">${DATA.Disciples.slice(0, 3000).map(d => `<option value="${esc(fullName(d) + " · " + d.DiscipleID)}">`).join("")}</datalist></label></div>
+    <div class="tblwrap"><table class="rg pcmp"><thead><tr><th>Detail</th>${tgt ? "<th>In People now</th>" : ""}<th>${tgt ? "New value (from the form — you can edit)" : "Value (you can edit)"}</th><th>Use</th></tr></thead><tbody>${cmp}</tbody></table></div>
+    ${tgt ? `<button type="button" class="btn small ghost" id="pSame">${PEND.showSame ? "Hide the details that are the same" : "Show the details that are the same"}</button>` : ""}
+    <p class="note">Ticked lines are saved. ${tgt ? "Changed lines are ticked for you; untick one to keep what People has now." : "Gender, first and last name are needed."}</p>
+    <div class="actions"><button type="button" class="btn primary" id="pAccept">${tgt ? "✓ Accept — update " + esc(fullName(tgt) || PEND.target) : "✓ Accept — add new person"}</button><button type="button" class="btn danger" id="pReject">✕ Reject</button></div>
+    <p class="err" id="pErr" role="alert"></p>`;
+}
+function wirePend(x) {
+  const pane = $("#uPane");
+  pane.querySelectorAll('input[name="pTgt"]').forEach(r => r.onchange = () => { PEND.target = r.value; drawPending(); });
+  const sm = $("#pSame"); if (sm) sm.onclick = () => { PEND.showSame = !PEND.showSame; pane.querySelectorAll("tr.psame").forEach(r => r.hidden = !PEND.showSame); sm.textContent = PEND.showSame ? "Hide the details that are the same" : "Show the details that are the same"; };
+  const f = $("#pFind"); if (f) f.onchange = () => { const m = f.value.match(/· (\S+)$/); if (m && person(m[1])) { PEND.target = m[1]; drawPending(); } };
+  pane.querySelectorAll("[data-pf]").forEach(el => el.addEventListener("input", () => { const u = pane.querySelector(`[data-use="${CSS.escape(el.dataset.pf)}"]`); if (u) u.checked = true; }));
+  const acc = $("#pAccept"); if (acc) acc.onclick = () => {
+    const fields = {}; pane.querySelectorAll("[data-use]:checked").forEach(u => { const el = pane.querySelector(`[data-pf="${CSS.escape(u.dataset.use)}"]`); if (el) fields[u.dataset.use] = el.value.trim(); });
+    if (!PEND.target) { const need = ["First Name", "Last Name", "Gender"].filter(k => !fields[k]); if (need.length) { $("#pErr").textContent = "For a new person, tick and fill in: " + need.map(k => SELF_LABEL[k]).join(", ") + "."; return; } }
+    else if (!Object.keys(fields).length && !confirm("Nothing is ticked: nothing in People changes. Accept anyway?")) return;
+    act(acc, () => api("reviewPending", TOKEN, x.UpdateID, "accept", fields, PEND.target, ""), r => r.created ? `Added as a new person (${r.discipleId}).` : `${fullName(person(r.discipleId)) || r.discipleId} updated.`, $("#pErr"))
+      .then(() => { PEND.sel = ""; return loadPending(true); }).then(() => { if (SET.tab === "pend") drawPending(); }).catch(() => {});
+  };
+  const rej = $("#pReject"); if (rej) rej.onclick = () => {
+    const note = prompt("Reject this form? Nothing in People changes.\n\nA short reason (optional), e.g. duplicate, test, not ours:", "");
+    if (note === null) return;
+    act(rej, () => api("reviewPending", TOKEN, x.UpdateID, "reject", null, "", note), "Form rejected — nothing changed.", $("#pErr"))
+      .then(() => { PEND.sel = ""; return loadPending(true); }).then(() => { if (SET.tab === "pend") drawPending(); }).catch(() => {});
+  };
+}
+
+/* ---------- App settings → Self-update form: the link to share ---------- */
+function drawSelfLink(box) {
+  if (!box) return;
+  const link = selfLink(), g = selfLinkGoogle(), msg = `Hello! Please fill in your details for LivingSeed (${(DATA.Settings && DATA.Settings.field) || "Revival Labors Liberia"}) so we can keep in touch: ${link}`;
+  box.innerHTML = `<div class="optrow"><div class="optfull"><b>The link to share</b><small class="note">Send it by WhatsApp or SMS, or show the QR code at a meeting. Anyone with the link can fill it in; they see nobody's details.</small>
+      <div class="sharelink"><input type="text" readonly value="${esc(link)}" id="suLink" data-nodirty aria-label="Self-update link"></div>
+      <div class="actions"><button type="button" class="btn small" id="suCopy">Copy link</button><a class="btn small" id="suWa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">WhatsApp</a><a class="btn small" href="${esc(smsLink([], msg))}">💬 SMS</a><button type="button" class="btn small" id="suQr">▦ QR code</button><a class="btn small ghost" href="${esc(link)}" target="_blank" rel="noopener">Open the form</a></div>
+      ${g ? `<small class="note">Second address (the tracker itself, if the first does not open): <a href="${esc(g)}" target="_blank" rel="noopener">${esc(g)}</a></small>` : ""}
+      <div id="suQrBox"></div></div></div>`;
+  $("#suCopy").onclick = () => copyText(link, "Link copied — paste it in WhatsApp or a message.");
+  $("#suQr").onclick = () => drawQr($("#suQrBox"), link + "?src=qr");
+}
+/** QR code drawn on the phone (qrcode.js, loaded only when asked). Print it or show it on the screen at meetings. */
+function loadQrLib() {
+  if (window.qrcode) return Promise.resolve();
+  // the app's own copy first (installed app), then the app's website (inside Google), then a public copy
+  const srcs = ["qrcode.js", APP_LINK + "qrcode.js", "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"].filter((x, i, a) => a.indexOf(x) === i);
+  const one = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = () => window.qrcode ? ok() : no(); s.onerror = no; document.head.appendChild(s); });
+  return srcs.reduce((p, src) => p.catch(() => one(src)), Promise.reject());
+}
+function drawQr(box, text) {
+  box.innerHTML = '<p class="note">Making the QR code…</p>';
+  loadQrLib().then(() => {
+    const q = qrcode(0, "M"); q.addData(text); q.make();
+    const svg = q.createSvgTag({cellSize: 6, margin: 4, scalable: true});
+    box.innerHTML = `<div class="qrcard" id="suQrCard"><div class="qrimg">${svg}</div><b>Scan to update your details</b><small>LivingSeed · ${esc((DATA.Settings && DATA.Settings.field) || "")}</small><small>${esc(text.replace(/\?src=qr$/, ""))}</small></div>
+      <div class="actions"><button type="button" class="btn small" id="suPrint">🖨 Print</button></div>`;
+    $("#suPrint").onclick = () => { const w = window.open("", "_blank"); if (!w) return toast("Allow pop-ups to print, or take a screenshot of the code.", true);
+      w.document.write(`<!DOCTYPE html><title>Update your details</title><style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px}svg{width:340px;height:340px}h1{font-size:30px;margin:10px 0}p{font-size:18px;color:#333}</style>
+        <h1>Update your details</h1><p>Scan with your phone's camera</p>${svg}<p><b>LivingSeed · ${esc((DATA.Settings && DATA.Settings.field) || "")}</b></p><p>${esc(text.replace(/\?src=qr$/, ""))}</p><script>setTimeout(function(){print()},300)<\/script>`);
+      w.document.close(); };
+  }, () => { box.innerHTML = '<div class="notice warn">The QR code needs the internet the first time. Try again when online, or share the link instead.</div>'; });
+}
+
+/* ---------- App settings → Limits ---------- */
+const LIMIT_GROUPS = [["✉ Messages", ["smsBatch", "smsLogShown"]], ["🔐 Signing in", ["sessionHours", "pinTries"]],
+  ["📊 Reminders and warnings", ["newcomerDays", "daysAbsent", "minAttendance", "minCompletion"]], ["📝 Self-update form", ["selfUpPerPhone", "selfUpPerHour"]],
+  ["🗄 Records", ["activityShown", "archiveRows"]]];
+const LIMIT_HELP = {smsBatch: "The batch size a phone starts with. Each sender can choose 50, 100, 150, 500 or their own number in Messages, and their phone remembers it.",
+  smsLogShown: "How many past messages “Sent messages” lists.", sessionHours: "After this, people sign in again with their PIN. Google allows at most 6.",
+  pinTries: "Wrong PINs on one phone before it must wait 15 minutes.", newcomerDays: "Someone counts as a newcomer for this many days after first coming.",
+  daysAbsent: "Absent this long → “needs follow-up now”.", minAttendance: "Attendance below this shows as a warning.", minCompletion: "Assignment completion below this shows as a warning.",
+  selfUpPerPhone: "Stops one phone sending many forms.", selfUpPerHour: "Stops a flood of forms from many phones.", activityShown: "Lines in the Activity log screen.",
+  archiveRows: "Admins are reminded to archive when attendance reaches this many rows."};
+function drawLimits(box) {
+  if (!box) return;
+  const L_ = (DATA.ModuleInfo || {}).limits;
+  if (!L_) { box.innerHTML = '<div class="notice warn">The tracker is an older version: deploy the new Code.gs to change limits here.</div>'; return; }
+  const S = DATA.Settings || {}, eff = {daysAbsent: S.daysAbsent, minAttendance: S.minAttendance != null ? Math.round(S.minAttendance * 100) : null, minCompletion: S.minCompletion != null ? Math.round(S.minCompletion * 100) : null};
+  box.innerHTML = LIMIT_GROUPS.map(([t, keys]) => `<h3 class="limh">${t}</h3>` + keys.filter(k => L_[k]).map(k => { const x = L_[k], v = !x.set && eff[k] != null ? eff[k] : x.value;
+    return `<div class="optrow limrow"><div><b>${esc(x.label)}</b><small class="note">${esc(LIMIT_HELP[k] || "")} Starting value ${x.def}; from ${x.min} to ${x.max}.</small></div>
+      <div class="limset"><input type="number" inputmode="numeric" min="${x.min}" max="${x.max}" step="1" value="${v}" data-lim="${k}" data-nodirty aria-label="${esc(x.label)}"><button type="button" class="btn small primary" data-limsave="${k}">Save</button>${x.set ? `<button type="button" class="btn small ghost" data-limreset="${k}" title="Back to ${x.def}">Reset</button>` : ""}</div></div>`; }).join("")).join("");
+  box.onclick = e => {
+    const sv = e.target.closest("[data-limsave]"), rs = e.target.closest("[data-limreset]"); if (!sv && !rs) return;
+    const k = (sv || rs).dataset.limsave || rs.dataset.limreset, x = L_[k], inp = box.querySelector(`[data-lim="${k}"]`), v = rs ? "" : inp.value.trim();
+    if (sv && (!/^\d+$/.test(v) || +v < x.min || +v > x.max)) { toast(`${x.label}: choose a number from ${x.min} to ${x.max}.`, true); inp.focus(); return; }
+    act(sv || rs, () => api("setLimit", TOKEN, k, v), rs ? `${x.label}: back to ${x.def}.` : `${x.label}: ${v} for everyone.`).catch(() => {});
+  };
+}
+/* =====================================================================
+   REPORT A PROBLEM / SUGGEST (Version 6.0)
+   - Menu → 💬 Report a problem: Problem / Suggestion / Question and what happened. The app adds the screen, version,
+     phone type and the last error by itself. "My reports" shows each one's status and the reply.
+   - Users & programs → 💬 Feedback (Admins, Center Leaders): every report, set New / Doing / Done / Won't do, reply;
+     and the app errors from people's phones.
+   - Errors on the phone are sent by themselves (a few per day; the same message once).
+   ===================================================================== */
+const FB = {items: null, all: false, errors: [], sel: "", show: "open", lastErr: ""};
+const FB_STATUS_C = ["New", "Doing", "Done", "Won't do"];
+const fbDevice = () => `${/android/i.test(navigator.userAgent) ? "Android" : /iphone|ipad/i.test(navigator.userAgent) ? "iPhone" : "Computer"} · ${innerWidth}×${innerHeight}${navigator.standalone || matchMedia("(display-mode: standalone)").matches ? " · installed app" : ""}`;
+const fbVersion = () => (typeof NEWS !== "undefined" && NEWS[0] ? NEWS[0].name + " · " : "") + (typeof APP_BUILD !== "undefined" ? "build " + APP_BUILD : "");
+
+/* ---------- errors on the phone → the Errors tab ---------- */
+(function () {
+  let sent = 0;
+  function report(message, where) {
+    message = String(message || "").slice(0, 300); if (!message || /ResizeObserver|Script error\.?$/i.test(message)) return;
+    FB.lastErr = message + (where ? " @ " + String(where).slice(0, 120) : "");
+    if (sent >= 5 || typeof apiRaw !== "function" || !navigator.onLine) return; sent++;
+    try { apiRaw("logClientError", typeof TOKEN !== "undefined" ? TOKEN : "", {message, where: String(where || "").slice(0, 300), version: fbVersion(), screen: typeof VIEW !== "undefined" ? VIEW : "", device: fbDevice()}).catch(() => {}); } catch (e) {}
+  }
+  addEventListener("error", e => report(e.message, (e.filename || "").split("/").pop() + ":" + (e.lineno || "")));
+  addEventListener("unhandledrejection", e => { const r = e.reason; if (r && /Not saved|NET|Could not reach|tracker did not answer/i.test(String(r.message || r))) return; report(r && (r.message || r), r && r.stack && String(r.stack).split("\n")[1]); });
+})();
+
+/* the phone app tells the tracker its address once per session (Admins), for the 📘 Read me tab in the Sheet */
+function noteAppLinkOnce() { if (noteAppLinkOnce.done || VIA_GOOGLE || !isTop() || !/github\.io/.test(APP_LINK)) return; noteAppLinkOnce.done = 1; apiRaw("noteAppLink", TOKEN, APP_LINK).catch(() => {}); }
+
+/* ---------- the form ---------- */
+function openFeedback() {
+  let h = $("#fbHolder"); if (!h) { h = document.createElement("div"); h.id = "fbHolder"; document.body.appendChild(h); }
+  h.innerHTML = `<form id="fbForm" class="popbody" novalidate>
+      <p class="note">Tell us what went wrong, what would help, or ask a question. An Admin reads every report.</p>
+      <div class="seg" id="fbType" role="radiogroup" aria-label="Kind">${["Problem", "Suggestion", "Question"].map((t, i) => `<button type="button" data-t="${t}" aria-pressed="${i === 0}">${{Problem: "🐞 Problem", Suggestion: "💡 Suggestion", Question: "❓ Question"}[t]}</button>`).join("")}</div>
+      <div class="field full" style="margin-top:10px"><label for="fbText">What happened? What would you like?</label><textarea id="fbText" rows="5" maxlength="2000" placeholder="e.g. When I save attendance for the Men's Fellowship it says … / It would help if …"></textarea></div>
+      <p class="note">Sent with it: the screen you were on (${esc(VIEW || "")}), the app version, your phone type${FB.lastErr ? " and the last error" : ""}.</p>
+      <p class="err" id="fbErr" role="alert"></p>
+      <div class="actions"><button type="submit" class="btn primary" id="fbSend">Send</button><button type="button" class="btn ghost" data-popcancel>Cancel</button></div>
+      <details class="sdet" id="fbMine"><summary>My reports</summary><div id="fbMineList"><p class="note">Loading…</p></div></details>
+    </form>`;
+  popify(h, "💬 Report a problem / Suggest");
+  const p = h.querySelector(".popform"); p._close = () => { h.innerHTML = ""; popSync(); };
+  h.querySelector("[data-popcancel]").onclick = () => p._close();
+  h.querySelector(".popx").onclick = () => popClose(p, true);
+  let type = "Problem";
+  $("#fbType").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; type = b.dataset.t; $("#fbType").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); };
+  $("#fbForm").onsubmit = e => {
+    e.preventDefault();
+    const text = $("#fbText").value.trim(); if (text.length < 5) { $("#fbErr").textContent = "Please say a little more about it."; return; }
+    act($("#fbSend"), () => api("sendFeedback", TOKEN, {type, text, screen: VIEW, version: fbVersion(), device: fbDevice(), lastError: FB.lastErr}), "Thank you — sent. You can see its status under My reports.", $("#fbErr"))
+      .then(() => { FB.items = null; if ($("#fbHolder")) { $("#fbHolder").innerHTML = ""; popSync(); } }).catch(() => {});
+  };
+  $("#fbMine").addEventListener("toggle", () => { if (!$("#fbMine").open) return;
+    apiRaw("getFeedback", TOKEN).then(r => { const mine = (r.items || []).filter(x => String(x.LeaderID) === String(USER.id || ""));
+      const list = r.all ? mine : (r.items || []);
+      $("#fbMineList").innerHTML = list.length ? list.map(x => `<div class="fbmine"><div><b>${esc(x.Type)}</b> · ${esc(x.Date)} <span class="pill ${fbPill(x.Status)}">${esc(x.Status || "New")}</span></div><div>${esc(x.Text)}</div>${x.Reply ? `<div class="fbreply">↳ <b>${esc(x["Replied By"] || "Admin")}:</b> ${esc(x.Reply)}</div>` : ""}</div>`).join("") : '<p class="note">You have not sent any yet.</p>';
+    }, err => { $("#fbMineList").innerHTML = `<p class="err">${esc(err.message)}</p>`; }); });
+  popSync(); setTimeout(() => { const t = $("#fbText"); if (t) t.focus(); }, 50);
+}
+const fbPill = s => ({New: "p-warn", Doing: "p-blue", Done: "p-good"}[s || "New"] || "p-mute");
+document.addEventListener("click", e => { if (e.target.closest("#fbNav")) { if (typeof closeMenu === "function") closeMenu(); openFeedback(); } });
+
+/* ---------- Users & programs → 💬 Feedback (Admins, Center Leaders) ---------- */
+function loadFeedback(force) {
+  if (FB.loading) return FB.loading;
+  if (FB.items && !force) return Promise.resolve();
+  FB.loading = apiRaw("getFeedback", TOKEN).then(r => { FB.items = r.items || []; FB.all = !!r.all; FB.errors = r.errors || [];
+    DATA.feedback = Object.assign({}, DATA.feedback, {open: FB.items.filter(x => (x.Status || "New") === "New").length}); },
+    err => { FB.items = FB.items || []; toast(err.message, true); }).finally(() => { FB.loading = null; });
+  return FB.loading;
+}
+function drawFeedbackAdmin() {
+  $("#uListTitle").textContent = "Feedback"; $("#uNew").hidden = true;
+  { const w = $("#uList").previousElementSibling; if (w && w.classList.contains("lsearch")) w.remove(); }
+  if (!FB.items) { $("#uList").innerHTML = '<p class="note">Loading…</p>'; $("#uPane").innerHTML = ""; loadFeedback().then(() => { if (SET.tab === "fb") drawFeedbackAdmin(); }); return; }
+  const open = FB.items.filter(x => ["New", "Doing"].indexOf(x.Status || "New") >= 0), done = FB.items.filter(x => ["New", "Doing"].indexOf(x.Status || "New") < 0);
+  const list = FB.show === "errors" ? [] : FB.show === "done" ? done : open;
+  $("#uFbN").textContent = FB.items.filter(x => (x.Status || "New") === "New").length ? `(${FB.items.filter(x => (x.Status || "New") === "New").length})` : "";
+  $("#uList").innerHTML = `<div class="seg" id="fbShow" style="margin-bottom:8px"><button type="button" data-s="open" aria-pressed="${FB.show === "open"}">Open (${open.length})</button><button type="button" data-s="done" aria-pressed="${FB.show === "done"}">Closed (${done.length})</button><button type="button" data-s="errors" aria-pressed="${FB.show === "errors"}">⚠ Errors (${FB.errors.length})</button></div>`
+    + (FB.show === "errors" ? (FB.errors.length ? FB.errors.map(x => `<div class="prow fberr"><span class="r-main"><b>${esc(x.Message)}</b><small>${esc(x.Date)} · ${esc(x.LeaderID ? (leaderName(x.LeaderID) || x.LeaderID) : "not signed in")} · ${esc(x.Screen || "")} · ${esc(x.Version || "")} · ${esc(x.Device || "")}${x.Where ? " · " + esc(x.Where) : ""}</small></span></div>`).join("") : '<div class="empty">✓ No app errors reported.</div>')
+    : list.length ? list.map(x => `<button class="prow" data-id="${esc(x.FeedbackID)}" aria-current="${x.FeedbackID === FB.sel}"><span class="r-main"><b>${esc({Problem: "🐞", Suggestion: "💡", Question: "❓"}[x.Type] || "")} ${esc(String(x.Text).slice(0, 70))}</b><small>${esc(x.Name)} · ${esc(x.Date)} · ${esc(x.Screen || "")}</small></span><span class="pill ${fbPill(x.Status)}">${esc(x.Status || "New")}</span></button>`).join("")
+    : `<div class="empty">${FB.show === "done" ? "Nothing closed yet." : "✓ No open reports."}</div>`);
+  $("#fbShow").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; FB.show = b.dataset.s; FB.sel = ""; drawFeedbackAdmin(); };
+  const x = FB.items.find(i => i.FeedbackID === FB.sel);
+  $("#uPane").innerHTML = x ? `<div class="ptitle"><div><h2>${esc({Problem: "🐞 Problem", Suggestion: "💡 Suggestion", Question: "❓ Question"}[x.Type] || x.Type)}</h2><span class="note">${esc(x.Name)} (${esc(x.Role)}) · ${esc(x.Date)}</span></div></div>
+      <div class="fbtext">${esc(x.Text)}</div>
+      <p class="note">Screen: ${esc(x.Screen || "—")} · ${esc(x.Version || "")} · ${esc(x.Device || "")}${x["Last Error"] ? `<br>Last error: <code>${esc(x["Last Error"])}</code>` : ""}</p>
+      <div class="field"><span>Status</span><div class="seg" id="fbSt">${FB_STATUS_C.map(s => `<button type="button" data-s="${esc(s)}" aria-pressed="${(x.Status || "New") === s}">${esc(s)}</button>`).join("")}</div></div>
+      <div class="field full"><label for="fbReply">Reply (they see it in My reports)</label><textarea id="fbReply" rows="3" maxlength="1000">${esc(x.Reply || "")}</textarea></div>
+      ${x["Replied By"] ? `<p class="note">Last reply by ${esc(x["Replied By"])} · ${esc(x["Replied At"] || "")}</p>` : ""}
+      <div class="actions"><button type="button" class="btn primary" id="fbSave">Save</button></div><p class="err" id="fbAErr"></p>`
+    : `<div class="ptitle"><h2>Feedback</h2></div><p class="note">Problems, suggestions and questions from the team (menu → 💬 Report a problem), and app errors from people's phones. Choose one on the left, set its status and reply — the sender sees both.</p>`;
+  if (x) {
+    let st = x.Status || "New";
+    $("#fbSt").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; st = b.dataset.s; $("#fbSt").querySelectorAll("button").forEach(y => y.setAttribute("aria-pressed", String(y === b))); };
+    $("#fbSave").onclick = () => act($("#fbSave"), () => api("answerFeedback", TOKEN, x.FeedbackID, st, $("#fbReply").value.trim()), "Saved — the sender can see it.", $("#fbAErr"))
+      .then(() => loadFeedback(true)).then(() => { if (SET.tab === "fb") drawFeedbackAdmin(); }).catch(() => {});
+  }
+}
 </script>
 <script src="pwa.js"></script>
 </body>

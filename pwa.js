@@ -3,7 +3,7 @@
    It only looks after this app's own folder: other installed apps are never touched. */
 (function () {
   "use strict";
-  var VERSION = "2026.12.09"; /* set by build.py */
+  var VERSION = "2026.12.11b"; /* set by build.py */
   var $ = function (s) { return document.querySelector(s); };
   var ver = $("#appVer"); if (ver && !ver.textContent) ver.textContent = "App version " + VERSION;
 
@@ -39,16 +39,26 @@
      just opened or is in the background, and nothing is being typed. Otherwise a bar offers "Update now".
      If switching ever stalls, the app starts over cleanly after a few seconds (only this app's own copy). */
   var reloading = false, opened = Date.now(), regRef = null;
+  /* Version 6.0: people see that the app is updating (it used to reload without a word), and get a short
+     "Updated" message when it opens again (see 03-help.js). */
+  function showUpdating() {
+    if (document.getElementById("updOv")) return;
+    var d = document.createElement("div"); d.className = "updov"; d.id = "updOv"; d.setAttribute("role", "status"); d.setAttribute("aria-live", "assertive");
+    d.innerHTML = '<span class="spin" aria-hidden="true"></span><b>Updating the app…</b><span>Getting the newest version of LivingSeed. It opens again by itself in a moment.</span>';
+    (document.body || document.documentElement).appendChild(d);
+    try { sessionStorage.setItem("rll-updated", "1"); } catch (e) {}
+  }
+  function reloadSoon() { reloading = true; if (document.visibilityState === "hidden") { location.reload(); return; } showUpdating(); setTimeout(function () { location.reload(); }, 1200); }
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (reloading) return;
     if (unsaved()) {   // the new version is on, but someone is typing: let them finish, then reload with one tap
       var bar = $("#updBar"); if (!bar) return;
       bar.hidden = false; bar.querySelector("span").textContent = "A new version of the app is ready. Save your work, then tap Reload.";
-      $("#updBtn").textContent = "Reload"; $("#updBtn").onclick = function () { reloading = true; location.reload(); };
+      $("#updBtn").textContent = "Reload"; $("#updBtn").onclick = function () { reloadSoon(); };
       $("#updLater").onclick = function () { bar.hidden = true; };
       return;
     }
-    reloading = true; location.reload();
+    reloadSoon();
   });
 
   function unsaved() {
@@ -58,7 +68,8 @@
   }
   function apply() {
     var w = regRef && regRef.waiting;             // always the newest waiting version, never an older one
-    if (!w) { reloading = true; location.reload(); return; }
+    if (!w) { reloadSoon(); return; }
+    if (document.visibilityState !== "hidden") showUpdating();
     w.postMessage("SKIP_WAITING");
     setTimeout(function () {                      // still here: start over cleanly
       if (reloading) return; reloading = true;

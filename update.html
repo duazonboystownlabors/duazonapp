@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LivingSeed · Update your details</title>
+<meta name="theme-color" content="#0f2e0c">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<!-- The open self-update form (Version 6.0). Anyone can fill it in: newcomers, disciples, meeting participants.
+     It shows nobody's data. What is sent waits in "Pending updates" until an Admin or Center Leader accepts it.
+     The same page is served by the Apps Script address with ?f=update (it then talks to Google directly). -->
+<style>
+:root{--bg:#f4f7f0;--panel:#fff;--line:#dfe8d6;--ink:#16230f;--ink-2:#4b5a42;--ink-3:#77876d;--brand:#2f6b1d;--brand-on:#fff;--brand-soft:#e7f2cf;--rail:#0f2e0c;--accent:#d9ea5e;--crit:#c00025;--crit-soft:#fbe0e4;--good-soft:#dcf2e1}
+@media (prefers-color-scheme:dark){:root{--bg:#0c140a;--panel:#132011;--line:#24361f;--ink:#eaf3e0;--ink-2:#b8c9aa;--ink-3:#869a78;--brand:#8cc152;--brand-on:#0f2e0c;--brand-soft:#22351a;--rail:#07120a;--crit:#ff6b7f;--crit-soft:#3d1820;--good-soft:#163222}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--rail);color:#f0f7e4;padding:20px 16px 24px}
+.wrap{max-width:620px;margin:0 auto}
+header .wrap{display:flex;gap:14px;align-items:center}
+header img{width:54px;height:54px;border-radius:14px;background:#fff;flex:none}
+h1{font:800 24px/1.15 "Baloo 2",system-ui,sans-serif;margin:0;color:var(--accent)}
+header p{margin:3px 0 0;color:#cfe0bd;font-size:14px}
+main{padding:14px 16px 40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.lead{margin:0 0 4px;font-size:17px;font-weight:600}
+.note{color:var(--ink-3);font-size:14px;margin:6px 0 0}
+fieldset{border:0;padding:0;margin:0}
+legend{font:800 19px/1.2 "Baloo 2",system-ui,sans-serif;margin:0 0 8px;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:4px}
+.f.full{grid-column:1/-1}
+label,.lab{font-weight:600;font-size:15px}
+.req{color:var(--crit)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--brand-soft);border-color:var(--brand)}
+textarea{min-height:80px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer;min-height:48px}
+.opts input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--brand)}
+.opts label:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.consent{border:2px solid var(--brand);border-radius:16px;padding:16px;background:var(--brand-soft)}
+.btn{display:block;width:100%;background:var(--brand);color:var(--brand-on);border:0;border-radius:14px;padding:15px 18px;font:700 18px/1 Figtree,system-ui,sans-serif;cursor:pointer;margin-top:14px}
+.btn:disabled{opacity:.6}
+.btn.ghost{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+.err{background:var(--crit-soft);color:var(--crit);border-radius:12px;padding:12px 14px;font-weight:600;margin-top:12px}
+.ok{background:var(--good-soft);border-radius:16px;padding:22px;text-align:center}
+.ok b{font:800 24px/1.2 "Baloo 2",system-ui,sans-serif;display:block;margin-bottom:6px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+footer{text-align:center;color:var(--ink-3);font-size:13px;padding:4px 16px 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="icons/icon-192.png" alt="" onerror="this.remove()"><div><h1>Update your details</h1><p id="field">LivingSeed · Revival Labors Liberia</p></div></div></header>
+<main class="wrap">
+  <div id="closed" class="card" hidden><p class="lead">This form is closed at the moment.</p><p class="note">Please ask a LivingSeed leader.</p></div>
+  <form id="suForm" class="card" novalidate autocomplete="on">
+    <p class="lead">New here, or already with us? Fill this in so we can keep in touch.</p>
+    <p class="note">A LivingSeed leader checks every form before anything changes. You will not see anyone else's details here.</p>
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <fieldset style="margin-top:16px"><legend>About you</legend>
+      <div class="grid">
+        <div class="f"><label for="fFirst">First name <span class="req">*</span></label><input id="fFirst" name="First Name" autocomplete="given-name" required maxlength="60"></div>
+        <div class="f"><label for="fLast">Last name <span class="req">*</span></label><input id="fLast" name="Last Name" autocomplete="family-name" required maxlength="60"></div>
+        <div class="f full"><span class="lab">Male or female <span class="req">*</span></span><div class="opts" role="radiogroup"><label><input type="radio" name="Gender" value="Male"> Male</label><label><input type="radio" name="Gender" value="Female"> Female</label></div></div>
+        <div class="f"><label for="fOrange">Phone number <span class="req">*</span></label><input id="fOrange" name="Orange #" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0775 123 456" maxlength="20"></div>
+        <div class="f"><label for="fLone">Second number (if any)</label><input id="fLone" name="Lonestar #" type="tel" inputmode="tel" placeholder="e.g. 0886 123 456" maxlength="20"></div>
+        <div class="f"><label for="fYob">Year of birth</label><input id="fYob" name="Year of Birth" inputmode="numeric" placeholder="e.g. 1998" maxlength="4"></div>
+        <div class="f"><label for="fMar">Marital status</label><select id="fMar" name="Marital Status"><option value="">—</option></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset style="margin-top:18px"><legend>Where you live and worship</legend>
+      <div class="grid">
+        <div class="f"><label for="fArea">Area</label><select id="fArea" name="Area"><option value="">— choose —</option></select></div>
+        <div class="f"><label for="fComm">Community</label><input id="fComm" name="Address / Community" placeholder="e.g. Soul Clinic" maxlength="80"></div>
+        <div class="f full"><label for="fChurch">Your church</label><input id="fChurch" name="Church Name" list="churchList" placeholder="Start typing your church's name" maxlength="100"><datalist id="churchList"></datalist></div>
+      </div>
+    </fieldset>
+
+    <fieldset style="margin-top:18px"><legend>Work or school</legend>
+      <div class="grid">
+        <div class="f"><label for="fJob">Work or trade</label><input id="fJob" name="Occupation / Trade" placeholder="e.g. tailor, student, nurse" maxlength="80"></div>
+        <div class="f"><label for="fSchool">School or workplace</label><input id="fSchool" name="School or Workplace" maxlength="80"></div>
+        <div class="f full"><label for="fEmail">Email (if you have one)</label><input id="fEmail" name="Email" type="email" autocomplete="email" maxlength="100"></div>
+      </div>
+    </fieldset>
+
+    <fieldset style="margin-top:18px"><legend>You are</legend>
+      <div class="opts" id="says"></div>
+      <div class="f full" style="margin-top:12px"><label for="fMsg">Anything else we should know? (optional)</label><textarea id="fMsg" name="message" maxlength="500" placeholder="e.g. I changed my number; I want to join a discipleship class"></textarea></div>
+    </fieldset>
+
+    <div class="consent" style="margin-top:18px">
+      <p class="note" style="margin:0;color:var(--ink)">By sending, you agree that LivingSeed may keep these details and contact you by phone, SMS or WhatsApp about classes, meetings and prayer. Only LivingSeed leaders see them; we do not share them. You can ask a leader to remove them at any time.</p>
+    </div>
+    <div id="err" class="err" role="alert" hidden></div>
+    <button class="btn" id="send" type="submit">Send my details</button>
+  </form>
+  <div id="done" class="card" hidden><div class="ok"><b id="doneT">Thank you!</b><p id="doneX">A LivingSeed leader will check your details and update our records.</p></div>
+    <button type="button" class="btn ghost" id="again">Fill in another form</button><p class="note" style="text-align:center">For example for a friend or family member, with their permission.</p></div>
+</main>
+<footer>LivingSeed · Revival Labors Liberia</footer>
+<script src="config.js" onerror="void 0"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var started = Date.now(), form = $("#suForm");
+  var source = (location.search.match(/[?&]src=([\w-]{1,30})/) || [])[1] || "Form";
+  var device = (function () { try { var d = localStorage.getItem("rll-su-device"); if (!d) { d = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("rll-su-device", d); } return d; } catch (e) { return ""; } })();
+  /** Inside Google (the Apps Script address) it uses google.script.run; on the app's site it posts to the tracker. */
+  function call(fn, args) {
+    if (window.google && google.script && google.script.run) return new Promise(function (ok, no) {
+      google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { no(new Error("net")); })[fn].apply(null, args); });
+    var url = window.RLL_CONFIG && window.RLL_CONFIG.API_URL;
+    if (!url) return Promise.reject(new Error("The form is not connected yet. Please tell a LivingSeed leader."));
+    return fetch(url, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({fn: fn, args: args}), redirect: "follow", cache: "no-store"})
+      .then(function (r) { return r.json(); }, function () { throw new Error("net"); });
+  }
+  function opts(sel, list, blank) { sel.innerHTML = '<option value="">' + blank + '</option>' + list.map(function (v) { var o = document.createElement("option"); o.value = o.textContent = v; return o.outerHTML; }).join(""); }
+  function showErr(t) { var e = $("#err"); e.textContent = t; e.hidden = !t; if (t) e.scrollIntoView({block: "center", behavior: "smooth"}); }
+  var SAYS = ["New here", "Meeting participant", "Disciple in a class", "Leader / worker"];
+  function drawSays(list) { $("#says").innerHTML = list.map(function (s) { var l = document.createElement("label"), i = document.createElement("input"); i.type = "radio"; i.name = "says"; i.value = s; l.appendChild(i); l.appendChild(document.createTextNode(" " + s)); return l.outerHTML; }).join(""); }
+  drawSays(SAYS);
+  call("selfUpdateInfo", []).then(function (r) {
+    if (!r || r.error) return;
+    if (r.open === false) { form.hidden = true; $("#closed").hidden = false; return; }
+    $("#field").textContent = "LivingSeed · " + (r.field || "Revival Labors Liberia");
+    opts($("#fArea"), r.areas || [], "— choose —"); opts($("#fMar"), r.marital || [], "—");
+    $("#churchList").innerHTML = (r.churches || []).map(function (c) { var o = document.createElement("option"); o.value = c; return o.outerHTML; }).join("");
+    if (r.says && r.says.length) drawSays(r.says);
+  }, function () {});
+  var digits = function (s) { return String(s || "").replace(/\D/g, ""); };
+  function phoneOk(s) { var d = digits(s); if (!d) return true; if (d.indexOf("00") === 0) d = d.slice(2); if (d.indexOf("231") === 0) d = d.slice(3); if (d[0] === "0") d = d.slice(1); return d.length === 9 || d.length === 8; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); showErr("");
+    var fd = new FormData(form), o = {};
+    fd.forEach(function (v, k) { o[k] = String(v).trim(); });
+    if (!o["First Name"] || !o["Last Name"]) return showErr("Please write your first name and last name.");
+    if (!o.Gender) return showErr("Please choose Male or Female.");
+    if (!o["Orange #"] && !o["Lonestar #"]) return showErr("Please write at least one phone number.");
+    if (!phoneOk(o["Orange #"]) || !phoneOk(o["Lonestar #"])) return showErr("A phone number looks incomplete. Write it like 0775 123 456.");
+    if (o["Year of Birth"] && !/^(19|20)\d\d$/.test(o["Year of Birth"])) return showErr("Year of birth: write a year like 1998, or leave it empty.");
+    o.took = Date.now() - started; o.device = device; o.source = source;
+    var b = $("#send"); b.disabled = true; b.textContent = "Sending…";
+    call("submitSelfUpdate", [o]).then(function (r) {
+      if (r && r.error) throw new Error(r.error);
+      form.hidden = true; $("#done").hidden = false;
+      $("#doneT").textContent = "Thank you, " + o["First Name"] + "!";
+      $("#doneX").textContent = "A LivingSeed leader will check your details and update our records.";
+      window.scrollTo(0, 0);
+    }).catch(function (err) {
+      showErr(err.message === "net" ? "Could not send — check your internet and tap Send again. What you typed is still here." : err.message);
+    }).then(function () { b.disabled = false; b.textContent = "Send my details"; });
+  });
+  $("#again").addEventListener("click", function () { form.reset(); form.hidden = false; $("#done").hidden = true; started = Date.now(); window.scrollTo(0, 0); $("#fFirst").focus(); });
+})();
+</script>
+</body>
+</html>
