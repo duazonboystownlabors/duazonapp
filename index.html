@@ -1136,6 +1136,23 @@ body.popopen{overflow:hidden}
 /* 6.0: Send to — four network choices that fit a phone */
 #sNetSeg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
 #sNetSeg button{white-space:normal;line-height:1.2;padding:8px 6px}
+
+/* 6.1: Users & programs tabs wrap on phones so Feedback and App settings show */
+@media (max-width:760px){#uTabs{display:flex;flex-wrap:wrap;width:100%}#uTabs button{flex:1 1 30%;border-bottom:1px solid var(--line);white-space:nowrap}}
+
+/* 6.1: possible duplicates — side by side */
+.duptbl{overflow-x:auto;margin:10px 0}
+.duptbl table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px}
+.duptbl col.dl{width:28%}
+.duptbl th,.duptbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+.duptbl thead th{font-size:12px;color:var(--mute,#6b7280)}
+.duptbl tbody th{font-weight:600;color:var(--mute,#6b7280);text-transform:none;letter-spacing:0;font-size:12.5px}
+.duptbl td{overflow-wrap:anywhere}
+@media (max-width:700px){.duptbl th,.duptbl td{padding:6px 5px;font-size:13px}}
+.duptbl tr.ddiff td{background:rgba(224,164,0,.12)}
+.duptbl tr.dhist td{font-size:13px}
+#dupKeep{width:100%}#dupKeep button{white-space:normal}
+.dupnote{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1171,13 +1188,13 @@ body.popopen{overflow:hidden}
       <button data-view="fin" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.8" y="4" width="12.4" height="8.6" rx="1.4"/><circle cx="8" cy="8.3" r="1.9"/><path d="M4 6.2v.01M12 10.4v.01"/></svg>Finance</button>
       <button data-view="chu" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1v3M6.5 2.5h3"/><path d="M3 14.5V8l5-4 5 4v6.5z"/><path d="M6.5 14.5v-3a1.5 1.5 0 0 1 3 0v3"/></svg>Churches</button>
       <button data-view="pref"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h7M12 4h2M2 8h2M7 8h7M2 12h9M14 12h0"/><circle cx="10.5" cy="4" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="12.5" cy="12" r="1.5"/></svg>My settings</button>
+      <button type="button" id="fbNav" class="helpnav-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/><path d="M8 5.5v2.2"/><circle cx="8" cy="9.2" r=".5" fill="currentColor"/></svg>Report a problem</button>
       <button data-view="note"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6a4 4 0 1 1 8 0c0 4.5 2 6 2 6H2s2-1.5 2-6"/><path d="M6.8 14a1.4 1.4 0 0 0 2.4 0"/></svg>Notices <span class="bcount" id="navNoteN" hidden>0</span></button>
       <button data-view="me" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.7-3 2.8-4.6 5.5-4.6s4.8 1.6 5.5 4.6"/></svg>My profile</button>
       <button data-view="stats" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14h12"/><rect x="3" y="8" width="2.4" height="5"/><rect x="6.8" y="4" width="2.4" height="9"/><rect x="10.6" y="6.5" width="2.4" height="6.5"/></svg>Statistics</button>
       <button data-view="rev" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 2.5h7l3 3v8H3z"/><path d="M5.5 9l1.8 1.8L11 7"/></svg>Import review<span class="navcount" id="revCount"></span></button>
       <button data-view="imp" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5"/><path d="M2.5 11v2.5h11V11"/></svg>Import list</button>
       <button data-view="log" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>Activity log</button>
-      <button type="button" id="fbNav" class="helpnav-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/><path d="M8 5.5v2.2"/><circle cx="8" cy="9.2" r=".5" fill="currentColor"/></svg>Report a problem</button>
       <button type="button" id="helpBtn" class="helpnav-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.5"/><circle cx="8" cy="11.6" r=".5" fill="currentColor"/></svg>Help</button>
       <button class="only-m" id="signoutM">Sign out</button>
     </nav>
@@ -1403,7 +1420,7 @@ body.popopen{overflow:hidden}
     <!-- ================= USERS & PROGRAMS ================= -->
     <div class="view" id="v-setup" hidden>
       <header class="topbar"><div><h1>Users &amp; programs</h1><p>Who can sign in, the discipleship classes, and the other programs (outreaches, fellowships, services).</p></div>
-        <div class="filters"><div class="seg" role="tablist" id="uTabs"><button type="button" data-t="users" aria-pressed="true">Users</button><button type="button" data-t="classes" aria-pressed="false">Classes</button><button type="button" data-t="progs" aria-pressed="false">Programs</button><button type="button" data-t="pend" aria-pressed="false" id="uPendTab" hidden>📥 Self-updates <span id="uPendN"></span></button><button type="button" data-t="fb" aria-pressed="false" id="uFbTab" hidden>💬 Feedback <span id="uFbN"></span></button><button type="button" data-t="opts" aria-pressed="false" id="uOptsTab">App settings</button></div></div></header>
+        <div class="filters"><div class="seg" role="tablist" id="uTabs"><button type="button" data-t="users" aria-pressed="true">Users</button><button type="button" data-t="classes" aria-pressed="false">Classes</button><button type="button" data-t="progs" aria-pressed="false">Programs</button><button type="button" data-t="pend" aria-pressed="false" id="uPendTab" hidden>📥 Self-updates <span id="uPendN"></span></button><button type="button" data-t="fb" aria-pressed="false" id="uFbTab" hidden>💬 Feedback <span id="uFbN"></span></button><button type="button" data-t="dup" aria-pressed="false" id="uDupTab" hidden>👥 Duplicates <span id="uDupN"></span></button><button type="button" data-t="opts" aria-pressed="false" id="uOptsTab">App settings</button></div></div></header>
       <div class="grid">
         <section class="panel c5">
           <div class="hd"><h2 id="uListTitle">Users</h2><button class="btn small" id="uNew">+ Add</button></div>
@@ -1542,7 +1559,7 @@ body.popopen{overflow:hidden}
 <div class="helpov" id="helpOv" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
   <div class="helpbox">
     <div class="helphd"><h2 id="helpTitle">Help — how to use the app</h2><button type="button" class="btn small" id="helpClose">✕ Close</button></div>
-    <div class="helptools"><span class="note" id="helpFor"></span><button type="button" class="chip" id="helpAll"></button><button type="button" class="chip" id="helpWelcome">Show the welcome tips again</button><button type="button" class="chip" id="helpNews">✨ What's new</button><button type="button" class="chip" id="helpUpd">🗂 All updates</button></div>
+    <div class="helptools"><span class="note" id="helpFor"></span><button type="button" class="chip" id="helpAll"></button><button type="button" class="chip" id="helpFb">💬 Report a problem</button><button type="button" class="chip" id="helpWelcome">Show the welcome tips again</button><button type="button" class="chip" id="helpNews">✨ What's new</button><button type="button" class="chip" id="helpUpd">🗂 All updates</button></div>
     <nav class="helpjump" id="helpJump" aria-label="Help topics"></nav>
     <div class="helpbody" id="helpBody"><section class="hs" id="h-start" data-roles="all">
   <h2>Getting started</h2>
@@ -1720,6 +1737,7 @@ body.popopen{overflow:hidden}
     <li><b>Upload meeting attendance</b> — <b>App settings</b>: Program Leaders may upload attendance for their own programs (On by default); Meeting Registrars may upload for the programs of their meetings (Off by default). Classes are never uploaded this way — class leaders mark them. Each uploader sees and can undo only their own uploads.</li>
     <li><b>💬 Feedback</b> — a tab in Users &amp; programs: problems and suggestions people sent with <b>💬 Report a problem</b>, and <b>⚠ Errors</b> the app caught on phones. Set a status (New, Doing, Done, Won't do) and write a reply; the sender sees it.</li>
     <li><b>📘 Read me</b> — a tab in the Sheet with the links, how to put out a new version and how to restore. In the Sheet menu, <b>Restore from a backup…</b> brings back chosen tabs from a backup (a safety backup is made first).</li>
+    <li><b>👥 Duplicates</b> — a tab in Users &amp; programs (Admins and Center Leaders): people who may be in the list twice (same phone, same name, or a sound-alike name in the same area). Compare them, choose which record to keep, then <b>Merge</b> (attendance, classes, assignments, follow-ups and decisions move across; the other record is removed and a full copy goes in the Activity log), or <b>Not the same person</b> so the pair is not shown again. A phone shared by more than 6 people is not used for matching.</li>
     <li><b>🧹 Records to fix</b> — in Statistics, and in People under <b>⚙ Filters → Needs fixing</b>.</li>
     <li><b>Import list</b> — bring in an Excel or CSV list. The app shows who already exists, who might be the same person and who is new before anything is saved. You can undo an import.</li>
     <li><b>Import review</b> — check possible duplicates and <b>merge</b> them, or fix missing details in one tap.</li>
@@ -2083,6 +2101,8 @@ function renderAttention(M) {
   if (attnOn("due") && due.length && PERMS.followups) card("warn", `${due.length} follow-up${due.length === 1 ? "" : "s"} due`, `${due.filter(f => parseD(f["Next Action Date"]) < TODAY).length} overdue`, '<button type="button" class="btn small" data-go="fu:">Open Follow-ups</button>', "due", due.map(f => f.FollowUpID));
   if (attnOn("rev") && PERMS.review && typeof REV !== "undefined" && REV.items) { const n = REV.items.filter(revOpen).length;
     if (n) card("info", "Records to check", `${n} possible duplicate${n === 1 ? "" : "s"} or missing details from imports`, '<button type="button" class="btn small" data-go="rev">Import review</button>', "rev", [String(n)]); }
+  if (attnOn("rev") && PERMS.review && DATA.dupCount) { const n = DATA.dupCount;
+    card("info", `${n} possible duplicate${n === 1 ? "" : "s"}`, "People who may be in the list twice — compare, then merge or mark not the same", '<button type="button" class="btn small" data-go="dup">Check</button>', "dup", [String(n)]); }
   if (attnOn("pend") && PERMS.users && DATA.feedback && DATA.feedback.open) { const n = DATA.feedback.open;
     card("info", `${n} report${n === 1 ? "" : "s"} from the team`, "Problems or suggestions sent with 💬 Report a problem — read and reply", '<button type="button" class="btn small" data-go="fb">Read</button>', "fb", [String(n)]); }
   if (attnOn("pend") && PERMS.users && DATA.pendingUpdates) { const n = DATA.pendingUpdates;
@@ -2100,6 +2120,7 @@ function renderAttention(M) {
     else if (k === "msg") messagePeople(a === "crit" ? crit.map(p => p.d.DiscipleID) : newc, a === "crit" ? "people who need follow-up now" : "newcomers not in a class");
     else if (k === "cls") { CLS.prog = a; CLS.date = c; CLS.mode = "mark"; showView("cls"); }
     else if (k === "pend") { SET.tab = "pend"; PEND.sel = ""; showView("setup"); }
+    else if (k === "dup") { SET.tab = "dup"; DUP.sel = ""; DUP.pairs = null; showView("setup"); }
     else if (k === "fb") { SET.tab = "fb"; FB.sel = ""; FB.items = null; showView("setup"); }
     else showView(k);
   };
@@ -2406,7 +2427,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.11b";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.11c";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2628,6 +2649,11 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.11c", name: "Version 6.1", date: "11 Dec 2026", title: "Find people entered twice; settings and Report a problem easier to reach on phones", items: [
+    {who: () => !!PERMS.review, i: "👥", t: "Possible duplicates", x: "<b>Users &amp; programs → 👥 Duplicates</b> lists people who may be in the list twice: the same phone, the same name, or a name that sounds the same in the same area. Compare them side by side, choose which record to keep and tap <b>Merge</b> — attendance, classes and follow-ups move across. Or tap <b>Not the same person</b> and the pair is not shown again.", go: () => { SET.tab = "dup"; DUP.sel = ""; showView("setup"); }},
+    {who: () => !!PERMS.users, i: "📱", t: "All the tabs on a phone", x: "On a phone the tabs of <b>Users &amp; programs</b> now sit on two rows, so <b>💬 Feedback</b> and <b>App settings</b> are easy to reach.", go: () => showView("setup")},
+    {who: () => true, i: "💬", t: "Report a problem — easier to find", x: "It is now right under <b>My settings</b> in the menu, and at the top of <b>Help</b>.", go: () => openFeedback()},
+  ]},
   {v: "2026.12.11b", name: "Version 6.0", date: "11 Dec 2026", title: "Self-update link, quicker saving, Orange or Lonestar, report a problem", items: [
     {who: () => !!PERMS.users, i: "📝", t: "One link everyone can fill in", x: "Newcomers, disciples and participants give or correct their own details. Share the link or a <b>QR code</b> from <b>App settings → Self-update form</b>. It shows nobody's data.", go: () => { SET.tab = "opts"; showView("setup"); setTimeout(() => { const a = $("#optSelfLink"); if (a) a.scrollIntoView({block: "center"}); }, 300); }},
     {who: () => !!PERMS.users, i: "📥", t: "Self-updates: Accept, Edit or Reject", x: "Each form is matched by phone number to someone in People and waits in <b>Users &amp; programs → 📥 Self-updates</b>: what People has now beside what they wrote. Nothing changes until you accept.", go: () => { SET.tab = "pend"; showView("setup"); }},
@@ -4960,11 +4986,13 @@ function renderSetup() {
   const users = SET.tab === "users";
   $("#uOptsTab").hidden = !isTop();
   if ((SET.tab === "pend" || SET.tab === "fb") && !PERMS.users) SET.tab = "progs";
+  $("#uDupTab").hidden = !PERMS.review; if (SET.tab === "dup" && !PERMS.review) SET.tab = "progs"; $("#uDupN").textContent = DATA.dupCount ? `(${DATA.dupCount})` : "";
   $("#uFbTab").hidden = !PERMS.users; $("#uFbN").textContent = DATA.feedback && DATA.feedback.open ? `(${DATA.feedback.open})` : "";
   $("#uPendTab").hidden = !PERMS.users; $("#uPendN").textContent = DATA.pendingUpdates ? `(${DATA.pendingUpdates})` : "";
   document.querySelectorAll("#uTabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === SET.tab)));
   if (SET.tab === "opts") { drawOptions(); return; }
   if (SET.tab === "pend") { drawPending(); return; }
+  if (SET.tab === "dup") { if (DUP.pairs && DUP.pairs.filter(p => p.score >= DUP.likely).length !== (DATA.dupCount || 0) && !DUP.loading) DUP.pairs = null; drawDuplicates(); return; }
   if (SET.tab === "fb") { if (FB.items && FB.items.filter(x => (x.Status || "New") === "New").length !== ((DATA.feedback || {}).open || 0) && !FB.loading) FB.items = null; drawFeedbackAdmin(); return; }
   const cls = SET.tab === "classes";   // discipleship classes on their own tab; other programs (outreaches, fellowships…) on Programs
   $("#uListTitle").textContent = users ? "Users" : cls ? "Discipleship classes" : "Programs (meetings, outreaches)";
@@ -4980,8 +5008,9 @@ function renderSetup() {
   listSearch("set-" + SET.tab, $("#uList"), users ? "Search users — name, role, ID or phone" : cls ? "Search classes — name or leader" : "Search programs — name, type or leader");
   drawSetupForm();
 }
-$("#uTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || (SET.dirty && dirtyGuard())) return; if (b.dataset.t === "users" && !PERMS.users) return; if (b.dataset.t === "opts" && !isTop()) return; if ((b.dataset.t === "pend" || b.dataset.t === "fb") && !PERMS.users) return; SET.tab = b.dataset.t; SET.sel = ""; SET.mode = "view"; renderSetup(); });
+$("#uTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || (SET.dirty && dirtyGuard())) return; if (b.dataset.t === "users" && !PERMS.users) return; if (b.dataset.t === "opts" && !isTop()) return; if ((b.dataset.t === "pend" || b.dataset.t === "fb") && !PERMS.users) return; if (b.dataset.t === "dup" && !PERMS.review) return; SET.tab = b.dataset.t; SET.sel = ""; SET.mode = "view"; renderSetup(); });
 $("#uList").addEventListener("click", e => { const b = e.target.closest(".prow"); if (!b || (SET.dirty && dirtyGuard())) return;
+  if (SET.tab === "dup") { DUP.sel = b.dataset.id; DUP.keep = ""; drawDuplicates(); if (innerWidth < 1180) $("#uPane").scrollIntoView({behavior: "smooth"}); return; }
   if (SET.tab === "fb") { FB.sel = b.dataset.id; drawFeedbackAdmin(); if (innerWidth < 1180) $("#uPane").scrollIntoView({behavior: "smooth"}); return; }
   if (SET.tab === "pend") { PEND.sel = b.dataset.id; drawPending(); if (innerWidth < 1180) $("#uPane").scrollIntoView({behavior: "smooth"}); return; } SET.sel = b.dataset.id; SET.mode = "edit"; renderSetup(); if (innerWidth < 1180) $("#uPane").scrollIntoView({behavior: "smooth"}); });
 $("#uNew").addEventListener("click", () => { if (SET.dirty && dirtyGuard()) return; SET.sel = ""; SET.mode = "new"; renderSetup(); });
@@ -7137,8 +7166,10 @@ function renderDq() {
   const q = dqCounts(), n = DATA.Disciples.filter(d => (d.Status || "Active") === "Active").length;
   box.innerHTML = `<div class="hd"><h2>🧹 Records to fix</h2><span class="note">${q.any ? `${q.any} of ${n} active people (${pct(q.any / Math.max(1, n))}) miss something` : "✓ Every active record is complete"}</span></div>
     <div class="dqchips">${DQ_CHECKS.map(([k, l]) => `<button type="button" class="chip" data-dq="${k}"${q.by[k] ? "" : " disabled"}>${esc(l)} <b>${q.by[k]}</b></button>`).join("")}</div>
+    ${PERMS.review ? `<div class="dqchips"><button type="button" class="chip" data-dup="1">👥 Possible duplicates <b>${DATA.dupCount || 0}</b></button></div>` : ""}
     <p class="note">Tap one to open those people in People, then fix each record. <a href="#" data-help="h-defs">What do the words mean?</a></p>`;
   box.onclick = e => { const b = e.target.closest("[data-dq]"); if (b) { DIS.f = {fix: b.dataset.dq}; DIS.status = "Active"; DIS.cat = ""; DIS.sel = ""; try { dfSave(); } catch (x) {} showView("dis"); return; }
+    if (e.target.closest("[data-dup]")) { SET.tab = "dup"; DUP.sel = ""; DUP.pairs = null; showView("setup"); return; }
     const h = e.target.closest("[data-help]"); if (h) { e.preventDefault(); openHelp(h.dataset.help); } };
 }
 /* =====================================================================
@@ -8464,6 +8495,37 @@ const GUIDES = [
 "tips": [
 "If the app hits an error, it tells the Admin by itself — you do not need to report every message."
 ]
+},
+{
+"id": "duplicates",
+"i": "👥",
+"title": "Find and merge people entered twice",
+"sub": "Compare two records side by side, keep one, and the history moves across.",
+"who": "top",
+"steps": [
+{
+"t": "Open Duplicates",
+"x": "<b>Users &amp; programs → 👥 Duplicates</b>. <b>Likely</b> shows the strong matches; <b>All</b> adds the maybes (for example family members sharing a phone). Tap a pair.",
+"img": "duplicates-1.jpg",
+"alt": "The list of possible duplicates"
+},
+{
+"t": "Compare them",
+"x": "The details side by side: lines that differ are shaded. <b>History</b> shows each record's attendance, classes and follow-ups.",
+"img": "duplicates-2.jpg",
+"alt": "Two records side by side"
+},
+{
+"t": "Keep one, then merge",
+"x": "Choose which record to <b>Keep</b> (the one with more history is chosen for you), then tap <b>Merge</b>. Or tap <b>Not the same person</b> — the pair is not shown again.",
+"img": "duplicates-3.jpg",
+"alt": "Keep, Merge, Not the same person"
+}
+],
+"tips": [
+"Empty details on the kept record are filled from the other one, and a different phone number is kept.",
+"Every merge goes in the Activity log with a full copy of the removed record."
+]
 }
 ];
 
@@ -8751,7 +8813,10 @@ function openFeedback() {
   popSync(); setTimeout(() => { const t = $("#fbText"); if (t) t.focus(); }, 50);
 }
 const fbPill = s => ({New: "p-warn", Doing: "p-blue", Done: "p-good"}[s || "New"] || "p-mute");
-document.addEventListener("click", e => { if (e.target.closest("#fbNav")) { if (typeof closeMenu === "function") closeMenu(); openFeedback(); } });
+document.addEventListener("click", e => {
+  if (e.target.closest("#fbNav")) { if (typeof closeMenu === "function") closeMenu(); openFeedback(); }
+  else if (e.target.closest("#helpFb")) { const c = document.getElementById("helpClose"); if (c) c.click(); openFeedback(); }
+});
 
 /* ---------- Users & programs → 💬 Feedback (Admins, Center Leaders) ---------- */
 function loadFeedback(force) {
@@ -8790,6 +8855,71 @@ function drawFeedbackAdmin() {
       .then(() => loadFeedback(true)).then(() => { if (SET.tab === "fb") drawFeedbackAdmin(); }).catch(() => {});
   }
 }
+/* =====================================================================
+   USERS & PROGRAMS → 👥 DUPLICATES (Version 6.1)
+   People who may be in the list twice. Compare side by side, choose which
+   record to keep, then Merge — or mark "Not the same person".
+   ===================================================================== */
+const DUP = {pairs: null, counts: {}, likely: 60, sel: "", all: false, keep: "", loading: null};
+const DUP_FIELDS = [["First Name", "First name"], ["Last Name", "Last name"], ["Gender", "Gender"], ["Orange #", "Orange #"], ["Lonestar #", "Lonestar #"],
+  ["Year of Birth", "Year of birth"], ["Address / Community", "Area / community"], ["Church Name", "Church"], ["Category", "Category"], ["Status", "Status"],
+  ["Counselor Name", "Counselor"], ["How They Came", "How they came"], ["First Contact Date", "First came"], ["Notes", "Notes"]];
+const dupKey = p => p.a + "|" + p.b;
+const dupPerson = id => (DATA.Disciples || []).find(d => d.DiscipleID === id);
+const dupLevel = s => s >= 85 ? ["Very likely", "p-crit"] : s >= DUP.likely ? ["Likely", "p-warn"] : ["Maybe", "p-mute"];
+
+function loadDuplicates(force) {
+  if (DUP.loading) return DUP.loading;
+  if (DUP.pairs && !force) return Promise.resolve();
+  DUP.loading = apiRaw("findDuplicates", TOKEN).then(r => { DUP.pairs = r.pairs || []; DUP.counts = r.counts || {}; DUP.likely = r.likely || 60;
+    DATA.dupCount = DUP.pairs.filter(p => p.score >= DUP.likely).length; },
+    err => { DUP.pairs = DUP.pairs || []; toast(err.message, true); }).finally(() => { DUP.loading = null; });
+  return DUP.loading;
+}
+/** History weight: the record with more attendance, classes and follow-ups is offered as the one to keep. */
+function dupWeight(id) { const c = DUP.counts[id] || {}; return (c.att || 0) + 3 * (c.cls || 0) + (c.fu || 0) + (c.dec || 0); }
+
+function drawDuplicates() {
+  $("#uListTitle").textContent = "Possible duplicates"; $("#uNew").hidden = true;
+  { const w = $("#uList").previousElementSibling; if (w && w.classList.contains("lsearch")) w.remove(); }
+  if (!DUP.pairs) { $("#uList").innerHTML = '<p class="note">Looking through the People list…</p>'; $("#uPane").innerHTML = ""; loadDuplicates().then(() => { if (SET.tab === "dup") drawDuplicates(); }); return; }
+  const live = DUP.pairs.filter(p => dupPerson(p.a) && dupPerson(p.b));
+  const likely = live.filter(p => p.score >= DUP.likely), list = DUP.all ? live : likely;
+  $("#uDupN").textContent = likely.length ? `(${likely.length})` : "";
+  $("#uList").innerHTML = `<div class="seg" id="dupShow" style="margin-bottom:8px"><button type="button" data-s="likely" aria-pressed="${!DUP.all}">Likely (${likely.length})</button><button type="button" data-s="all" aria-pressed="${DUP.all}">All (${live.length})</button></div>`
+    + (list.length ? list.map(p => { const x = dupPerson(p.a), y = dupPerson(p.b), [lv, pc] = dupLevel(p.score);
+      return `<button class="prow" data-id="${esc(dupKey(p))}" aria-current="${dupKey(p) === DUP.sel}"><span class="r-main"><b>${esc(fullName(x))} ↔ ${esc(fullName(y))}</b><small>${esc(p.why.join(" · "))}</small></span><span class="pill ${pc}">${lv}</span></button>`; }).join("")
+      : `<div class="empty">${DUP.all ? "✓ No possible duplicates found." : "✓ No likely duplicates. Tap All to see the less likely ones."}</div>`);
+  $("#dupShow").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; DUP.all = b.dataset.s === "all"; DUP.sel = ""; drawDuplicates(); };
+  const p = live.find(q => dupKey(q) === DUP.sel);
+  if (!p) { $("#uPane").innerHTML = `<div class="ptitle"><h2>Possible duplicates</h2></div><p class="note">People who may be in the list twice: the same phone number, the same name, or a name that sounds the same (Musu / Mussu, Kollie / Kolleh) in the same area. Nothing is merged by itself. Choose a pair on the left, compare them, then <b>Merge</b> or tap <b>Not the same person</b> so the pair is not shown again.</p><p class="note">A phone shared by more than 6 people (an office or church line) is not used for matching.</p>`; return; }
+  const A = dupPerson(p.a), B = dupPerson(p.b);
+  if (!DUP.keep || [p.a, p.b].indexOf(DUP.keep) < 0) DUP.keep = dupWeight(p.b) > dupWeight(p.a) ? p.b : p.a;
+  const K = DUP.keep === p.a ? A : B, D = DUP.keep === p.a ? B : A;
+  const v = (d, f) => d[f] === undefined || d[f] === null ? "" : String(d[f]);
+  const result = f => v(K, f) || v(D, f);
+  const cnt = id => { const c = DUP.counts[id] || {}; return `${c.att || 0} attendance · ${c.cls || 0} class${c.cls === 1 ? "" : "es"} · ${c.fu || 0} follow-up${c.fu === 1 ? "" : "s"}${c.dec ? " · " + c.dec + " decision" + (c.dec === 1 ? "" : "s") : ""}`; };
+  const rows = DUP_FIELDS.filter(([f]) => v(A, f) || v(B, f)).map(([f, l]) => { const same = dupNorm(v(A, f)) === dupNorm(v(B, f));
+    return `<tr class="${same ? "dsame" : "ddiff"}"><th>${esc(l)}</th><td>${esc(v(A, f)) || '<span class="note">—</span>'}</td><td>${esc(v(B, f)) || '<span class="note">—</span>'}</td></tr>`; }).join("");
+  const [lv, pc] = dupLevel(p.score);
+  $("#uPane").innerHTML = `<div class="ptitle"><div><h2>Same person?</h2><span class="note"><span class="pill ${pc}">${lv}</span> ${esc(p.why.join(" · "))}</span></div></div>
+    <div class="duptbl"><table><colgroup><col class="dl"><col><col></colgroup><thead><tr><th></th><th>${esc(p.a)}</th><th>${esc(p.b)}</th></tr></thead><tbody>${rows}
+      <tr class="dhist"><th>History</th><td>${cnt(p.a)}</td><td>${cnt(p.b)}</td></tr></tbody></table></div>
+    <div class="field full"><span>Keep</span><div class="seg" id="dupKeep"><button type="button" data-k="${esc(p.a)}" aria-pressed="${DUP.keep === p.a}">${esc(fullName(A))} (${esc(p.a)})</button><button type="button" data-k="${esc(p.b)}" aria-pressed="${DUP.keep === p.b}">${esc(fullName(B))} (${esc(p.b)})</button></div></div>
+    <p class="note dupnote">After the merge, <b>${esc(fullName(K))}</b> keeps their details; empty ones are filled from the other record (${esc(["Orange #", "Lonestar #", "Year of Birth", "Address / Community", "Church Name"].filter(f => !v(K, f) && v(D, f)).map(f => (DUP_FIELDS.find(x => x[0] === f) || [f, f])[1]).join(", ") || "nothing to fill")}). A different phone number is kept too. Attendance, classes, assignments, follow-ups and decisions move across. <b>${esc(fullName(D))} (${esc(D.DiscipleID)})</b> is removed; a full copy goes in the Activity log.</p>
+    <div class="actions"><button type="button" class="btn primary" id="dupMerge" data-keepopen>Merge into ${esc(fullName(K))}</button><button type="button" class="btn" id="dupNot">Not the same person</button></div><p class="err" id="dupErr"></p>`;
+  $("#dupKeep").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; DUP.keep = b.dataset.k; drawDuplicates(); };
+  const next = () => { const i = list.findIndex(q => dupKey(q) === dupKey(p)); const n = list[i + 1] || list[i - 1]; DUP.sel = n && dupKey(n) !== dupKey(p) ? dupKey(n) : ""; DUP.keep = ""; };
+  $("#dupMerge").onclick = () => {
+    if (!confirm(`Merge ${fullName(D)} (${D.DiscipleID}) into ${fullName(K)} (${K.DiscipleID})?\n\nTheir attendance, classes and follow-ups move to ${fullName(K)}, and ${D.DiscipleID} is removed.`)) return;
+    const keepId = K.DiscipleID, dropId = D.DiscipleID;
+    act($("#dupMerge"), () => api("mergePeople", TOKEN, keepId, dropId), `Merged — ${fullName(K)} now has both records' history.`, $("#dupErr"))
+      .then(() => { DUP.pairs = DUP.pairs.filter(q => q.a !== dropId && q.b !== dropId); next(); return loadDuplicates(true); }).then(() => { if (SET.tab === "dup") drawDuplicates(); }).catch(() => {});
+  };
+  $("#dupNot").onclick = () => act($("#dupNot"), () => api("notDuplicate", TOKEN, p.a, p.b, ""), "Noted — this pair will not be shown again.", $("#dupErr"))
+    .then(() => { DUP.pairs = DUP.pairs.filter(q => dupKey(q) !== dupKey(p)); next(); DATA.dupCount = DUP.pairs.filter(q => q.score >= DUP.likely).length; if (SET.tab === "dup") drawDuplicates(); }).catch(() => {});
+}
+function dupNorm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, ""); }
 </script>
 <script src="pwa.js"></script>
 </body>
