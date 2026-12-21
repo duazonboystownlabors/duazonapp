@@ -1199,6 +1199,7 @@ body.popopen{overflow:hidden}
 /* 7.1 date of birth: day, month, year */
 .dobrow{display:grid;grid-template-columns:minmax(64px,.8fr) minmax(0,1.6fr) minmax(76px,1fr);gap:6px}
 .dobrow>*{min-width:0}
+.impupd{display:flex;gap:8px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:10px;background:var(--panel-2,#f7f9f2)}
 </style>
 </head>
 <body>
@@ -1794,7 +1795,7 @@ body.popopen{overflow:hidden}
     <li><b>📘 Read me</b> — a tab in the Sheet with the links, how to put out a new version and how to restore. In the Sheet menu, <b>Restore from a backup…</b> brings back chosen tabs from a backup (a safety backup is made first).</li>
     <li><b>👥 Duplicates</b> — in <b>📥 Inbox</b> in Users &amp; programs (Admins and Center Leaders): people who may be in the list twice (same phone, same name, or a sound-alike name in the same area). Compare them, choose which record to keep, then <b>Merge</b> (attendance, classes, assignments, follow-ups and decisions move across; the other record is removed and a full copy goes in the Activity log), or <b>Not the same person</b> so the pair is not shown again. A phone shared by more than 6 people is not used for matching.</li>
     <li><b>🧹 Records to fix</b> — in Statistics, and in People under <b>⚙ Filters → Needs fixing</b>.</li>
-    <li><b>Import list</b> — bring in an Excel or CSV list. The app shows who already exists, who might be the same person and who is new before anything is saved. You can undo an import.</li>
+    <li><b>Import list</b> — bring in an Excel or CSV list. The app shows who already exists, who might be the same person and who is new before anything is saved. You can undo an import. Titles written before names (Sis, Pastor) are kept. A <b>Decision</b> column on a meeting list (Salvation, Rededication, or Yes under a "Born again" heading) records each decision for that meeting; uploading a newer version of a list adds what is missing and — when <b>Update … with the newer details</b> is ticked in the check step — replaces details that changed (names are never changed; each change is listed first; Undo puts the old details back).</li>
     <li><b>Import review</b> — check possible duplicates and <b>merge</b> them, or fix missing details in one tap.</li>
     <li><b>Activity log</b> — every change, with who made it. Deleted records can be <b>restored</b> from here.</li>
     <li>In People, <b>⚙ Filters → Counselor → Counselor of the other gender</b> finds old assignments to correct.</li>
@@ -2319,6 +2320,8 @@ let TOKEN = "", VIEW = "";   // Version 7.0: "" until the first screen is chosen
 const L = k => (DATA && DATA.Lists && DATA.Lists[k]) || [];
 const todayStr = () => DATA && DATA.today ? DATA.today : new Date().toISOString().slice(0, 10);
 const fullName = d => d ? (`${d["First Name"] || ""} ${d["Last Name"] || ""}`.trim() || d.DiscipleID) : "";
+/** Version 7.2: the name with the title in front (Sis Mary Kollie), for showing. fullName stays plain for searching and sorting. */
+const titled = d => d ? [d.Title, fullName(d)].filter(Boolean).join(" ") : "";
 const leaderName = id => ((DATA.Leaders.find(l => l.LeaderID === id) || DATA.Users.find(l => l.LeaderID === id) || {})["Full Name"]) || "";
 const opt = (v, label, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(label ?? v)}</option>`;
 const options = (list, cur, blank = "— choose —") => (blank !== null ? opt("", blank, !cur) : "") + list.map(v => opt(v, v, v === cur)).join("")
@@ -2491,7 +2494,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.21b";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.21c";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2753,6 +2756,10 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.21c", name: "Version 7.2", date: "21 Dec 2026", title: "Titles on people; decisions from an uploaded list", items: [
+    {who: () => !!PERMS.register, i: "🏷", t: "Titles: Sis, Bro, Pastor…", x: "A person can have a title, shown before their name (Sis Mary Kollie). Choose it on the person form. Imported lists keep titles written before names. Admins edit the list in <b>App settings → Lists → Titles</b>."},
+    {who: () => !!(PERMS.importLists || (PERMS.uploadProgs || []).length), i: "🙏", t: "Decisions from an uploaded list", x: "When a meeting list has a <b>Decision</b> column (Salvation, Rededication, or Yes under \"Born again\"), the upload records each decision for that meeting and sends it to the counselor. Upload a newer list again: nobody is doubled, and with <b>Update … with the newer details</b> ticked, changed details (title, phone, community, decision) replace the old ones — the check step lists each change first, and Undo puts them back.", go: () => showView("imp")},
+  ]},
   {v: "2026.12.21b", name: "Version 7.1", date: "21 Dec 2026", title: "Date of birth: day, month and year", items: [
     {who: () => !!PERMS.register, i: "🎂", t: "Date of birth, not just the year", x: "Person forms now have <b>Day</b>, <b>Month</b> and <b>Year</b>. Fill what is known: the year alone, the day and month alone, or all three. The age is exact when the month is known. The self-update form asks the same way, and lists with a date of birth column are read into the parts."},
   ]},
@@ -3320,7 +3327,7 @@ function drawFound() {
   const all = DATA.Directory.filter(d => !(MEET.marks[d.DiscipleID] && MEET.marks[d.DiscipleID].status && MEET.marks[d.DiscipleID].status !== "Remove"))
     .filter(d => (fullName(d) + " " + d.DiscipleID + " " + (d["Peace House Code"] || "")).toLowerCase().includes(q));
   const hits = all.filter(d => !wrongGender(mp, d)).slice(0, 8), hidden = all.length - all.filter(d => !wrongGender(mp, d)).length;
-  box.innerHTML = hits.length ? hits.map(d => `<button class="prow" type="button" data-id="${esc(d.DiscipleID)}"><span class="r-main"><b>${esc(fullName(d))}</b><small>${esc(d.DiscipleID)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}</small></span><span class="pill p-good">+ Add</span></button>`).join("")
+  box.innerHTML = hits.length ? hits.map(d => `<button class="prow" type="button" data-id="${esc(d.DiscipleID)}"><span class="r-main"><b>${esc(titled(d))}</b><small>${esc(d.DiscipleID)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}</small></span><span class="pill p-good">+ Add</span></button>`).join("")
     + (hidden ? `<div class="note">${hidden} ${hidden === 1 ? "match is" : "matches are"} not shown: this meeting is for ${forWord(progGender(mp))} only.</div>` : "")
     : `<div class="empty">No match. Use “Register a newcomer” if this is their first time.${hidden ? ` (${hidden} not shown: this meeting is for ${forWord(progGender(mp))} only.)` : ""}</div>`;
 }
@@ -3335,7 +3342,7 @@ function drawMarks(s, locked) {
     const m = MEET.marks[d.DiscipleID] || {}, st = m.status === "Remove" ? "" : m.status, note = st === "Excused";
     const visitor = !enrolled.has(d.DiscipleID);
     return `<div class="mark" data-id="${esc(d.DiscipleID)}">
-      <div class="person"><b>${esc(fullName(d))}</b><small>${esc(d.DiscipleID)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${phoneLinks(d)}${visitor ? " · visitor" : ""}</small>${decBadge(s, d)}</div>
+      <div class="person"><b>${esc(titled(d))}</b><small>${esc(d.DiscipleID)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${phoneLinks(d)}${visitor ? " · visitor" : ""}</small>${decBadge(s, d)}</div>
       ${locked ? `<span class="pill ${{Present: "p-good", Late: "p-warn", Visitor: "p-good"}[st] || (st === "Excused" ? "p-mute" : "p-crit")}">${esc(st === "Absent" || !st ? "Absent" : st)}</span>` : `<div class="actions">${segHTML("Attendance for " + fullName(d), st, MEET_CHOICES)}${PERMS.decisions ? `<button type="button" class="btn small decbtn" aria-label="Record a decision for ${esc(fullName(d))}">✝ Decision</button>` : ""}${visitor ? `<button type="button" class="btn small rm" aria-label="Remove ${esc(fullName(d))} from this meeting">✕</button>` : ""}</div>`}
       ${note && !locked ? `<input type="text" class="note-in" placeholder="Reason (optional)" value="${esc(m.notes || "")}">` : ""}
     </div>`; }).join("")
@@ -3463,7 +3470,7 @@ function drawMeetCounts() {
 }
 
 const QUICK = [
-  ["First Name", "First name", "text", {req: 1}], ["Last Name", "Last name", "text", {req: 1}],
+  ["Title", "Title", "list:Title"], ["First Name", "First name", "text", {req: 1}], ["Last Name", "Last name", "text", {req: 1}],
   ["Gender", "Gender", "list:Gender", {req: 1}], ["Year of Birth", "Date of birth", "dob"],
   ["Orange #", "Orange number", "tel"], ["Lonestar #", "Lonestar number", "tel"],
   ["Area", "Area", "list:Area"], ["Address / Community", "Community", "text", {dl: "commList", ph: "e.g. Soul Clinic"}],
@@ -3561,7 +3568,7 @@ function ovPeople(key, title, hint, rows, more) {
   return `<div class="ovsec"><div class="hd"><h3>${title} <span class="pill p-mute">${rows.length}</span></h3><span class="actions">${PERMS.sms ? `<button type="button" class="btn small" data-ovmsg="${key}">✉ Message</button>` : ""}${PERMS.download ? `<button type="button" class="btn small" data-ovdl="${key}">⬇ Contact list</button>` : ""}</span></div>
     ${hint ? `<p class="note">${hint}</p>` : ""}
     <div class="ovlist">${show.map(r => { const d = person(r.id) || {DiscipleID: r.id};
-      return `<div class="row"><div class="r-main"><b>${esc(fullName(d))}</b><small>${esc(r.why)}</small>${contactBar(d, true)}</div>${r.btn || ""}</div>`; }).join("")}</div>
+      return `<div class="row"><div class="r-main"><b>${esc(titled(d))}</b><small>${esc(r.why)}</small>${contactBar(d, true)}</div>${r.btn || ""}</div>`; }).join("")}</div>
     ${rows.length > show.length ? `<p class="note">and ${rows.length - show.length} more — download the contact list to see everyone.</p>` : ""}${more || ""}</div>`;
 }
 function wireOvDownloads(pane, lists) {
@@ -3813,7 +3820,7 @@ function drawRegister(p) {
     ${sess.length > 10 ? `<div><button class="chip" id="rgAll">${CLS.regAll ? "Show the last 10 dates" : `Show all ${sess.length} dates`}</button></div>` : ""}
     <div class="tbl-wrap rg-wrap"><table class="rg"><thead><tr><th class="rg-name">Name</th>${show.map(s => `<th class="rg-d${isNoClass(s) ? " rg-nc" : ""}"><button type="button" data-open="${esc(String(s.Date).slice(0, 10))}" title="${isNoClass(s) ? esc("No class: " + (s["No Class Reason"] || "")) : "Open this date"}">${esc(dstr(s.Date).replace(/, \d{4}$/, ""))}</button><small>${isNoClass(s) ? "no class" : perDate(s) + " came"}</small></th>`).join("")}<th class="num">Came</th><th class="num">Rate</th></tr></thead>
       <tbody>${rows.map(d => { const st = stat(d.DiscipleID), m = marks[d.DiscipleID] || {};
-        return `<tr><td class="rg-name"><b>${esc(fullName(d))}</b><small>${esc(d.DiscipleID)}${enrolled.has(d.DiscipleID) ? "" : " · visitor"}</small></td>${show.map(s => { const v = m[s.SessionID]; return isNoClass(s) && !v ? `<td class="rg-c rg-nc" title="${esc("No class: " + (s["No Class Reason"] || ""))}">—</td>` : `<td class="rg-c ${cl[v] || ""}" title="${esc(v || "Not marked")}">${ab[v] || "·"}</td>`; }).join("")}<td class="num">${st.came}/${st.of}</td><td class="num"><b>${st.pct == null ? "—" : st.pct + "%"}</b></td></tr>`; }).join("")}</tbody></table></div>
+        return `<tr><td class="rg-name"><b>${esc(titled(d))}</b><small>${esc(d.DiscipleID)}${enrolled.has(d.DiscipleID) ? "" : " · visitor"}</small></td>${show.map(s => { const v = m[s.SessionID]; return isNoClass(s) && !v ? `<td class="rg-c rg-nc" title="${esc("No class: " + (s["No Class Reason"] || ""))}">—</td>` : `<td class="rg-c ${cl[v] || ""}" title="${esc(v || "Not marked")}">${ab[v] || "·"}</td>`; }).join("")}<td class="num">${st.came}/${st.of}</td><td class="num"><b>${st.pct == null ? "—" : st.pct + "%"}</b></td></tr>`; }).join("")}</tbody></table></div>
     <p class="hint">P present · L late · A absent · E excused · V visitor (not on the class list) · “·” not marked · “—” no class that day. Rate counts present and late out of the dates marked (excused not counted). Tap a date to open it and change marks.</p>`
     : '<div class="empty">No dates marked yet. Switch to “Mark a date”, choose a date, mark everyone and save.</div>'}`;
   const qi = $("#rgQ"); if (qi) qi.oninput = () => { CLS.regQ = qi.value; const pos = qi.selectionStart; drawRegister(p); const n = $("#rgQ"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} };
@@ -3848,7 +3855,7 @@ function drawClassFound(p) {
     .filter(d => { const full = person(d.DiscipleID) || d; return (fullName(d) + " " + d.DiscipleID + " " + (d["Peace House Code"] || "") + " " + (full["Orange #"] || "") + " " + (full["Lonestar #"] || "")).toLowerCase().includes(q); })
     .sort(byName).slice(0, 8);
   box.innerHTML = hits.length ? hits.map(d => { const o = otherClass(d.DiscipleID);
-    return `<div class="prow" data-id="${esc(d.DiscipleID)}"><span class="r-main"><b>${esc(fullName(d))}</b><small>${esc(d.DiscipleID)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${o.length ? " · also in " + esc(o.join(", ")) : ""}</small></span>
+    return `<div class="prow" data-id="${esc(d.DiscipleID)}"><span class="r-main"><b>${esc(titled(d))}</b><small>${esc(d.DiscipleID)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${o.length ? " · also in " + esc(o.join(", ")) : ""}</small></span>
       <span class="actions"><button type="button" class="btn small" data-act="visit" title="Came today but is not joining this class">Visitor today</button><button type="button" class="btn small primary" data-act="join">+ Add to class</button></span></div>`; }).join("")
     : `<div class="empty">No match${members.size ? " outside this class" : ""}. ${PERMS.register ? "Use “+ New person” if they are not in People yet." : ""}</div>`;
 }
@@ -3865,7 +3872,7 @@ function drawClassMarks(p, locked) {
     const member = enrolled.has(d.DiscipleID);
     const choices = member ? ATT_CHOICES : [["Visitor", "v"]].concat(st && st !== "Visitor" ? ATT_CHOICES.filter(c => c[0] === st) : []);
     return `<div class="mark" data-id="${esc(d.DiscipleID)}">
-      <div class="person"><b>${esc(fullName(d))}</b><small>${esc(d.DiscipleID)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${phoneLinks(d)}${member ? "" : " · visitor (not on the class list)"}</small></div>
+      <div class="person"><b>${esc(titled(d))}</b><small>${esc(d.DiscipleID)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${phoneLinks(d)}${member ? "" : " · visitor (not on the class list)"}</small></div>
       ${locked ? `<span class="pill ${{Present: "p-good", Late: "p-warn", Absent: "p-crit", Visitor: "p-good"}[st] || "p-mute"}">${esc(st || "Not marked")}</span>` : `<div class="actions">${segHTML("Attendance for " + fullName(d), st, choices)}${!member && PERMS.register ? `<button type="button" class="btn small joinc" title="Put them on the class list">+ Join class</button>` : ""}${!member ? `<button type="button" class="btn small rm" aria-label="Remove ${esc(fullName(d))} from this date">✕</button>` : manage ? `<button type="button" class="btn small drop" title="Take off the class list" aria-label="Take ${esc(fullName(d))} off the class list">Remove</button>` : ""}</div>`}
       ${note && !locked ? `<input type="text" class="note-in" placeholder="Reason (optional)" value="${esc(m.notes || "")}">` : ""}
     </div>`; }).join("")
@@ -4076,7 +4083,7 @@ function renderDis() {
   $("#dCount").innerHTML = `<b>${list.length}</b> ${list.length === 1 ? "person matches" : "people match"}${list.length !== DATA.Disciples.length ? ` <span class="note">of ${DATA.Disciples.length}</span>` : ""}`;
   drawDisFilters();
   $("#dList").innerHTML = list.length ? list.map(d => { const p = st[d.DiscipleID];
-    return `<button class="prow" data-id="${esc(d.DiscipleID)}" aria-current="${d.DiscipleID === DIS.sel}"><span class="r-main"><b>${esc(fullName(d))}</b><small>${esc(d.DiscipleID)} · ${isDisciple(d) ? esc(d["Spiritual Stage"] || "Disciple") : "Participant"}</small></span>${p && p.flag !== "part" ? pill(p.flag) : catPill(d)}</button>`; }).join("")
+    return `<button class="prow" data-id="${esc(d.DiscipleID)}" aria-current="${d.DiscipleID === DIS.sel}"><span class="r-main"><b>${esc(titled(d))}</b><small>${esc(d.DiscipleID)} · ${isDisciple(d) ? esc(d["Spiritual Stage"] || "Disciple") : "Participant"}</small></span>${p && p.flag !== "part" ? pill(p.flag) : catPill(d)}</button>`; }).join("")
     : `<div class="empty">Nobody matches.${dfLabels().length ? " Try removing a filter." : ""}</div>`;
   if (DIS.mode === "new" || DIS.mode === "edit") return drawDisForm();
   // nobody is opened by itself: the right side shows a summary of the list until a name is tapped
@@ -4115,7 +4122,7 @@ function downloadPeople(kind, ids, label, btn, cols) {
 }
 /** Columns a user may pick for "Choose columns" (full-detail columns only with permission). */
 const DL_CONTACT = ["Name", "PersonID", "Orange #", "Lonestar #", "Category", "Status", "Classes & programs", "Counselor"];
-const DL_FULL = ["First Name", "Last Name", "Gender", "Date of Birth", "Year of Birth", "Age", "Age Group", "Marital Status", "Email", "Address / Community", "Peace House Code",
+const DL_FULL = ["Title", "First Name", "Last Name", "Gender", "Date of Birth", "Year of Birth", "Age", "Age Group", "Marital Status", "Email", "Address / Community", "Peace House Code",
   "Occupation Status", "Occupation / Trade", "School or Workplace", "Education Level", "Church Name", "Discipler's Name", "Date Joined", "Became Disciple",
   "How They Came", "Salvation Date", "Spiritual Stage", "Decisions", "Attendance rate", "Last attended"];
 const DL_PICK_DEFAULT = ["Name", "Orange #", "Lonestar #", "Classes & programs"];
@@ -4228,7 +4235,7 @@ function drawDisProfile(st) {
   const lead = leadershipHTML(d, true);
   $("#dPane").innerHTML = `
     <button type="button" class="btn small backlist" id="dBack">← Back to the list</button>
-    <div class="ptitle"><div><h2>${esc(fullName(d))}</h2><span class="note">${esc(d.DiscipleID)} · joined ${dstr(d["Date Joined"])}</span>
+    <div class="ptitle"><div><h2>${esc(titled(d))}</h2><span class="note">${esc(d.DiscipleID)} · joined ${dstr(d["Date Joined"])}</span>
       <div class="pills">${catPill(d)}${/^yes$/i.test(String(d["Do Not Message"] || "")) ? '<span class="pill p-mute" title="Left out of bulk SMS">🔕 Do not message</span>' : ""}${leader ? `<span class="pill p-warn">${esc(leader.Role)} (${esc(leader.LeaderID)})</span>` : ""}${p.flag && p.flag !== "part" ? pill(p.flag) : ""}${d["Spiritual Stage"] ? `<span class="pill p-mute">${esc(d["Spiritual Stage"])}</span>` : ""}${(d.Status || "Active") !== "Active" ? `<span class="pill p-warn">${esc(d.Status)}</span>` : ""}</div></div>
       <div class="actions">${canDo(d, "f") ? '<button class="btn" id="dFu">Log follow-up</button>' : ""}${canDo(d, "e") ? '<button class="btn primary" id="dEdit">Edit</button>' : ""}${PERMS.deleteDisciple ? '<button class="btn" id="dDel">Delete</button>' : ""}</div></div>
     <div class="stats">
@@ -4261,7 +4268,7 @@ function discForm(isNew, d) {
   const showContact = isNew || canDo(d, "c");
   const spec = [
     ["sec", "Personal"],
-    ["First Name", "First name", "text", {req: 1}], ["Last Name", "Last name", "text", {req: 1}],
+    ["Title", "Title", "list:Title"], ["First Name", "First name", "text", {req: 1}], ["Last Name", "Last name", "text", {req: 1}],
     ["Gender", "Gender", "list:Gender", {req: 1}], ["Year of Birth", "Date of birth", "dob"],
     ["Marital Status", "Marital status", "list:Marital Status"], ["Peace House Code", "Peace House code", "text", {adv: 1}]];
   spec.push(["Area", "Area", "list:Area"]);
@@ -4497,7 +4504,7 @@ function handoffHTML(arr) {
         ${list.map(d => { const h = handState(d), x = handDec(d);
           const stTxt = h === "tosend" ? '<span class="pill p-crit">Not sent yet</span>' : h === "waiting" ? `<span class="pill p-warn">Sent ${dstr(d["Counselor Sent"])} by ${esc(d["Counselor Sent Via"] || "")} — waiting</span>` : `<span class="pill p-good">Reached ${dstr(d["Counselor Reached"])} ✓</span>`;
           return `<div class="hrow"><label class="sp"><input type="checkbox" data-p="${esc(d.DiscipleID)}"${h === "tosend" ? " checked" : ""}${h === "reached" ? " disabled" : ""}>
-            <span class="r-main"><b>${esc(fullName(d))}</b><small>${x ? "✝ " + esc(DEC_LABEL[x.Decision] || x.Decision) + " · " + dstr(x.Date) : "no decision recorded"}${d["Counselor Reached Note"] ? " · " + esc(d["Counselor Reached Note"]) : ""}</small></span></label>
+            <span class="r-main"><b>${esc(titled(d))}</b><small>${x ? "✝ " + esc(DEC_LABEL[x.Decision] || x.Decision) + " · " + dstr(x.Date) : "no decision recorded"}${d["Counselor Reached Note"] ? " · " + esc(d["Counselor Reached Note"]) : ""}</small></span></label>
             <div class="hcontact">${contactBar(d, true)}</div>
             <span class="actions">${stTxt}${h !== "tosend" && h !== "reached" ? `<button type="button" class="btn small" data-reach="${esc(d.DiscipleID)}">✓ Reached</button><button type="button" class="btn small" data-noreach="${esc(d.DiscipleID)}">✗ Not reachable</button>` : ""}<button type="button" class="btn small ghost" data-chg="${esc(d.DiscipleID)}" title="Assigned the wrong counselor? Change or remove">Change counselor</button></span>
             <div class="hchg" data-chgbox="${esc(d.DiscipleID)}" hidden></div></div>`; }).join("")}
@@ -4592,7 +4599,7 @@ function fuGroups() {
 function decisionRow(x) {
   const d = person(x.DiscipleID) || {"First Name": x["Disciple Name"] || x.DiscipleID};
   const top = ["Admin", "Center Leader"].includes(USER.role);
-  return `<div class="row click fu-dec" data-id="${esc(x.DiscipleID)}" data-dec="${esc(x.DecisionID)}"><div class="r-main"><b>${esc(fullName(d))}</b>
+  return `<div class="row click fu-dec" data-id="${esc(x.DiscipleID)}" data-dec="${esc(x.DecisionID)}"><div class="r-main"><b>${esc(titled(d))}</b>
     <small>✝ ${esc(x.Decision || "")} · ${esc(x.Meeting || dstr(x.Date))}</small>${contactBar(d, true)}
     <small>${x.CounselorID ? "Counselor: " + esc(leaderName(x.CounselorID)) : '<b style="color:var(--crit)">No counselor yet</b>'}${x["Last Follow-up"] ? " · last contact " + dstr(x["Last Follow-up"]) : ""}</small>
     ${top && (x.Status || "New") !== "Closed" ? `<div class="fu-assign"><select data-assign="${esc(x.DecisionID)}" aria-label="Assign counselor">${opt("", x.CounselorID ? "Change counselor…" : "Assign a counselor…")}${counselorsFor(d).map(l => opt(l.LeaderID, l["Full Name"])).join("") || '<option value="" disabled>No ' + (genderOf(d.Gender) === "Male" ? "male" : "female") + ' counselor yet — set genders on Users &amp; programs</option>'}</select></div>` : ""}</div>
@@ -5297,12 +5304,16 @@ function drawOptions() {
     <div class="ptitle" style="margin-top:22px"><h2>Church denominations</h2></div>
     <p class="note">Optional on each church — used for filters and statistics.</p>
     <div id="optDenoms"></div>
+    <div class="ptitle" style="margin-top:22px"><h2>Titles</h2></div>
+    <p class="note">Shown before a person's name (Sis Mary Kollie). Imported lists keep titles written before names; "Pst" and "Sister" are read as Pastor and Sis.</p>
+    <div id="optTitles"></div>
     <div class="ptitle" style="margin-top:22px"><h2>🔒 Data protection</h2></div>
     <div id="optProt"><p class="note">Loading…</p></div>`;
   drawProtection(); drawSelfLink($("#optSelfLink")); drawLimits($("#optLimits"));
   groupOptions();
   listEditor($("#optAreas"), "Area", "+ Add area");
   listEditor($("#optDenoms"), "Denomination", "+ Add denomination");
+  listEditor($("#optTitles"), "Title", "+ Add title");
   listEditor($("#optWallets"), "Wallet", "+ Add wallet");
   $("#optSortP").onclick = () => drawSort("people");
   if (DATA.Churches) { $("#optSortC").hidden = false; $("#optSortC").onclick = () => drawSort("churches"); }
@@ -5682,7 +5693,7 @@ function canDoLines(role, mods, id) {
 /* Version 7.0: App settings in folded sections, with a list of them on the left (a phone opens one at a time) */
 const OPT_SECTIONS = [["toggle", "Features on/off", ["Modules for everyone", "Features for everyone"]], ["upload", "Who may upload", ["⬆ Upload meeting attendance"]],
   ["bell", "Reminders", ["Needs your attention — reminders for everyone"]], ["form", "Self-update form", ["📝 Self-update form"]],
-  ["lim", "Limits: signing in, messages, warnings", ["🎚 Limits"]], ["list", "Lists: areas, wallets, denominations", ["Areas", "Sort old addresses into areas", "💵 Finance wallets", "Church denominations"]],
+  ["lim", "Limits: signing in, messages, warnings", ["🎚 Limits"]], ["list", "Lists: areas, wallets, denominations, titles", ["Areas", "Sort old addresses into areas", "💵 Finance wallets", "Church denominations", "Titles"]],
   ["safe", "Data & safety", ["🔒 Data protection"]]];
 function groupOptions() {
   const pane = $("#uPane"), kids = [...pane.children], starts = {};
@@ -5841,17 +5852,19 @@ function drawRevItem(it, total) {
    IMPORT LIST: upload an Excel/CSV list, match its columns, preview, import (with undo)
    ===================================================================== */
 const IMP = {file: "", wb: null, sheet: "", grid: [], headRow: 0, map: {}, mode: "people", prog: "", date: "", plan: null, rows: null, templates: {}, imports: null};
-const IMP_TARGETS = [["", "— ignore —"], ["@name", "Full name (first name first)"], ["@nameSF", "Full name (surname first)"], ["First Name", "First name"], ["Last Name", "Last name"],
+const IMP_TARGETS = [["", "— ignore —"], ["@name", "Full name (first name first)"], ["@nameSF", "Full name (surname first)"], ["Title", "Title (Sis, Pastor…)"], ["First Name", "First name"], ["Last Name", "Last name"],
   ["@phone", "Phone (sorted into Orange / Lonestar)"], ["Orange #", "Orange number"], ["Lonestar #", "Lonestar number"], ["Gender", "Gender / sex"], ["Year of Birth", "Date or year of birth"], ["Age", "Age"],
   ["Marital Status", "Marital status"], ["Area", "Area"], ["Address / Community", "Address / community"], ["Church Name", "Church"], ["Church Address", "Church address"], ["Peace House Code", "Peace House code"],
   ["Occupation Status", "Work / school status"], ["Occupation / Trade", "Occupation / trade"], ["School or Workplace", "School or workplace"], ["Email", "Email"],
-  ["Discipler's Name", "Discipler"], ["Discipler's Phone", "Discipler's phone"], ["How They Came", "How they came"], ["Spiritual Stage", "Spiritual stage"], ["Consent Given", "Consent"], ["Notes", "Notes"]];
+  ["Discipler's Name", "Discipler"], ["Discipler's Phone", "Discipler's phone"], ["How They Came", "How they came"], ["Spiritual Stage", "Spiritual stage"], ["Decision", "Decision at this meeting"], ["Consent Given", "Consent"], ["Notes", "Notes"]];
 /** Guesses where a column goes from its heading. */
 function impGuess(h) {
   const t = String(h || "").toLowerCase().replace(/[^a-z#]+/g, " ").trim();
   if (!t) return "";
   if (/^(no|s ?n|sn|#|number|count|serial)$/.test(t)) return "";
   if (/surname first|last name first/.test(t)) return "@nameSF";
+  if (/^(title|titles|salutation|prefix)$/.test(t)) return "Title";
+  if (/decision|salvation|born again|altar|response|responded|rededicat/.test(t)) return "Decision";
   if (/first ?name|given/.test(t)) return "First Name";
   if (/last ?name|surname|family name/.test(t)) return "Last Name";
   if (/name/.test(t) && !/church|discipler|school|leader|counsel/.test(t)) return "@name";
@@ -5877,10 +5890,10 @@ function impGuess(h) {
 const TITLES = /^(pastor|pst|bro|brother|sis|sister|rev|reverend|dr|elder|mr|mrs|ms|miss|deacon|deaconess|mother|evang|evangelist|apostle|prophet|bishop)\.?$/i;
 function splitName(full, surnameFirst) {
   let w = String(full || "").replace(/[,]/g, " ").split(/\s+/).filter(Boolean);
-  while (w.length > 1 && TITLES.test(w[0])) w.shift();
-  if (!w.length) return ["", ""];
-  if (w.length === 1) return [w[0], ""];
-  return surnameFirst ? [w.slice(1).join(" "), w[0]] : [w[0], w.slice(1).join(" ")];
+  const tt = []; while (w.length > 1 && TITLES.test(w[0])) tt.push(w.shift());   // Version 7.2: the title is kept, not thrown away
+  if (!w.length) return ["", "", ""];
+  if (w.length === 1) return [w[0], "", tt.join(" ")];
+  return surnameFirst ? [w.slice(1).join(" "), w[0], tt.join(" ")] : [w[0], w.slice(1).join(" "), tt.join(" ")];
 }
 /** "0777959077 / 0886360203" → Orange and Lonestar by prefix (077/078 Orange, 088/055 Lonestar). */
 function sortPhones(text, out) {
@@ -6011,7 +6024,8 @@ function impRows() {
     if (IMP.reg && !/^\d+$/.test(String(r[0] ?? "").trim())) return;   // register: only the numbered disciple lines, not the totals and notes below
     const o = {_row: IMP.headRow + k + 2};
     heads.forEach((h, i) => { const t = IMP.map[i], v = String(r[i] ?? "").trim(); if (!t || !v) return;
-      if (t === "@name" || t === "@nameSF") { const [f, l] = splitName(v, t === "@nameSF"); if (f && !o["First Name"]) o["First Name"] = f; if (l && !o["Last Name"]) o["Last Name"] = l; }
+      if (t === "@name" || t === "@nameSF") { const [f, l, ti] = splitName(v, t === "@nameSF"); if (f && !o["First Name"]) o["First Name"] = f; if (l && !o["Last Name"]) o["Last Name"] = l; if (ti && !o.Title) o.Title = ti; }
+      else if (t === "Decision") o.Decision = /^(yes|y|✓|✔|1|true)$/i.test(v) ? h + ": yes" : v;   // a Yes under "Born again" means born again
       else if (t === "@phone") sortPhones(v, o);
       else if (t === "Orange #" || t === "Lonestar #") { if (!o[t]) o[t] = v; else sortPhones(v, o); }
       else if (t === "Notes") o.Notes = [o.Notes, `${h}: ${v}`].filter(Boolean).join(" | ");
@@ -6075,18 +6089,23 @@ function drawImpPlan() {
   const rows = r.plan.filter(x => !IMP.filter || x.status === IMP.filter);
   box.innerHTML = `<div class="hd"><h2>4. Check before importing</h2><span class="note">Nothing has been saved yet</span></div>
     <div class="stats">${Object.entries(IMP_ST).map(([k, [cls, l]]) => `<button type="button" class="stat impst${IMP.filter === k ? " on" : ""}" data-f="${k}"><span>${l}</span><b>${c[k]}</b></button>`).join("")}</div>
-    <p class="hint">Already in People: linked, and only their empty details are filled in. Possible matches are added and sent to Import review so you can merge them or confirm they are different people.</p>
-    <div class="tbl-wrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>Row</th><th>Name</th><th>Phone</th><th>Result</th><th>Notes</th></tr></thead><tbody>
-      ${rows.slice(0, 400).map(x => `<tr><td class="num">${x.row}</td><td><b>${esc(x.name || "—")}</b></td><td>${esc(x.phone)}</td><td><span class="pill ${IMP_ST[x.status][0]}">${IMP_ST[x.status][1]}</span></td>
-        <td class="note">${esc([x.why, x.other ? "→ " + x.other : "", (x.flags || []).join(", ")].filter(Boolean).join(" · "))}</td></tr>`).join("")}</tbody></table></div>
+    ${r.decisions ? (r.meetingDay ? `<div class="notice good">🙏 <b>${r.decisions} decision${r.decisions === 1 ? "" : "s"}</b> will be recorded for this meeting, and go to each person's counselor as New in Follow-ups. A person who already has a decision for this meeting keeps it.</div>`
+      : `<div class="notice warn">The list has ${r.decisions} decision${r.decisions === 1 ? "" : "s"}, but decisions are recorded only for a meeting: choose <b>Meeting attendance</b> with the program and date.</div>`) : ""}
+    ${c.changed ? `<label class="scheck impupd"><input type="checkbox" id="impUpd"${IMP.noUpdate ? "" : " checked"}> <span><b>Update ${c.changed} ${c.changed === 1 ? "person" : "people"} already in People with the newer details on this list</b> — each change is shown under Notes (names are never changed). Untick to only fill in empty details. Undo puts the old details back.</span></label>` : ""}
+    <p class="hint">Already in People: linked; their empty details are filled in${c.changed ? ", and changed details updated when ticked above" : ""}. Possible matches are added and sent to Import review so you can merge them or confirm they are different people.</p>
+    <div class="tbl-wrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>Row</th><th>Name</th><th>Phone</th><th>Result</th>${r.decisions ? "<th>Decision</th>" : ""}<th>Notes</th></tr></thead><tbody>
+      ${rows.slice(0, 400).map(x => `<tr><td class="num">${x.row}</td><td><b>${esc([x.title, x.name || "—"].filter(Boolean).join(" "))}</b></td><td>${esc(x.phone)}</td><td><span class="pill ${IMP_ST[x.status][0]}">${IMP_ST[x.status][1]}</span></td>${r.decisions ? `<td>${esc(x.decision || "")}</td>` : ""}
+        <td class="note">${esc([x.why, x.other ? "→ " + x.other : "", (x.flags || []).join(", "), (x.changes || []).length ? "Update: " + x.changes.join("; ") : ""].filter(Boolean).join(" · "))}</td></tr>`).join("")}</tbody></table></div>
     ${rows.length > 400 ? `<p class="note">Showing the first 400 of ${rows.length}.</p>` : ""}
-    <div class="actions" style="margin-top:12px"><button class="btn primary" id="impGo">Import ${c.new + c.possible} new, link ${c.existing}</button><span class="note">You can undo an import afterwards.</span></div>`;
+    <div class="actions" style="margin-top:12px"><button class="btn primary" id="impGo">Import ${c.new + c.possible} new, link ${c.existing}${c.changed ? ` (${c.changed} with changes)` : ""}</button><span class="note">You can undo an import afterwards.</span></div>`;
   box.querySelectorAll(".impst").forEach(b => b.onclick = () => { IMP.filter = IMP.filter === b.dataset.f ? "" : b.dataset.f; drawImpPlan(); });
+  const uc = $("#impUpd"); if (uc) uc.onchange = () => { IMP.noUpdate = !uc.checked; };
   $("#impGo").onclick = () => {
-    if (!sure(`Import ${IMP.file}?\n\n${c.new + c.possible} people will be added, ${c.existing} linked to existing records, ${c.problem} skipped.`, "Import", "Cancel")) return;
-    act($("#impGo"), () => api("importPeople", TOKEN, IMP.rows, {mode: IMP.mode, programId: IMP.prog, date: IMP.date, file: IMP.file}),
-      r2 => `Imported: ${r2.created} new, ${r2.linked} already in People${r2.marked ? `, ${r2.marked} marked present` : ""}${r2.review ? ` · ${r2.review} items sent to Import review` : ""}.`)
-      .then(() => { IMP.plan = null; IMP.grid = []; IMP.file = ""; IMP.wb = null; IMP.reg = null; IMP.imports = null; REV.items = null; renderImp(); }).catch(() => {});
+    const upd = !!c.changed && !IMP.noUpdate;
+    if (!sure(`Import ${IMP.file}?\n\n${c.new + c.possible} people will be added, ${c.existing} linked to existing records${upd ? ` (${c.changed} updated with newer details)` : ""}, ${c.problem} skipped.`, "Import", "Cancel")) return;
+    act($("#impGo"), () => api("importPeople", TOKEN, IMP.rows, {mode: IMP.mode, programId: IMP.prog, date: IMP.date, file: IMP.file, update: upd}),
+      r2 => `Imported: ${r2.created} new, ${r2.linked} already in People${r2.marked ? `, ${r2.marked} marked present` : ""}${r2.updated ? `, ${r2.updated} updated` : ""}${r2.decisions ? `, ${r2.decisions} decisions recorded` : ""}${r2.decisionsChanged ? `, ${r2.decisionsChanged} decisions changed` : ""}${r2.review ? ` · ${r2.review} items sent to Import review` : ""}.`)
+      .then(() => { IMP.plan = null; IMP.noUpdate = false; IMP.grid = []; IMP.file = ""; IMP.wb = null; IMP.reg = null; IMP.imports = null; REV.items = null; renderImp(); }).catch(() => {});
   };
 }
 function drawImpHistory() {
@@ -6095,8 +6114,8 @@ function drawImpHistory() {
     <small>${esc(b.BatchID)} · ${esc(String(b.Imported || "").slice(0, 16))} · ${esc(b["List type"] || "")} · ${b["New people"] || 0} new, ${b["Already in People"] || 0} linked · ${esc(b.By || "")}</small></div>
     ${String(b.Status || "").indexOf("Undone") === 0 ? `<span class="pill p-mute">${esc(b.Status)}</span>` : `<button class="btn small" data-undo="${esc(b.BatchID)}">Undo</button>`}</div>`).join("")}</div>` : '<div class="empty">No imports yet.</div>');
   box.querySelectorAll("[data-undo]").forEach(b => b.onclick = () => {
-    if (!sure(`Undo import ${b.dataset.undo}?\n\nThe people, attendance marks and class places it added are removed. People who have been marked or changed since are kept. Details it filled into existing people stay.`, "Undo the import", "Keep it", true)) return;
-    act(b, () => api("undoImport", TOKEN, b.dataset.undo), r => `Import undone: ${r.removed} people removed${r.kept.length ? `, ${r.kept.length} kept because they have other records` : ""}.`)
+    if (!sure(`Undo import ${b.dataset.undo}?\n\nThe people, attendance marks, class places and decisions it added are removed (a decision already followed up stays). Details it updated go back to what they were. People who have been marked or changed since are kept. Details it filled into existing people stay.`, "Undo the import", "Keep it", true)) return;
+    act(b, () => api("undoImport", TOKEN, b.dataset.undo), r => `Import undone: ${r.removed} people removed${r.restored ? `, ${r.restored} put back to their old details` : ""}${r.kept.length ? `, ${r.kept.length} kept because they have other records` : ""}.`)
       .then(() => { IMP.imports = null; REV.items = null; renderImp(); }).catch(() => {});
   });
 }
@@ -7304,7 +7323,7 @@ function renderMe() {
   el.innerHTML = head + `
     <div class="grid">
       <section class="panel c12">
-        <div class="ptitle"><div><h2>${esc(fullName(d))}</h2><span class="note">${esc(d.DiscipleID)} · joined ${dstr(d["Date Joined"])}</span>
+        <div class="ptitle"><div><h2>${esc(titled(d))}</h2><span class="note">${esc(d.DiscipleID)} · joined ${dstr(d["Date Joined"])}</span>
           <div class="pills">${catPill(d)}${d["Spiritual Stage"] ? `<span class="pill p-mute">${esc(d["Spiritual Stage"])}</span>` : ""}<span class="pill p-warn">${esc(M.role || USER.role)}</span></div></div></div>
         <div class="stats">
           <div class="stat"><span>My attendance</span><b>${counted.length ? pct(came.length / counted.length) : "—"}</b><span>${came.length} of ${counted.length} meetings</span></div>
