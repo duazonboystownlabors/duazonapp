@@ -51,6 +51,7 @@ textarea{min-height:80px;resize:vertical}
 .ok b{font:800 24px/1.2 "Baloo 2",system-ui,sans-serif;display:block;margin-bottom:6px}
 .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 footer{text-align:center;color:var(--ink-3);font-size:13px;padding:4px 16px 30px}
+.dob{display:grid;grid-template-columns:.8fr 1.6fr 1fr;gap:6px}.dob>*{min-width:0}.f .hint{font-size:13px;color:#5b6b52}
 </style>
 </head>
 <body>
@@ -69,7 +70,7 @@ footer{text-align:center;color:var(--ink-3);font-size:13px;padding:4px 16px 30px
         <div class="f full"><span class="lab">Male or female <span class="req">*</span></span><div class="opts" role="radiogroup"><label><input type="radio" name="Gender" value="Male"> Male</label><label><input type="radio" name="Gender" value="Female"> Female</label></div></div>
         <div class="f"><label for="fOrange">Phone number <span class="req">*</span></label><input id="fOrange" name="Orange #" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0775 123 456" maxlength="20"></div>
         <div class="f"><label for="fLone">Second number (if any)</label><input id="fLone" name="Lonestar #" type="tel" inputmode="tel" placeholder="e.g. 0886 123 456" maxlength="20"></div>
-        <div class="f"><label for="fYob">Year of birth</label><input id="fYob" name="Year of Birth" inputmode="numeric" placeholder="e.g. 1998" maxlength="4"></div>
+        <div class="f full"><span class="lab">Date of birth</span><div class="dob"><select id="fBd" name="Birth Day" aria-label="Day"><option value="">Day</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select><select id="fBm" name="Birth Month" aria-label="Month"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><input id="fYob" name="Year of Birth" inputmode="numeric" placeholder="Year" maxlength="4" aria-label="Year"></div><span class="hint">Fill what you know — the year alone, or the day and month alone, is fine.</span></div>
         <div class="f"><label for="fMar">Marital status</label><select id="fMar" name="Marital Status"><option value="">—</option></select></div>
       </div>
     </fieldset>
@@ -146,6 +147,7 @@ footer{text-align:center;color:var(--ink-3);font-size:13px;padding:4px 16px 30px
     if (!o["Orange #"] && !o["Lonestar #"]) return showErr("Please write at least one phone number.");
     if (!phoneOk(o["Orange #"]) || !phoneOk(o["Lonestar #"])) return showErr("A phone number looks incomplete. Write it like 0775 123 456.");
     if (o["Year of Birth"] && !/^(19|20)\d\d$/.test(o["Year of Birth"])) return showErr("Year of birth: write a year like 1998, or leave it empty.");
+    if (o["Birth Day"] && !o["Birth Month"]) return showErr("Date of birth: choose the month too, or leave the day empty.");
     o.took = Date.now() - started; o.device = device; o.source = source;
     var b = $("#send"); b.disabled = true; b.textContent = "Sending…";
     call("submitSelfUpdate", [o]).then(function (r) {

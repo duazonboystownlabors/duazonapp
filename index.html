@@ -1196,6 +1196,9 @@ body.popopen{overflow:hidden}
 .ssteps li.now{color:inherit;font-weight:600}.ssteps li.done{text-decoration:line-through;opacity:.7}
 .btn.big{font-size:16px;padding:12px 18px}
 .ssetup{display:grid;gap:6px}
+/* 7.1 date of birth: day, month, year */
+.dobrow{display:grid;grid-template-columns:minmax(64px,.8fr) minmax(0,1.6fr) minmax(76px,1fr);gap:6px}
+.dobrow>*{min-width:0}
 </style>
 </head>
 <body>
@@ -2264,7 +2267,7 @@ function renderPeople(M) {
   // age columns
   const ages = ["Under 13", "13-17", "18-24", "25-35", "36-50", "51+"], yr = TODAY.getFullYear();
   const grp = a => a < 13 ? 0 : a < 18 ? 1 : a < 25 ? 2 : a < 36 ? 3 : a < 51 ? 4 : 5;
-  const ac = ages.map(() => 0); P.forEach(p => { const y = +p.d["Year of Birth"]; if (y) ac[grp(yr - y)]++; });
+  const ac = ages.map(() => 0); P.forEach(p => { const a = ageNow(p.d); if (a !== null) ac[grp(a)]++; });
   const W = 300, H = 130, max = Math.max(...ac, 1), bw = W / ages.length;
   $("#ageChart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Age groups">` + ages.map((a, i) => {
     const h = ac[i] / max * (H - 40); return `<rect x="${i * bw + 6}" y="${H - 22 - h}" width="${bw - 12}" height="${Math.max(h, 1)}" rx="4" fill="var(--bar)" data-tip="<b>${a}</b>${ac[i]} disciple${ac[i] === 1 ? "" : "s"}"/>
@@ -2300,6 +2303,15 @@ function canDo(d, x) {
   if (!PERMS[role]) return false;
   return !d || d._can === undefined || String(d._can).includes(x);
 }
+
+/* Version 7.1: date of birth in parts (Year of Birth, Birth Month 1-12, Birth Day 1-31). Any part may be unknown. */
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "14 March 1998", "14 March", "March 1998", "1998" or "" */
+function dobText(d) { const m = +d["Birth Month"] || 0, dd = +d["Birth Day"] || 0, y = +d["Year of Birth"] || 0;
+  return [m && dd ? dd : "", m ? MONTHS[m - 1] : "", y || ""].filter(Boolean).join(" "); }
+/** Age today: exact when the month (and day) are known. null when the year is not known. */
+function ageNow(d) { const y = +d["Year of Birth"]; if (!y) return null; const m = +d["Birth Month"] || 0, dd = +d["Birth Day"] || 0;
+  let a = TODAY.getFullYear() - y; if (m) { const cm = TODAY.getMonth() + 1; if (cm < m || (cm === m && dd && TODAY.getDate() < dd)) a--; } return Math.max(0, a); }
 /* =====================================================================
    App shell: sign-in, server calls, navigation
    ===================================================================== */
@@ -2479,7 +2491,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.21";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.21b";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2741,6 +2753,9 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.21b", name: "Version 7.1", date: "21 Dec 2026", title: "Date of birth: day, month and year", items: [
+    {who: () => !!PERMS.register, i: "🎂", t: "Date of birth, not just the year", x: "Person forms now have <b>Day</b>, <b>Month</b> and <b>Year</b>. Fill what is known: the year alone, the day and month alone, or all three. The age is exact when the month is known. The self-update form asks the same way, and lists with a date of birth column are read into the parts."},
+  ]},
   {v: "2026.12.21", name: "Version 7.0", date: "21 Dec 2026", title: "Simpler: fewer steps, one search box, marks save as you tap, stay signed in", items: [
     {who: () => true, i: "🔑", t: "Stay signed in for 7 days", x: "You no longer sign in every time the app opens. A refresh keeps you on the same screen. Saving a form closes it and takes you back to where you were."},
     {who: () => !!(PERMS.classes || PERMS.meetings), i: "✅", t: "Each mark saves as you tap", x: "No more <b>Save attendance</b>: every tap is saved at once (<b>✓ saved</b>, or <b>waiting to send</b> without internet). Wrong tap? Tap the right one, or <b>Undo</b>. <b>✓ Everyone present</b> asks first. At the end tap <b>✓ Done — count the rest absent</b>."},
@@ -3084,6 +3099,12 @@ function fieldsHTML(spec, rec, prefix) {
     else if (type === "select") input = `<select id="${id}" data-f="${esc(f)}">${x.options.map(([ov, ol]) => opt(ov, ol, String(ov) === String(v))).join("")}</select>`;
     else if (type === "textarea") input = `<textarea id="${id}" data-f="${esc(f)}">${esc(v)}</textarea>`;
     else if (type === "year") input = `<input type="number" id="${id}" data-f="${esc(f)}" value="${esc(v)}" min="1900" max="${TODAY.getFullYear()}" inputmode="numeric" placeholder="e.g. 1998">`;
+    else if (type === "dob") {   // Version 7.1: day, month, year — any of them may be left blank (a day needs its month)
+      const m = String(rec["Birth Month"] ?? ""), dd = String(rec["Birth Day"] ?? "");
+      input = `<div class="dobrow"><select id="${prefix}Birth_Day" data-f="Birth Day" aria-label="Day">${opt("", "Day", !dd)}${Array.from({length: 31}, (_, i) => opt(String(i + 1), String(i + 1), dd === String(i + 1))).join("")}</select>`
+        + `<select id="${prefix}Birth_Month" data-f="Birth Month" aria-label="Month">${opt("", "Month", !m)}${MONTHS.map((n, i) => opt(String(i + 1), n, m === String(i + 1))).join("")}</select>`
+        + `<input type="number" id="${id}" data-f="${esc(f)}" value="${esc(v)}" min="1900" max="${TODAY.getFullYear()}" inputmode="numeric" placeholder="Year" aria-label="Year"></div>`;
+      x = Object.assign({hint: "Fill what is known — the year alone, the day and month alone, or all three."}, x); }
     else if (type === "date") input = `<input type="date" id="${id}" data-f="${esc(f)}" value="${esc(String(v).slice(0, 10))}"${x.noFuture ? ` max="${todayStr()}"` : ""}>`;
     else input = `<input type="${type}" id="${id}" data-f="${esc(f)}" value="${esc(v)}"${type === "tel" && !x.ph ? ` inputmode="tel" placeholder="${/lonestar/i.test(f) ? "0886… or 0555…" : /orange/i.test(f) ? "0770…, 0777… or 0776…" : "e.g. 0770 123 456"}"` : type === "tel" ? ' inputmode="tel"' : ""}${x.ph ? ` placeholder="${esc(x.ph)}"` : ""}>`;
     if (x.dl) input = input.replace(/^<input /, `<input list="${x.dl}" autocomplete="off" `);
@@ -3443,7 +3464,7 @@ function drawMeetCounts() {
 
 const QUICK = [
   ["First Name", "First name", "text", {req: 1}], ["Last Name", "Last name", "text", {req: 1}],
-  ["Gender", "Gender", "list:Gender", {req: 1}], ["Year of Birth", "Year of birth", "year"],
+  ["Gender", "Gender", "list:Gender", {req: 1}], ["Year of Birth", "Date of birth", "dob"],
   ["Orange #", "Orange number", "tel"], ["Lonestar #", "Lonestar number", "tel"],
   ["Area", "Area", "list:Area"], ["Address / Community", "Community", "text", {dl: "commList", ph: "e.g. Soul Clinic"}],
   ["ChurchID", "Their church (did a church send them?)", "churchpick"],
@@ -3931,7 +3952,7 @@ const dfNorm = v => String(v || "").trim().replace(/\s+/g, " ");
 const dfKey = v => dfNorm(v).toLowerCase();
 const NOT_SET = "(not recorded)";
 const ageGroupOf = d => { if (dfNorm(d["Age Group"])) return d["Age Group"]; const y = Number(d["Year of Birth"]); if (!y) return "";
-  const age = Number(todayStr().slice(0, 4)) - y; return age < 13 ? "Under 13" : age < 18 ? "13-17" : age < 25 ? "18-24" : age < 36 ? "25-35" : age < 51 ? "36-50" : "51+"; };
+  const age = ageNow(d); return age < 13 ? "Under 13" : age < 18 ? "13-17" : age < 25 ? "18-24" : age < 36 ? "25-35" : age < 51 ? "36-50" : "51+"; };
 const dfGet = (d, field) => field === "Age Group" ? ageGroupOf(d) : d[field];
 /** Distinct values of a person field, grouped regardless of capitals/spaces, most common first. */
 function dfValues(field) {
@@ -4094,7 +4115,7 @@ function downloadPeople(kind, ids, label, btn, cols) {
 }
 /** Columns a user may pick for "Choose columns" (full-detail columns only with permission). */
 const DL_CONTACT = ["Name", "PersonID", "Orange #", "Lonestar #", "Category", "Status", "Classes & programs", "Counselor"];
-const DL_FULL = ["First Name", "Last Name", "Gender", "Year of Birth", "Age", "Age Group", "Marital Status", "Email", "Address / Community", "Peace House Code",
+const DL_FULL = ["First Name", "Last Name", "Gender", "Date of Birth", "Year of Birth", "Age", "Age Group", "Marital Status", "Email", "Address / Community", "Peace House Code",
   "Occupation Status", "Occupation / Trade", "School or Workplace", "Education Level", "Church Name", "Discipler's Name", "Date Joined", "Became Disciple",
   "How They Came", "Salvation Date", "Spiritual Stage", "Decisions", "Attendance rate", "Last attended"];
 const DL_PICK_DEFAULT = ["Name", "Orange #", "Lonestar #", "Classes & programs"];
@@ -4197,7 +4218,7 @@ function drawDisProfile(st) {
   const fus = (DATA.FollowUps || []).filter(f => f.DiscipleID === d.DiscipleID).sort((a, b) => String(b.Date).localeCompare(String(a.Date)));
   const sp = {Present: "p-good", Late: "p-warn", Absent: "p-crit", Excused: "p-mute", Visitor: "p-blue"};
   const leader = DATA.Leaders.find(l => l.DiscipleID === d.DiscipleID) || null;
-  const age = d["Year of Birth"] ? `${yr - d["Year of Birth"]} (born ${d["Year of Birth"]})` : "";
+  const age = ageNow(d) !== null ? `${ageNow(d)} (born ${dobText(d)})` : dobText(d) ? `born ${dobText(d)} (year not known)` : "";   // 7.1
   const contact = factsHTML([["Orange", telLink(d["Orange #"]), true], ["Lonestar", telLink(d["Lonestar #"]), true], ["Email", d.Email], ["Area", d.Area], ["Community", d["Address / Community"]], ["Old address (before areas)", d["Old Address"]], ["Church address", d["Church Address"]]]);
   const personal = factsHTML([["Gender", d.Gender], ["Age", age], ["Marital status", d["Marital Status"]], ["Work / school", [d["Occupation Status"], d["Occupation / Trade"]].filter(Boolean).join(" — ")], ["School or workplace", [d["School or Workplace"], d["Grade / Class / Year (if student)"]].filter(Boolean).join(", ")], ["Education", d["Education Level"]]]);
   const church = factsHTML([["Counselor", leaderName(d.CounselorID) || d["Counselor Name"]], ["Discipler", d["Discipler's Name"]], ["Discipler's phone / email", [d["Discipler's Phone"], d["Discipler's Email"]].filter(Boolean).join(" · ")], ["Church", d["Church Name"]], ["Peace House", d["Peace House Code"]], ["How they came", d["How They Came"]],
@@ -4218,7 +4239,7 @@ function drawDisProfile(st) {
     </div>
     ${secTools(empty)}
     ${canDo(d, "c") ? secHTML("contact", "Contact", prev(d["Orange #"] || d["Lonestar #"], d.Area, d["Address / Community"]), contact.html) : ""}
-    ${secHTML("personal", "Personal", prev(d.Gender, d["Year of Birth"] ? (yr - d["Year of Birth"]) + " yrs" : "", d["Marital Status"], d["Occupation Status"]), personal.html)}
+    ${secHTML("personal", "Personal", prev(d.Gender, ageNow(d) !== null ? ageNow(d) + " yrs" : "", d["Marital Status"], d["Occupation Status"]), personal.html)}
     ${secHTML("church", "Church & discipleship", prev(leaderName(d.CounselorID) ? "Counselor: " + leaderName(d.CounselorID) : "", d["Church Name"]), church.html)}
     ${canDo(d, "n") ? secHTML("notes", "Private notes", d.Notes ? "has notes" : "none", d.Notes ? `<p style="margin:0;white-space:pre-wrap">${esc(d.Notes)}</p>` : '<div class="empty">No notes.</div>') : ""}
     ${lead ? secHTML("lead", "Leadership", esc(leader ? leader.Role : ""), lead) : ""}
@@ -4241,7 +4262,7 @@ function discForm(isNew, d) {
   const spec = [
     ["sec", "Personal"],
     ["First Name", "First name", "text", {req: 1}], ["Last Name", "Last name", "text", {req: 1}],
-    ["Gender", "Gender", "list:Gender", {req: 1}], ["Year of Birth", "Year of birth", "year"],
+    ["Gender", "Gender", "list:Gender", {req: 1}], ["Year of Birth", "Date of birth", "dob"],
     ["Marital Status", "Marital status", "list:Marital Status"], ["Peace House Code", "Peace House code", "text", {adv: 1}]];
   spec.push(["Area", "Area", "list:Area"]);
   if (showContact) spec.push(["Address / Community", "Community", "text", {dl: "commList", ph: "e.g. Soul Clinic"}],
@@ -5821,7 +5842,7 @@ function drawRevItem(it, total) {
    ===================================================================== */
 const IMP = {file: "", wb: null, sheet: "", grid: [], headRow: 0, map: {}, mode: "people", prog: "", date: "", plan: null, rows: null, templates: {}, imports: null};
 const IMP_TARGETS = [["", "— ignore —"], ["@name", "Full name (first name first)"], ["@nameSF", "Full name (surname first)"], ["First Name", "First name"], ["Last Name", "Last name"],
-  ["@phone", "Phone (sorted into Orange / Lonestar)"], ["Orange #", "Orange number"], ["Lonestar #", "Lonestar number"], ["Gender", "Gender / sex"], ["Year of Birth", "Year of birth"], ["Age", "Age"],
+  ["@phone", "Phone (sorted into Orange / Lonestar)"], ["Orange #", "Orange number"], ["Lonestar #", "Lonestar number"], ["Gender", "Gender / sex"], ["Year of Birth", "Date or year of birth"], ["Age", "Age"],
   ["Marital Status", "Marital status"], ["Area", "Area"], ["Address / Community", "Address / community"], ["Church Name", "Church"], ["Church Address", "Church address"], ["Peace House Code", "Peace House code"],
   ["Occupation Status", "Work / school status"], ["Occupation / Trade", "Occupation / trade"], ["School or Workplace", "School or workplace"], ["Email", "Email"],
   ["Discipler's Name", "Discipler"], ["Discipler's Phone", "Discipler's phone"], ["How They Came", "How they came"], ["Spiritual Stage", "Spiritual stage"], ["Consent Given", "Consent"], ["Notes", "Notes"]];
@@ -7278,7 +7299,7 @@ function renderMe() {
   const enr = M.enrolments || [];
   const leadNoHead = leadershipBlock(M.role || USER.role, M.leaderId || USER.id, M.leads || [], (M.registrar || []).slice().sort((a, b) => String(b.Date).localeCompare(String(a.Date))), M.counsels || {total: 0, disciples: 0}, null, true);
   const det = factsHTML([["Orange", telLink(d["Orange #"]), true], ["Lonestar", telLink(d["Lonestar #"]), true], ["Email", d.Email], ["Address", d["Address / Community"]],
-    ["Gender", d.Gender], ["Year of birth", d["Year of Birth"]], ["Marital status", d["Marital Status"]], ["Peace House", d["Peace House Code"]],
+    ["Gender", d.Gender], ["Date of birth", dobText(d)], ["Marital status", d["Marital Status"]], ["Peace House", d["Peace House Code"]],
     ["Church", d["Church Name"]], ["Work / school", [d["Occupation Status"], d["Occupation / Trade"]].filter(Boolean).join(" — ")], ["Discipler", d["Discipler's Name"]], ["Counselor", d["Counselor Name"]]]);
   el.innerHTML = head + `
     <div class="grid">
@@ -7320,7 +7341,7 @@ function areaOf(d) {
 }
 const normKey = s => String(s || "").trim().replace(/\s+/g, " ");
 const titleCase = s => s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-const ageOf = d => { const y = +d["Year of Birth"]; return y ? TODAY.getFullYear() - y : null; };
+const ageOf = d => ageNow(d);
 const AGE_GROUPS = ["Under 13", "13-17", "18-24", "25-35", "36-50", "51+"];
 const ageGroup = a => a == null ? "Not recorded" : a < 13 ? "Under 13" : a < 18 ? "13-17" : a < 25 ? "18-24" : a < 36 ? "25-35" : a < 51 ? "36-50" : "51+";
 
@@ -7575,7 +7596,7 @@ $("#bellBtn").addEventListener("click", () => { NT.tab = "got"; showView("note")
    "Finance – view" sees it; "Finance – record" also adds, corrects and removes entries (in a pop-up form).
    ===================================================================== */
 const FIN = {year: "", cur: "USD", month: "", type: "", link: "", q: "", limit: 50, sel: "", form: null};
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// MONTHS (January…December) is in 01-core.js
 const curSign = c => c === "LRD" ? "L$" : "US$";
 const money = (n, c) => curSign(c) + " " + (Number(n) || 0).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const finAll = () => ((DATA && DATA.Finance && DATA.Finance.entries) || []);
@@ -8950,7 +8971,7 @@ function closeGuide() { const ov = $("#guideOv"); if (ov) ov.hidden = true; if (
    ===================================================================== */
 const PEND = {items: null, sel: "", loading: null, show: "pending"};
 const SELF_LABEL = {"First Name": "First name", "Last Name": "Last name", Gender: "Gender", "Orange #": "Phone", "Lonestar #": "Second phone", Email: "Email",
-  "Year of Birth": "Year of birth", Area: "Area", "Address / Community": "Community", "Church Name": "Church", "Marital Status": "Marital status",
+  "Year of Birth": "Year of birth", "Birth Month": "Month of birth", "Birth Day": "Day of birth", Area: "Area", "Address / Community": "Community", "Church Name": "Church", "Marital Status": "Marital status",
   "Occupation / Trade": "Work or trade", "School or Workplace": "School or workplace"};
 const SELF_FIELDS_C = Object.keys(SELF_LABEL);
 const selfLink = () => APP_LINK + "update.html";
@@ -9234,7 +9255,7 @@ function drawFeedbackAdmin() {
    ===================================================================== */
 const DUP = {pairs: null, counts: {}, likely: 60, sel: "", all: false, keep: "", loading: null};
 const DUP_FIELDS = [["First Name", "First name"], ["Last Name", "Last name"], ["Gender", "Gender"], ["Orange #", "Orange #"], ["Lonestar #", "Lonestar #"],
-  ["Year of Birth", "Year of birth"], ["Address / Community", "Area / community"], ["Church Name", "Church"], ["Category", "Category"], ["Status", "Status"],
+  ["Year of Birth", "Year of birth"], ["Birth Month", "Month of birth"], ["Birth Day", "Day of birth"], ["Address / Community", "Area / community"], ["Church Name", "Church"], ["Category", "Category"], ["Status", "Status"],
   ["Counselor Name", "Counselor"], ["How They Came", "How they came"], ["First Contact Date", "First came"], ["Notes", "Notes"]];
 const dupKey = p => p.a + "|" + p.b;
 const dupPerson = id => (DATA.Disciples || []).find(d => d.DiscipleID === id);
