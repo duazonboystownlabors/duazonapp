@@ -1208,6 +1208,7 @@ body.popopen{overflow:hidden}
 .fugrphd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}.fugrphd .actions{margin-left:auto;display:flex;gap:6px}
 .fubulk{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel,#fff);border:2px solid #d9ec5b;border-radius:14px;padding:10px 12px;margin-top:10px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
 .fubulk select{flex:1 1 220px;min-width:0}.fubulk[hidden]{display:none}
+.fuinfo{display:block;color:var(--ink,#1b2616);font-size:13px;margin:1px 0 2px}
 </style>
 </head>
 <body>
@@ -2502,7 +2503,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.21d";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.22";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2764,6 +2765,9 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.22", name: "Version 7.4", date: "22 Dec 2026", title: "More on each follow-up card", items: [
+    {who: () => !!(PERMS.followups || PERMS.handoff), i: "🪪", t: "Gender, age and address on follow-up cards", x: "Each person on Follow-ups (and in Counselor hand-off) now shows their gender, age, area and address — for example <i>Female · 25 yrs · 📍 Duazon, Soul Clinic</i> — so you can see who they are before you call.", go: () => showView("fu")},
+  ]},
   {v: "2026.12.21d", name: "Version 7.3", date: "21 Dec 2026", title: "Follow-ups by meeting, gender, age and area", items: [
     {who: () => !!(PERMS.followups || PERMS.handoff), i: "🗂", t: "Sort the people to follow up", x: "On Follow-ups, choose a <b>meeting</b> (or class), <b>gender</b>, <b>age</b> (Under 18, 18–30, 31–45, 46–60, Over 60) and <b>area</b> — or <b>Group by</b> any of them. Each group shows how many, and <b>✉ Message</b> sends to exactly those people.", go: () => showView("fu")},
     {who: () => !!PERMS.assignCounselor, i: "🤝", t: "Give many people one counselor", x: "Tick people (or <b>Tick all</b> in a group), choose a counselor — you see how many each already has — and tap <b>Assign</b>. Then <b>Send to …</b> opens Counselor hand-off to send them the names by WhatsApp or SMS.", go: () => showView("fu")},
@@ -4517,7 +4521,7 @@ function handoffHTML(arr) {
         ${list.map(d => { const h = handState(d), x = handDec(d);
           const stTxt = h === "tosend" ? '<span class="pill p-crit">Not sent yet</span>' : h === "waiting" ? `<span class="pill p-warn">Sent ${dstr(d["Counselor Sent"])} by ${esc(d["Counselor Sent Via"] || "")} — waiting</span>` : `<span class="pill p-good">Reached ${dstr(d["Counselor Reached"])} ✓</span>`;
           return `<div class="hrow"><label class="sp"><input type="checkbox" data-p="${esc(d.DiscipleID)}"${h === "tosend" ? " checked" : ""}${h === "reached" ? " disabled" : ""}>
-            <span class="r-main"><b>${esc(titled(d))}</b><small>${x ? "✝ " + esc(DEC_LABEL[x.Decision] || x.Decision) + " · " + dstr(x.Date) : "no decision recorded"}${d["Counselor Reached Note"] ? " · " + esc(d["Counselor Reached Note"]) : ""}</small></span></label>
+            <span class="r-main"><b>${esc(titled(d))}</b>${fuInfo(d)}<small>${x ? "✝ " + esc(DEC_LABEL[x.Decision] || x.Decision) + " · " + dstr(x.Date) : "no decision recorded"}${d["Counselor Reached Note"] ? " · " + esc(d["Counselor Reached Note"]) : ""}</small></span></label>
             <div class="hcontact">${contactBar(d, true)}</div>
             <span class="actions">${stTxt}${h !== "tosend" && h !== "reached" ? `<button type="button" class="btn small" data-reach="${esc(d.DiscipleID)}">✓ Reached</button><button type="button" class="btn small" data-noreach="${esc(d.DiscipleID)}">✗ Not reachable</button>` : ""}<button type="button" class="btn small ghost" data-chg="${esc(d.DiscipleID)}" title="Assigned the wrong counselor? Change or remove">Change counselor</button></span>
             <div class="hchg" data-chgbox="${esc(d.DiscipleID)}" hidden></div></div>`; }).join("")}
@@ -4612,7 +4616,7 @@ function fuGroups() {
 function decisionRow(x) {
   const d = person(x.DiscipleID) || {"First Name": x["Disciple Name"] || x.DiscipleID};
   const top = ["Admin", "Center Leader"].includes(USER.role);
-  return `<div class="row click fu-dec" data-id="${esc(x.DiscipleID)}" data-dec="${esc(x.DecisionID)}"><div class="r-main"><b>${esc(titled(d))}</b>
+  return `<div class="row click fu-dec" data-id="${esc(x.DiscipleID)}" data-dec="${esc(x.DecisionID)}"><div class="r-main"><b>${esc(titled(d))}</b>${fuInfo(d)}
     <small>✝ ${esc(x.Decision || "")} · ${esc(x.Meeting || dstr(x.Date))}</small>${contactBar(d, true)}
     <small>${x.CounselorID ? "Counselor: " + esc(leaderName(x.CounselorID)) : '<b style="color:var(--crit)">No counselor yet</b>'}${x["Last Follow-up"] ? " · last contact " + dstr(x["Last Follow-up"]) : ""}</small>
     ${top && (x.Status || "New") !== "Closed" ? `<div class="fu-assign"><select data-assign="${esc(x.DecisionID)}" aria-label="Assign counselor">${opt("", x.CounselorID ? "Change counselor…" : "Assign a counselor…")}${counselorsFor(d).map(l => opt(l.LeaderID, l["Full Name"])).join("") || '<option value="" disabled>No ' + (genderOf(d.Gender) === "Male" ? "male" : "female") + ' counselor yet — set genders on Users &amp; programs</option>'}</select></div>` : ""}</div>
@@ -5093,7 +5097,7 @@ function renderFu() {
     $("#fCatTitle").textContent = "Search results"; $("#fCatNote").textContent = `${hits.length}${hits.length === 40 ? "+" : ""} found`; $("#fCatHelp").textContent = "";
     list.innerHTML = hits.length ? hits.map(d => { const ds = decisionsOf(d.DiscipleID).filter(decOpen), p = st[d.DiscipleID] || {};
       const tags = [ds.length ? `<span class="pill p-crit">✝ decision</span>` : "", isDisciple(d) && p.flag && p.flag !== "good" && p.flag !== "part" ? pill(p.flag) : "", !isDisciple(d) ? '<span class="pill p-mute">Participant</span>' : ""].join("");
-      return `<div class="row click" data-id="${esc(d.DiscipleID)}"><div class="r-main"><b>${esc(fullName(d))}</b>${contactBar(d, true)}<small>${esc(d.DiscipleID)}${p.last ? ` · last attended ${fmtD(p.last)}` : ""}</small></div><div class="actions">${tags}</div></div>`; }).join("")
+      return `<div class="row click" data-id="${esc(d.DiscipleID)}"><div class="r-main"><b>${esc(titled(d))}</b>${fuInfo(d)}${contactBar(d, true)}<small>${esc(d.DiscipleID)}${p.last ? ` · last attended ${fmtD(p.last)}` : ""}</small></div><div class="actions">${tags}</div></div>`; }).join("")
       : '<div class="empty">Nobody matches. Only people you follow up are searched.</div>';
   } else {
     const [, title, help] = FU_CATS.find(c => c[0] === FU.cat);
@@ -9583,8 +9587,8 @@ function fuFilterBar(G, st, q) {
 function fuPersonRow(cat, d, st) {
   const p = st[d.DiscipleID] || {};
   return cat === "absent"
-    ? `<div class="row click" data-id="${esc(d.DiscipleID)}"><div class="r-main"><b>${esc(titled(d))}</b><small>${p.last ? `Last attended ${fmtD(p.last)} (${p.days} days)` : "Not seen at a meeting yet"}${p.rate != null ? ` · ${pct(p.rate)} attendance` : ""}${d.CounselorID ? " · counselor " + esc(leaderName(d.CounselorID)) : ""}</small>${contactBar(d, true)}</div>${pill(p.flag)}</div>`
-    : `<div class="row click" data-id="${esc(d.DiscipleID)}"><div class="r-main"><b>${esc(titled(d))}</b><small>${p.last ? `Last attended ${fmtD(p.last)} (${p.days} days ago)` : "Not seen at a meeting yet"}${d.CounselorID ? " · counselor " + esc(leaderName(d.CounselorID)) : ""}</small>${contactBar(d, true)}</div><span class="pill p-mute">Log</span></div>`;
+    ? `<div class="row click" data-id="${esc(d.DiscipleID)}"><div class="r-main"><b>${esc(titled(d))}</b>${fuInfo(d)}<small>${p.last ? `Last attended ${fmtD(p.last)} (${p.days} days)` : "Not seen at a meeting yet"}${p.rate != null ? ` · ${pct(p.rate)} attendance` : ""}${d.CounselorID ? " · counselor " + esc(leaderName(d.CounselorID)) : ""}</small>${contactBar(d, true)}</div>${pill(p.flag)}</div>`
+    : `<div class="row click" data-id="${esc(d.DiscipleID)}"><div class="r-main"><b>${esc(titled(d))}</b>${fuInfo(d)}<small>${p.last ? `Last attended ${fmtD(p.last)} (${p.days} days ago)` : "Not seen at a meeting yet"}${d.CounselorID ? " · counselor " + esc(leaderName(d.CounselorID)) : ""}</small>${contactBar(d, true)}</div><span class="pill p-mute">Log</span></div>`;
 }
 function fuDrawList(list, arr, G, st) {
   const cat = FU.cat, tick = fuCanTick(cat), rowOf = x => cat.startsWith("d") ? decisionRow(x) : fuPersonRow(cat, x, st);
@@ -9654,6 +9658,13 @@ $("#fList").addEventListener("click", e => {
   if (gt) { ids.forEach(id => FU.tick.add(id)); renderFu(); }
   else messagePeople(ids, `Follow-ups: ${$("#fCatTitle").textContent} — ${g.label}`);
 }, true);
+
+/** Version 7.4: who the person is at a glance on their follow-up card — gender, age, area and address. */
+function fuInfo(d) {
+  const a = ageNow(d), where = [d.Area, d["Address / Community"]].filter(Boolean).join(", ");
+  const bits = [d.Gender || "", a !== null ? a + " yrs" : (d["Age Group"] ? d["Age Group"] : ""), where ? "📍 " + where : "📍 no address"].filter(Boolean);
+  return `<small class="fuinfo">${esc(bits.join(" · "))}</small>`;
+}
 </script>
 <script src="pwa.js"></script>
 </body>
