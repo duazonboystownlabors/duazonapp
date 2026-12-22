@@ -1200,6 +1200,14 @@ body.popopen{overflow:hidden}
 .dobrow{display:grid;grid-template-columns:minmax(64px,.8fr) minmax(0,1.6fr) minmax(76px,1fr);gap:6px}
 .dobrow>*{min-width:0}
 .impupd{display:flex;gap:8px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:10px;background:var(--panel-2,#f7f9f2)}
+/* 7.3 follow-ups by meeting, gender, age, area */
+.fufilt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.fufilt select{flex:1 1 150px;min-width:0}
+.futick{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:4px}.futick>input{margin-top:16px;width:20px;height:20px}
+.futickall{margin:0 0 6px}
+.fugrp{border:1px solid var(--line,#ddd);border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.fugrphd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}.fugrphd .actions{margin-left:auto;display:flex;gap:6px}
+.fubulk{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel,#fff);border:2px solid #d9ec5b;border-radius:14px;padding:10px 12px;margin-top:10px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.fubulk select{flex:1 1 220px;min-width:0}.fubulk[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -2494,7 +2502,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.21c";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.21d";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2756,6 +2764,11 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.21d", name: "Version 7.3", date: "21 Dec 2026", title: "Follow-ups by meeting, gender, age and area", items: [
+    {who: () => !!(PERMS.followups || PERMS.handoff), i: "🗂", t: "Sort the people to follow up", x: "On Follow-ups, choose a <b>meeting</b> (or class), <b>gender</b>, <b>age</b> (Under 18, 18–30, 31–45, 46–60, Over 60) and <b>area</b> — or <b>Group by</b> any of them. Each group shows how many, and <b>✉ Message</b> sends to exactly those people.", go: () => showView("fu")},
+    {who: () => !!PERMS.assignCounselor, i: "🤝", t: "Give many people one counselor", x: "Tick people (or <b>Tick all</b> in a group), choose a counselor — you see how many each already has — and tap <b>Assign</b>. Then <b>Send to …</b> opens Counselor hand-off to send them the names by WhatsApp or SMS.", go: () => showView("fu")},
+    {who: () => !!(PERMS.importLists || (PERMS.uploadProgs || []).length), i: "📍", t: "Area column in uploads", x: "An <b>Area</b> column on an uploaded list is now saved (it was left out before). A place not in the areas list is kept as the community."},
+  ]},
   {v: "2026.12.21c", name: "Version 7.2", date: "21 Dec 2026", title: "Titles on people; decisions from an uploaded list", items: [
     {who: () => !!PERMS.register, i: "🏷", t: "Titles: Sis, Bro, Pastor…", x: "A person can have a title, shown before their name (Sis Mary Kollie). Choose it on the person form. Imported lists keep titles written before names. Admins edit the list in <b>App settings → Lists → Titles</b>."},
     {who: () => !!(PERMS.importLists || (PERMS.uploadProgs || []).length), i: "🙏", t: "Decisions from an uploaded list", x: "When a meeting list has a <b>Decision</b> column (Salvation, Rededication, or Yes under \"Born again\"), the upload records each decision for that meeting and sends it to the counselor. Upload a newer list again: nobody is doubled, and with <b>Update … with the newer details</b> ticked, changed details (title, phone, community, decision) replace the old ones — the check step lists each change first, and Undo puts them back.", go: () => showView("imp")},
@@ -5074,6 +5087,7 @@ function renderFu() {
   if (!FU.cat) FU.cat = G.dnew.length ? "dnew" : G.dfol.length ? "dfol" : G.absent.length ? "absent" : "parts";
   $("#fCats").innerHTML = FU_CATS.filter(c => c[0] !== "hand" || PERMS.handoff).map(([k, l]) => `<button class="chip" data-c="${k}" aria-pressed="${!FU.q && FU.cat === k}">${esc(l)} <b>${G[k].length}</b></button>`).join("");
   const q = FU.q.trim().toLowerCase(), list = $("#fList");
+  fuFilterBar(G, st, q);
   if (q) {
     const hits = G.people.filter(d => (fullName(d) + " " + d.DiscipleID + " " + phoneOf(d) + " " + (d["Lonestar #"] || "")).toLowerCase().includes(q)).sort(byName).slice(0, 40);
     $("#fCatTitle").textContent = "Search results"; $("#fCatNote").textContent = `${hits.length}${hits.length === 40 ? "+" : ""} found`; $("#fCatHelp").textContent = "";
@@ -5083,21 +5097,15 @@ function renderFu() {
       : '<div class="empty">Nobody matches. Only people you follow up are searched.</div>';
   } else {
     const [, title, help] = FU_CATS.find(c => c[0] === FU.cat);
-    const arr = G[FU.cat];
+    const arr = FU.cat === "hand" ? G[FU.cat] : fuFiltered(FU.cat, G[FU.cat], st);   // Version 7.3: filters and groups
     $("#fCatTitle").textContent = title; $("#fCatHelp").textContent = help;
-    $("#fCatNote").textContent = `${arr.length}`;
-    const shown = arr.slice(0, FU.showN);
+    $("#fCatNote").textContent = arr.length === G[FU.cat].length ? `${arr.length}` : `${arr.length} of ${G[FU.cat].length}`;
     if (FU.cat === "hand") { list.innerHTML = handoffHTML(arr); wireHandoff(list); }
-    else if (FU.cat.startsWith("d")) list.innerHTML = shown.length ? shown.map(decisionRow).join("") : `<div class="empty">${FU.cat === "dnew" ? "No new decisions waiting. 🙌" : "Nothing here."}</div>`;
-    else if (FU.cat === "absent") list.innerHTML = shown.length ? shown.map(d => { const p = st[d.DiscipleID];
-      return `<div class="row click" data-id="${esc(d.DiscipleID)}"><div class="r-main"><b>${esc(fullName(d))}</b><small>${p.last ? `Last attended ${fmtD(p.last)} (${p.days} days)` : "Not seen at a meeting yet"}${p.rate != null ? ` · ${pct(p.rate)} attendance` : ""}</small>${contactBar(d, true)}</div>${pill(p.flag)}</div>`; }).join("") : '<div class="empty">Everyone is on track. 🙌</div>';
-    else list.innerHTML = shown.length ? shown.map(d => { const p = st[d.DiscipleID] || {};
-      return `<div class="row click" data-id="${esc(d.DiscipleID)}"><div class="r-main"><b>${esc(fullName(d))}</b><small>${p.last ? `Last attended ${fmtD(p.last)} (${p.days} days ago)` : "Not seen at a meeting yet"}</small>${contactBar(d, true)}</div><span class="pill p-mute">Log</span></div>`; }).join("") : '<div class="empty">Nobody in this group.</div>';
-    if (arr.length > FU.showN) list.insertAdjacentHTML("beforeend", `<div class="row"><button class="chip" id="fMore">Show ${Math.min(40, arr.length - FU.showN)} more of ${arr.length - FU.showN}</button></div>`);
+    else fuDrawList(list, arr, G, st);
   }
   const fm = $("#fMore"); if (fm) fm.onclick = () => { FU.showN += 40; renderFu(); };
   { // Version 7.0: message everyone in this list in one tap
-    const G2 = q ? null : G[FU.cat], ids = G2 ? [...new Set(G2.map(x => x.DiscipleID).filter(Boolean))] : [];
+    const G2 = q ? null : FU.cat === "hand" ? G[FU.cat] : fuFiltered(FU.cat, G[FU.cat], st), ids = G2 ? [...new Set(G2.map(x => x.DiscipleID).filter(Boolean))] : [];
     const mb = $("#fMsg"); mb.hidden = !PERMS.sms || !ids.length || FU.cat === "hand";
     mb.textContent = `✉ Message these ${ids.length}`;
     mb.onclick = () => messagePeople(ids, "Follow-ups: " + $("#fCatTitle").textContent); }
@@ -9509,6 +9517,143 @@ function drawMeetOpen() {
       .then(r => { if (r && r.sessionId) { MEET.sel = r.sessionId; MEET.mode = "view"; showView("meet"); } }).catch(() => {});
   };
 }
+/* =====================================================================
+   FOLLOW-UPS BY MEETING, GENDER, AGE AND LOCATION (Version 7.3)
+   On New decisions, Decisions in follow-up, Decisions completed, Absent disciples and Meeting participants:
+   filters (meeting / outreach, gender, age group, area, community) and "Group by" with a count per group.
+   Each list or group can be messaged. Admins and Center Leaders tick people and give them one counselor at once,
+   then send that counselor their people from Counselor hand-off.
+   ===================================================================== */
+const FU_AGES = ["Under 18", "18–30", "31–45", "46–60", "Over 60"];
+const FU_NOAGE = "Age not known";
+FU.f = {meet: "", gender: "", age: "", area: "", comm: ""}; FU.group = ""; FU.tick = new Set();
+const fuAgeOf = d => { const a = ageNow(d); return a === null ? FU_NOAGE : a < 18 ? FU_AGES[0] : a <= 30 ? FU_AGES[1] : a <= 45 ? FU_AGES[2] : a <= 60 ? FU_AGES[3] : FU_AGES[4]; };
+const fuPersonOf = (cat, x) => cat.startsWith("d") ? (person(x.DiscipleID) || {DiscipleID: x.DiscipleID, "First Name": x["Disciple Name"] || x.DiscipleID}) : x;
+const fuCanTick = cat => PERMS.assignCounselor && isTop() && ["dnew", "dfol", "absent", "parts"].includes(cat);
+/** Where each person belongs for "Meeting / outreach": [[key, label], …], most recent first. */
+function fuMeetKeys(cat, x, d) {
+  if (cat.startsWith("d")) return [[x.SessionID || "m:" + (x.Meeting || ""), x.Meeting || ("Meeting " + dstr(x.Date))]];
+  if (cat === "absent") return DATA.Enrollments.filter(e => e.DiscipleID === d.DiscipleID && (e.Status || "Enrolled") === "Enrolled")
+    .map(e => { const p = DATA.Programs.find(q => q.ProgramID === e.ProgramID); return ["p:" + e.ProgramID, p ? p["Program Name"] : e.ProgramID]; });
+  if (!FU._att) {   // participants: the programs they came to, newest first (worked out once per drawing)
+    const ses = Object.fromEntries(DATA.Sessions.map(s => [s.SessionID, s])), by = {};
+    DATA.Attendance.forEach(a => { if (!["Present", "Late", "Visitor"].includes(a.Status)) return; const s = ses[a.SessionID]; if (!s) return;
+      const l = by[a.DiscipleID] || (by[a.DiscipleID] = {}); const dt = String(s.Date).slice(0, 10); if (!l[s.ProgramID] || l[s.ProgramID] < dt) l[s.ProgramID] = dt; });
+    FU._att = by;
+  }
+  const l = FU._att[d.DiscipleID] || {};
+  return Object.keys(l).sort((a, b) => l[b].localeCompare(l[a])).map(pid => { const p = DATA.Programs.find(q => q.ProgramID === pid); return ["p:" + pid, p ? p["Program Name"] : pid]; });
+}
+const fuKeyOf = {gender: (cat, x, d) => [[d.Gender || "-", d.Gender || "Gender not known"]], age: (cat, x, d) => [[fuAgeOf(d), fuAgeOf(d)]],
+  area: (cat, x, d) => [[d.Area || "-", d.Area || "No area"]], meet: fuMeetKeys};
+function fuFiltered(cat, arr) {
+  const f = FU.f;
+  return arr.filter(x => { const d = fuPersonOf(cat, x);
+    return (!f.meet || fuMeetKeys(cat, x, d).some(k => k[0] === f.meet)) && (!f.gender || (d.Gender || "-") === f.gender)
+      && (!f.age || fuAgeOf(d) === f.age) && (!f.area || (d.Area || "-") === f.area)
+      && (!f.comm || String(d["Address / Community"] || "").trim().toLowerCase() === f.comm); });
+}
+/** The filter bar: each choice shows how many people in this list it has. */
+function fuFilterBar(G, st, q) {
+  let box = $("#fFilt"); if (!box) { box = document.createElement("div"); box.id = "fFilt"; $("#fCatHelp").after(box); }
+  FU._att = null;
+  const cat = FU.cat;
+  if (q || !cat || cat === "hand" || !G[cat] || !G[cat].length) { box.innerHTML = ""; return; }
+  const arr = G[cat], count = fn => { const m = new Map(); arr.forEach(x => fn(cat, x, fuPersonOf(cat, x)).forEach(([k, l]) => { const c = m.get(k) || [l, 0]; c[1]++; m.set(k, c); })); return m; };
+  const sel = (id, label, m, cur, order) => { const keys = [...m.keys()].sort(order || ((a, b) => String(m.get(a)[0]).localeCompare(String(m.get(b)[0]))));
+    return `<select id="${id}" aria-label="${esc(label)}">${opt("", label + ": all", !cur)}${keys.map(k => opt(k, `${m.get(k)[0]} (${m.get(k)[1]})`, k === cur)).join("")}</select>`; };
+  const ageOrder = (a, b) => (FU_AGES.indexOf(a) < 0 ? 99 : FU_AGES.indexOf(a)) - (FU_AGES.indexOf(b) < 0 ? 99 : FU_AGES.indexOf(b));
+  const comms = new Map(); if (FU.f.area) arr.forEach(x => { const d = fuPersonOf(cat, x); if ((d.Area || "-") !== FU.f.area) return; const c = String(d["Address / Community"] || "").trim(); if (!c) return;
+    const k = c.toLowerCase(), v = comms.get(k) || [c, 0]; v[1]++; comms.set(k, v); });
+  const on = Object.values(FU.f).some(Boolean);
+  box.innerHTML = `<div class="fufilt">
+    ${sel("fuMeet", cat === "absent" ? "Class" : cat.startsWith("d") ? "Meeting" : "Meeting / outreach", count(fuMeetKeys), FU.f.meet, cat.startsWith("d") ? (a, b) => 0 : null)}
+    ${sel("fuGen", "Gender", count(fuKeyOf.gender), FU.f.gender)}
+    ${sel("fuAge", "Age", count(fuKeyOf.age), FU.f.age, ageOrder)}
+    ${sel("fuArea", "Area", count(fuKeyOf.area), FU.f.area)}
+    ${FU.f.area && comms.size ? sel("fuComm", "Community", comms, FU.f.comm) : ""}
+    <select id="fuGroup" aria-label="Group by">${[["", "No groups"], ["meet", cat === "absent" ? "Group by class" : "Group by meeting"], ["gender", "Group by gender"], ["age", "Group by age"], ["area", "Group by area"]].map(([v, l]) => opt(v, l, v === FU.group)).join("")}</select>
+    ${on ? '<button type="button" class="btn small" id="fuClear">✕ Clear filters</button>' : ""}</div>`;
+  const map = {fuMeet: "meet", fuGen: "gender", fuAge: "age", fuArea: "area", fuComm: "comm"};
+  Object.keys(map).forEach(id => { const el = $("#" + id); if (el) el.onchange = () => { FU.f[map[id]] = el.value; if (id === "fuArea") FU.f.comm = ""; FU.showN = 40; renderFu(); }; });
+  $("#fuGroup").onchange = e => { FU.group = e.target.value; renderFu(); };
+  const cl = $("#fuClear"); if (cl) cl.onclick = () => { FU.f = {meet: "", gender: "", age: "", area: "", comm: ""}; renderFu(); };
+}
+/** One row of the absent / participants lists (the decisions lists use decisionRow). */
+function fuPersonRow(cat, d, st) {
+  const p = st[d.DiscipleID] || {};
+  return cat === "absent"
+    ? `<div class="row click" data-id="${esc(d.DiscipleID)}"><div class="r-main"><b>${esc(titled(d))}</b><small>${p.last ? `Last attended ${fmtD(p.last)} (${p.days} days)` : "Not seen at a meeting yet"}${p.rate != null ? ` · ${pct(p.rate)} attendance` : ""}${d.CounselorID ? " · counselor " + esc(leaderName(d.CounselorID)) : ""}</small>${contactBar(d, true)}</div>${pill(p.flag)}</div>`
+    : `<div class="row click" data-id="${esc(d.DiscipleID)}"><div class="r-main"><b>${esc(titled(d))}</b><small>${p.last ? `Last attended ${fmtD(p.last)} (${p.days} days ago)` : "Not seen at a meeting yet"}${d.CounselorID ? " · counselor " + esc(leaderName(d.CounselorID)) : ""}</small>${contactBar(d, true)}</div><span class="pill p-mute">Log</span></div>`;
+}
+function fuDrawList(list, arr, G, st) {
+  const cat = FU.cat, tick = fuCanTick(cat), rowOf = x => cat.startsWith("d") ? decisionRow(x) : fuPersonRow(cat, x, st);
+  const wrap = x => { const d = fuPersonOf(cat, x), id = d.DiscipleID;
+    return tick ? `<div class="futick"><input type="checkbox" data-tk="${esc(id)}"${FU.tick.has(id) ? " checked" : ""} aria-label="Tick ${esc(fullName(d))}">${rowOf(x)}</div>` : rowOf(x); };
+  const empty = {dnew: "No new decisions waiting. 🙌", absent: "Everyone is on track. 🙌"}[cat] || "Nobody in this group.";
+  if (!arr.length) { list.innerHTML = `<div class="empty">${Object.values(FU.f).some(Boolean) ? "Nobody matches these filters." : empty}</div>`; fuBulkBar(); return; }
+  if (FU.group) {
+    const groups = new Map();
+    arr.forEach(x => { const d = fuPersonOf(cat, x), k = fuKeyOf[FU.group](cat, x, d)[0] || ["-", "Not known"]; const g = groups.get(k[0]) || {label: k[1], items: []}; g.items.push(x); groups.set(k[0], g); });
+    const keys = [...groups.keys()].sort(FU.group === "age" ? (a, b) => (FU_AGES.indexOf(a) < 0 ? 99 : FU_AGES.indexOf(a)) - (FU_AGES.indexOf(b) < 0 ? 99 : FU_AGES.indexOf(b)) : FU.group === "meet" ? () => 0 : (a, b) => groups.get(b).items.length - groups.get(a).items.length);
+    list.innerHTML = keys.map(k => { const g = groups.get(k);
+      return `<div class="fugrp" data-g="${esc(k)}"><div class="fugrphd"><b>${esc(g.label)}</b> <span class="pill p-mute">${g.items.length}</span><span class="actions">
+        ${tick ? `<button type="button" class="btn small" data-gtick="${esc(k)}">Tick all ${g.items.length}</button>` : ""}${PERMS.sms ? `<button type="button" class="btn small" data-gmsg="${esc(k)}">✉ Message</button>` : ""}</span></div>
+        ${g.items.slice(0, 200).map(wrap).join("")}${g.items.length > 200 ? `<div class="note">…and ${g.items.length - 200} more — choose a filter to see them.</div>` : ""}</div>`; }).join("");
+    FU._groups = groups;
+  } else {
+    list.innerHTML = (tick ? `<div class="futickall"><button type="button" class="btn small" id="fuTickAll">Tick all ${arr.length}</button></div>` : "") + arr.slice(0, FU.showN).map(wrap).join("")
+      + (arr.length > FU.showN ? `<div class="row"><button class="chip" id="fMore">Show ${Math.min(40, arr.length - FU.showN)} more of ${arr.length - FU.showN}</button></div>` : "");
+    FU._groups = null;
+  }
+  const ta = $("#fuTickAll"); if (ta) ta.onclick = () => { arr.forEach(x => FU.tick.add(fuPersonOf(cat, x).DiscipleID)); renderFu(); };
+  FU._shown = arr;
+  fuBulkBar();
+}
+/** The bar at the bottom while people are ticked: choose a counselor, Assign, then send them their people. */
+function fuBulkBar() {
+  let bar = $("#fBulk"); if (!bar) { bar = document.createElement("div"); bar.id = "fBulk"; bar.className = "fubulk"; $("#fList").after(bar); }
+  const ids = [...FU.tick].filter(id => person(id));
+  if (!fuCanTick(FU.cat) || !ids.length) { bar.hidden = true; bar.innerHTML = ""; return; }
+  const ppl = ids.map(person), gs = new Set(ppl.map(d => genderOf(d.Gender)).filter(Boolean)), g = gs.size === 1 ? [...gs][0] : "";
+  const load = {}; DATA.Disciples.forEach(d => { if (d.CounselorID && (d.Status || "Active") === "Active") load[d.CounselorID] = (load[d.CounselorID] || 0) + 1; });
+  const cs = counselorChoices().slice().sort((a, b) => (g ? (genderOf(b.Gender) === g) - (genderOf(a.Gender) === g) : 0) || (load[a.LeaderID] || 0) - (load[b.LeaderID] || 0));
+  bar.hidden = false;
+  bar.innerHTML = `<b>${ids.length} ticked</b>${gs.size > 1 ? '<span class="note">men and women — each counselor takes only their own gender</span>' : ""}
+    <select id="fuCoun" aria-label="Counselor">${opt("", "Choose a counselor…", true)}${cs.map(l => opt(l.LeaderID, `${l["Full Name"]}${l.Gender ? " · " + l.Gender : ""} — has ${load[l.LeaderID] || 0}${g && genderOf(l.Gender) && genderOf(l.Gender) !== g ? " (other gender)" : ""}`, false)).join("")}</select>
+    <button type="button" class="btn primary small" id="fuAssign">Assign</button><button type="button" class="btn small" id="fuUntick">Clear ticks</button><div class="err-box" id="fuBErr"></div>`;
+  $("#fuUntick").onclick = () => { FU.tick.clear(); renderFu(); };
+  $("#fuAssign").onclick = () => {
+    const cid = $("#fuCoun").value; if (!cid) { $("#fuBErr").textContent = "Choose the counselor first."; return; }
+    const c = DATA.Leaders.find(l => String(l.LeaderID) === String(cid)), other = ppl.filter(d => genderOf(d.Gender) && genderOf(c.Gender) && genderOf(d.Gender) !== genderOf(c.Gender));
+    if (!sure(`Give ${ids.length === 1 ? fullName(ppl[0]) : ids.length + " people"} to ${c["Full Name"]}?${other.length ? `\n${other.length} of them ${other.length === 1 ? "is" : "are"} of the other gender and will be left as they are — women counsel women and men counsel men.` : ""}\nTheir open decisions go to ${c["Full Name"]} too. Next you can send ${c["Full Name"]} their names and phone numbers.`, "Assign", "Cancel")) return;
+    act($("#fuAssign"), () => api("assignCounselorMany", TOKEN, ids, cid), r => `${r.done} given to ${c["Full Name"]}${r.skipped && r.skipped.length ? ` · left out (other gender): ${r.skipped.join(", ")}` : ""}.`, $("#fuBErr"))
+      .then(r => { FU.tick.clear(); if (r && r.done && PERMS.handoff) fuOfferSend(c, r.done); }).catch(() => {});
+  };
+}
+/** After assigning: one tap opens Counselor hand-off on that counselor, with their new people ticked to send. */
+function fuOfferSend(c, n) {
+  const bar = $("#fBulk"); if (!bar) return;
+  bar.hidden = false;
+  bar.innerHTML = `<b>✓ ${n} given to ${esc(c["Full Name"])}.</b> <span class="note">Send ${esc(c["Full Name"])} their names and phone numbers now?</span>
+    <button type="button" class="btn primary small" id="fuSendC">Send to ${esc(c["Full Name"])} (WhatsApp or SMS)</button><button type="button" class="btn small" id="fuLater">Later</button>`;
+  $("#fuSendC").onclick = () => { HAND_CUR = String(c.LeaderID); FU.cat = "hand"; FU.q = ""; renderFu(); const h = document.querySelector(`.hoff[data-c="${CSS.escape(String(c.LeaderID))}"]`); if (h) h.scrollIntoView({behavior: "smooth", block: "start"}); };
+  $("#fuLater").onclick = () => { bar.hidden = true; bar.innerHTML = ""; };
+}
+$("#fList").addEventListener("change", e => {
+  const t = e.target.closest("[data-tk]"); if (!t) return;
+  if (t.checked) FU.tick.add(t.dataset.tk); else FU.tick.delete(t.dataset.tk);
+  fuBulkBar();
+});
+$("#fList").addEventListener("click", e => {
+  const gt = e.target.closest("[data-gtick]"), gm = e.target.closest("[data-gmsg]");
+  if (!gt && !gm || !FU._groups) return;
+  const g = FU._groups.get((gt || gm).dataset[gt ? "gtick" : "gmsg"]); if (!g) return;
+  e.stopPropagation();
+  const ids = [...new Set(g.items.map(x => fuPersonOf(FU.cat, x).DiscipleID))];
+  if (gt) { ids.forEach(id => FU.tick.add(id)); renderFu(); }
+  else messagePeople(ids, `Follow-ups: ${$("#fCatTitle").textContent} — ${g.label}`);
+}, true);
 </script>
 <script src="pwa.js"></script>
 </body>
