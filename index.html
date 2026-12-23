@@ -1188,7 +1188,7 @@ body.popopen{overflow:hidden}
 #undoBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:80;background:#1f2a1a;color:#fff;border-radius:12px;padding:8px 10px 8px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;font-size:14px}
 #undoBar[hidden]{display:none}
 #undoBar .btn{background:#d9ec5b;color:#14290d;border:0}
-.mopen{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--panel-2,#f7f9f2);display:grid;gap:6px}
+.mopen{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--panel-2,#f7f9f2);display:grid;gap:6px}
 .mopen .row{display:flex;gap:8px;flex-wrap:wrap}.mopen select{flex:1 1 160px;min-width:0}.mopen input[type=date]{flex:0 1 150px}
 .fuquick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
 /* 7.0 messages: one step at a time */
@@ -1199,16 +1199,23 @@ body.popopen{overflow:hidden}
 /* 7.1 date of birth: day, month, year */
 .dobrow{display:grid;grid-template-columns:minmax(64px,.8fr) minmax(0,1.6fr) minmax(76px,1fr);gap:6px}
 .dobrow>*{min-width:0}
-.impupd{display:flex;gap:8px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:10px;background:var(--panel-2,#f7f9f2)}
+.impupd{display:flex;gap:8px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2,#f7f9f2)}
 /* 7.3 follow-ups by meeting, gender, age, area */
 .fufilt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.fufilt select{flex:1 1 150px;min-width:0}
 .futick{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:4px}.futick>input{margin-top:16px;width:20px;height:20px}
 .futickall{margin:0 0 6px}
-.fugrp{border:1px solid var(--line,#ddd);border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.fugrp{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px}
 .fugrphd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}.fugrphd .actions{margin-left:auto;display:flex;gap:6px}
 .fubulk{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel,#fff);border:2px solid #d9ec5b;border-radius:14px;padding:10px 12px;margin-top:10px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
 .fubulk select{flex:1 1 220px;min-width:0}.fubulk[hidden]{display:none}
 .fuinfo{display:block;color:var(--ink,#1b2616);font-size:13px;margin:1px 0 2px}
+/* 7.5 — who came, mobilization message builder */
+.mcvia{display:flex;flex-wrap:wrap;width:100%;margin:4px 0 10px}.mcvia button{flex:1 1 45%;padding:9px 6px;font-weight:700}
+.mbsec{margin:10px 0}.mbsec h3{font-size:14px;margin:0 0 6px}
+.mbchips{display:flex;flex-wrap:wrap;gap:6px}.mbchips label{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;cursor:pointer}
+.mbchips label:has(input:checked){background:var(--brand-soft);border-color:var(--brand);font-weight:700}
+.mbcount{position:sticky;bottom:0;background:var(--panel);padding:10px 0;border-top:1px solid var(--line)}
+.mbmix{display:inline-flex;align-items:center;gap:2px}
 </style>
 </head>
 <body>
@@ -2503,7 +2510,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.22";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.23";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2765,6 +2772,11 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.23", name: "Version 7.5", date: "23 Dec 2026", title: "Who came to each outreach, and one way to message mobilization", items: [
+    {who: () => isLead(), i: "📊", t: "Who came — with names, closed outreaches too", x: "Mobilize → Team reports → <b>📊 Who came</b> now lists the names of everyone who came, each marked <i>mobilized by …</i>, <i>through a church</i> or <i>came on their own</i>. Filter by mobilizer, church or area, download, or <b>✉ Message these</b>. The Outreach picker also shows <b>closed</b> outreaches, under <i>Older</i>.", go: () => { MOB.pane = "results"; MOB.lead = "team"; showView("mob"); }},
+    {who: () => isLead(), i: "📅", t: "Each outreach counts only its own meetings", x: "Who came now counts meetings from 30 days before the outreach date up to 30 days after it — and never past the day the next outreach of the same program was started. Older outreaches no longer grow with later meetings."},
+    {who: () => isLead() && !!PERMS.sms, i: "📣", t: "Messages → Mobilization: build your own list", x: "In place of three fixed groups per outreach: choose one or more outreaches (or every outreach of a program), then who — people invited, letter receivers, pastors, everyone who came — and narrow it by came / did not come, area, mobilizer, church or checked. Repeated numbers are taken out. <b>★ Save this mix</b> keeps it on this phone for one tap next time.", go: () => { showView("sms"); setTimeout(() => smsPick("mob"), 80); }}
+  ]},
   {v: "2026.12.22", name: "Version 7.4", date: "22 Dec 2026", title: "More on each follow-up card", items: [
     {who: () => !!(PERMS.followups || PERMS.handoff), i: "🪪", t: "Gender, age and address on follow-up cards", x: "Each person on Follow-ups (and in Counselor hand-off) now shows their gender, age, area and address — for example <i>Female · 25 yrs · 📍 Duazon, Soul Clinic</i> — so you can see who they are before you call.", go: () => showView("fu")},
   ]},
@@ -4734,22 +4746,10 @@ function smsQuick() {
     const byA = {}; DATA.Churches.forEach(c => { const n = [c["Pastor Phone"], c["Contact Phone"]].map(lrPhone).filter(Boolean); if (!n.length) return; const a = c.Area || "Area not set"; (byA[a] = byA[a] || []).push(...n); });
     Object.keys(byA).sort().forEach(a => q.push({k: "cp" + a, label: `⛪ Pastors & contacts · ${a}`, ids: [], extra: [...new Set(byA[a])]}));
   }
-  // mobilization: for each outreach, the churches that got letters (receiver + pastor), the people invited, and both together
-  if (DATA.Mob) {
-    const chPh = {}; (DATA.Churches || []).forEach(c => { chPh[c.ChurchID] = [c["Pastor Phone"], c["Contact Phone"]].map(lrPhone).filter(Boolean); });
-    const allL = [], allP = [];
-    (DATA.Mob.drives || []).forEach(dr => {
-      const L_ = [...new Set((DATA.Mob.churches || []).filter(x => x.DriveID === dr.DriveID && x["Letter Delivered"] === "Yes").flatMap(x => [lrPhone(x["Receiver Phone"])].concat(chPh[x.ChurchID] || [])).filter(Boolean))];
-      const P_ = [...new Set((DATA.Mob.people || []).filter(x => x.DriveID === dr.DriveID).map(x => lrPhone(x.Phone)).filter(Boolean))];
-      allL.push(...L_); allP.push(...P_);
-      if (L_.length && P_.length) q.push({k: "mba" + dr.DriveID, label: `📣 ${dr.Name}: everyone mobilized (letters + people)`, ids: [], extra: [...new Set(L_.concat(P_))]});
-      if (L_.length) q.push({k: "mbl" + dr.DriveID, label: `✉ ${dr.Name}: churches that got letters`, ids: [], extra: L_});
-      if (P_.length) q.push({k: "mb" + dr.DriveID, label: `👤 ${dr.Name}: people invited`, ids: [], extra: P_});
-    });
-    if ((DATA.Mob.drives || []).length > 1 && allL.length + allP.length) q.push({k: "mball", label: "📣 Everyone mobilized — all outreaches", ids: [], extra: [...new Set(allL.concat(allP))]});
-  }
+  // Version 7.5: mobilization is one builder (36-mob-messages.js) — this line only makes the choice show
+  if (DATA.Mob && (DATA.Mob.drives || []).length) q.push({k: "mbx", label: "📣 Mobilization", ids: [], extra: []});
   smsLists().forEach((l, i) => q.push({k: "s" + i, label: "★ " + l.name, ids: keep(l.ids || []), saved: i, extra: l.extra || []}));
-  return q.filter(x => x.ids.length || (x.extra && x.extra.length) || x.saved != null);
+  return q.filter(x => x.ids.length || (x.extra && x.extra.length) || x.saved != null || x.k === "mbx");
 }
 /* ---------- tick-box filters: several values at once (two areas, three classes…); one value works as before ---------- */
 const MULTI_F = ["prog", "gender", "area", "comm", "age", "dec", "decst", "church", "counsel"];
@@ -4899,12 +4899,12 @@ function drawSmsSummary() {
     <div class="spreview">${esc(t)}</div>`;
 }
 /** Opens Messages with these people already ticked (from a list on another screen). */
-function messagePeople(ids, label, filters) {
+function messagePeople(ids, label, filters, extra) {
   if (!PERMS.sms) return;
   if (SMS.run && !sure("You are in the middle of sending a message. Leave it and start choosing new people? (The unfinished one stays in Sent messages.)", "Leave and start again", "Stay on this message")) return;
   if (SMS.run) { SMS.run = null; smsSaveRun(); }
   SMS.back = VIEW && VIEW !== "sms" ? {view: VIEW, vals: VIEW === "meet" ? {sel: MEET.sel} : VIEW === "cls" ? {prog: CLS.prog, date: CLS.date} : {}} : null;   // Finish brings them back here
-  const have = seenIds(); SMS.sel = new Set((ids || []).filter(id => have.has(id))); SMS.extra = []; SMS.from = label || "";
+  const have = seenIds(); SMS.sel = new Set((ids || []).filter(id => have.has(id))); SMS.extra = [...new Set((extra || []).filter(Boolean))]; SMS.from = label || "";
   SMS.f = Object.assign({status: ""}, filters || {}); SMS.onlySel = !filters; SMS.step = 1; showView("sms");
 }
 function drawSmsCount() {
@@ -6665,7 +6665,10 @@ const MOB_TITLES = {people: "👤 Record people you invited", church: "✉ Repor
 function renderMob() {
   const v = $("#v-mob"), M = DATA.Mob || {drives: [], totals: {}, people: [], churches: [], myAreas: []};
   const open = (M.drives || []).filter(d => d.Active !== "No");
-  if (!open.some(d => d.DriveID === MOB.drive)) MOB.drive = (open[0] || {}).DriveID || "";
+  // Version 7.5: leaders can also look back at closed outreaches (Team reports, Who came); reporting is only to open ones
+  const older = PERMS.mobManage && !OFFLINE.on && MOB.lead !== "mine" && ["home", "results", "team", "allp", "allc", "list", "all"].includes(MOB.pane || "home")
+    ? (M.drives || []).filter(d => d.Active === "No" && d.managed !== false).sort((a, b) => String(b.Start || b.Created || "").localeCompare(String(a.Start || a.Created || ""))) : [];
+  if (!open.concat(older).some(d => d.DriveID === MOB.drive)) MOB.drive = (open[0] || older[0] || {}).DriveID || "";
   const dr = (M.drives || []).find(d => d.DriveID === MOB.drive), T = (M.totals || {})[MOB.drive] || {people: 0, churches: 0, mine: 0, myChurches: 0, team: []};
   const waiting = OUT.list(), wP = waiting.filter(x => x.fn === "reportMobilized" && x.args[0] === MOB.drive).reduce((t, x) => t + x.args[1].length, 0);
   const wC = waiting.filter(x => (x.fn === "reportChurchMob" && x.args[0] === MOB.drive) || (x.fn === "newChurchMob" && x.args[2] === MOB.drive)).length;
@@ -6678,7 +6681,8 @@ function renderMob() {
   if (!(MOB.pane === "home" || partOn[MOB.pane] || (manage && ["results", "drives", "allp", "allc"].includes(MOB.pane)))) MOB.pane = "home";
   const home = MOB.pane === "home";
   const chs = DATA.Churches || [], givenMe = chs.filter(c => c.mine).length, needs = chs.filter(c => c.mine && (c.missing || []).length).length;
-  const pick = open.length > 1 ? `<div class="filters"><label class="field"><span>Outreach</span><select id="mobDrive">${open.map(d => opt(d.DriveID, d.Name, d.DriveID === MOB.drive)).join("")}</select></label></div>` : "";
+  const pick = open.length + older.length > 1 ? `<div class="filters"><label class="field"><span>Outreach</span><select id="mobDrive">${open.map(d => opt(d.DriveID, d.Name, d.DriveID === MOB.drive)).join("")}${older.length ? `<optgroup label="Older — closed">${older.map(d => opt(d.DriveID, d.Name + " (closed)", d.DriveID === MOB.drive)).join("")}</optgroup>` : ""}</select></label></div>` : "";
+  const isClosed = !!(dr && dr.Active === "No");
   const kpi = {
     people: `<div class="mobkpi"><div class="me"><b>${T.mine + wP}</b><span>by you</span></div><div><b>${T.people + wP}</b><span>people in all${T.checkedPeople ? ` · ✓ ${T.checkedPeople} checked` : ""}</span></div></div>`,
     church: `<div class="mobkpi"><div class="me"><b>${(T.myChurches || 0) + wC}</b><span>by you · ✉ ${(T.myLetters || 0) + wL} letter${(T.myLetters || 0) + wL === 1 ? "" : "s"}</span></div><div><b>${T.churches + wC}</b><span>churches in all · ✉ ${T.letters || 0}</span></div></div>`};
@@ -6692,7 +6696,7 @@ function renderMob() {
   const upd = new Date(LOADED_AT || Date.now()), hhmm = String(upd.getHours()).padStart(2, "0") + ":" + String(upd.getMinutes()).padStart(2, "0");
   const seg = (attr, cur, items) => `<div class="seg mobseg">${items.map(([v2, t]) => `<button type="button" ${attr}="${v2}" aria-pressed="${cur === v2}">${t}</button>`).join("")}</div>`;
   v.innerHTML = home
-    ? `<header class="topbar"><div><h1>Mobilization</h1><p>${dr ? `For <b>${esc(dr.Name)}</b>` : "No outreach is open for reports right now."}</p></div>${pick}</header>
+    ? `<header class="topbar"><div><h1>Mobilization</h1><p>${dr ? `For <b>${esc(dr.Name)}</b>${isClosed ? ' <span class="badge">closed</span>' : ""}` : "No outreach is open for reports right now."}</p></div>${pick}</header>
       <div class="obox notice" hidden></div>
       ${manage ? seg("data-lt", teamTab ? "team" : "mine", [["team", "📋 Team reports"], ["mine", "🙋 My work"]]) : ""}
       ${teamTab ? `<div class="moblinks"><button type="button" class="btn small" data-mp="team">👥 How the team is doing</button><button type="button" class="btn small" data-mp="results">📊 Who came</button><button type="button" class="btn small" data-mp="drives">Outreaches</button></div>
@@ -6700,7 +6704,7 @@ function renderMob() {
         <p class="note mobupd">Updated ${hhmm} — refreshes by itself every minute. <button type="button" class="linkbtn" id="mobRef">↻ Refresh now</button></p><div id="mobPane"></div>`
           : '<div class="notice">No outreach is open for reports. Open one under <b>Outreaches</b>.</div>'}`
       : `${tasks}${manage ? "" : '<div class="moblinks"><button type="button" class="btn small" data-mp="team">👥 How the team is doing</button></div>'}`}`
-    : `<header class="topbar"><div><button type="button" class="linkbtn mobback" data-mp="home">← Mobilization</button><h1>${MOB_TITLES[MOB.pane]}</h1><p>${dr ? `For <b>${esc(dr.Name)}</b>` : "No outreach is open for reports right now."}</p></div>${["people", "church", "team", "allp", "allc"].includes(MOB.pane) ? pick : ""}</header>
+    : `<header class="topbar"><div><button type="button" class="linkbtn mobback" data-mp="home">← Mobilization</button><h1>${MOB_TITLES[MOB.pane]}</h1><p>${dr ? `For <b>${esc(dr.Name)}</b>${isClosed ? ' <span class="badge">closed</span>' : ""}` : "No outreach is open for reports right now."}</p></div>${["people", "church", "team", "allp", "allc", "results"].includes(MOB.pane) ? pick : ""}</header>
       <div class="obox notice" hidden></div>${dr && kpi[MOB.pane] ? kpi[MOB.pane] : ""}<div id="mobPane"></div>`;
   drawOutbox();
   const ds = $("#mobDrive"); if (ds) ds.onchange = () => { MOB.drive = ds.value; renderMob(); };
@@ -6922,9 +6926,11 @@ function mobResults(P, dr, T) {
   const r = ((DATA.Mob.results || {})[MOB.drive]);
   if (!dr || !r) { P.innerHTML = '<div class="notice">Link the outreach to its program (under Outreaches) and mark attendance at its meeting to see who came.</div>'; return; }
   const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "—";
-  P.innerHTML = `<section class="panel"><div class="hd"><h2>Who came to ${esc(dr.Name)}</h2><span class="note">${r.meetings} meeting date${r.meetings === 1 ? "" : "s"} counted</span></div>
+  P.innerHTML = `<section class="panel"><div class="hd"><h2>Who came to ${esc(dr.Name)}</h2><span class="note">${r.meetings} meeting date${r.meetings === 1 ? "" : "s"} counted${r.from ? ` · from ${dstr(r.from)}${r.to ? ` to ${dstr(r.to)}` : ""}` : ""}</span></div>
+    ${PERMS.sms ? `<div class="actions"><button type="button" class="btn small primary" id="mrMsg">✉ Message people for this outreach</button></div>` : ""}
     <p class="note">✓ Checked by leaders: ${r.checkedPeople} of ${r.mobilized} people mobilized · ${r.checkedChurches} of ${r.churchesReached} churches. All reports count; checking marks them as confirmed.</p>
     <div class="mobkpi"><div><b>${r.came}</b><span>people came</span></div><div><b>${r.mobCame}</b><span>of ${r.mobilized} mobilized came (${pct(r.mobCame, r.mobilized)})</span></div><div><b>${r.came - r.noChurch}</b><span>came with a church linked</span></div></div>
+    ${r.list ? '<div id="mrList"></div>' : ""}
     <div class="hd"><h2>By church</h2></div>
     ${r.churches.length ? `<div class="tblwrap"><table class="rg"><thead><tr><th>Church</th><th>Came</th><th>Reached</th></tr></thead><tbody>${r.churches.map(c => `<tr><td>${esc(c.name)}</td><td>${c.came}</td><td>${c.mobilized === "letter" ? "✉ letter" : c.mobilized === "reported" ? "no letter" : "—"}</td></tr>`).join("")}
       <tr><td><i>No church linked</i></td><td>${r.noChurch}</td><td></td></tr></tbody></table></div>` : '<div class="empty">Nobody who came has a church linked yet. Registrars choose “Their church” when registering newcomers; or link people under Churches.</div>'}
@@ -6933,6 +6939,39 @@ function mobResults(P, dr, T) {
     <div class="hd"><h2>By mobilizer</h2></div>
     ${Object.keys(r.byReporter).length ? `<div class="tblwrap"><table class="rg"><thead><tr><th>Mobilizer</th><th>Mobilized</th><th>Came</th></tr></thead><tbody>${(DATA.Mob.totals[MOB.drive].team || []).map(x => `<tr><td>${esc(x.name)}</td><td>${x.people}</td><td>${r.byReporter[x.name] || 0} (${pct(r.byReporter[x.name] || 0, x.people)})</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No mobilized person matched yet. A match needs the same phone number at registration.</div>'}
   </section>`;
+  const mb = $("#mrMsg"); if (mb) mb.onclick = () => mobMessage([dr.DriveID]);
+  if (r.list) mobCameList($("#mrList"), dr, r);
+}
+/** Version 7.5: the names of who came to an outreach — mobilized by someone, through a church that got a letter, or on their own. */
+function mobCameList(el, dr, r) {
+  const F = MOB.cf = MOB.cf && MOB.cf.drive === dr.DriveID ? MOB.cf : {drive: dr.DriveID, via: "", by: "", ch: "", area: "", q: ""};
+  const L = r.list, uniq = a => [...new Set(a.filter(Boolean))].sort((x, y) => x.localeCompare(y));
+  const viaT = x => x.via === "mob" ? `mobilized by ${x.by || "a mobilizer"}` : x.via === "church" ? `through ${x.chn}` : `came on their own${x.chn ? ` · ${x.chn}` : ""}`;
+  const shown = L.filter(x => (!F.via || x.via === F.via) && (!F.by || x.by === F.by) && (!F.ch || x.ch === F.ch) && (!F.area || (x.area || "Area not set") === F.area)
+    && (!F.q || (x.n + " " + x.ph.join(" ")).toLowerCase().includes(F.q.toLowerCase())));
+  const n = k => L.filter(x => x.via === k).length;
+  const chs = uniq(L.map(x => x.ch)).map(id => [id, (L.find(x => x.ch === id) || {}).chn || id]).sort((a, b) => a[1].localeCompare(b[1]));
+  el.innerHTML = `<div class="hd"><h2>Names of who came <small class="note">(${L.length})</small></h2></div>
+    <div class="seg mcvia" id="mcVia">${[["", `All (${L.length})`], ["mob", `👤 Mobilized (${n("mob")})`], ["church", `⛪ Through a church (${n("church")})`], ["own", `🚶 On their own (${n("own")})`]].map(([v, t]) => `<button type="button" data-via="${v}" aria-pressed="${F.via === v}">${t}</button>`).join("")}</div>
+    <div class="filters">
+      <label class="field"><span>Search</span><input type="search" id="mcQ" value="${esc(F.q)}" placeholder="Name or phone"></label>
+      <label class="field"><span>Mobilizer</span><select id="mcBy">${opt("", "Anyone", !F.by)}${uniq(L.map(x => x.by)).map(b => opt(b, b, F.by === b)).join("")}</select></label>
+      <label class="field"><span>Church</span><select id="mcCh">${opt("", "Any church", !F.ch)}${chs.map(([id, nm]) => opt(id, nm, F.ch === id)).join("")}</select></label>
+      <label class="field"><span>Area</span><select id="mcArea">${opt("", "Any area", !F.area)}${uniq(L.map(x => x.area || "Area not set")).map(a => opt(a, a, F.area === a)).join("")}</select></label>
+    </div>
+    <div class="actions"><span class="note"><b>${shown.length}</b> shown</span>${shown.length ? `${PERMS.sms ? '<button type="button" class="btn small primary" id="mcMsg">✉ Message these</button>' : ""}<button type="button" class="btn small" id="mcDl">⬇ Download</button>` : ""}</div>
+    <div class="plist">${shown.slice(0, MOB.cmore || 60).map(x => `<div class="prow static"><span class="r-main"><b>${esc(x.n || "—")}</b><small>${esc(viaT(x))}${x.area ? ` · 📍 ${esc(x.area)}` : ""}${x.d ? ` · first came ${dstr(x.d)}` : ""}</small></span></div>`).join("") || '<div class="empty">Nobody matches.</div>'}</div>
+    ${shown.length > (MOB.cmore || 60) ? `<button type="button" class="btn small" id="mcMore">Show more (${shown.length - (MOB.cmore || 60)} left)</button>` : ""}`;
+  const re = () => mobCameList(el, dr, r);
+  el.querySelectorAll("[data-via]").forEach(b => b.onclick = () => { F.via = b.dataset.via; MOB.cmore = 0; re(); });
+  $("#mcBy").onchange = e => { F.by = e.target.value; re(); }; $("#mcCh").onchange = e => { F.ch = e.target.value; re(); }; $("#mcArea").onchange = e => { F.area = e.target.value; re(); };
+  let t; $("#mcQ").oninput = e => { clearTimeout(t); t = setTimeout(() => { F.q = e.target.value; re(); const q = $("#mcQ"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 250); };
+  const mm = $("#mcMore"); if (mm) mm.onclick = () => { MOB.cmore = (MOB.cmore || 60) + 100; re(); };
+  const dl = $("#mcDl"); if (dl) dl.onclick = () => downloadCSV(`who-came-${dr.DriveID}.csv`, [["Name", "Phone", "How they came", "Mobilized by", "Church", "Area", "Gender", "First came"]]
+    .concat(shown.map(x => [x.n, x.ph.join(" / "), x.via === "mob" ? "Mobilized" : x.via === "church" ? "Through a church" : "On their own", x.by, x.chn, x.area, x.g, x.d])));
+  const ms = $("#mcMsg"); if (ms) ms.onclick = () => { const have = seenIds(), ids = [], ph = [];
+    shown.forEach(x => { if (have.has(x.id)) ids.push(x.id); else if (x.ph[0]) ph.push(lrPhone(x.ph[0]) || x.ph[0]); });
+    messagePeople(ids, `Came to ${dr.Name}${F.via ? " · " + ({mob: "mobilized", church: "through a church", own: "on their own"})[F.via] : ""}`, null, ph); };
 }
 function mobDrivesPane(P) {
   // Version 7.0: each person manages only the outreaches of the programs they lead (Admins and Center Leaders: all);
@@ -9665,6 +9704,132 @@ function fuInfo(d) {
   const bits = [d.Gender || "", a !== null ? a + " yrs" : (d["Age Group"] ? d["Age Group"] : ""), where ? "📍 " + where : "📍 no address"].filter(Boolean);
   return `<small class="fuinfo">${esc(bits.join(" · "))}</small>`;
 }
+/* =====================================================================
+   Version 7.5 — MESSAGES → MOBILIZATION: one builder in place of three fixed groups per outreach (Samuel, 23 Dec).
+   1. Outreach: one, several or all (open first; closed under "Older"); or every outreach of a program.
+   2. Who: people invited · letter receivers · pastors & contacts of churches that got letters · everyone who came.
+   3. Narrow it: came / did not come (people invited), area, mobilizer, church, checked by leaders.
+   4. The count, with repeated numbers taken out, then "Tick them" — written and sent the usual way.
+   A mix can be saved by name (on this phone) for one tap next time.
+   Admins and Center Leaders see every outreach; Program Leaders the outreaches of programs they lead (as the server sends them).
+   ===================================================================== */
+const MB = {S: null};
+const MB_WHO = [["inv", "👤 People invited"], ["recv", "✉ Letter receivers"], ["past", "⛪ Pastors & contacts of churches with letters"], ["came", "✅ Everyone who came"]];
+function mbDrives() {
+  return ((DATA.Mob && DATA.Mob.drives) || []).filter(d => d.managed !== false || d.Active !== "No")
+    .sort((a, b) => (a.Active === "No") - (b.Active === "No") || String(b.Start || b.Created || "").localeCompare(String(a.Start || a.Created || "")));
+}
+function mbFresh(driveIds) {
+  const ds = mbDrives(), open = ds.filter(d => d.Active !== "No");
+  return {drives: driveIds && driveIds.length ? driveIds.slice() : (open[0] || ds[0]) ? [(open[0] || ds[0]).DriveID] : [], who: ["inv", "recv", "past"], came: "", area: "", by: "", ch: "", st: ""};
+}
+/** Everyone the builder's choices take in: DiscipleIDs (people in the app) and phone numbers; repeats taken out. */
+function mbCompute(S) {
+  const M = DATA.Mob || {}, ds = new Set(S.drives), W = new Set(S.who), have = seenIds(), ids = new Set(), ph = new Set();
+  let raw = 0;
+  const chOf = {}; (DATA.Churches || []).forEach(c => { chOf[c.ChurchID] = c; });
+  const addPh = n => { raw++; const k = lrPhone(n); if (k) ph.add(k); };
+  const areaOk = a => !S.area || (a || "Area not set") === S.area, byOk = b => !S.by || b === S.by, stOk = x => !S.st || (S.st === "checked" ? x.Status === "Checked" : x.Status !== "Checked");
+  if (W.has("inv") && !S.ch) (M.people || []).filter(x => ds.has(x.DriveID) && areaOk(x.Area) && byOk(x["Reporter Name"]) && stOk(x)
+    && (!S.came || (S.came === "came" ? x.came : !x.came))).forEach(x => addPh(x.Phone));
+  if (W.has("recv") || W.has("past")) (M.churches || []).filter(x => ds.has(x.DriveID) && x["Letter Delivered"] === "Yes" && byOk(x["Reporter Name"]) && stOk(x)
+    && (!S.ch || x.ChurchID === S.ch) && areaOk((chOf[x.ChurchID] || {}).Area || x.Area)).forEach(x => {
+      if (W.has("recv")) addPh(x["Receiver Phone"]);
+      if (W.has("past")) { const c = chOf[x.ChurchID] || {}; [c["Pastor Phone"], c["Contact Phone"]].filter(Boolean).forEach(addPh); }
+    });
+  if (W.has("came")) S.drives.forEach(id => (((M.results || {})[id] || {}).list || []).filter(x => areaOk(x.area) && byOk(x.by) && (!S.ch || x.ch === S.ch)).forEach(x => {
+    raw++; if (have.has(x.id)) ids.add(x.id); else if (x.ph[0]) { raw--; addPh(x.ph[0]); }
+  }));
+  // someone in the app who is also a typed number: count them once
+  if (ids.size) { const byId = {}; DATA.Disciples.forEach(d => { byId[d.DiscipleID] = d; });
+    ids.forEach(id => { const d = byId[id] || {}; [d["Orange #"], d["Lonestar #"]].map(lrPhone).filter(Boolean).forEach(k => ph.delete(k)); }); }
+  const n = ids.size + ph.size;
+  return {ids: [...ids], extra: [...ph], n: n, repeats: Math.max(0, raw - n)};
+}
+function mbLabel(S) {
+  const ds = mbDrives(), names = S.drives.map(id => (ds.find(d => d.DriveID === id) || {}).Name || id);
+  const who = S.who.map(w => ({inv: "people invited", recv: "letter receivers", past: "pastors", came: "who came"})[w]).join(", ");
+  return `${names.length > 2 ? names.length + " outreaches" : names.join(" + ")} · ${who}${S.came ? (S.came === "came" ? " (came)" : " (did not come)") : ""}${S.area ? " · " + S.area : ""}${S.by ? " · by " + S.by : ""}`;
+}
+function mobMessage(driveIds) {
+  if (!PERMS.sms) return;
+  MB.S = mbFresh(driveIds);
+  if (VIEW !== "sms") messagePeople([], "", null, []);
+  setTimeout(() => mobBuilder(true), 60);
+}
+function mobBuilder(keep) {
+  if (!keep || !MB.S) MB.S = MB.S || mbFresh();
+  let box = $("#sMob"); if (!box) { box = document.createElement("div"); box.id = "sMob"; $("#v-sms").appendChild(box); }
+  box.innerHTML = '<div id="mbBody"></div>'; popify(box, "📣 Message mobilization");
+  const pf = box.querySelector(".popform"); if (pf) pf._close = () => { box.innerHTML = ""; popSync(); };
+  const px = box.querySelector(".popx"); if (px) px.onclick = () => { box.innerHTML = ""; popSync(); };
+  popSync(); mbDraw();
+}
+function mbDraw() {
+  const el = $("#mbBody"); if (!el) return;
+  const S = MB.S, M = DATA.Mob || {}, ds = mbDrives(), open = ds.filter(d => d.Active !== "No"), older = ds.filter(d => d.Active === "No");
+  const sel = new Set(S.drives), uniq = a => [...new Set(a.filter(Boolean))].sort((x, y) => x.localeCompare(y));
+  const progs = uniq(ds.map(d => d.ProgramID)).map(id => [id, progLabel(id) || id]).filter(([id]) => ds.filter(d => d.ProgramID === id).length > 1);
+  const P_ = (M.people || []).filter(x => sel.has(x.DriveID)), C_ = (M.churches || []).filter(x => sel.has(x.DriveID)), L_ = S.drives.flatMap(id => ((M.results || {})[id] || {}).list || []);
+  const chOf = {}; (DATA.Churches || []).forEach(c => { chOf[c.ChurchID] = c; });
+  const areas = uniq(P_.map(x => x.Area || "Area not set").concat(C_.map(x => (chOf[x.ChurchID] || {}).Area || "Area not set"), L_.map(x => x.area || "Area not set")));
+  const reps = uniq(P_.map(x => x["Reporter Name"]).concat(C_.map(x => x["Reporter Name"]), L_.map(x => x.by)));
+  const chs = uniq(C_.map(x => x.ChurchID).concat(L_.map(x => x.ch))).map(id => [id, (chOf[id] || {})["Church Name"] || (C_.find(x => x.ChurchID === id) || {})["Church Name"] || (L_.find(x => x.ch === id) || {}).chn || id]).sort((a, b) => a[1].localeCompare(b[1]));
+  const mixes = (PREFS.mobMixes || []).filter(m => m && m.S);
+  const R = mbCompute(S);
+  const dbox = d => `<label><input type="checkbox" data-mbd="${esc(d.DriveID)}"${sel.has(d.DriveID) ? " checked" : ""}> ${esc(d.Name)}</label>`;
+  const cp = (SMS.quick || []).map((q, i) => [q, i]).filter(([q]) => /^cp/.test(q.k));
+  el.innerHTML = `${mixes.length ? `<div class="mbsec"><h3>★ Your saved mixes</h3><div class="mbchips">${mixes.map((m, i) => `<span class="mbmix"><button type="button" class="btn small" data-mix="${i}">${esc(m.name)}</button><button type="button" class="linkbtn" data-mixdel="${i}" aria-label="Remove ${esc(m.name)}">✕</button></span>`).join("")}</div></div>` : ""}
+    <div class="mbsec"><h3>① Which outreach</h3>
+      <div class="mbchips">${open.map(dbox).join("") || '<span class="note">No outreach is open.</span>'}</div>
+      ${older.length ? `<details${older.some(d => sel.has(d.DriveID)) ? " open" : ""}><summary>Older — closed (${older.length})</summary><div class="mbchips">${older.map(dbox).join("")}</div></details>` : ""}
+      <div class="actions">${ds.length > 1 ? `<button type="button" class="btn small" id="mbAll">${sel.size === ds.length ? "Clear all" : "All outreaches"}</button>` : ""}
+        ${progs.length ? `<label class="field"><span>Every outreach of a program</span><select id="mbProg">${opt("", "— choose —", true)}${progs.map(([id, n]) => opt(id, n, false)).join("")}</select></label>` : ""}</div></div>
+    <div class="mbsec"><h3>② Who</h3><div class="mbchips">${MB_WHO.map(([k, t]) => `<label><input type="checkbox" data-mbw="${k}"${S.who.includes(k) ? " checked" : ""}> ${t}</label>`).join("")}</div>
+      ${S.who.includes("came") && !L_.length ? '<p class="note">No names of who came yet for these outreaches — mark attendance at the meeting first.</p>' : ""}</div>
+    <div class="mbsec"><h3>③ Narrow it <small class="note">(optional)</small></h3><div class="filters">
+      ${S.who.includes("inv") ? `<label class="field"><span>People invited</span><select id="mbCame">${opt("", "All of them", !S.came)}${opt("came", "✓ Came", S.came === "came")}${opt("not", "Did not come", S.came === "not")}</select></label>` : ""}
+      <label class="field"><span>Area</span><select id="mbArea">${opt("", "Any area", !S.area)}${areas.map(a => opt(a, a, S.area === a)).join("")}</select></label>
+      <label class="field"><span>Mobilizer</span><select id="mbBy">${opt("", "Anyone", !S.by)}${reps.map(b => opt(b, b, S.by === b)).join("")}</select></label>
+      <label class="field"><span>Church</span><select id="mbCh">${opt("", "Any church", !S.ch)}${chs.map(([id, n]) => opt(id, n, S.ch === id)).join("")}</select></label>
+      ${S.who.some(w => w !== "came") ? `<label class="field"><span>Reports</span><select id="mbSt">${opt("", "All reports", !S.st)}${opt("checked", "✓ Checked by leaders", S.st === "checked")}${opt("new", "Not checked yet", S.st === "new")}</select></label>` : ""}
+    </div>${S.ch && S.who.includes("inv") ? '<p class="note">A church is chosen, so people invited (who have no church on their report) are left out.</p>' : ""}</div>
+    ${cp.length ? `<details class="mbsec"><summary>Other: pastors & contacts of all churches, by area</summary><div class="mbchips">${cp.map(([q, i]) => `<button type="button" class="btn small" data-cp="${i}">${esc(q.label.replace(/^⛪ Pastors & contacts · /, ""))} (${q.extra.length})</button>`).join("")}</div></details>` : ""}
+    <div class="mbcount actions"><span><b>${R.n}</b> to message${R.repeats ? ` · <small class="note">${R.repeats} repeat${R.repeats === 1 ? "" : "s"} or numbers that are not valid taken out</small>` : ""}</span>
+      <button type="button" class="btn primary" id="mbGo"${R.n ? "" : " disabled"}>Tick them →</button>
+      <button type="button" class="btn small" id="mbSave"${R.n ? "" : " disabled"}>★ Save this mix</button></div>
+    <div id="mbSaveBox" hidden class="actions"><label class="field"><span>Name for this mix</span><input type="text" id="mbName" maxlength="60" placeholder="For example: MLR no-shows, Duazon" value="${esc(S.mix || "")}"></label>
+      <button type="button" class="btn small primary" id="mbSaveGo">Save</button></div>`;
+  const re = () => mbDraw();
+  el.querySelectorAll("[data-mbd]").forEach(b => b.onchange = () => { const id = b.dataset.mbd; S.drives = b.checked ? S.drives.concat(id) : S.drives.filter(x => x !== id); re(); });
+  el.querySelectorAll("[data-mbw]").forEach(b => b.onchange = () => { const k = b.dataset.mbw; S.who = b.checked ? S.who.concat(k) : S.who.filter(x => x !== k); re(); });
+  const all = $("#mbAll"); if (all) all.onclick = () => { S.drives = sel.size === ds.length ? [] : ds.map(d => d.DriveID); re(); };
+  const pg = $("#mbProg"); if (pg) pg.onchange = () => { if (pg.value) { S.drives = ds.filter(d => d.ProgramID === pg.value).map(d => d.DriveID); re(); } };
+  [["mbCame", "came"], ["mbArea", "area"], ["mbBy", "by"], ["mbCh", "ch"], ["mbSt", "st"]].forEach(([id, k]) => { const s2 = $("#" + id); if (s2) s2.onchange = () => { S[k] = s2.value; re(); }; });
+  el.querySelectorAll("[data-mix]").forEach(b => b.onclick = () => { const m = mixes[+b.dataset.mix]; const known = new Set(ds.map(d => d.DriveID));
+    MB.S = Object.assign(mbFresh(), JSON.parse(JSON.stringify(m.S))); MB.S.drives = MB.S.drives.filter(id => known.has(id)); MB.S.mix = m.name; re(); });
+  el.querySelectorAll("[data-cp]").forEach(b => b.onclick = () => { const q = SMS.quick[+b.dataset.cp]; mbApply([], q.extra || [], q.label); });
+  $("#mbGo").onclick = () => mbApply(R.ids, R.extra, S.mix || mbLabel(S));
+  $("#mbSave").onclick = () => { const bx = $("#mbSaveBox"); bx.hidden = false; $("#mbName").focus(); };
+  $("#mbSaveGo").onclick = () => {
+    const name = $("#mbName").value.trim(); if (!name) { $("#mbName").focus(); return; }
+    const list = (PREFS.mobMixes || []).filter(m => m && m.name !== name), keepS = Object.assign({}, S); delete keepS.mix;
+    list.unshift({name: name, S: keepS}); PREFS.mobMixes = list.slice(0, 20); savePrefs(); S.mix = name; toast(`Saved “${name}” on this phone.`); re(); };
+  el.querySelectorAll("[data-mixdel]").forEach(b => b.onclick = () => { const m = mixes[+b.dataset.mixdel];
+    askSure({title: `Remove “${m.name}”?`, text: "Only the saved mix goes. Nobody is messaged and no report changes.", yes: "Remove mix", no: "Keep it"})
+      .then(ok => { if (!ok) return; PREFS.mobMixes = mixes.filter(x => x !== m); savePrefs(); toast(`Removed “${m.name}”.`); re(); }); });
+}
+function mbApply(ids, extra, label) {
+  ids.forEach(id => SMS.sel.add(id)); (extra || []).forEach(n => { if (!SMS.extra.includes(n)) SMS.extra.push(n); });
+  SMS.from = label; const box = $("#sMob"); if (box) box.innerHTML = "";
+  SMS.how = "group"; SMS.adding = false; SMS.f = {status: ""}; if ($("#sQ")) $("#sQ").value = ""; if (typeof smsFilterOpts === "function") smsFilterOpts();
+  SMS.onlySel = true; if ($("#sOnlySel")) $("#sOnlySel").checked = true; popSync();
+  toast(`Ticked ${ids.length + (extra || []).length}: ${label}`); drawSmsPeople();
+}
+// the Mobilization choice in Messages opens the builder (pastors & contacts by area are inside it too)
+(() => {
+  const sp0 = smsPick; smsPick = function (cat) { if (cat === "mob" && DATA.Mob && mbDrives().length) { MB.S = null; return mobBuilder(); } return sp0.apply(this, arguments); };
+})();
 </script>
 <script src="pwa.js"></script>
 </body>
