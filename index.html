@@ -1234,6 +1234,29 @@ body.popopen{overflow:hidden}
 @media print{body.prep>*:not(#repPrint){display:none!important}body.prep #repPrint{display:block!important;padding:12mm;color:#000;background:#fff;font-size:12pt}
   body.prep #repPrint .reptbl td,body.prep #repPrint .reptbl th{border-color:#bbb}}
 .replbl{font-weight:700;color:var(--ink-2);min-width:70px}.repstep .seg,.repstep .mbchips{flex:1 1 100%}
+/* 7.7 — meeting picker, simpler reports, edit before sending */
+.mpick{display:flex;flex-direction:column;gap:6px}
+.mpbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:600}
+.mpbtn[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-ink)}
+.mpbtn[aria-pressed="true"]::before{content:"✓ "}
+.mpfind{align-self:flex-start;margin-top:4px;font-weight:700}
+.mpsearch{margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:12px}.mplist{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}
+.repkind{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 12px}.repkind button{padding:12px 6px;font-weight:800;font-size:16px}
+.repstepper{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2)}
+.repstepper b{font-size:20px;flex:1;text-align:center}.stepb{min-width:48px;font-size:22px;font-weight:800;padding:6px 0}
+.repquick{margin-top:8px}.repquick .btn[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand)}
+.repopts{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
+.switch{display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch span{width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:background .15s;flex:0 0 42px}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.switch input:checked+span{background:var(--brand)}.switch input:checked+span::after{left:21px}.switch input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.repedit{margin:16px 0 0;border-top:1px solid var(--line);padding-top:10px}.repedit summary{font-weight:800;cursor:pointer;padding:6px 0}
+.repedit textarea{width:100%;box-sizing:border-box;font:inherit}
+.repnote{white-space:normal;background:var(--panel-2);border-radius:10px;padding:8px 10px;margin:0}
+.repbar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0;background:var(--panel);border-top:1px solid var(--line);margin-top:12px;z-index:3}.repbar .btn{flex:1;text-align:center;justify-content:center}
+@media (max-width:900px){.repbar{bottom:calc(68px + env(safe-area-inset-bottom))}}
+@media print{body.prep #repPrint .repnote{background:none;border:1px solid #bbb}}
+.repparts{margin:10px 0}.repplbl{font-weight:700;margin:0 0 6px;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -2528,7 +2551,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.23b";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.24";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2790,6 +2813,12 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.24", name: "Version 7.7", date: "24 Dec 2026", title: "Simpler reports and gifts", items: [
+    {who: () => !!PERMS.gifts, i: "🗓", t: "Pick the meeting in one tap", x: "Gifts and reports show the <b>5 most recent meetings</b> as buttons. For an older one, tap <b>🔍 Find an older meeting</b> and choose the program or type a date. Discipleship classes are not listed."},
+    {who: () => !!PERMS.reports, i: "✏", t: "Edit a report before sending", x: "Under the report, <b>✏ Edit before sending</b>: add a note (testimony, prayer points), switch off parts you do not want to send, or change the WhatsApp wording. The numbers in the app stay as they are.", go: () => openReport("meeting", "")},
+    {who: () => !!PERMS.reportsAll, i: "📅", t: "Month and year: ‹ › and This month", x: "Step back and forward with <b>‹ ›</b>, or tap <b>This month</b> / <b>Last month</b> (<b>This year</b> / <b>Last year</b>). Discipleship classes show as one line: how many were held."},
+    {who: () => !!PERMS.register, i: "👤", t: "Register a person is gone", x: "New people are added at meetings (<b>+ Add … as a new person</b>), from uploads and from the self-update form. To change someone's details, open them and tap <b>Edit</b>."}
+  ]},
   {v: "2026.12.23b", name: "Version 7.6", date: "23 Dec 2026", title: "Gifts, assets and reports", items: [
     {who: () => !!PERMS.gifts, i: "🎁", t: "Record gifts at a meeting", x: "Finance → <b>🎁 Gifts</b> (or <b>🎁 Gifts</b> on a meeting): choose the meeting, who gave (optional), then each item — <i>2 bags of rice</i>, <i>1 carton of soap</i>. <b>+ Add another item</b> for more. Tap a gift to change, add or remove items. Gifts do not change any wallet.", go: () => openGifts("")},
     {who: () => !!PERMS.reports, i: "📄", t: "Reports to send by WhatsApp or PDF", x: "Finance → <b>📄 Reports</b> (or <b>📄 Report</b> on a meeting): people (male and female), first-timers, decisions, money and gifts. Tick <b>Compare with the meeting before</b> or <b>Show who gave the gifts</b> if you want them. Then <b>WhatsApp</b> or <b>PDF</b>.", go: () => openReport("meeting", "")},
@@ -2953,7 +2982,7 @@ function bootUser() {
   document.querySelectorAll(".nav [data-view]").forEach(b => b.hidden = !VIEW_ALLOWED(b.dataset.view));
   { const ib = document.querySelector('.nav [data-view="imp"]'); if (ib && ib.lastChild && ib.lastChild.nodeType === 3) ib.lastChild.textContent = !PERMS.importLists && (PERMS.uploadProgs || []).length ? "Upload attendance" : "Import list"; }
   buildTabbar();
-  $("#dNew").hidden = !PERMS.register; $("#mNew").hidden = !PERMS.createMeeting; $("#dDl").hidden = !PERMS.download; $("#dMsg").hidden = !PERMS.sms;
+  $("#dNew").hidden = true;   /* Version 7.7: people are added at meetings, uploads and the self-update form */ $("#mNew").hidden = !PERMS.createMeeting; $("#dDl").hidden = !PERMS.download; $("#dMsg").hidden = !PERMS.sms;
   const sel = $("#fProgram"); sel.innerHTML = opt("", fullDash() ? "All programs" : "All my programs") + dashView().Programs.map(p => opt(p.ProgramID, p["Program Name"])).join("");
   try { const s = JSON.parse(localStorage.getItem("rll-dash") || "{}"); if (s.period != null) state.period = s.period; if (s.cat != null) state.cat = s.cat; if (s.program && dashView().Programs.some(p => p.ProgramID === s.program)) state.program = s.program; } catch (e) {}
   sel.value = state.program; $("#fPeriod").value = String(state.period); $("#fCat").value = state.cat;
@@ -7159,7 +7188,6 @@ function renderHome() {
     card("💬", "Follow-ups", dec ? `${dec} new decision${dec === 1 ? "" : "s"} to contact` : "People to call, visit or pray with", "Open", "fu:");
   }
   if (PERMS.mobilize && homeOn("mob")) card("📣", "Mobilization", [PERMS.mobLetters && "Report letters delivered", PERMS.mobPeople && "record people you invited", PERMS.mobMap && "map churches"].filter(Boolean).join(", ") || "Mobilization", "Open", "mob:");
-  if (PERMS.register && PERMS.disciples && homeOn("reg")) card("👤", "Register a person", "Add someone new to the list", "Register", "dis:new");
   v.innerHTML = `<header class="topbar"><div><h1>${h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}${first ? ", " + esc(first) : ""}</h1><p>${dstr(today)} — what would you like to do?</p></div></header>
     <div class="obox notice" hidden></div>
     ${USER.role === "Meeting Registrar" && !(PERMS.markClasses || []).length && !PERMS.meetings ? '<div class="notice">No class or meeting is given to you yet. A leader gives you one on your user page (or on the meeting); it then shows here, ready to mark.</div>' : ""}
@@ -8177,7 +8205,7 @@ document.addEventListener("click", e => { if (e.target.closest(".prow, [data-id]
    ===================================================================== */
 const PREF_DEF = {hideDash: [], dashOrder: [], hideHome: [], hideAttn: [], tabs: [], news: true, size: "n", theme: "auto"};
 const DASH_PARTS = [["attnBox", "Needs your attention"], ["kpis", "Numbers at a glance"], ["dsFlow", "Flow into discipleship classes"], ["dsList", "Disciples list"]];
-const HOME_PARTS = [["cls", "📘 My classes"], ["meet", "🗓 Meetings"], ["new", "➕ New meeting"], ["fu", "💬 Follow-ups"], ["mob", "📣 Mobilization"], ["reg", "👤 Register a person"]];
+const HOME_PARTS = [["cls", "📘 My classes"], ["meet", "🗓 Meetings"], ["new", "➕ New meeting"], ["fu", "💬 Follow-ups"], ["mob", "📣 Mobilization"]];
 const ATTN_KINDS = [["dec", "attnDec", "New decisions waiting"], ["hand", "attnHand", "Counselor hand-off"], ["crit", "attnCrit", "People who need follow-up now (absent too long)"],
   ["cls", "attnCls", "Classes not marked"], ["new", "attnNew", "Newcomers not in a class"], ["due", "attnDue", "Follow-ups due"], ["rev", "attnRev", "Records to check (imports)"], ["pend", "attnPend", "Self-updates waiting"]];
 const prefKey = () => "rll-prefs-" + (USER ? USER.id : "");
@@ -8423,9 +8451,9 @@ const GUIDES = [
 },
 {
 "t": "Registering someone new",
-"x": "<b>People</b> → <b>+ Register a person</b> starts with the same search, so nobody is added twice. Their name and phone are filled in for you.",
+"x": "Not found? Tap <b>+ Add … as a new person</b>: their name and phone are filled in for you, so nobody is added twice.",
 "img": "attend-6.jpg",
-"alt": "Register a person: search first"
+"alt": "Add a new person from the search"
 }
 ],
 "tips": [
@@ -9864,7 +9892,9 @@ function mbApply(ids, extra, label) {
    Options: compare with before; show who gave. Out: WhatsApp text or PDF (print → Save as PDF).
    ===================================================================== */
 FIN.tab = FIN.tab || "";
-const REP = {kind: "meeting", key: "", month: "", year: "", compare: false, givers: false, data: null, busy: false};
+const REP = {kind: "meeting", key: "", month: "", year: "", compare: false, givers: false, data: null, busy: false, note: "", hide: {}, msg: "", msgEdited: false};
+const REP_PARTS = [["people", "👥 People"], ["dec", "✝ Decisions"], ["money", "💵 Money"], ["gifts", "🎁 Gifts"], ["assets", "🏷 Assets"]];
+const repOn = k => !REP.hide[k];
 const GIFT_UNITS = ["pieces", "bags", "cartons", "boxes", "gallons", "dozens", "packs", "bundles", "bottles", "tins"];
 const GQ = {meet: "", q: ""};
 const giftData = () => DATA.Gifts || {meetings: [], gifts: []};
@@ -9889,6 +9919,23 @@ const finTabs = () => [DATA.Finance ? ["money", "💵 Money"] : null, PERMS.gift
 })();
 function openGifts(sid) { FIN.tab = "gifts"; GQ.meet = sid || ""; showView("fin"); if (sid) setTimeout(() => giftForm(null, sid), 80); }
 function openReport(kind, key) { FIN.tab = "rep"; REP.kind = kind; if (kind === "meeting") REP.key = key; REP.data = null; showView("fin"); }
+
+/* Version 7.7: choosing a meeting — the 5 most recent as buttons; "Find an older meeting" searches by program and date. Classes are not listed. */
+function meetPick(el, value, onPick) {
+  const M = giftData().meetings, recent = M.slice(0, 5), cur = M.find(m => m.id === value);
+  const progs = [...new Set(M.map(m => m.program))].map(id => [id, (M.find(m => m.program === id) || {}).label.split(" · ")[0]]).sort((a, b) => a[1].localeCompare(b[1]));
+  const btn = m => `<button type="button" class="mpbtn" data-mp="${esc(m.id)}" aria-pressed="${m.id === value}">${esc(meetLabel(m))}</button>`;
+  el.innerHTML = `<div class="mpick">${recent.map(btn).join("")}${cur && !recent.includes(cur) ? btn(cur) : ""}
+    ${M.length > recent.length ? `<button type="button" class="linkbtn mpfind" aria-expanded="false">🔍 Find an older meeting</button>` : ""}${M.length ? "" : '<span class="note">No meetings yet.</span>'}</div>
+    <div class="mpsearch" hidden><div class="filters"><label class="field"><span>Program</span><select class="mpprog">${opt("", "Any program", true)}${progs.map(([id, n]) => opt(id, n, false)).join("")}</select></label>
+      <label class="field"><span>Date or month</span><input type="search" class="mpq" placeholder="e.g. 14 Dec, Nov 2026"></label></div><div class="mplist"></div></div>`;
+  const list = () => { const pg = el.querySelector(".mpprog").value, q = el.querySelector(".mpq").value.trim().toLowerCase();
+    const hits = M.filter(m => (!pg || m.program === pg) && (!q || (meetLabel(m) + " " + m.date).toLowerCase().includes(q))).slice(0, 40);
+    el.querySelector(".mplist").innerHTML = hits.map(btn).join("") || '<p class="note">No meeting matches.</p>'; };
+  const f = el.querySelector(".mpfind"); if (f) f.onclick = () => { const box = el.querySelector(".mpsearch"); box.hidden = !box.hidden; f.setAttribute("aria-expanded", !box.hidden); if (!box.hidden) { list(); el.querySelector(".mpq").focus(); } };
+  el.querySelector(".mpprog").onchange = list; el.querySelector(".mpq").oninput = list;
+  el.onclick = e => { const b = e.target.closest("[data-mp]"); if (!b) return; el.querySelectorAll("[data-mp]").forEach(x => x.setAttribute("aria-pressed", x.dataset.mp === b.dataset.mp)); onPick(b.dataset.mp); };
+}
 
 /* ---------------- 🎁 Gifts ---------------- */
 function drawGifts(el) {
@@ -9920,7 +9967,7 @@ function giftForm(rows, sid) {
   const meet = edit ? first.SessionID : (sid || (G.meetings[0] || {}).id || "");
   const names = (DATA.Disciples || []).slice(0, 4000).map(d => titled(d) || fullName(d));
   box.innerHTML = `<form class="form-grid" id="gForm" novalidate>
-    <label class="field full"><span>Meeting</span><select id="gfMeet">${G.meetings.map(m => opt(m.id, meetLabel(m), m.id === meet)).join("")}</select></label>
+    <div class="field full"><span>Meeting</span><input type="hidden" id="gfMeet" value="${esc(meet)}"><div id="gfPick"></div></div>
     <label class="field full"><span>Who gave <small class="note">(optional — a person, church or group)</small></span><input type="text" id="gfGiver" list="gfNames" value="${esc(first.Giver || "")}" placeholder="Leave empty if not known" autocomplete="off"><datalist id="gfNames">${[...new Set(names)].map(n => `<option value="${esc(n)}">`).join("")}</datalist></label>
     <div class="full"><div class="giftlines" id="gfLines"></div><button type="button" class="btn small" id="gfAdd">+ Add another item</button></div>
     <label class="field full"><span>Received by <small class="note">(optional)</small></span><input type="text" id="gfRec" value="${esc(first["Received By"] || "")}"></label>
@@ -9928,6 +9975,7 @@ function giftForm(rows, sid) {
     <div class="full actions"><button type="submit" class="btn primary" id="gfGo">Save</button>${edit ? '<button type="button" class="btn danger" id="gfDel">Remove all</button>' : ""}<button type="button" class="btn" data-popcancel>Cancel</button></div>
     <datalist id="gfUnits">${GIFT_UNITS.map(u => `<option value="${u}">`).join("")}</datalist></form>`;
   popify(box, edit ? "Change gifts" : "Record gifts");
+  meetPick($("#gfPick"), meet, id => { $("#gfMeet").value = id; });
   const pf = box.querySelector(".popform"); const close = () => { box.innerHTML = ""; popSync(); };
   if (pf) pf._close = close; box.querySelector("[data-popcancel]").onclick = close; const px = box.querySelector(".popx"); if (px) px.onclick = close;
   const draw = () => { $("#gfLines").innerHTML = items.map((x, i) => `<div class="giftline" data-i="${i}">
@@ -9990,22 +10038,27 @@ function drawReport(el) {
   const G = giftData(), all = !!PERMS.reportsAll;
   if (!all) REP.kind = "meeting";
   if (!REP.key || !G.meetings.some(m => m.id === REP.key)) REP.key = (G.meetings[0] || {}).id || "";
-  const today = DATA.today || new Date().toISOString().slice(0, 10);
-  REP.month = REP.month || today.slice(0, 7); REP.year = REP.year || today.slice(0, 4);
-  const years = []; for (let y = Number(today.slice(0, 4)); y >= Number(today.slice(0, 4)) - 6; y--) years.push(String(y));
+  const today = DATA.today || new Date().toISOString().slice(0, 10), thisM = today.slice(0, 7), thisY = today.slice(0, 4);
+  REP.month = REP.month || thisM; REP.year = REP.year || thisY;
+  const mName = k => new Date(k + "-15T12:00:00").toLocaleDateString("en-GB", {month: "long", year: "numeric"});
+  const mAdd = (k, n) => { let y = Number(k.slice(0, 4)), m = Number(k.slice(5, 7)) + n; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return y + "-" + String(m).padStart(2, "0"); };
+  const step = (id, label, canNext, quick) => `<div class="repstepper"><button type="button" class="btn stepb" data-st="${id}" data-d="-1" aria-label="Before">‹</button><b>${esc(label)}</b><button type="button" class="btn stepb" data-st="${id}" data-d="1" aria-label="After"${canNext ? "" : " disabled"}>›</button></div>
+    <div class="mbchips repquick">${quick.map(([k, t, on]) => `<button type="button" class="btn small" data-q="${k}" aria-pressed="${on}">${t}</button>`).join("")}</div>`;
   el.innerHTML = `<section class="panel repsetup">
-    ${all ? `<div class="repstep"><b>①</b><span class="replbl">Report on</span><div class="seg" id="repKind">${[["meeting", "A meeting"], ["month", "A month"], ["year", "A year"]].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${REP.kind === k}">${t}</button>`).join("")}</div></div>` : ""}
-    <div class="repstep"><b>${all ? "②" : "①"}</b> ${REP.kind === "meeting" ? `<label class="field"><span>Meeting</span><select id="repKey">${G.meetings.map(m => opt(m.id, meetLabel(m), m.id === REP.key)).join("") || opt("", "No meetings yet", true)}</select></label>`
-      : REP.kind === "month" ? `<label class="field"><span>Month</span><input type="month" id="repMonth" value="${esc(REP.month)}" max="${esc(today.slice(0, 7))}"></label>`
-      : `<label class="field"><span>Year</span><select id="repYear">${years.map(y => opt(y, y, y === REP.year)).join("")}</select></label>`}</div>
-    <div class="repstep"><b>${all ? "③" : "②"}</b><span class="replbl">Options</span><div class="mbchips"><label><input type="checkbox" id="repCmp"${REP.compare ? " checked" : ""}> Compare with ${REP.kind === "meeting" ? "the meeting before" : REP.kind === "month" ? "the month before" : "the year before"}</label>
-      <label><input type="checkbox" id="repGiv"${REP.givers ? " checked" : ""}> Show who gave the gifts</label></div></div>
+    ${all ? `<div class="seg repkind" id="repKind">${[["meeting", "Meeting"], ["month", "Month"], ["year", "Year"]].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${REP.kind === k}">${t}</button>`).join("")}</div>` : ""}
+    <div class="reppick">${REP.kind === "meeting" ? '<div id="repMeet"></div>'
+      : REP.kind === "month" ? step("m", mName(REP.month), REP.month < thisM, [["m0", "This month", REP.month === thisM], ["m1", "Last month", REP.month === mAdd(thisM, -1)]])
+      : step("y", REP.year, REP.year < thisY, [["y0", "This year", REP.year === thisY], ["y1", "Last year", REP.year === String(thisY - 1)]])}</div>
+    <div class="repopts"><label class="switch"><input type="checkbox" id="repCmp"${REP.compare ? " checked" : ""}><span></span> Compare with before</label>
+      <label class="switch"><input type="checkbox" id="repGiv"${REP.givers ? " checked" : ""}><span></span> Show who gave</label></div>
   </section><div id="repOut"></div>`;
   const re = () => { REP.data = null; drawReport(el); };
   el.querySelectorAll("#repKind [data-k]").forEach(b => b.onclick = () => { REP.kind = b.dataset.k; re(); });
-  const k = $("#repKey"); if (k) k.onchange = () => { REP.key = k.value; re(); };
-  const m = $("#repMonth"); if (m) m.onchange = () => { if (m.value) { REP.month = m.value; re(); } };
-  const y = $("#repYear"); if (y) y.onchange = () => { REP.year = y.value; re(); };
+  if ($("#repMeet")) meetPick($("#repMeet"), REP.key, id => { REP.key = id; REP.data = null; repLoad(); });
+  el.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { const d = +b.dataset.d;
+    if (b.dataset.st === "m") REP.month = mAdd(REP.month, d); else REP.year = String(Number(REP.year) + d); re(); });
+  el.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { const q = b.dataset.q;
+    if (q === "m0") REP.month = thisM; if (q === "m1") REP.month = mAdd(thisM, -1); if (q === "y0") REP.year = thisY; if (q === "y1") REP.year = String(thisY - 1); re(); });
   $("#repCmp").onchange = e => { REP.compare = e.target.checked; re(); };
   $("#repGiv").onchange = e => { REP.givers = e.target.checked; re(); };
   repLoad();
@@ -10016,7 +10069,7 @@ function repLoad() {
   const a = repArgs(); if (!a.key) { out.innerHTML = '<div class="empty">Choose what to report on.</div>'; return; }
   if (REP.data && REP.data._k === JSON.stringify(a)) { repShow(out); return; }
   out.innerHTML = '<div class="empty">Putting the report together…</div>';
-  const ticket = JSON.stringify(a); REP.ticket = ticket;
+  const ticket = JSON.stringify(a); REP.ticket = ticket; REP.msgEdited = false;
   apiRaw("getReport", TOKEN, a).then(r => { if (REP.ticket !== ticket) return; REP.data = Object.assign(r, {_k: ticket}); repShow($("#repOut")); })
     .catch(e => { if (REP.ticket !== ticket) return; const o = $("#repOut"); if (o) o.innerHTML = `<div class="notice">${esc(e.message || "The report could not be made.")} <button type="button" class="btn small" id="repRetry">Try again</button></div>`; const b = $("#repRetry"); if (b) b.onclick = repLoad; });
 }
@@ -10035,22 +10088,24 @@ function repHTML(D) {
   return `<div class="repdoc"><h2>${esc(repTitle(R))}</h2>
     ${R.kind === "meeting" && (R.place || R.topic) ? `<p class="note">${esc([R.place, R.topic].filter(Boolean).join(" · "))}</p>` : ""}
     ${cmp ? `<p class="note">${P ? `Compared with ${esc(P.kind === "meeting" ? meetLabel({label: P.label}) : P.label)}: ▲ more, ▼ fewer.` : "Nothing earlier to compare with."}</p>` : ""}
-    <h3>👥 People</h3><table class="reptbl"><tbody>
+    ${repOn("people") ? `<h3>👥 People</h3><table class="reptbl"><tbody>
       ${R.kind === "meeting" ? row("Present", R.people.unique, "people.unique") : row("Meetings", R.meetings, "meetings") + row("Attendance at all meetings", R.people.visits, "people.visits") + row("Different people", R.people.unique, "people.unique")}
       ${row("Male", R.people.male, "people.male")}${row("Female", R.people.female, "people.female")}${R.people.unknown ? row("Gender not set", R.people.unknown, "") : ""}
       ${row("First time", R.people.firstTime, "people.firstTime")}</tbody></table>
-    <h3>✝ Decisions</h3>${R.decisions.total ? `<table class="reptbl"><thead><tr><th>Decision</th><th class="num">All</th><th class="num">Male</th><th class="num">Female</th></tr></thead><tbody>
+      ${R.classes ? `<p class="note">📘 Discipleship classes: <b>${R.classes}</b> held${d("classes")}</p>` : ""}` : ""}
+    ${repOn("dec") ? `<h3>✝ Decisions</h3>${R.decisions.total ? `<table class="reptbl"><thead><tr><th>Decision</th><th class="num">All</th><th class="num">Male</th><th class="num">Female</th></tr></thead><tbody>
       ${R.decisions.types.map(t => `<tr><td>${esc(t.type)}</td><td class="num"><b>${t.n}</b></td><td class="num">${t.m}</td><td class="num">${t.f}</td></tr>`).join("")}
-      <tr class="tot"><td>All decisions</td><td class="num"><b>${R.decisions.total}</b>${d("decisions.total")}</td><td></td><td></td></tr></tbody></table>` : `<p class="note">No decisions recorded${d("decisions.total")}.</p>`}
-    <h3>💵 Money</h3><table class="reptbl"><tbody>
+      <tr class="tot"><td>All decisions</td><td class="num"><b>${R.decisions.total}</b>${d("decisions.total")}</td><td></td><td></td></tr></tbody></table>` : `<p class="note">No decisions recorded${d("decisions.total")}.</p>`}` : ""}
+    ${repOn("money") ? `<h3>💵 Money</h3><table class="reptbl"><tbody>
       <tr><td>Received</td><td class="num"><b>${mon(R.money, "rec")}</b>${cmp && P ? (R.money.rec.USD || P.money.rec.USD ? repDiff(R, P, "money.rec.USD").replace("</small>", " US$</small>") : "") + (R.money.rec.LRD || P.money.rec.LRD ? repDiff(R, P, "money.rec.LRD").replace("</small>", " L$</small>") : "") : ""}</td></tr>
       <tr><td>Spent</td><td class="num"><b>${mon(R.money, "spent")}</b></td></tr>
       <tr class="tot"><td>Left</td><td class="num"><b>${[R.money.rec.USD || R.money.spent.USD ? bal("USD") : "", R.money.rec.LRD || R.money.spent.LRD ? bal("LRD") : ""].filter(Boolean).join(" · ") || "—"}</b></td></tr></tbody></table>
-    ${R.cats.length ? `<table class="reptbl small"><thead><tr><th>${"For"}</th><th class="num">US$</th><th class="num">L$</th></tr></thead><tbody>${R.cats.map(c => `<tr><td>${c.type === "rec" ? "Received · " : "Spent · "}${esc(c.cat)}</td><td class="num">${c.USD ? c.USD.toLocaleString("en-US", {minimumFractionDigits: 2}) : "—"}</td><td class="num">${c.LRD ? c.LRD.toLocaleString("en-US", {minimumFractionDigits: 2}) : "—"}</td></tr>`).join("")}</tbody></table>` : ""}
-    <h3>🎁 Gifts</h3>${R.gifts.length ? `<ul class="replist">${R.gifts.map(g => `<li><b>${g.q.toLocaleString("en-US")}</b> ${esc(g.unit ? g.unit + " " : "")}${esc(g.item)}${REP.givers && g.from.length ? ` <small>— from ${esc(g.from.join(", "))}</small>` : ""}</li>`).join("")}</ul>` : '<p class="note">No gifts recorded.</p>'}
-    ${R.assets ? `<h3>🏷 Assets</h3><table class="reptbl"><tbody>${row("Assets owned", R.assets.count, "assets.count")}<tr><td>Estimated value</td><td class="num"><b>${[R.assets.value.USD ? usd(R.assets.value.USD) : "", R.assets.value.LRD ? lrd(R.assets.value.LRD) : ""].filter(Boolean).join(" · ") || "—"}</b></td></tr>
+    ${R.cats.length ? `<table class="reptbl small"><thead><tr><th>${"For"}</th><th class="num">US$</th><th class="num">L$</th></tr></thead><tbody>${R.cats.map(c => `<tr><td>${c.type === "rec" ? "Received · " : "Spent · "}${esc(c.cat)}</td><td class="num">${c.USD ? c.USD.toLocaleString("en-US", {minimumFractionDigits: 2}) : "—"}</td><td class="num">${c.LRD ? c.LRD.toLocaleString("en-US", {minimumFractionDigits: 2}) : "—"}</td></tr>`).join("")}</tbody></table>` : ""}` : ""}
+    ${repOn("gifts") ? `<h3>🎁 Gifts</h3>${R.gifts.length ? `<ul class="replist">${R.gifts.map(g => `<li><b>${g.q.toLocaleString("en-US")}</b> ${esc(g.unit ? g.unit + " " : "")}${esc(g.item)}${REP.givers && g.from.length ? ` <small>— from ${esc(g.from.join(", "))}</small>` : ""}</li>`).join("")}</ul>` : '<p class="note">No gifts recorded.</p>'}` : ""}
+    ${R.assets && repOn("assets") ? `<h3>🏷 Assets</h3><table class="reptbl"><tbody>${row("Assets owned", R.assets.count, "assets.count")}<tr><td>Estimated value</td><td class="num"><b>${[R.assets.value.USD ? usd(R.assets.value.USD) : "", R.assets.value.LRD ? lrd(R.assets.value.LRD) : ""].filter(Boolean).join(" · ") || "—"}</b></td></tr>
       ${R.assets.repair ? row("Need repair or broken", R.assets.repair, "") : ""}</tbody></table>${R.assets.added.length ? `<p class="note">Added: ${R.assets.added.map(a => esc(`${a.q > 1 ? a.q + " × " : ""}${a.name}`)).join(", ")}</p>` : ""}` : ""}
     ${R.list && R.list.length ? `<h3>🗓 Meetings</h3><table class="reptbl small"><thead><tr><th>Date</th><th>Program</th><th class="num">Present</th><th class="num">Decisions</th></tr></thead><tbody>${R.list.map(x => `<tr><td>${dstr(x.date)}</td><td>${esc(x.program)}</td><td class="num">${x.present}</td><td class="num">${x.decisions || "—"}</td></tr>`).join("")}</tbody></table>` : ""}
+    ${REP.note.trim() ? `<h3>📝 Note</h3><p class="repnote">${esc(REP.note.trim()).replace(/\n/g, "<br>")}</p>` : ""}
     <p class="note repfoot">Prepared by ${esc(D.by)} · ${esc(D.made)} · LivingSeed app</p></div>`;
 }
 function repText(D) {
@@ -10058,22 +10113,39 @@ function repText(D) {
   const mon = o => [o.USD ? usd(o.USD) : "", o.LRD ? lrd(o.LRD) : ""].filter(Boolean).join(" + ") || "—";
   const L = [`*${repTitle(R)}*`];
   if (P) L.push(`_Compared with ${R.kind === "meeting" ? meetLabel({label: P.label}) : P.label}_`);
-  if (R.kind !== "meeting") L.push(`🗓 Meetings: ${R.meetings}${df("meetings")} · attendance ${R.people.visits}${df("people.visits")}`);
-  L.push(`👥 ${R.kind === "meeting" ? "Present" : "Different people"}: ${R.people.unique}${df("people.unique")} — Male ${R.people.male}, Female ${R.people.female}${R.people.unknown ? `, not set ${R.people.unknown}` : ""}`);
-  L.push(`🆕 First time: ${R.people.firstTime}${df("people.firstTime")}`);
-  L.push(`✝ Decisions: ${R.decisions.total}${df("decisions.total")}${R.decisions.types.length ? " — " + R.decisions.types.map(t => `${t.type} ${t.n} (M ${t.m}, F ${t.f})`).join("; ") : ""}`);
-  L.push(`💵 Received: ${mon(R.money.rec)}`); L.push(`💸 Spent: ${mon(R.money.spent)}`);
-  if (R.gifts.length) L.push(`🎁 Gifts: ${R.gifts.map(g => `${g.q} ${g.unit ? g.unit + " " : ""}${g.item}${REP.givers && g.from.length ? ` (from ${g.from.join(", ")})` : ""}`).join("; ")}`);
-  if (R.assets) L.push(`🏷 Assets: ${R.assets.count}, worth ${mon(R.assets.value)}${R.assets.repair ? ` · ${R.assets.repair} need repair` : ""}`);
+  if (repOn("people")) {
+    if (R.kind !== "meeting") L.push(`🗓 Meetings: ${R.meetings}${df("meetings")} · attendance ${R.people.visits}${df("people.visits")}`);
+    L.push(`👥 ${R.kind === "meeting" ? "Present" : "Different people"}: ${R.people.unique}${df("people.unique")} — Male ${R.people.male}, Female ${R.people.female}${R.people.unknown ? `, not set ${R.people.unknown}` : ""}`);
+    L.push(`🆕 First time: ${R.people.firstTime}${df("people.firstTime")}`);
+    if (R.classes) L.push(`📘 Discipleship classes: ${R.classes} held${df("classes")}`);
+  }
+  if (repOn("dec")) L.push(`✝ Decisions: ${R.decisions.total}${df("decisions.total")}${R.decisions.types.length ? " — " + R.decisions.types.map(t => `${t.type} ${t.n} (M ${t.m}, F ${t.f})`).join("; ") : ""}`);
+  if (repOn("money")) { L.push(`💵 Received: ${mon(R.money.rec)}`); L.push(`💸 Spent: ${mon(R.money.spent)}`); }
+  if (R.gifts.length && repOn("gifts")) L.push(`🎁 Gifts: ${R.gifts.map(g => `${g.q} ${g.unit ? g.unit + " " : ""}${g.item}${REP.givers && g.from.length ? ` (from ${g.from.join(", ")})` : ""}`).join("; ")}`);
+  if (R.assets && repOn("assets")) L.push(`🏷 Assets: ${R.assets.count}, worth ${mon(R.assets.value)}${R.assets.repair ? ` · ${R.assets.repair} need repair` : ""}`);
+  if (REP.note.trim()) L.push("", "📝 " + REP.note.trim());
   L.push(`— ${D.by}, ${D.made}`);
   return L.join("\n");
 }
 function repShow(out) {
   const D = REP.data; if (!out || !D) return;
-  out.innerHTML = `<section class="panel"><div class="actions repacts"><a class="btn primary" id="repWa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn primary" id="repPdf">PDF</button><button type="button" class="btn" id="repCopy">Copy text</button></div>${repHTML(D)}</section>`;
-  const txt = repText(D);
-  $("#repWa").href = "https://wa.me/?text=" + encodeURIComponent(txt);
-  $("#repCopy").onclick = () => { try { navigator.clipboard.writeText(txt).then(() => toast("Report copied — paste it anywhere.")); } catch (e) { toast("Copy did not work on this phone."); } };
+  if (!REP.msgEdited) REP.msg = repText(D);
+  out.innerHTML = `<section class="panel"><div id="repDoc">${repHTML(D)}</div>
+    <details class="repedit"${REP.editOpen ? " open" : ""}><summary>✏ Edit before sending</summary>
+      <label class="field"><span>Add a note <small class="note">(testimony, prayer points, thanks…)</small></span><textarea id="repNote" rows="3" data-nodirty>${esc(REP.note)}</textarea></label>
+      <div class="repparts"><p class="repplbl">Parts to send</p><div class="mbchips">${REP_PARTS.filter(([k]) => k !== "assets" || D.report.assets).map(([k, t]) => `<label><input type="checkbox" data-part="${k}"${repOn(k) ? " checked" : ""}> ${t}</label>`).join("")}</div></div>
+      <label class="field"><span>WhatsApp message <small class="note">— change any wording${REP.msgEdited ? ' · <button type="button" class="linkbtn" id="repReset">↺ Back to the report\'s wording</button>' : ""}</small></span><textarea id="repMsg" rows="10" data-nodirty>${esc(REP.msg)}</textarea></label>
+      <p class="note">Edits change only what you send. The numbers in the app stay as they are.</p></details>
+    <div class="repbar"><a class="btn primary" id="repWa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn primary" id="repPdf">PDF</button><button type="button" class="btn" id="repCopy">Copy</button></div></section>`;
+  const sync = () => { $("#repWa").href = "https://wa.me/?text=" + encodeURIComponent(REP.msg); };
+  const redo = () => { $("#repDoc").innerHTML = repHTML(D); if (!REP.msgEdited) { REP.msg = repText(D); $("#repMsg").value = REP.msg; } sync(); };
+  sync();
+  out.querySelector(".repedit").ontoggle = e => { REP.editOpen = e.target.open; };
+  $("#repNote").oninput = e => { REP.note = e.target.value; redo(); };
+  out.querySelectorAll("[data-part]").forEach(c => c.onchange = () => { REP.hide[c.dataset.part] = !c.checked; redo(); });
+  $("#repMsg").oninput = e => { REP.msg = e.target.value; REP.msgEdited = true; sync(); };
+  const rs = $("#repReset"); if (rs) rs.onclick = () => { REP.msgEdited = false; repShow(out); };
+  $("#repCopy").onclick = () => { try { navigator.clipboard.writeText(REP.msg).then(() => toast("Report copied — paste it anywhere.")); } catch (e) { toast("Copy did not work on this phone."); } };
   $("#repPdf").onclick = () => repPrint(D);
 }
 /** PDF: the phone's print → Save as PDF, showing only the report. */
