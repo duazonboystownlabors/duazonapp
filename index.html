@@ -1216,6 +1216,24 @@ body.popopen{overflow:hidden}
 .mbchips label:has(input:checked){background:var(--brand-soft);border-color:var(--brand);font-weight:700}
 .mbcount{position:sticky;bottom:0;background:var(--panel);padding:10px 0;border-top:1px solid var(--line)}
 .mbmix{display:inline-flex;align-items:center;gap:2px}
+/* 7.6 — gifts, assets, reports */
+.fintabs{display:flex;flex-wrap:wrap;margin:0 0 10px}.fintabs button{flex:1 1 22%;padding:10px 6px;font-weight:700}
+.giftmeet{margin:12px 0}.giftmeet h3{font-size:14px;margin:0 0 6px;color:var(--ink-2)}
+.giftrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 6px;cursor:pointer;font:inherit;color:inherit}
+.giftrow .r-main{flex:1;display:flex;flex-direction:column}.giftrow small{color:var(--ink-2)}.giftrow .go{color:var(--brand);font-weight:700;font-size:13px}
+.giftlines{display:flex;flex-direction:column;gap:8px;margin:0 0 8px}
+.giftline{display:grid;grid-template-columns:84px 104px 1fr 28px;gap:6px;align-items:center}.giftline input{min-width:0}
+.repsetup .repstep{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}.repstep>b{font-size:20px;color:var(--brand)}
+.repacts{position:sticky;top:0;background:var(--panel);padding:6px 0;z-index:2}
+.repdoc h2{font-size:20px;margin:6px 0}.repdoc h3{font-size:15px;margin:16px 0 6px}
+.reptbl{width:100%;min-width:0;border-collapse:collapse;font-size:14px}.reptbl td,.reptbl th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.reptbl .num{text-align:right}.reptbl.small{font-size:13px}.reptbl .tot td{font-weight:700}
+.repup{color:var(--good);font-weight:700}.repdown{color:var(--crit);font-weight:700}.repsame{color:var(--ink-3)}
+.replist{margin:0;padding-left:20px}.replist li{margin:3px 0}.repfoot{margin-top:16px}
+#repPrint{display:none}
+@media print{body.prep>*:not(#repPrint){display:none!important}body.prep #repPrint{display:block!important;padding:12mm;color:#000;background:#fff;font-size:12pt}
+  body.prep #repPrint .reptbl td,body.prep #repPrint .reptbl th{border-color:#bbb}}
+.replbl{font-weight:700;color:var(--ink-2);min-width:70px}.repstep .seg,.repstep .mbchips{flex:1 1 100%}
 </style>
 </head>
 <body>
@@ -2510,7 +2528,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.23";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.23b";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2772,6 +2790,12 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.23b", name: "Version 7.6", date: "23 Dec 2026", title: "Gifts, assets and reports", items: [
+    {who: () => !!PERMS.gifts, i: "🎁", t: "Record gifts at a meeting", x: "Finance → <b>🎁 Gifts</b> (or <b>🎁 Gifts</b> on a meeting): choose the meeting, who gave (optional), then each item — <i>2 bags of rice</i>, <i>1 carton of soap</i>. <b>+ Add another item</b> for more. Tap a gift to change, add or remove items. Gifts do not change any wallet.", go: () => openGifts("")},
+    {who: () => !!PERMS.reports, i: "📄", t: "Reports to send by WhatsApp or PDF", x: "Finance → <b>📄 Reports</b> (or <b>📄 Report</b> on a meeting): people (male and female), first-timers, decisions, money and gifts. Tick <b>Compare with the meeting before</b> or <b>Show who gave the gifts</b> if you want them. Then <b>WhatsApp</b> or <b>PDF</b>.", go: () => openReport("meeting", "")},
+    {who: () => !!PERMS.reportsAll, i: "🗓", t: "Monthly and yearly reports", x: "Choose <b>A month</b> or <b>A year</b>: every meeting in it, with a line for each, plus the assets. Compare with the month or year before."},
+    {who: () => !!PERMS.assets, i: "🏷", t: "Assets", x: "Finance → <b>🏷 Assets</b>: what the ministry owns — generator, speakers, chairs — with an estimated value, where it is kept and its condition."}
+  ]},
   {v: "2026.12.23", name: "Version 7.5", date: "23 Dec 2026", title: "Who came to each outreach, and one way to message mobilization", items: [
     {who: () => isLead(), i: "📊", t: "Who came — with names, closed outreaches too", x: "Mobilize → Team reports → <b>📊 Who came</b> now lists the names of everyone who came, each marked <i>mobilized by …</i>, <i>through a church</i> or <i>came on their own</i>. Filter by mobilizer, church or area, download, or <b>✉ Message these</b>. The Outreach picker also shows <b>closed</b> outreaches, under <i>Older</i>.", go: () => { MOB.pane = "results"; MOB.lead = "team"; showView("mob"); }},
     {who: () => isLead(), i: "📅", t: "Each outreach counts only its own meetings", x: "Who came now counts meetings from 30 days before the outreach date up to 30 days after it — and never past the day the next outreach of the same program was started. Older outreaches no longer grow with later meetings."},
@@ -2940,7 +2964,7 @@ function bootUser() {
 }
 
 const VIEW_ALLOWED = v => !!PERMS && ({pref: true, dash: PERMS.dashboard, cls: PERMS.classes, meet: PERMS.meetings, dis: PERMS.disciples, asg: PERMS.assignments,
-  fu: PERMS.followups, sms: PERMS.sms, setup: PERMS.users || PERMS.programs, rev: PERMS.review && DATA.reviewRows > 0, imp: PERMS.importLists || (PERMS.uploadProgs || []).length > 0, log: PERMS.activity, stats: "stats" in PERMS ? PERMS.stats : PERMS.dashboard, home: !!(PERMS.dashboard || PERMS.classes || PERMS.meetings || PERMS.followups || PERMS.disciples || PERMS.users), chu: !!(PERMS.churches || PERMS.mobManage), mob: !!(PERMS.mobilize || PERMS.mobManage), fin: !!PERMS.finView, me: true, note: true})[v];
+  fu: PERMS.followups, sms: PERMS.sms, setup: PERMS.users || PERMS.programs, rev: PERMS.review && DATA.reviewRows > 0, imp: PERMS.importLists || (PERMS.uploadProgs || []).length > 0, log: PERMS.activity, stats: "stats" in PERMS ? PERMS.stats : PERMS.dashboard, home: !!(PERMS.dashboard || PERMS.classes || PERMS.meetings || PERMS.followups || PERMS.disciples || PERMS.users), chu: !!(PERMS.churches || PERMS.mobManage), mob: !!(PERMS.mobilize || PERMS.mobManage), fin: !!(PERMS.finView || PERMS.reports), me: true, note: true})[v];
 const RENDER = {sms: () => renderSms(), dash: () => render(), cls: () => renderCls(), meet: () => renderMeet(), dis: () => renderDis(), asg: () => renderAsg(), fu: () => renderFu(), setup: () => renderSetup(), rev: () => renderRev(), imp: () => renderImp(), log: () => renderLog(), stats: () => renderStats(), me: () => renderMe(), home: () => renderHome(), chu: () => renderChu(), mob: () => renderMob(), fin: () => renderFin(), note: () => renderNotices(), pref: () => renderPref()};
 const anyDirty = () => MEET.dirty || CLS.dirty || ASG.dirty || DIS.dirty || SET.dirty;
 
@@ -3296,7 +3320,7 @@ function drawMeeting() {
     <div class="ptitle"><div><h2>${esc(s["Program Name"] || progOf(s.ProgramID)["Program Name"])}</h2>
       <span class="note">${dstr(s.Date)}${s.Location ? " · " + esc(s.Location) : ""}${s.Topic ? " · " + esc(s.Topic) : ""}</span>
       <div class="pills"><span class="pill p-mute">${esc(meetingType(s))}</span>${progGender(progOf(s.ProgramID)) ? `<span class="pill p-blue">${forWord(progGender(progOf(s.ProgramID)))[0].toUpperCase() + forWord(progGender(progOf(s.ProgramID))).slice(1)} only</span>` : ""}${s.Status === "Closed" ? '<span class="pill p-warn">Closed</span>' : '<span class="pill p-good">Open</span>'}${regs.length ? `<span class="pill p-mute">Registrar: ${esc(regs.join(", "))}</span>` : ""}</div></div>
-      <div class="actions">${canManageMeeting(s) ? '<button class="btn small" id="mEdit">Edit</button><button class="btn small" id="mDel">Delete</button>' : ""}</div></div>
+      <div class="actions">${typeof canReportMeeting === "function" && canReportMeeting(s.SessionID) ? '<button class="btn small" id="mRep">📄 Report</button><button class="btn small" id="mGift">🎁 Gifts</button>' : ""}${canManageMeeting(s) ? '<button class="btn small" id="mEdit">Edit</button><button class="btn small" id="mDel">Delete</button>' : ""}</div></div>
     <div class="msum" id="mSum"></div>
     <div id="mDraft"></div>
     ${locked ? '<div class="notice">This meeting is closed. Ask a Center Leader to reopen it if something needs to change.</div>' : `
@@ -3314,6 +3338,7 @@ function drawMeeting() {
     messagePeople(cameSet(s.SessionID), `who came to ${s["Program Name"] || progLabel(s.ProgramID)} on ${dstr(d)}`, {prog: s.ProgramID, date: d, att: "came"}); });
   if ($("#mDl")) $("#mDl").addEventListener("click", () => downloadPeople("contacts", [...new Set([...enrolledIn(s.ProgramID), ...Object.keys(MEET.marks)])], (s["Program Name"] || "") + " " + String(s.Date).slice(0, 10), $("#mDl")));
   if (restored && !locked) { MEET.dirty = true; drawMeetCounts(); draftNotice($("#mDraft"), restored, draft.at, () => { DRAFT.clear("m", s.SessionID); MEET.dirty = false; drawMeeting(); }); }
+  if ($("#mRep")) { $("#mRep").onclick = () => openReport("meeting", s.SessionID); $("#mGift").onclick = () => openGifts(s.SessionID); }   // Version 7.6
   if (canManageMeeting(s)) {
     $("#mEdit").addEventListener("click", () => { MEET.mode = "edit"; renderMeet(); });
     $("#mDel").addEventListener("click", () => {
@@ -5668,7 +5693,7 @@ function wireTidy() {
 /* ---------- Version 7.0: the ticks in groups, and "This person can…" in plain words ---------- */
 const MOD_GROUPS = [["People & classes", ["Disciples", "People", "Class attendance", "Assignments"]], ["Meetings", ["Meetings"]],
   ["Care & messages", ["Follow-ups", "Counselor hand-off", "Messages"]], ["Outreach", ["Mobilization", "Manage mobilization", "Churches"]],
-  ["Money", ["Finance – view", "Finance – record"]], ["Reports & admin", ["Statistics", "Admin tools"]]];
+  ["Money & reports", ["Finance – view", "Finance – record", "Meeting reports"]], ["Reports & admin", ["Statistics", "Admin tools"]]];
 function canDoLines(role, mods, id) {
   const has = m => mods.includes(m), top = role === "Admin" || role === "Center Leader", out = [], add = (t, no) => out.push({t, no});
   const names = ps => ps.map(p => esc(p["Program Name"])).join(", ");
@@ -5696,6 +5721,7 @@ function canDoLines(role, mods, id) {
   if (has("Churches")) add("See and edit the church list and map.");
   if (has("Finance – record")) add(role === "Program Leader" ? "See and record money for their own programs." : "See and record money received and spent.");
   else if (has("Finance – view")) add("See money received and spent.");
+  if (has("Meeting reports")) add(top ? "Record gifts and assets; make meeting, monthly and yearly reports." : "Record gifts and make reports for their own programs' meetings.");
   if (has("Statistics")) add("Open Statistics.");
   if (has("Admin tools") && top) add("Manage users, programs, App settings, imports and the Activity log.");
   if (!out.length) add("Nothing yet — tick what they should use.", true);
@@ -9830,6 +9856,235 @@ function mbApply(ids, extra, label) {
 (() => {
   const sp0 = smsPick; smsPick = function (cat) { if (cat === "mob" && DATA.Mob && mbDrives().length) { MB.S = null; return mobBuilder(); } return sp0.apply(this, arguments); };
 })();
+/* =====================================================================
+   Version 7.6 — FINANCE: 🎁 Gifts (items given at a meeting), 🏷 Assets, 📄 Reports (Samuel, 23 Dec).
+   Finance gets tabs: 💵 Money · 🎁 Gifts · 🏷 Assets · 📄 Reports (each only for those who have it).
+   Gifts: one giver, several items, one meeting; tap to correct, add or remove. No value, no wallet.
+   Reports: a meeting (Program Leaders: their own programs'), a month or a year (Admins, Center Leaders).
+   Options: compare with before; show who gave. Out: WhatsApp text or PDF (print → Save as PDF).
+   ===================================================================== */
+FIN.tab = FIN.tab || "";
+const REP = {kind: "meeting", key: "", month: "", year: "", compare: false, givers: false, data: null, busy: false};
+const GIFT_UNITS = ["pieces", "bags", "cartons", "boxes", "gallons", "dozens", "packs", "bundles", "bottles", "tins"];
+const GQ = {meet: "", q: ""};
+const giftData = () => DATA.Gifts || {meetings: [], gifts: []};
+const canReportMeeting = sid => !!PERMS.reports && giftData().meetings.some(m => m.id === sid);
+const meetLabel = m => m ? String(m.label || "").replace(/(\d{4}-\d{2}-\d{2})$/, d => dstr(d)) : "";
+const finTabs = () => [DATA.Finance ? ["money", "💵 Money"] : null, PERMS.gifts && DATA.Gifts ? ["gifts", "🎁 Gifts"] : null,
+  PERMS.assets && DATA.Gifts && DATA.Gifts.assets ? ["assets", "🏷 Assets"] : null, PERMS.reports && DATA.Gifts ? ["rep", "📄 Reports"] : null].filter(Boolean);
+(() => {
+  const money0 = renderFin;
+  renderFin = function () {
+    const tabs = finTabs(), v = $("#v-fin");
+    if (!tabs.some(t => t[0] === FIN.tab)) FIN.tab = (tabs[0] || ["money"])[0];
+    if (FIN.tab === "money") money0(); else {
+      v.innerHTML = `<header class="topbar"><div><h1>${FIN.tab === "gifts" ? "Gifts" : FIN.tab === "assets" ? "Assets" : "Reports"}</h1><p>${FIN.tab === "gifts" ? "Items given at meetings — rice, soap, Bibles, chairs." : FIN.tab === "assets" ? "What the ministry owns, with an estimated value." : "One meeting, a month or a year — send it by WhatsApp or as a PDF."}</p></div></header><div id="finBody"></div><div id="giftPop"></div>`;
+      ({gifts: drawGifts, assets: drawAssets, rep: drawReport})[FIN.tab]($("#finBody"));
+    }
+    if (tabs.length > 1) {
+      v.insertAdjacentHTML("afterbegin", `<div class="seg fintabs" id="finTabs">${tabs.map(([k, t]) => `<button type="button" data-ft="${k}" aria-pressed="${FIN.tab === k}">${t}</button>`).join("")}</div>`);
+      $("#finTabs").onclick = e => { const b = e.target.closest("[data-ft]"); if (!b || b.dataset.ft === FIN.tab) return; if (dirtyGuard && dirtyGuard()) return; FIN.tab = b.dataset.ft; renderFin(); scrollTo(0, 0); };
+    }
+  };
+})();
+function openGifts(sid) { FIN.tab = "gifts"; GQ.meet = sid || ""; showView("fin"); if (sid) setTimeout(() => giftForm(null, sid), 80); }
+function openReport(kind, key) { FIN.tab = "rep"; REP.kind = kind; if (kind === "meeting") REP.key = key; REP.data = null; showView("fin"); }
+
+/* ---------------- 🎁 Gifts ---------------- */
+function drawGifts(el) {
+  const G = giftData(), mById = {}; G.meetings.forEach(m => { mById[m.id] = m; });
+  const withGifts = [...new Set(G.gifts.map(g => g.SessionID))];
+  const q = GQ.q.toLowerCase();
+  const list = G.gifts.filter(g => (!GQ.meet || g.SessionID === GQ.meet) && (!q || (g.Item + " " + g.Giver + " " + g.Unit).toLowerCase().includes(q)));
+  const byMeet = {}; list.forEach(g => { const m = (byMeet[g.SessionID] = byMeet[g.SessionID] || {}), k = (g.GiverID || "") + "|" + (g.Giver || ""); (m[k] = m[k] || []).push(g); });
+  const order = Object.keys(byMeet).sort((a, b) => String((mById[b] || {}).date || "").localeCompare(String((mById[a] || {}).date || "")));
+  const line = g => `${Number(g.Quantity) || ""} ${g.Unit ? esc(g.Unit) + " " : ""}${esc(g.Item)}`;
+  el.innerHTML = `<section class="panel"><div class="hd"><h2>🎁 Gifts received</h2><button type="button" class="btn primary" id="gNew">+ Record gifts</button></div>
+    <div class="filters"><label class="field"><span>Meeting</span><select id="gMeet">${opt("", "All meetings", !GQ.meet)}${withGifts.concat(GQ.meet && !withGifts.includes(GQ.meet) ? [GQ.meet] : []).map(id => opt(id, meetLabel(mById[id]) || id, GQ.meet === id)).join("")}</select></label>
+      <label class="field"><span>Search</span><input type="search" id="gQ" value="${esc(GQ.q)}" placeholder="Item or giver"></label></div>
+    ${order.length ? order.map(sid => `<div class="giftmeet"><h3>📅 ${esc(meetLabel(mById[sid]) || sid)}</h3>${Object.keys(byMeet[sid]).map(k => { const gs = byMeet[sid][k];
+      return `<button type="button" class="giftrow" data-gk="${esc(sid + "~" + k)}"><span class="r-main"><b>${esc(gs[0].Giver || "Giver not named")}</b><small>${gs.map(line).join(" · ")}</small></span><span class="go">Edit ›</span></button>`; }).join("")}</div>`).join("")
+      : `<div class="empty">${G.gifts.length ? "Nothing matches." : "No gifts recorded yet. Tap <b>+ Record gifts</b> after a meeting."}</div>`}
+    <p class="note">Gifts are items, not money: they do not change any wallet. Who gave is kept here; reports leave the names out unless you tick <b>Show who gave</b>.</p></section>`;
+  $("#gNew").onclick = () => giftForm(null, GQ.meet);
+  $("#gMeet").onchange = e => { GQ.meet = e.target.value; drawGifts(el); };
+  let t; $("#gQ").oninput = e => { clearTimeout(t); t = setTimeout(() => { GQ.q = e.target.value; drawGifts(el); const i = $("#gQ"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); };
+  el.querySelectorAll("[data-gk]").forEach(b => b.onclick = () => { const [sid, k] = b.dataset.gk.split("~"); giftForm(byMeet[sid][k], sid); });
+}
+/** One giver's items at one meeting: add rows, change them, remove them; one Save. */
+function giftForm(rows, sid) {
+  const G = giftData(), box = $("#giftPop") || (() => { const d = document.createElement("div"); d.id = "giftPop"; $("#v-fin").appendChild(d); return d; })();
+  const first = (rows || [])[0] || {}, edit = !!(rows && rows.length);
+  const items = edit ? rows.map(g => ({GiftID: g.GiftID, Item: g.Item, Quantity: g.Quantity, Unit: g.Unit, Notes: g.Notes})) : [{Item: "", Quantity: "", Unit: ""}];
+  const removed = [];
+  const meet = edit ? first.SessionID : (sid || (G.meetings[0] || {}).id || "");
+  const names = (DATA.Disciples || []).slice(0, 4000).map(d => titled(d) || fullName(d));
+  box.innerHTML = `<form class="form-grid" id="gForm" novalidate>
+    <label class="field full"><span>Meeting</span><select id="gfMeet">${G.meetings.map(m => opt(m.id, meetLabel(m), m.id === meet)).join("")}</select></label>
+    <label class="field full"><span>Who gave <small class="note">(optional — a person, church or group)</small></span><input type="text" id="gfGiver" list="gfNames" value="${esc(first.Giver || "")}" placeholder="Leave empty if not known" autocomplete="off"><datalist id="gfNames">${[...new Set(names)].map(n => `<option value="${esc(n)}">`).join("")}</datalist></label>
+    <div class="full"><div class="giftlines" id="gfLines"></div><button type="button" class="btn small" id="gfAdd">+ Add another item</button></div>
+    <label class="field full"><span>Received by <small class="note">(optional)</small></span><input type="text" id="gfRec" value="${esc(first["Received By"] || "")}"></label>
+    <p class="err full" id="gfErr"></p>
+    <div class="full actions"><button type="submit" class="btn primary" id="gfGo">Save</button>${edit ? '<button type="button" class="btn danger" id="gfDel">Remove all</button>' : ""}<button type="button" class="btn" data-popcancel>Cancel</button></div>
+    <datalist id="gfUnits">${GIFT_UNITS.map(u => `<option value="${u}">`).join("")}</datalist></form>`;
+  popify(box, edit ? "Change gifts" : "Record gifts");
+  const pf = box.querySelector(".popform"); const close = () => { box.innerHTML = ""; popSync(); };
+  if (pf) pf._close = close; box.querySelector("[data-popcancel]").onclick = close; const px = box.querySelector(".popx"); if (px) px.onclick = close;
+  const draw = () => { $("#gfLines").innerHTML = items.map((x, i) => `<div class="giftline" data-i="${i}">
+      <input type="number" inputmode="decimal" min="0" step="any" class="gq" aria-label="How many" placeholder="How many" value="${esc(x.Quantity ?? "")}">
+      <input type="text" class="gu" list="gfUnits" aria-label="Unit" placeholder="Unit (bags…)" value="${esc(x.Unit || "")}">
+      <input type="text" class="gi" aria-label="Item" placeholder="Item (rice, soap…)" value="${esc(x.Item || "")}">
+      <button type="button" class="linkbtn gx" aria-label="Remove this item"${items.length < 2 && !x.GiftID ? " hidden" : ""}>✕</button></div>`).join(""); };
+  const read = () => $("#gfLines").querySelectorAll(".giftline").forEach(r => { const x = items[+r.dataset.i]; x.Quantity = r.querySelector(".gq").value; x.Unit = r.querySelector(".gu").value; x.Item = r.querySelector(".gi").value; });
+  draw();
+  $("#gfAdd").onclick = () => { read(); items.push({Item: "", Quantity: "", Unit: ""}); draw(); const l = $("#gfLines").lastElementChild; if (l) l.querySelector(".gq").focus(); };
+  $("#gfLines").onclick = e => { const b = e.target.closest(".gx"); if (!b) return; read(); const i = +b.closest(".giftline").dataset.i; const x = items.splice(i, 1)[0]; if (x.GiftID) removed.push(x.GiftID); if (!items.length) items.push({Item: "", Quantity: "", Unit: ""}); draw(); };
+  $("#gForm").onsubmit = e => { e.preventDefault(); read();
+    const keep = items.filter(x => String(x.Item || "").trim() || x.GiftID);
+    if (!keep.length && !removed.length) { $("#gfErr").textContent = "Type at least one item."; return; }
+    if (keep.some(x => !String(x.Item || "").trim())) { $("#gfErr").textContent = "Type what was given on each line (or tap ✕ to take the line away)."; return; }
+    if (keep.some(x => !(Number(x.Quantity) > 0))) { $("#gfErr").textContent = "Type how many on each line."; return; }
+    const gv = $("#gfGiver").value.trim(), hit = (DATA.Disciples || []).find(d => (titled(d) || fullName(d)) === gv || fullName(d) === gv);
+    act($("#gfGo"), () => api("saveGifts", TOKEN, {SessionID: $("#gfMeet").value, Giver: gv, GiverID: hit ? hit.DiscipleID : "", "Received By": $("#gfRec").value, items: keep, remove: removed}), "Gifts saved ✓", $("#gfErr"))
+      .then(() => { GQ.meet = ""; close(); }).catch(() => {}); };
+  const del = $("#gfDel"); if (del) del.onclick = () => askSure({title: "Remove these gifts?", text: `${rows.length} item${rows.length === 1 ? "" : "s"}${first.Giver ? " from " + first.Giver : ""} at this meeting will be taken out. A note is kept in the Activity log.`, yes: "Remove gifts", no: "Keep them", danger: true})
+    .then(ok => { if (!ok) return; act(del, () => api("deleteGifts", TOKEN, rows.map(g => g.GiftID)), "Gifts removed.").then(close).catch(() => {}); });
+}
+
+/* ---------------- 🏷 Assets ---------------- */
+function drawAssets(el) {
+  const A = giftData().assets || [], val = {USD: 0, LRD: 0}; A.forEach(a => { val[a.Currency === "LRD" ? "LRD" : "USD"] += Number(a.Value) || 0; });
+  const bad = A.filter(a => a.Condition === "Needs repair" || a.Condition === "Broken").length;
+  el.innerHTML = `<div class="stats finstats"><div class="stat"><span>Assets</span><b>${A.length}</b></div><div class="stat"><span>Estimated value</span><b>${money(val.USD, "USD")}${val.LRD ? `<br>${money(val.LRD, "LRD")}` : ""}</b></div><div class="stat"><span>Need repair or broken</span><b>${bad}</b></div></div>
+    <section class="panel"><div class="hd"><h2>🏷 What the ministry owns</h2><button type="button" class="btn primary" id="aNew">+ Add asset</button></div>
+    <div class="plist">${A.map(a => `<button type="button" class="prow" data-as="${esc(a.AssetID)}"><span class="r-main"><b>${esc(a.Name)}${Number(a.Quantity) > 1 ? ` × ${Number(a.Quantity)}` : ""}</b><small>${a.Value ? money(a.Value, a.Currency) : "No value given"}${a.Location ? " · " + esc(a.Location) : ""}${a.Acquired ? " · got " + dstr(a.Acquired) : ""}</small></span><span class="pill ${a.Condition === "Good" ? "p-blue" : "p-warn"}">${esc(a.Condition || "Good")}</span></button>`).join("") || '<div class="empty">No assets yet. Tap <b>+ Add asset</b>.</div>'}</div>
+    <p class="note">The value is your best estimate of what it is worth now, for all of them together (for example 50 chairs: US$ 500). Monthly and yearly reports show the total.</p></section>`;
+  $("#aNew").onclick = () => assetForm(null);
+  el.querySelectorAll("[data-as]").forEach(b => b.onclick = () => assetForm(A.find(a => a.AssetID === b.dataset.as)));
+}
+function assetForm(a) {
+  const box = $("#giftPop"), x = a || {Condition: "Good", Currency: "USD", Quantity: 1};
+  box.innerHTML = `<form class="form-grid" id="aForm" novalidate>
+    <label class="field full"><span>What is it</span><input type="text" id="afName" value="${esc(x.Name || "")}" placeholder="Generator, speakers, plastic chairs…"></label>
+    <label class="field"><span>How many</span><input type="number" inputmode="decimal" min="1" step="any" id="afQ" value="${esc(x.Quantity || 1)}"></label>
+    <label class="field"><span>Estimated value (all of them)</span><span class="dobrow"><select id="afCur">${opt("USD", "US$", x.Currency !== "LRD")}${opt("LRD", "L$", x.Currency === "LRD")}</select><input type="number" inputmode="decimal" min="0" step="any" id="afVal" value="${esc(x.Value || "")}"></span></label>
+    <label class="field"><span>Date got <small class="note">(optional)</small></span><input type="date" id="afAcq" value="${esc(x.Acquired || "")}" max="${esc(DATA.today || "")}"></label>
+    <label class="field"><span>Where it is kept <small class="note">(optional)</small></span><input type="text" id="afLoc" value="${esc(x.Location || "")}"></label>
+    <div class="field full"><span>Condition</span><div class="seg" id="afCond">${["Good", "Needs repair", "Broken"].map(c => `<button type="button" data-c="${c}" aria-pressed="${(x.Condition || "Good") === c}">${c}</button>`).join("")}</div></div>
+    <label class="field full"><span>Notes <small class="note">(optional)</small></span><input type="text" id="afNotes" value="${esc(x.Notes || "")}"></label>
+    <p class="err full" id="afErr"></p>
+    <div class="full actions"><button type="submit" class="btn primary" id="afGo">Save</button>${a ? '<button type="button" class="btn danger" id="afDel">Remove</button>' : ""}<button type="button" class="btn" data-popcancel>Cancel</button></div></form>`;
+  popify(box, a ? "Change asset" : "Add an asset");
+  const close = () => { box.innerHTML = ""; popSync(); }, pf = box.querySelector(".popform"); if (pf) pf._close = close;
+  box.querySelector("[data-popcancel]").onclick = close; const px = box.querySelector(".popx"); if (px) px.onclick = close;
+  let cond = x.Condition || "Good";
+  $("#afCond").onclick = e => { const b = e.target.closest("[data-c]"); if (!b) return; cond = b.dataset.c; $("#afCond").querySelectorAll("button").forEach(y => y.setAttribute("aria-pressed", y === b)); };
+  $("#aForm").onsubmit = e => { e.preventDefault(); if (!$("#afName").value.trim()) { $("#afErr").textContent = "Type what the asset is."; return; }
+    act($("#afGo"), () => api("saveAsset", TOKEN, {AssetID: a ? a.AssetID : "", Name: $("#afName").value, Quantity: $("#afQ").value, Currency: $("#afCur").value, Value: $("#afVal").value, Acquired: $("#afAcq").value, Location: $("#afLoc").value, Condition: cond, Notes: $("#afNotes").value}), "Asset saved ✓", $("#afErr")).then(close).catch(() => {}); };
+  const del = $("#afDel"); if (del) del.onclick = () => askSure({title: `Remove ${a.Name}?`, text: "It comes off the assets list and the reports. A note is kept in the Activity log.", yes: "Remove asset", no: "Keep it", danger: true})
+    .then(ok => { if (!ok) return; act(del, () => api("deleteAsset", TOKEN, a.AssetID), "Asset removed.").then(close).catch(() => {}); });
+}
+
+/* ---------------- 📄 Reports ---------------- */
+function drawReport(el) {
+  const G = giftData(), all = !!PERMS.reportsAll;
+  if (!all) REP.kind = "meeting";
+  if (!REP.key || !G.meetings.some(m => m.id === REP.key)) REP.key = (G.meetings[0] || {}).id || "";
+  const today = DATA.today || new Date().toISOString().slice(0, 10);
+  REP.month = REP.month || today.slice(0, 7); REP.year = REP.year || today.slice(0, 4);
+  const years = []; for (let y = Number(today.slice(0, 4)); y >= Number(today.slice(0, 4)) - 6; y--) years.push(String(y));
+  el.innerHTML = `<section class="panel repsetup">
+    ${all ? `<div class="repstep"><b>①</b><span class="replbl">Report on</span><div class="seg" id="repKind">${[["meeting", "A meeting"], ["month", "A month"], ["year", "A year"]].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${REP.kind === k}">${t}</button>`).join("")}</div></div>` : ""}
+    <div class="repstep"><b>${all ? "②" : "①"}</b> ${REP.kind === "meeting" ? `<label class="field"><span>Meeting</span><select id="repKey">${G.meetings.map(m => opt(m.id, meetLabel(m), m.id === REP.key)).join("") || opt("", "No meetings yet", true)}</select></label>`
+      : REP.kind === "month" ? `<label class="field"><span>Month</span><input type="month" id="repMonth" value="${esc(REP.month)}" max="${esc(today.slice(0, 7))}"></label>`
+      : `<label class="field"><span>Year</span><select id="repYear">${years.map(y => opt(y, y, y === REP.year)).join("")}</select></label>`}</div>
+    <div class="repstep"><b>${all ? "③" : "②"}</b><span class="replbl">Options</span><div class="mbchips"><label><input type="checkbox" id="repCmp"${REP.compare ? " checked" : ""}> Compare with ${REP.kind === "meeting" ? "the meeting before" : REP.kind === "month" ? "the month before" : "the year before"}</label>
+      <label><input type="checkbox" id="repGiv"${REP.givers ? " checked" : ""}> Show who gave the gifts</label></div></div>
+  </section><div id="repOut"></div>`;
+  const re = () => { REP.data = null; drawReport(el); };
+  el.querySelectorAll("#repKind [data-k]").forEach(b => b.onclick = () => { REP.kind = b.dataset.k; re(); });
+  const k = $("#repKey"); if (k) k.onchange = () => { REP.key = k.value; re(); };
+  const m = $("#repMonth"); if (m) m.onchange = () => { if (m.value) { REP.month = m.value; re(); } };
+  const y = $("#repYear"); if (y) y.onchange = () => { REP.year = y.value; re(); };
+  $("#repCmp").onchange = e => { REP.compare = e.target.checked; re(); };
+  $("#repGiv").onchange = e => { REP.givers = e.target.checked; re(); };
+  repLoad();
+}
+function repArgs() { return {kind: REP.kind, key: REP.kind === "meeting" ? REP.key : REP.kind === "month" ? REP.month : REP.year, compare: REP.compare, givers: REP.givers}; }
+function repLoad() {
+  const out = $("#repOut"); if (!out) return;
+  const a = repArgs(); if (!a.key) { out.innerHTML = '<div class="empty">Choose what to report on.</div>'; return; }
+  if (REP.data && REP.data._k === JSON.stringify(a)) { repShow(out); return; }
+  out.innerHTML = '<div class="empty">Putting the report together…</div>';
+  const ticket = JSON.stringify(a); REP.ticket = ticket;
+  apiRaw("getReport", TOKEN, a).then(r => { if (REP.ticket !== ticket) return; REP.data = Object.assign(r, {_k: ticket}); repShow($("#repOut")); })
+    .catch(e => { if (REP.ticket !== ticket) return; const o = $("#repOut"); if (o) o.innerHTML = `<div class="notice">${esc(e.message || "The report could not be made.")} <button type="button" class="btn small" id="repRetry">Try again</button></div>`; const b = $("#repRetry"); if (b) b.onclick = repLoad; });
+}
+const usd = n => money(n, "USD"), lrd = n => money(n, "LRD");
+function repDiff(c, p, keyPath) {
+  if (!p) return "";
+  const get = o => keyPath.split(".").reduce((x, k) => (x || {})[k], o), a = Number(get(c)) || 0, b = Number(get(p)) || 0, d = Math.round((a - b) * 100) / 100;
+  return d ? ` <small class="${d > 0 ? "repup" : "repdown"}">${d > 0 ? "▲" : "▼"} ${Math.abs(d).toLocaleString("en-US")}</small>` : ' <small class="repsame">= same</small>';
+}
+function repTitle(R) { return (R.kind === "meeting" ? "Meeting report" : R.kind === "month" ? "Monthly report" : "Yearly report") + " — " + (R.kind === "meeting" ? meetLabel({label: R.label}) : R.label); }
+function repHTML(D) {
+  const R = D.report, P = D.prev, cmp = REP.compare, d = k => cmp ? repDiff(R, P, k) : "";
+  const mon = (o, k) => [o[k].USD ? usd(o[k].USD) : "", o[k].LRD ? lrd(o[k].LRD) : ""].filter(Boolean).join(" · ") || "—";
+  const bal = c => { const n = Math.round((R.money.rec[c] - R.money.spent[c]) * 100) / 100; return c === "USD" ? usd(n) : lrd(n); };
+  const row = (l, v, k) => `<tr><td>${l}</td><td class="num"><b>${v}</b>${k ? d(k) : ""}</td></tr>`;
+  return `<div class="repdoc"><h2>${esc(repTitle(R))}</h2>
+    ${R.kind === "meeting" && (R.place || R.topic) ? `<p class="note">${esc([R.place, R.topic].filter(Boolean).join(" · "))}</p>` : ""}
+    ${cmp ? `<p class="note">${P ? `Compared with ${esc(P.kind === "meeting" ? meetLabel({label: P.label}) : P.label)}: ▲ more, ▼ fewer.` : "Nothing earlier to compare with."}</p>` : ""}
+    <h3>👥 People</h3><table class="reptbl"><tbody>
+      ${R.kind === "meeting" ? row("Present", R.people.unique, "people.unique") : row("Meetings", R.meetings, "meetings") + row("Attendance at all meetings", R.people.visits, "people.visits") + row("Different people", R.people.unique, "people.unique")}
+      ${row("Male", R.people.male, "people.male")}${row("Female", R.people.female, "people.female")}${R.people.unknown ? row("Gender not set", R.people.unknown, "") : ""}
+      ${row("First time", R.people.firstTime, "people.firstTime")}</tbody></table>
+    <h3>✝ Decisions</h3>${R.decisions.total ? `<table class="reptbl"><thead><tr><th>Decision</th><th class="num">All</th><th class="num">Male</th><th class="num">Female</th></tr></thead><tbody>
+      ${R.decisions.types.map(t => `<tr><td>${esc(t.type)}</td><td class="num"><b>${t.n}</b></td><td class="num">${t.m}</td><td class="num">${t.f}</td></tr>`).join("")}
+      <tr class="tot"><td>All decisions</td><td class="num"><b>${R.decisions.total}</b>${d("decisions.total")}</td><td></td><td></td></tr></tbody></table>` : `<p class="note">No decisions recorded${d("decisions.total")}.</p>`}
+    <h3>💵 Money</h3><table class="reptbl"><tbody>
+      <tr><td>Received</td><td class="num"><b>${mon(R.money, "rec")}</b>${cmp && P ? (R.money.rec.USD || P.money.rec.USD ? repDiff(R, P, "money.rec.USD").replace("</small>", " US$</small>") : "") + (R.money.rec.LRD || P.money.rec.LRD ? repDiff(R, P, "money.rec.LRD").replace("</small>", " L$</small>") : "") : ""}</td></tr>
+      <tr><td>Spent</td><td class="num"><b>${mon(R.money, "spent")}</b></td></tr>
+      <tr class="tot"><td>Left</td><td class="num"><b>${[R.money.rec.USD || R.money.spent.USD ? bal("USD") : "", R.money.rec.LRD || R.money.spent.LRD ? bal("LRD") : ""].filter(Boolean).join(" · ") || "—"}</b></td></tr></tbody></table>
+    ${R.cats.length ? `<table class="reptbl small"><thead><tr><th>${"For"}</th><th class="num">US$</th><th class="num">L$</th></tr></thead><tbody>${R.cats.map(c => `<tr><td>${c.type === "rec" ? "Received · " : "Spent · "}${esc(c.cat)}</td><td class="num">${c.USD ? c.USD.toLocaleString("en-US", {minimumFractionDigits: 2}) : "—"}</td><td class="num">${c.LRD ? c.LRD.toLocaleString("en-US", {minimumFractionDigits: 2}) : "—"}</td></tr>`).join("")}</tbody></table>` : ""}
+    <h3>🎁 Gifts</h3>${R.gifts.length ? `<ul class="replist">${R.gifts.map(g => `<li><b>${g.q.toLocaleString("en-US")}</b> ${esc(g.unit ? g.unit + " " : "")}${esc(g.item)}${REP.givers && g.from.length ? ` <small>— from ${esc(g.from.join(", "))}</small>` : ""}</li>`).join("")}</ul>` : '<p class="note">No gifts recorded.</p>'}
+    ${R.assets ? `<h3>🏷 Assets</h3><table class="reptbl"><tbody>${row("Assets owned", R.assets.count, "assets.count")}<tr><td>Estimated value</td><td class="num"><b>${[R.assets.value.USD ? usd(R.assets.value.USD) : "", R.assets.value.LRD ? lrd(R.assets.value.LRD) : ""].filter(Boolean).join(" · ") || "—"}</b></td></tr>
+      ${R.assets.repair ? row("Need repair or broken", R.assets.repair, "") : ""}</tbody></table>${R.assets.added.length ? `<p class="note">Added: ${R.assets.added.map(a => esc(`${a.q > 1 ? a.q + " × " : ""}${a.name}`)).join(", ")}</p>` : ""}` : ""}
+    ${R.list && R.list.length ? `<h3>🗓 Meetings</h3><table class="reptbl small"><thead><tr><th>Date</th><th>Program</th><th class="num">Present</th><th class="num">Decisions</th></tr></thead><tbody>${R.list.map(x => `<tr><td>${dstr(x.date)}</td><td>${esc(x.program)}</td><td class="num">${x.present}</td><td class="num">${x.decisions || "—"}</td></tr>`).join("")}</tbody></table>` : ""}
+    <p class="note repfoot">Prepared by ${esc(D.by)} · ${esc(D.made)} · LivingSeed app</p></div>`;
+}
+function repText(D) {
+  const R = D.report, P = REP.compare ? D.prev : null, df = k => { if (!P) return ""; const g = o => k.split(".").reduce((x, y) => (x || {})[y], o), n = (Number(g(R)) || 0) - (Number(g(P)) || 0); return n ? ` (${n > 0 ? "▲" : "▼"}${Math.abs(n)})` : " (=)"; };
+  const mon = o => [o.USD ? usd(o.USD) : "", o.LRD ? lrd(o.LRD) : ""].filter(Boolean).join(" + ") || "—";
+  const L = [`*${repTitle(R)}*`];
+  if (P) L.push(`_Compared with ${R.kind === "meeting" ? meetLabel({label: P.label}) : P.label}_`);
+  if (R.kind !== "meeting") L.push(`🗓 Meetings: ${R.meetings}${df("meetings")} · attendance ${R.people.visits}${df("people.visits")}`);
+  L.push(`👥 ${R.kind === "meeting" ? "Present" : "Different people"}: ${R.people.unique}${df("people.unique")} — Male ${R.people.male}, Female ${R.people.female}${R.people.unknown ? `, not set ${R.people.unknown}` : ""}`);
+  L.push(`🆕 First time: ${R.people.firstTime}${df("people.firstTime")}`);
+  L.push(`✝ Decisions: ${R.decisions.total}${df("decisions.total")}${R.decisions.types.length ? " — " + R.decisions.types.map(t => `${t.type} ${t.n} (M ${t.m}, F ${t.f})`).join("; ") : ""}`);
+  L.push(`💵 Received: ${mon(R.money.rec)}`); L.push(`💸 Spent: ${mon(R.money.spent)}`);
+  if (R.gifts.length) L.push(`🎁 Gifts: ${R.gifts.map(g => `${g.q} ${g.unit ? g.unit + " " : ""}${g.item}${REP.givers && g.from.length ? ` (from ${g.from.join(", ")})` : ""}`).join("; ")}`);
+  if (R.assets) L.push(`🏷 Assets: ${R.assets.count}, worth ${mon(R.assets.value)}${R.assets.repair ? ` · ${R.assets.repair} need repair` : ""}`);
+  L.push(`— ${D.by}, ${D.made}`);
+  return L.join("\n");
+}
+function repShow(out) {
+  const D = REP.data; if (!out || !D) return;
+  out.innerHTML = `<section class="panel"><div class="actions repacts"><a class="btn primary" id="repWa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn primary" id="repPdf">PDF</button><button type="button" class="btn" id="repCopy">Copy text</button></div>${repHTML(D)}</section>`;
+  const txt = repText(D);
+  $("#repWa").href = "https://wa.me/?text=" + encodeURIComponent(txt);
+  $("#repCopy").onclick = () => { try { navigator.clipboard.writeText(txt).then(() => toast("Report copied — paste it anywhere.")); } catch (e) { toast("Copy did not work on this phone."); } };
+  $("#repPdf").onclick = () => repPrint(D);
+}
+/** PDF: the phone's print → Save as PDF, showing only the report. */
+function repPrint(D) {
+  let p = $("#repPrint"); if (!p) { p = document.createElement("div"); p.id = "repPrint"; document.body.appendChild(p); }
+  p.innerHTML = repHTML(D); document.body.classList.add("prep");
+  const done = () => { document.body.classList.remove("prep"); p.innerHTML = ""; window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  const was = document.title; document.title = repTitle(D.report);
+  setTimeout(() => { try { window.print(); } catch (e) {} setTimeout(() => { if (!window.__KEEP_PRINT__) done(); document.title = was; }, 1500); }, 50);
+}
 </script>
 <script src="pwa.js"></script>
 </body>
