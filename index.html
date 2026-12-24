@@ -1257,6 +1257,7 @@ body.popopen{overflow:hidden}
 @media (max-width:900px){.repbar{bottom:calc(68px + env(safe-area-inset-bottom))}}
 @media print{body.prep #repPrint .repnote{background:none;border:1px solid #bbb}}
 .repparts{margin:10px 0}.repplbl{font-weight:700;margin:0 0 6px;color:var(--ink-2)}
+.warnt{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -2551,7 +2552,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.24";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.24b";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2813,6 +2814,9 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.24b", name: "Version 7.7.1", date: "24 Dec 2026", title: "Outreaches keep their program", items: [
+    {who: () => isTop(), i: "🔗", t: "Change program on an outreach", x: "Mobilize → Outreaches: <b>Change program</b> links an outreach to its program (or moves it). An outreach whose program was deleted now says so. A program that has an outreach can no longer be deleted — set it to Active = No instead."}
+  ]},
   {v: "2026.12.24", name: "Version 7.7", date: "24 Dec 2026", title: "Simpler reports and gifts", items: [
     {who: () => !!PERMS.gifts, i: "🗓", t: "Pick the meeting in one tap", x: "Gifts and reports show the <b>5 most recent meetings</b> as buttons. For an older one, tap <b>🔍 Find an older meeting</b> and choose the program or type a date. Discipleship classes are not listed."},
     {who: () => !!PERMS.reports, i: "✏", t: "Edit a report before sending", x: "Under the report, <b>✏ Edit before sending</b>: add a note (testimony, prayer points), switch off parts you do not want to send, or change the WhatsApp wording. The numbers in the app stay as they are.", go: () => openReport("meeting", "")},
@@ -3026,7 +3030,7 @@ function markTab() {
   if (!$("#tabbar")) return;
   const open = document.body.classList.contains("navopen");
   $("#tabbar").querySelectorAll("[data-tab]").forEach(b => { const on = open ? b.dataset.tab === "more" : b.dataset.tab === VIEW; if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-  $("#tabMore").setAttribute("aria-expanded", String(open));
+  const tm = $("#tabMore"); if (tm) tm.setAttribute("aria-expanded", String(open));   // 7.7.1: the bottom bar may not be drawn yet
 }
 $("#tabbar").addEventListener("click", e => {
   const b = e.target.closest("[data-tab]"); if (!b) return; const t = b.dataset.tab;
@@ -7037,9 +7041,9 @@ function mobDrivesPane(P) {
   const month = v => new Date((v || DATA.today) + "T12:00:00").toLocaleDateString("en-GB", {month: "short", year: "numeric"});
   P.innerHTML = `<section class="panel"><div class="hd"><h2>Outreaches</h2>${progs.length ? '<button type="button" class="btn small primary" id="drNew">+ Start mobilizing</button>' : ""}</div>
     <p class="note">One outreach open per program at a time. Mobilizers report to the open one. Close it when mobilization ends; reports keep counting. Delete is only for one made by mistake, before any report.</p>
-    <div class="plist">${mine.map(d => `<div class="prow static"><span class="r-main"><b>${esc(d.Name)}</b><small>${esc(progLabel(d.ProgramID) || "No program")} · ${(M.totals[d.DriveID] || {}).people || 0} people · ${(M.totals[d.DriveID] || {}).churches || 0} churches${d.Start ? " · from " + dstr(String(d.Start).slice(0, 10)) : ""}</small></span>
+    <div class="plist">${mine.map(d => `<div class="prow static"><span class="r-main"><b>${esc(d.Name)}</b><small>${d.ProgramID && !DATA.Programs.some(p => p.ProgramID === d.ProgramID) ? `<b class="warnt">⚠ Program ${esc(d.ProgramID)} no longer exists</b>` : d.ProgramID ? esc(progLabel(d.ProgramID)) : '<b class="warnt">⚠ No program</b>'} · ${(M.totals[d.DriveID] || {}).people || 0} people · ${(M.totals[d.DriveID] || {}).churches || 0} churches${d.Start ? " · from " + dstr(String(d.Start).slice(0, 10)) : ""}</small></span>
       <div class="actions"><div class="seg"><button type="button" data-dr="${esc(d.DriveID)}" data-on="Yes" aria-pressed="${d.Active !== "No"}">Open</button><button type="button" data-dr="${esc(d.DriveID)}" data-on="No" aria-pressed="${d.Active === "No"}">Closed</button></div>
-      ${d.reports ? "" : `<button type="button" class="btn small danger" data-drdel="${esc(d.DriveID)}">Delete</button>`}</div></div>`).join("") || '<div class="empty">No outreach yet.</div>'}</div>
+      ${isTop() ? `<button type="button" class="btn small" data-drprog="${esc(d.DriveID)}">Change program</button>` : ""}${d.reports ? "" : `<button type="button" class="btn small danger" data-drdel="${esc(d.DriveID)}">Delete</button>`}</div></div>`).join("") || '<div class="empty">No outreach yet.</div>'}</div>
     ${progs.length ? "" : '<p class="note">You can start mobilizing only for programs you lead. Ask a Center Leader to make you the leader of the program.</p>'}
     <div id="drBox"></div></section>`;
   const nb = $("#drNew"); if (nb) nb.onclick = () => {
@@ -7058,6 +7062,15 @@ function mobDrivesPane(P) {
   };
   P.querySelectorAll("[data-dr]").forEach(b => b.onclick = () => { if (b.getAttribute("aria-pressed") === "true") return; const d = M.drives.find(x => x.DriveID === b.dataset.dr);
     act(b, () => api("saveDrive", TOKEN, {DriveID: d.DriveID, Active: b.dataset.on}), b.dataset.on === "No" ? "Closed for reports." : "Open for reports.").catch(e => { if (/^OPEN:/.test(e.message)) {} }); });
+  // 7.7.1: link an outreach to a program, or move it (Admins and Center Leaders) — no typing in the Sheet
+  P.querySelectorAll("[data-drprog]").forEach(b => b.onclick = () => { const d = M.drives.find(x => x.DriveID === b.dataset.drprog), box = $("#drBox");
+    const all = DATA.Programs.filter(p => !isClassProg(p) && (p.Active || "Yes") !== "No").sort((a, c) => String(a["Program Name"]).localeCompare(String(c["Program Name"])));
+    box.innerHTML = `<form class="form-grid" id="dpForm" novalidate><p class="note full">Which program is <b>${esc(d.Name)}</b> for? Its leader then sees it, and Who came counts that program's meetings.</p>
+      <label class="field full"><span>Program</span><select id="dpProg">${opt("", "— choose —", !DATA.Programs.some(p => p.ProgramID === d.ProgramID))}${all.map(p => opt(p.ProgramID, p["Program Name"] + (p["Leader Name"] ? " — " + p["Leader Name"] : ""), p.ProgramID === d.ProgramID)).join("")}</select></label>
+      <p class="err full" id="dpErr"></p><div class="full actions"><button type="submit" class="btn primary" id="dpGo">Save</button><button type="button" class="btn" data-popcancel>Cancel</button></div></form>`;
+    popify(box, "Change program");
+    $("#dpForm").onsubmit = e => { e.preventDefault(); const pid = $("#dpProg").value; if (!pid) { $("#dpErr").textContent = "Choose the program."; return; }
+      act($("#dpGo"), () => api("saveDrive", TOKEN, {DriveID: d.DriveID, ProgramID: pid}).catch(er => { throw new Error(String(er.message || er).replace(/^OPEN:[^:]*:/, "")); }), "Program changed ✓", $("#dpErr")).catch(() => {}); }; });
   P.querySelectorAll("[data-drdel]").forEach(b => b.onclick = () => { const d = M.drives.find(x => x.DriveID === b.dataset.drdel);
     askSure({title: `Delete ${d.Name}?`, text: "It has no reports yet, so nothing else is lost. The program itself stays. A note is kept in the Activity log.", yes: "Delete outreach", no: "Keep it", danger: true})
       .then(ok => { if (ok) act(b, () => api("deleteDrive", TOKEN, d.DriveID), "Outreach deleted.").catch(() => {}); }); });
