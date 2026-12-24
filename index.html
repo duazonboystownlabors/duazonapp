@@ -2615,7 +2615,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.24f";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.24g";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2878,7 +2878,7 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
-  {v: "2026.12.24f", name: "Version 8.0", date: "24 Dec 2026", title: "A simpler app", items: [
+  {v: "2026.12.24g", name: "Version 8.0", date: "24 Dec 2026", title: "A simpler app", items: [
     {who: () => true, i: "🧭", t: "A shorter menu", x: "Screens that belong together are now <b>tabs at the top</b>: People, Attendance, Mobilize, Money &amp; reports, Admin. Nothing was removed. Your settings, profile, notices and Sign out are under <b>your name</b>. On a computer, right-click a menu line to open it in a new tab."},
     {who: () => !isMobOnly(), i: "☀", t: "Today shows what is waiting", x: "Big buttons first, then a <b>To do</b> list: today's meeting, classes not marked, decisions waiting. One button on each line.", go: () => showView("home")},
     {who: () => !!(PERMS.meetings || PERMS.classes), i: "✓", t: "Names first: P, L, A", x: "Tap <b>P</b> (present), <b>L</b> (late) or <b>A</b> (absent) beside each name. Tap the <b>name</b> for Excused, a decision or their details. The rest is under <b>⋯ More</b>."},
@@ -5294,7 +5294,7 @@ function renderSetup() {
   $("#uNew").textContent = users ? "+ Add user" : cls ? "+ Add class" : "+ Add program";
   if (users) {
     const list = DATA.Users.slice().sort((a, b) => (a.Active === "No") - (b.Active === "No") || String(a["Full Name"]).localeCompare(String(b["Full Name"])));
-    $("#uList").innerHTML = list.map(u => `<button class="prow" data-id="${esc(u.LeaderID)}" aria-current="${u.LeaderID === SET.sel}"><span class="r-main"><b>${esc(u["Full Name"])}</b><small>${esc(u.LeaderID)} · ${esc(u.Role || "No role")}${u.DiscipleID ? " · " + esc(u.DiscipleID) : ""}${String(u.Modules || "").trim() ? " · own modules" : ""}</small><span hidden>${esc([u["Orange #"], u["Lonestar #"]].filter(Boolean).join(" "))}</span></span>${u.Active === "No" ? '<span class="pill p-mute">Inactive</span>' : u.hasPin ? (u["PIN Short"] === "Yes" ? '<span class="pill p-warn" title="Shorter than 6 digits: share a new PIN">Short PIN</span>' : '<span class="pill p-good">Can sign in</span>') : '<span class="pill p-warn">No PIN</span>'}</button>`).join("") || '<div class="empty">No users yet.</div>';
+    $("#uList").innerHTML = list.map(u => `<button class="prow" data-id="${esc(u.LeaderID)}" aria-current="${u.LeaderID === SET.sel}"><span class="r-main"><b>${esc(u["Full Name"])}</b><small>${esc(u.LeaderID)} · ${esc(u.Role || "No role")}${u.DiscipleID ? " · " + esc(u.DiscipleID) : ""}${String(u.Modules || "").trim() ? " · own modules" : ""}${u.owner ? " · 🔒 owner" : ""}</small><span hidden>${esc([u["Orange #"], u["Lonestar #"]].filter(Boolean).join(" "))}</span></span>${u.Active === "No" ? '<span class="pill p-mute">Inactive</span>' : u.hasPin ? (u["PIN Short"] === "Yes" ? '<span class="pill p-warn" title="Shorter than 6 digits: share a new PIN">Short PIN</span>' : '<span class="pill p-good">Can sign in</span>') : '<span class="pill p-warn">No PIN</span>'}</button>`).join("") || '<div class="empty">No users yet.</div>';
   } else {
     const list = DATA.Programs.filter(p => isClassProg(p) === cls).sort((a, b) => (a.Active === "No") - (b.Active === "No") || String(a["Program Name"]).localeCompare(String(b["Program Name"])));
     $("#uList").innerHTML = list.map(p => `<button class="prow" data-id="${esc(p.ProgramID)}" aria-current="${p.ProgramID === SET.sel}"><span class="r-main"><b>${esc(p["Program Name"])}</b><small>${esc(p.ProgramID)} · ${esc(p.Type || "")} · ${esc(leaderName(p.LeaderID) || "no leader")}</small></span>${p.Active === "No" ? '<span class="pill p-mute">Inactive</span>' : isClassProg(p) ? `<span class="pill p-good">${enrolledIn(p.ProgramID).length} members</span>` : `<span class="pill p-mute">${DATA.Sessions.filter(s => s.ProgramID === p.ProgramID).length} meetings</span>`}</button>`).join("") || '<div class="empty">No programs yet.</div>';
@@ -5467,6 +5467,7 @@ function drawSetupForm() {
       ["Gender", "Gender", "select", {options: [["", "— not set —"], ["Male", "Male"], ["Female", "Female"]], hint: "Needed for counselors: women counsel women and men counsel men."}],
       ["Login Email", "Gmail", "email", {hint: "They can sign in with this Google account if they forget their PIN."}], ["Orange #", "Orange number", "tel"], ["Lonestar #", "Lonestar number", "tel"], ["Notes", "Notes", "textarea", {full: 1}]];
     title = isNew ? "Add a user" : esc(rec["Full Name"]);
+    if (rec.owner && rec.LeaderID !== USER.id) { pane.innerHTML = `<div class="ptitle"><h2>${title}</h2></div><div class="notice">🔒 <b>Owner of the app.</b> Always an Admin. Nobody else can change, block or delete this user.</div>`; return; }
     if (lockedAdmin) { pane.innerHTML = `<div class="ptitle"><h2>${title}</h2></div><div class="notice">Only an Admin or Field Leader can change this user.</div>`; return; }
   } else {
     rec = isNew ? (SET.tab === "classes" ? {Active: "Yes", Type: CLASS_TYPE} : {Active: "Yes"}) : DATA.Programs.find(p => p.ProgramID === SET.sel) || {};
@@ -11029,7 +11030,7 @@ function gsiAdd(cred) {
 { const older = renderPref; renderPref = function () { older(); const g = $("#v-pref .grid"); if (!g || !DATA.GoogleId) return;
   const has = USER.email, sec = document.createElement("section"); sec.className = "panel c6"; sec.id = "prefGmail";
   sec.innerHTML = `<div class="hd"><h2>Sign in with Gmail</h2></div><div class="gmailbox">${has ? `<p>✓ <b>${esc(has)}</b><br><span class="note">If you forget your PIN, tap <b>Sign in with Google</b> and choose this account.</span></p>` : '<p class="note">Add your Gmail. If you forget your PIN, you can still sign in with it.</p>'}
-    ${noGsi() ? `<p class="note">Open the phone app to add or change it: <a href="${esc(APP_LINK)}" target="_blank" rel="noopener">${esc(APP_LINK)}</a></p>` : `<div class="gslot"></div>${has ? '<p class="note">Choose another account to change it.</p>' : ""}`}${has ? '<button type="button" class="linkbtn" id="gmOff">Remove this Gmail</button>' : ""}</div>`;
+    ${USER.owner ? '<p class="note">🔒 Owner of the app. This Gmail is always an Admin.</p>' : noGsi() ? `<p class="note">Open the phone app to add or change it: <a href="${esc(APP_LINK)}" target="_blank" rel="noopener">${esc(APP_LINK)}</a></p>` : `<div class="gslot"></div>${has ? '<p class="note">Choose another account to change it.</p>' : ""}`}${has && !USER.owner ? '<button type="button" class="linkbtn" id="gmOff">Remove this Gmail</button>' : ""}</div>`;
   g.prepend(sec); const slot = sec.querySelector(".gslot");
   if (slot) { GSI.id = DATA.GoogleId; gsiButton(slot, "add", "continue_with").catch(e => { slot.innerHTML = `<p class="note">${esc(e.message)}</p>`; }); }
   const off = $("#gmOff"); if (off) off.onclick = () => { if (!sure("Remove your Gmail? You will need your PIN to sign in.", "Remove", "Keep it")) return; act(off, () => api("unlinkGoogle", TOKEN), "Removed.").then(() => { if (VIEW === "pref") renderPref(); }).catch(() => {}); };
