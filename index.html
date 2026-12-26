@@ -1874,7 +1874,7 @@ body.m-detail .grptabs{display:none}
   <h3>Under ⋯ More</h3>
   <ul>
     <li><b>Lesson / topic</b>, <b>Other dates</b>, and <b>📋 Register of all dates</b>: everyone against every date, with P, L, A, E, V (visitor) and — (no class). <b>⬇ Download register</b> saves it for Excel.</li>
-    <li><b>No class this day</b>: choose the reason and save. Nobody is marked absent for that day, and the list to mark is put away. Did the class meet after all? Tap <b>The class did meet</b>.</li>
+    <li><b>No class this day</b> (at the top, while nobody is marked): choose the reason and save. Nobody is marked absent for that day, and the list to mark is put away. Did the class meet after all? Tap <b>The class did meet</b>.</li>
     <li>Messages, the contact list, and deleting a date.</li>
   </ul>
   <figure class="shot"><img data-shot="register.jpg" alt="The attendance register"></figure>
@@ -2618,7 +2618,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.26";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.26b";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2732,13 +2732,14 @@ function popify(el, title) {
 function askSure(o) {
   return new Promise(res => {
     const h = document.createElement("div"); h.className = "askbox"; document.body.appendChild(h);
-    h.innerHTML = `<div class="asktext">${o.html || String(o.text || "").split(/\n\s*\n|\n/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}</div><div class="actions"><button type="button" class="btn ${o.danger ? "danger" : "primary"}" data-yes>${esc(o.yes || "Yes")}</button><button type="button" class="btn" data-popcancel>${esc(o.no || "Cancel")}</button></div>`;
+    h.innerHTML = `<div class="asktext">${o.html || String(o.text || "").split(/\n\s*\n|\n/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}</div><div class="actions"><button type="button" class="btn ${o.danger ? "danger" : "primary"}" data-yes>${esc(o.yes || "Yes")}</button>${o.alt ? `<button type="button" class="btn" data-alt>${esc(o.alt)}</button>` : ""}<button type="button" class="btn" data-popcancel>${esc(o.no || "Cancel")}</button></div>`;
     popify(h, o.title || "Are you sure?");
     const p = h.querySelector(".popform"); let done = false;
     const end = v => { if (done) return; done = true; h.remove(); res(v); };
     p._close = () => end(false);
     h.querySelector("[data-yes]").onclick = () => end(true);
     h.querySelector("[data-popcancel]").onclick = () => end(false);
+    if (o.alt) h.querySelector("[data-alt]").onclick = () => end("alt");   // a third answer
     setTimeout(() => { const b = h.querySelector(o.danger ? "[data-popcancel]" : "[data-yes]"); if (b) b.focus(); }, 30);
   });
 }
@@ -2844,7 +2845,7 @@ const WELCOME = {
   cl:  [["Welcome, class leader", "You look after your discipleship class. It is on <b>Today</b>."],
         ["See your class at a glance", "<b>Attendance</b> shows classes not marked yet, who missed 3 classes or more, and visitors to invite."],
         ["Mark the class", "Check the date, then tap <b>P</b>, <b>L</b> or <b>A</b> beside each name; each tap is saved at once. At the end tap <b>✓ Done</b>: anyone not marked is saved as absent."],
-        ["Visitors and no-class days", "Use <b>Visitor today</b> for people only visiting. If the class did not meet, tap <b>⋯ More → No class this day</b>."]],
+        ["Visitors and no-class days", "Use <b>Visitor today</b> for people only visiting. If the class did not meet, tap <b>No class this day</b> at the top."]],
   pl:  [["Welcome, program leader", "You lead outreaches and programs. You see only what you lead."],
         ["Create the meeting", "Open <b>Meetings</b> and tap <b>+ New meeting</b>: choose the program, the date and who will register people."],
         ["Mark who came", "Search a name or phone (or add them new) and tap <b>P</b>; each tap saves. <b>✓ Done</b> at the end: not marked = absent."],
@@ -2881,8 +2882,9 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
-  {v: "2026.12.26", name: "Version 8.0.2", date: "26 Dec 2026", title: "No-class days fixed", items: [
-    {who: () => !!(PERMS.classes || (PERMS.markClasses || []).length), i: "📅", t: "No class means no absences", x: "A day marked <b>No class</b> no longer asks to count people absent. Only the note shows."}
+  {v: "2026.12.26b", name: "Version 8.0.3", date: "26 Dec 2026", title: "No-class days fixed", items: [
+    {who: () => !!(PERMS.classes || (PERMS.markClasses || []).length), i: "📅", t: "No class means no absences", x: "<b>No class this day</b> is now at the top of the class. If nobody is marked, <b>✓ Done</b> first asks if the class met. A no-class day never counts anyone absent."},
+    {who: () => !!(PERMS.classes || PERMS.meetings), i: "✓", t: "Done now counts the rest absent", x: "<b>✓ Done</b> said it did, but did not save them. Only people marked by hand were saved as absent. To complete an older date, open it and tap <b>✓ Done</b> again."}
   ]},
   {v: "2026.12.24i", name: "Version 8.0.1", date: "24 Dec 2026", title: "Messages fixed", items: [
     {who: () => !!PERMS.sms, i: "✉", t: "Message invited people and churches again", x: "Messages to people you invited, church contacts and pasted numbers stopped with \"Nobody to send to\". That is fixed, and their names now show in the list.", go: () => showView("sms")},
@@ -3839,7 +3841,7 @@ function drawClass() {
     <div class="ptitle mhead"><div><h2>${esc(p["Program Name"])}</h2>
       <span class="note">${isNoClass(s) ? "No class this day" : s && came ? `${came} came · marks save as you tap` : "Not marked yet · marks save as you tap"}${locked ? " · closed" : ""}</span></div>
       <div class="mdate"><label for="cDate" class="sr-only">Class date</label><input type="date" id="cDate" value="${esc(CLS.date)}" max="${todayStr()}"></div></div>
-    ${locked ? '<div class="notice">This date is closed. Ask a Center Leader to reopen it.</div>' : `<div class="actions mtools">${appOpt("lsaOn") ? '<button type="button" class="btn small" id="cUp" aria-expanded="false">⬆ Upload attendance</button>' : ""}<button class="btn small" id="cAll">✓ Everyone present</button></div>`}
+    ${locked ? '<div class="notice">This date is closed. Ask a Center Leader to reopen it.</div>' : `<div class="actions mtools">${appOpt("lsaOn") ? '<button type="button" class="btn small" id="cUp" aria-expanded="false">⬆ Upload attendance</button>' : ""}<button class="btn small" id="cAll">✓ Everyone present</button>${canNo ? '<button type="button" class="btn small" id="cNoCls">No class this day</button>' : ""}</div><div id="cNoPanel"></div>`}
     <div id="cImp"${CLS.lsaOpen || window.__OPEN_OPTSECS__ ? "" : " hidden"}></div>
     <div id="cDraft"></div>
     ${isNoClass(s) ? `<div class="notice nocls"><span><b>No class on ${dstr(CLS.date)}</b> — ${esc(s["No Class Reason"] || "no reason given")}. Nobody is counted absent.</span>${locked ? "" : '<button type="button" class="btn small" id="cUnNo">The class did meet — mark attendance</button>'}</div>` : ""}
@@ -3853,8 +3855,7 @@ function drawClass() {
         <div class="field"><label for="cTopic">Lesson / topic</label><input type="text" id="cTopic" value="${esc(CLS.topic)}" placeholder="e.g. Lesson 4 — Prayer"${locked ? " disabled" : ""}></div>
         <div class="field"><label>Other dates</label><div class="pills" id="cRecent">${recent.map(d => `<button type="button" class="btn small${d === CLS.date ? " on" : ""}${isNoClass(classSess(p.ProgramID, d)) ? " nocls" : ""}" data-d="${d}">${dstr(d)} · ${isNoClass(classSess(p.ProgramID, d)) ? "no class" : cameOn(d) + " came"}</button>`).join("")}${nAll ? `<button type="button" class="btn small" id="cAllDates">📋 Register of all ${nAll} date${nAll === 1 ? "" : "s"}</button>` : '<span class="note">None marked yet.</span>'}</div></div>
         <div class="seg" id="cF" role="group" aria-label="Show on the list">${[["", "All"], ["in", "Present"], ["out", "Absent"], ["none", "Not marked"]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === ""}">${l}</button>`).join("")}</div>
-        <div class="actions">${canNo ? '<button type="button" class="btn small" id="cNoCls">No class this day</button>' : ""}${PERMS.sms ? '<button class="btn small" id="cMsg">✉ Message the class</button>' : ""}${PERMS.download ? '<button class="btn small" id="cDl">⬇ Contact list</button>' : ""}${s && canManageClass(p.ProgramID) ? '<button class="btn small" id="cDel">Delete this date</button>' : ""}</div>
-        <div id="cNoPanel"></div>
+        <div class="actions">${PERMS.sms ? '<button class="btn small" id="cMsg">✉ Message the class</button>' : ""}${PERMS.download ? '<button class="btn small" id="cDl">⬇ Contact list</button>' : ""}${s && canManageClass(p.ProgramID) ? '<button class="btn small" id="cDel">Delete this date</button>' : ""}</div>
         <p class="note">${esc([p["Meeting Day / Time"], p.Location, p.LeaderID ? "Leader: " + leaderName(p.LeaderID) : ""].filter(Boolean).join(" · "))}</p></details>
       ${locked ? "" : '<div class="savebar"><div class="counts" id="cCounts"></div><button class="btn primary" id="cSave" title="Everyone on the class list not marked is counted absent">✓ Done</button></div>'}
     </div><aside class="mperson" id="cPerson"></aside></div>
@@ -3880,7 +3881,8 @@ function drawClass() {
     messagePeople(enrolledIn(p.ProgramID), `the ${p["Program Name"]} class list`, {prog: p.ProgramID}); });
   if ($("#cDl")) $("#cDl").addEventListener("click", () => downloadPeople("contacts", [...new Set([...enrolledIn(p.ProgramID), ...Object.keys(CLS.marks)])], p["Program Name"] + " class list", $("#cDl")));
   if ($("#cNoCls")) $("#cNoCls").addEventListener("click", () => {
-    const box = $("#cNoPanel"); if (box.innerHTML) { box.innerHTML = ""; return; }
+    const box = $("#cNoPanel"), bar = pane.querySelector(".savebar"), shut = () => { box.innerHTML = ""; if (bar) bar.classList.remove("ncoff"); }; if (box.innerHTML) { shut(); return; }
+    if (bar) bar.classList.add("ncoff");   // 8.0.3: one button to save. Done here asked to count everyone absent
     box.innerHTML = `<div class="panel nopanel"><div class="hd"><h2>No class on ${dstr(CLS.date)}?</h2></div>
       <p class="note">Nobody will be marked absent for this day, and attendance rates stay as they are.</p>
       <div class="radios" id="cNoWhy">${NO_CLASS_REASONS.map((r, i) => `<label><input type="radio" name="cNoWhy" value="${esc(r)}"${i === 0 ? " checked" : ""}> ${esc(r === "Other" ? "Other reason" : r)}</label>`).join("")}</div>
@@ -3888,7 +3890,7 @@ function drawClass() {
       <div class="err-box" id="cNoErr"></div>
       <div class="actions"><button type="button" class="btn primary" id="cNoSave">Save — no class this day</button><button type="button" class="btn" id="cNoCancel">Cancel</button></div></div>`;
     $("#cNoWhy").onchange = () => { const o = $("#cNoWhy input:checked").value === "Other"; $("#cNoOther").hidden = !o; if (o) $("#cNoOther").focus(); };
-    $("#cNoCancel").onclick = () => box.innerHTML = "";
+    $("#cNoCancel").onclick = shut;
     $("#cNoSave").onclick = () => {
       const why = $("#cNoWhy input:checked").value, other = $("#cNoOther").value.trim();
       if (why === "Other" && !other) { $("#cNoErr").textContent = "Type the reason there was no class."; return; }
@@ -3932,6 +3934,8 @@ function drawClass() {
     const go = () => act($("#cSave"), () => qmFlush("c", p, {finish: true}).then(r => { DRAFT.clear("c", p.ProgramID + "|" + CLS.date); CLS.dirty = false; return r || {}; }),
       r => `Attendance done for ${dstr(CLS.date)}${r.autoAbsent ? ` — ${r.autoAbsent} not marked counted absent` : ""}.`, $("#cErr")).catch(() => {});
     if (!left) return go();
+    // 8.0.3: nobody is marked at all: most likely the class did not meet, so ask that first
+    if ($("#cNoCls") && !Object.values(CLS.marks).some(m => m.status && m.status !== "Remove")) { askSure({title: `Did the class meet on ${dstr(CLS.date)}?`, text: "Nobody is marked yet.", yes: "No, there was no class", alt: `Yes, count all ${left} absent`, no: "Keep marking"}).then(a => { if (a === "alt") go(); else if (a) $("#cNoCls").click(); }); return; }
     askSure({title: `Finish ${dstr(CLS.date)}?`, text: `${left} on the class list ${left === 1 ? "is" : "are"} not marked. They will be counted absent. You can still change any mark afterwards.`, yes: "Count them absent", no: "Keep marking"}).then(ok => { if (ok) go(); });
   });
 }
