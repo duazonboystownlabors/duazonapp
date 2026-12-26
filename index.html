@@ -1360,6 +1360,9 @@ body.m-detail .grptabs{display:none}
 .gsign{display:flex;flex-direction:column;align-items:center;gap:10px}.gsign[hidden]{display:none}
 .gsign #gBtn{min-height:44px;color-scheme:light}.gor{display:flex;align-items:center;gap:10px;width:100%;color:var(--ink-2);font-size:14px}.gor::before,.gor::after{content:"";flex:1;height:1px;background:var(--line)}
 .gmailbox{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.gmailbox .gslot{min-height:44px;color-scheme:light}
+
+/* 8.0.2: a day with no class */
+.ncoff{display:none!important}
 </style>
 </head>
 <body>
@@ -1871,7 +1874,7 @@ body.m-detail .grptabs{display:none}
   <h3>Under ⋯ More</h3>
   <ul>
     <li><b>Lesson / topic</b>, <b>Other dates</b>, and <b>📋 Register of all dates</b>: everyone against every date, with P, L, A, E, V (visitor) and — (no class). <b>⬇ Download register</b> saves it for Excel.</li>
-    <li><b>No class this day</b>: choose the reason and save. Nobody is marked absent for that day.</li>
+    <li><b>No class this day</b>: choose the reason and save. Nobody is marked absent for that day, and the list to mark is put away. Did the class meet after all? Tap <b>The class did meet</b>.</li>
     <li>Messages, the contact list, and deleting a date.</li>
   </ul>
   <figure class="shot"><img data-shot="register.jpg" alt="The attendance register"></figure>
@@ -2615,7 +2618,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.24i";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.26";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2878,6 +2881,9 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.26", name: "Version 8.0.2", date: "26 Dec 2026", title: "No-class days fixed", items: [
+    {who: () => !!(PERMS.classes || (PERMS.markClasses || []).length), i: "📅", t: "No class means no absences", x: "A day marked <b>No class</b> no longer asks to count people absent. Only the note shows."}
+  ]},
   {v: "2026.12.24i", name: "Version 8.0.1", date: "24 Dec 2026", title: "Messages fixed", items: [
     {who: () => !!PERMS.sms, i: "✉", t: "Message invited people and churches again", x: "Messages to people you invited, church contacts and pasted numbers stopped with \"Nobody to send to\". That is fixed, and their names now show in the list.", go: () => showView("sms")},
     {who: () => !!PERMS.mobManage, i: "📣", t: "Message people straight from Mobilize", x: "In <b>Team reports → People</b> or <b>Letters</b>, choose who to show, then tap <b>✉ Message these</b>.", go: () => showView("mob")}
@@ -3836,7 +3842,7 @@ function drawClass() {
     ${locked ? '<div class="notice">This date is closed. Ask a Center Leader to reopen it.</div>' : `<div class="actions mtools">${appOpt("lsaOn") ? '<button type="button" class="btn small" id="cUp" aria-expanded="false">⬆ Upload attendance</button>' : ""}<button class="btn small" id="cAll">✓ Everyone present</button></div>`}
     <div id="cImp"${CLS.lsaOpen || window.__OPEN_OPTSECS__ ? "" : " hidden"}></div>
     <div id="cDraft"></div>
-    ${isNoClass(s) ? `<div class="notice nocls"><span><b>No class on ${dstr(CLS.date)}</b> — ${esc(s["No Class Reason"] || "no reason given")}. Nobody is counted absent.</span>${locked ? "" : '<button type="button" class="btn small" id="cUnNo">Remove this note</button>'}</div>` : ""}
+    ${isNoClass(s) ? `<div class="notice nocls"><span><b>No class on ${dstr(CLS.date)}</b> — ${esc(s["No Class Reason"] || "no reason given")}. Nobody is counted absent.</span>${locked ? "" : '<button type="button" class="btn small" id="cUnNo">The class did meet — mark attendance</button>'}</div>` : ""}
     <div class="mwork"><div class="mlist">
       <div class="form-grid" id="cPBox"></div>
       <div id="cJust"></div>
@@ -3853,6 +3859,8 @@ function drawClass() {
       ${locked ? "" : '<div class="savebar"><div class="counts" id="cCounts"></div><button class="btn primary" id="cSave" title="Everyone on the class list not marked is counted absent">✓ Done</button></div>'}
     </div><aside class="mperson" id="cPerson"></aside></div>
     <div id="cReg"></div>`;
+  // 8.0.2: a "no class" day shows only the note: no list to mark and no Done (it asked to count everyone absent)
+  if (isNoClass(s)) { pane.classList.add("noclsday"); { const tf = $("#cTopic").closest(".field"); tf.hidden = true; tf.classList.add("ncoff"); } pane.querySelectorAll(".mtools, #cImp, #cPBox, #cJust, .lhead, #cMarks, #cF, .savebar, #cPerson").forEach(x => { x.hidden = true; x.classList.add("ncoff"); }); } else pane.classList.remove("noclsday");
   if ($("#cUp")) { const up = $("#cUp"), sync = () => { up.setAttribute("aria-expanded", String(!$("#cImp").hidden)); }; sync();
     up.onclick = () => { $("#cImp").hidden = !$("#cImp").hidden; CLS.lsaOpen = !$("#cImp").hidden; sync(); }; }
   drawClassMarks(p, locked);
@@ -3890,7 +3898,7 @@ function drawClass() {
     };
     box.scrollIntoView({behavior: "smooth", block: "center"});
   });
-  if ($("#cUnNo")) $("#cUnNo").addEventListener("click", () => act($("#cUnNo"), () => api("clearNoClass", TOKEN, p.ProgramID, CLS.date), `The “no class” note for ${dstr(CLS.date)} was removed.`).catch(() => {}));
+  if ($("#cUnNo")) $("#cUnNo").addEventListener("click", () => act($("#cUnNo"), () => api("clearNoClass", TOKEN, p.ProgramID, CLS.date), `Mark attendance for ${dstr(CLS.date)}.`).catch(() => {}));
   if ($("#cDel")) $("#cDel").addEventListener("click", () => {
     const n = DATA.Attendance.filter(a => a.SessionID === s.SessionID).length;
     if (!sure(`Delete the attendance for ${dstr(CLS.date)} (${n} record${n === 1 ? "" : "s"})?\n\nA copy is kept in the Activity log — an Admin or Center Leader can restore it from there.`, "Delete this date", "Keep it", true)) return;
