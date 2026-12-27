@@ -1371,6 +1371,11 @@ body.m-detail .grptabs{display:none}
 .chpick .chnow[hidden]{display:none}.chpick .chnow small{display:block;color:var(--ink-3)}.chpick .chres{max-height:260px}
 .just .actions{display:flex;gap:6px;flex-wrap:wrap;margin:0}
 .chpick .chq{width:100%;box-sizing:border-box}.chpick .chres .prow{border:1px solid var(--line);border-radius:10px;margin-top:6px;padding:8px 10px}.just{flex-wrap:wrap}.just>span:first-child{flex:1 1 170px}
+
+/* 8.1.1: what waits on this phone */
+.waitbar{margin:0 0 12px;border:1px solid #d9b45a;background:#fff7e0;color:#4a3500;border-radius:12px;padding:10px 12px;font-size:15px}
+.waitbar[hidden]{display:none}.waitbar .wtop{display:flex;align-items:center;justify-content:space-between;gap:10px}.waitbar details{margin-top:4px}.waitbar summary{cursor:pointer;font-size:14px}
+.waitbar .wl>div{padding:5px 0;border-top:1px solid #ecd9a4}.waitbar small{opacity:.8}.waitbar .wbad{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #ecd9a4;padding:8px 0 2px;margin-top:6px}.waitbar .wbad>span:first-child{flex:1 1 200px}.waitbar .actions{margin:0}
 </style>
 </head>
 <body>
@@ -1835,6 +1840,14 @@ body.m-detail .grptabs{display:none}
     <li>At the end tap <b>✓ Done</b>.</li>
   </ol>
   <figure class="shot"><img data-shot="meet_mark.jpg" alt="Marking a meeting"></figure>
+  <h3>No internet</h3>
+  <ul>
+    <li>Open the app and the meeting or class as usual, and keep recording. New people and decisions work too.</li>
+    <li>The bar at the top shows what is <b>waiting to send</b>. Tap it to see the names. It is sent by itself from any screen when the internet is back, or tap <b>Send now</b>.</li>
+    <li>If someone could not be saved, the bar says why. Tap <b>Correct</b>, <b>Try again</b> or <b>Remove</b>.</li>
+    <li>Needs internet: signing in, opening a new meeting, changing a person's details, reports, and counting the rest of a class absent with Done.</li>
+    <li>Don't sign out or clear the phone's browser data while something is waiting.</li>
+  </ul>
   <p>A meeting has no fixed list. It starts empty and shows only the people who came. Nobody is marked absent or late. Everyone can be found, also people who are inactive.</p>
   <h3>First-timers</h3>
   <p><b>First time</b> beside a name means this is the first meeting or class they came to with us, and they were not in our records before that day. The meeting report uses the same count, and can list their names.</p>
@@ -2456,7 +2469,7 @@ const dstr = s => s ? parseD(s).toLocaleDateString(undefined, {day: "numeric", m
 /** Version 8.0: a Field Leader has an Admin's rights. levelOf(role) gives the rights, roleShown() the name people see. */
 const levelOf = r => r === "Field Leader" ? "Admin" : (typeof DATA === "object" && DATA && DATA.RoleBase || {})[r] || r;   // a role of their own works like a built-in one
 const roleShown = () => USER ? USER.roleName || USER.role : "";
-const person = id => DATA.Disciples.find(d => d.DiscipleID === id) || DATA.Directory.find(d => d.DiscipleID === id);
+const person = id => DATA.Disciples.find(d => d.DiscipleID === id) || DATA.Directory.find(d => d.DiscipleID === id) || WAIT.person(id);
 
 function toast(msg, bad) {
   const t = $("#toast"); t.textContent = msg; t.className = bad ? "bad" : ""; t.hidden = false;
@@ -2570,7 +2583,8 @@ function act(btn, call, okMsg, errEl) {
   if (fast) { pop.hidden = true; pop.dataset.saving = "1"; toast("💾 Saving…"); }
   const back = () => { if (fast && pop.isConnected) { delete pop.dataset.saving; pop.hidden = false; } };
   const ctx = {}; SAVE_CTX = ctx; let p; try { p = call(); } catch (e) { p = Promise.reject(e); } finally { SAVE_CTX = null; }
-  return p.then(r => { toast(typeof okMsg === "function" ? okMsg(r) : okMsg); return (ctx.fresh ? Promise.resolve(applyData(ctx.fresh, false)) : reload()).then(() => r); })
+  return p.then(r => { toast(typeof okMsg === "function" ? okMsg(r) : okMsg); if (r && r.queued) return r;   // 8.1.1: kept on this phone, nothing to fetch
+      return (ctx.fresh ? Promise.resolve(applyData(ctx.fresh, false)) : reload().catch(e => { if (!isNetErr(e)) throw e; refreshFailed(e); })).then(() => r); })   // it is saved: only the refresh failed
     .catch(err => { back(); const m = String(err.message || "").replace(/^(OPEN|DUPLICATE):[^:]*:/, ""); if (errEl) errEl.textContent = m; toast("Not saved — " + m, true); throw err; })
     .finally(() => { if (btn) btn.disabled = false; if (fast) setTimeout(() => { if (pop.isConnected && pop.dataset.saving) { delete pop.dataset.saving; popClose(pop); } }, 250); });   // Version 7.0: saved = the form closes for good, and you are back where you were
 }
@@ -2611,8 +2625,8 @@ $("#loginForm").addEventListener("submit", e => {
 function signOut() {
   if (dirtyGuard()) return;
   setTimeout(() => setLinkHash(""), 0);
-  const n = OUT.list().length;
-  if (n && !sure(`${n} report${n === 1 ? " is" : "s are"} still waiting to send. Sign out anyway? They stay on this phone and are sent when ${USER.name} signs in again.`, "Sign out", "Stay signed in")) return;
+  const n = OUT.list().length + WAIT.list().length;
+  if (n && !sure(`${n} thing${n === 1 ? " is" : "s are"} still waiting to send. Sign out anyway? They stay on this phone and are sent when ${USER.name} signs in again.`, "Sign out", "Stay signed in")) return;
   if (!OFFLINE.on) api("logout", TOKEN).catch(() => {});
   try { if (USER) { localStorage.removeItem(CACHE_KEY(USER.id)); localStorage.removeItem(PLACE_KEY()); } } catch (e) {}
   OFFLINE.on = false; $("#offBar").hidden = true; showLogin("");
@@ -2630,7 +2644,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.27";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.27b";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2642,7 +2656,7 @@ function reload(first, bg) {
 function applyData(r, first, bg) {
   {
     const wasStale = document.body.classList.contains("stale"); LOADED_AT = Date.now(); document.body.classList.remove("stale");
-    DATA = r.data; USER = r.user; PERMS = r.perms;
+    DATA = r.data; USER = r.user; PERMS = r.perms; setTimeout(() => { drawWaiting(); flushWaiting(false); }, 400);
     // fresh data arrived while the person had started typing or marking on the saved copy: keep their screen, use the new data from the next action
     const typing = el => el && /INPUT|TEXTAREA|SELECT/.test(el.tagName) && !!el.closest("#main");
     if (!first && (wasStale || bg) && (anyDirty() || formTyped() || typing(document.activeElement))) { TODAY = parseD(DATA.today); saveCache(r); return; }
@@ -2894,6 +2908,10 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.27b", name: "Version 8.1.1", date: "27 Dec 2026", title: "No internet? Keep going", items: [
+    {who: () => !!(PERMS.meetings || PERMS.classes || (PERMS.markClasses || []).length), i: "📤", t: "Names wait on your phone", x: "Without internet, mark people, add new people and record decisions as usual. A bar at the top shows what is <b>waiting to send</b>. It goes by itself from any screen when the internet is back.", go: () => showView(PERMS.meetings ? "meet" : "cls")},
+    {who: () => !!(PERMS.meetings || PERMS.classes || (PERMS.markClasses || []).length), i: "⚠", t: "Nothing is lost quietly", x: "If the tracker refuses someone, the bar says why. Tap <b>Correct</b> to fix it."}
+  ]},
   {v: "2026.12.27", name: "Version 8.1", date: "27 Dec 2026", title: "Meetings record who came", items: [
     {who: () => !!PERMS.meetings, i: "✓", t: "Meetings have no fixed list", x: "Search a person and tap <b>+ Present</b>. Only people who came are shown. Nobody is absent, late or a visitor at a meeting, and inactive people can be found too. Classes stay as they are.", go: () => showView("meet")},
     {who: () => !!PERMS.decisions, i: "✝", t: "Decision in one tap", x: "<b>✝ Decision</b> shows right after you add someone, and beside every name."},
@@ -3365,8 +3383,8 @@ function draftNotice(box, n, at, onDiscard) {
   box.innerHTML = `<div class="notice draft" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span>⚠ ${n} mark${n === 1 ? "" : "s"} from ${new Date(at).toLocaleString(undefined, {day: "numeric", month: "short", hour: "numeric", minute: "2-digit"})} were not saved yet — they are kept on this phone. Check them and tap <b>✓ Done</b> to send them.</span><button type="button" class="btn small">Discard them</button></div>`;
   box.querySelector("button").onclick = () => { if (sure("Throw away the unsaved marks kept on this phone?", "Throw them away", "Keep them", true)) onDiscard(); };
 }
-addEventListener("offline", () => toast("No internet connection. Your marks are kept on this phone — tap Save again when you are back online.", true));
-addEventListener("online", () => { if (anyDirty()) toast("Back online — tap Save to send your marks."); });
+addEventListener("offline", () => toast("No internet. Keep going: the names you record are kept on this phone and sent by themselves.", true));
+addEventListener("online", () => { if (anyDirty()) toast("Back online. You can save now."); });
 
 /* =====================================================================
    MEETINGS: create, assign registrars, mark attendance, register newcomers
@@ -3460,6 +3478,7 @@ function drawMeeting() {
   LISTF.m.q = "";
   MEET.marks = {}; MEET.dirty = false; MEET.q = "";
   DATA.Attendance.filter(a => a.SessionID === s.SessionID).forEach(a => MEET.marks[a.DiscipleID] = {status: a.Status, notes: a.Notes || "", saved: true});
+  WAIT.overlay("m", s.SessionID, MEET.marks);
   const draft = DRAFT.get("m", s.SessionID), restored = draft ? restoreDraft(draft, MEET.marks) : 0;
   if (draft && !restored) DRAFT.clear("m", s.SessionID);
   // Version 8.1: only who came. A copy kept by an older app may hold absent or late.
@@ -3513,8 +3532,9 @@ function drawMeeting() {
       onNew: (pre, inv) => drawQuickReg(s, pre, inv)}); }
   $("#mSave").addEventListener("click", () => {   // Version 8.1: everyone is saved as you tap; Done sends what still waits and goes back
     const n = Object.values(MEET.marks).filter(m => cameSt(m.status)).length;
-    act($("#mSave"), () => qmFlush("m", s, {finish: true}).then(() => { if (qmPending("m").length) throw new Error("Some names are still waiting to be sent. Try again in a moment."); DRAFT.clear("m", s.SessionID); MEET.dirty = false; return {}; }),
-      () => n ? `Saved — ${n} came.` : "Nobody is recorded for this meeting yet.", $("#mErr")).then(() => { if (!n) return; closePerson(); MEET.sel = ""; renderMeet(); }).catch(() => {});
+    act($("#mSave"), () => qmFlush("m", s).catch(e => { if (!isNetErr(e) || qmPending("m").some(([id]) => !WAIT.list().some(x => x.t === "mark" && x.key === s.SessionID && x.person === id))) throw e; return "kept"; }).then(r => {
+        if (r === "kept" || navigator.onLine === false || WAIT.list().some(x => x.key === s.SessionID)) { DRAFT.clear("m", s.SessionID); MEET.dirty = false; return {queued: true}; } if (qmPending("m").length) throw new Error("Some names are still waiting to be sent. Try again in a moment."); DRAFT.clear("m", s.SessionID); MEET.dirty = false; return {}; }),
+      r => n ? r.queued ? `${n} came. What is not sent yet is kept on this phone and goes by itself. 📤` : `Saved — ${n} came.` : "Nobody is recorded for this meeting yet.", $("#mErr")).then(() => { if (!n) return; closePerson(); MEET.sel = ""; renderMeet(); }).catch(() => {});
   });
 }
 
@@ -3537,6 +3557,7 @@ function drawMarks(s, locked) {
 }
 /** Takes someone off a meeting (recorded by mistake). A decision has to be removed first, so it is not left without its person. */
 function meetOff(s, id) {
+  if (isTmp(id)) { askSure({title: `Take ${fullName(person(id) || {})} off?`, text: "They were not sent to the tracker yet, so everything typed for them is removed from this phone.", yes: "Take them off", no: "Keep them", danger: true}).then(ok => { if (!ok) return; WAIT.dropPerson(id); if (PS.id === id) closePerson(); renderMeet(); }); return true; }
   if (decAt(s, id)) { toast("They have a decision at this meeting. Remove the decision first, then take them off.", true); return false; }
   const m = MEET.marks[id]; if (!m) return false;
   const prev = m.status; m.status = "Remove"; m.notes = ""; if (PS.id === id) closePerson();
@@ -3614,8 +3635,8 @@ function wireDecisionChoices(box) {
   const cb = box.querySelector('input[value="Other"]'), tx = box.querySelector(".decother");
   if (cb && tx) cb.addEventListener("change", () => { tx.hidden = !cb.checked; if (cb.checked) tx.focus(); });
 }
-const decAt = (s, id) => (DATA.Decisions || []).find(x => x.SessionID === s.SessionID && x.DiscipleID === id);
-const decBadge = (s, d) => { const x = decAt(s, d.DiscipleID); return x ? `<span class="decbadge">✝ ${esc(x.Decision)}</span>` : ""; };
+const decAt = (s, id) => WAIT.dec(s.SessionID, id) || (DATA.Decisions || []).find(x => x.SessionID === s.SessionID && x.DiscipleID === id);
+const decBadge = (s, d) => { const x = decAt(s, d.DiscipleID); return x ? `<span class="decbadge">✝ ${esc(x.Decision)}${x._wait ? " · waiting to send" : ""}</span>` : ""; };
 /** Opens a small panel under the person: choose the decision, add a note, save. */
 function decisionPanel(s, row, id) {
   const old = row.querySelector(".decpanel"); if (old) { old.remove(); return; }
@@ -3631,9 +3652,11 @@ function decisionPanel(s, row, id) {
   p.querySelector(".decsave").onclick = ev => {
     const types = readDecisionChoices(p); if (!types) return;
     if (!types.length) return toast("Tick what decision they made.", true);
-    act(ev.target, () => api("recordDecision", TOKEN, s.SessionID, id, types, p.querySelector(".decnote").value), `Decision recorded for ${fullName(person(id))}.`).catch(() => {});
+    const note = p.querySelector(".decnote").value, name = fullName(person(id)), item = () => [{t: "dec", k: "m", key: s.SessionID, person: id, name, types, note}];
+    act(ev.target, () => isTmp(id) || x && x._wait ? sendOrWait(() => Promise.reject(new Error("offline")), item).then(r => { flushWaiting(false); return r; }) : sendOrWait(() => api("recordDecision", TOKEN, s.SessionID, id, types, note), item),
+      r => r.queued ? keptMsg(`The decision of ${name}`) : `Decision recorded for ${name}.`).then(r => { if (r && r.queued) { p.remove(); drawMarks(s, false); if (PS.id === id) drawPerson(); } }).catch(() => {});
   };
-  const dl = p.querySelector(".decdel"); if (dl) dl.onclick = ev => { if (sure("Remove this decision?", "Remove it", "Keep it", true)) act(ev.target, () => api("deleteDecision", TOKEN, x.DecisionID), "Decision removed.").catch(() => {}); };
+  const dl = p.querySelector(".decdel"); if (dl) dl.onclick = ev => { if (x._wait) { WAIT.drop([x._wait]); p.remove(); drawMarks(s, false); if (PS.id === id) drawPerson(); return; } if (sure("Remove this decision?", "Remove it", "Keep it", true)) act(ev.target, () => api("deleteDecision", TOKEN, x.DecisionID), "Decision removed.").catch(() => {}); };
 }
 /** The meeting at a glance: who came, first-timers, disciples, decisions — updates as you record. */
 function meetNumbers(s) {
@@ -3642,7 +3665,7 @@ function meetNumbers(s) {
 }
 function drawMeetSummary() {
   const box = $("#mSum"), s = DATA.Sessions.find(x => x.SessionID === MEET.sel); if (!box || !s) return;
-  const N = meetNumbers(s), decs = (DATA.Decisions || []).filter(x => x.SessionID === s.SessionID), by = {};
+  const N = meetNumbers(s), wd = WAIT.decs(s.SessionID), decs = (DATA.Decisions || []).filter(x => x.SessionID === s.SessionID && !wd.some(y => y.DiscipleID === x.DiscipleID)).concat(wd), by = {};
   decs.forEach(x => String(x.Decision || "").split(/,\s*/).forEach(t => { const k = t.indexOf("Other: ") === 0 ? "Other" : t; by[k] = (by[k] || 0) + 1; }));
   const tile = (lab, v, sub, cls) => `<div class="stat${cls ? " " + cls : ""}"><span>${lab}</span><b>${v}</b>${sub ? `<span>${sub}</span>` : ""}</div>`;
   box.innerHTML = `<div class="stats">${tile("Came", N.came.length, `${N.m} male · ${N.f} female`)}${tile("First time", N.firsts, "first time with us")}${tile("Disciples", N.dis, "of those who came")}
@@ -3838,6 +3861,7 @@ function drawClass() {
   LISTF.c.q = "";
   CLS.marks = {}; CLS.dirty = false; CLS.q = ""; CLS.topic = s ? s.Topic || "" : "";
   if (s) DATA.Attendance.filter(a => a.SessionID === s.SessionID).forEach(a => CLS.marks[a.DiscipleID] = {status: a.Status, notes: a.Notes || "", saved: true});
+  WAIT.overlay("c", p.ProgramID + "|" + CLS.date, CLS.marks);
   const dkey = p.ProgramID + "|" + CLS.date, draft = DRAFT.get("c", dkey);
   let restored = draft ? restoreDraft(draft, CLS.marks) : 0;
   if (draft && draft.topic != null && draft.topic !== CLS.topic) { CLS.topic = draft.topic; restored = restored || 1; }
@@ -3907,7 +3931,7 @@ function drawClass() {
       const why = $("#cNoWhy input:checked").value, other = $("#cNoOther").value.trim();
       if (why === "Other" && !other) { $("#cNoErr").textContent = "Type the reason there was no class."; return; }
       if (Object.values(CLS.marks).some(m => m.status && !m.saved) && !sure("Marks you made on this screen will be cleared. Continue?", "Clear and continue", "Keep my marks", true)) return;
-      CLS.dirty = false; DRAFT.clear("c", dkey);
+      CLS.dirty = false; DRAFT.clear("c", dkey); WAIT.drop(WAIT.list().filter(x => x.t === "mark" && x.k === "c" && x.key === dkey).map(x => x.id));
       act($("#cNoSave"), () => api("markNoClass", TOKEN, p.ProgramID, CLS.date, why, other), `Recorded: no class on ${dstr(CLS.date)}.`, $("#cNoErr")).catch(() => {});
     };
     box.scrollIntoView({behavior: "smooth", block: "center"});
@@ -4003,7 +4027,9 @@ function addToClassCall(p, who, okMsg, btn) {
   const pending = CLS.dirty ? pendingClassMarks(false) : [];
   CLS.dirty = false;
   const dk = p.ProgramID + "|" + CLS.date;
-  return act(btn && btn.tagName === "BUTTON" ? btn : null, () => api("addToClass", TOKEN, p.ProgramID, CLS.date, who, pending, CLS.topic).then(r => { DRAFT.clear("c", dk); return r; }), r => typeof okMsg === "function" ? okMsg(r) : okMsg, $("#cErr"))
+  const id = cid(), name = fullName(who.person || person(who.personId) || {}), item = () => [who.person ? {t: "reg", k: "c", key: dk, person: newTmp(), name, d: who.person, visitor: !!who.visitor, topic: CLS.topic || "", cid: id} : {t: "join", k: "c", key: dk, person: who.personId, name, visitor: !!who.visitor, topic: CLS.topic || "", cid: id}];
+  return act(btn && btn.tagName === "BUTTON" ? btn : null, () => sendOrWait(() => api("addToClass", TOKEN, p.ProgramID, CLS.date, who, pending, CLS.topic, id).then(r => { DRAFT.clear("c", dk); return r; }), item), r => r.queued ? keptMsg(name) : typeof okMsg === "function" ? okMsg(r) : okMsg, $("#cErr"))
+    .then(r => { if (r && r.queued) { const h = $("#perSheet"); if (h) h.innerHTML = ""; renderCls(); } return r; })
     .catch(() => { CLS.dirty = true; });
 }
 
@@ -4022,7 +4048,7 @@ function drawClassFound(p) {
 }
 
 function drawClassMarks(p, locked) {
-  const enrolled = new Set(enrolledIn(p.ProgramID));
+  const enrolled = new Set(enrolledIn(p.ProgramID).concat(WAIT.joining(p.ProgramID + "|" + CLS.date)));
   const ids = new Set([...enrolled, ...Object.keys(CLS.marks)]);
   const rows = [...ids].map(person).filter(Boolean).sort(byName)
     .filter(d => !(CLS.marks[d.DiscipleID] && CLS.marks[d.DiscipleID].status === "Remove" && !enrolled.has(d.DiscipleID)));
@@ -8521,7 +8547,7 @@ const GUIDES = [
 ],
 "tips": [
 "Recording it the next day: a leader ticks you under <b>Who can mark this program's meetings</b> on the program. You can go back 7 days (Admins change it in Limits).",
-"No internet? Keep going. It is sent by itself when the internet is back.",
+"No internet? Keep going: names, new people and decisions wait on your phone. The bar at the top shows them, and they are sent by themselves.",
 "Women's meetings accept only women, and men's meetings only men.",
 "Tap a name to see or edit the person's details."
 ]
@@ -9902,15 +9928,18 @@ function undoBar(text, fn) {
   u._t = setTimeout(() => { u.hidden = true; }, 6000);
 }
 /** The marks of one list not yet on the server. */
-function qmPending(k) { const M = k === "m" ? MEET.marks : CLS.marks; return Object.entries(M).filter(([, x]) => x.status && !x.saved && !x.sending); }
+function qmPending(k) { const M = k === "m" ? MEET.marks : CLS.marks; return Object.entries(M).filter(([id, x]) => x.status && !x.saved && !x.sending && !isTmp(id)); }
 function qmRowState(k, id) {
   const row = document.querySelector(`#${k}Marks .mark[data-id="${CSS.escape(id)}"]`); if (!row) return;
   const M = k === "m" ? MEET.marks : CLS.marks, x = M[id]; let t = row.querySelector(".msv");
   if (!t) { t = document.createElement("small"); t.className = "msv"; (row.querySelector(".person") || row).appendChild(t); }
-  t.textContent = !x || !x.status ? "" : x.saved ? "✓ saved" : x.failed ? "waiting to send" : "saving…"; t.classList.toggle("wait", !!(x && x.failed && !x.saved));
+  const w = !!x && !!x.status && (isTmp(id) || WAIT.isWaiting(k, id) || x.failed && !x.saved);
+  t.textContent = !x || !x.status ? "" : w ? "📤 waiting to send" : x.saved ? "✓ saved" : "saving…"; t.classList.toggle("wait", w);
 }
 /** Send what is waiting for a meeting (k = "m", ctx = session) or a class (k = "c", ctx = program). */
 function qmFlush(k, ctx, opt) {
+  const key = k === "m" ? ctx.SessionID : ctx.ProgramID + "|" + CLS.date;
+  if (WAIT.keep(k, key, Object.entries(k === "m" ? MEET.marks : CLS.marks).filter(([, x]) => x.status && !x.saved), k === "c" ? CLS.topic : "")) { if (k === "m") MEET.dirty = false; else CLS.dirty = false; }   // 8.1.1: on the phone first, then sent
   if (QM.busy[k]) { QM.again[k] = true; return Promise.resolve(); }
   const pend = qmPending(k); if (!pend.length && !(opt && opt.finish)) return Promise.resolve();
   const M = k === "m" ? MEET.marks : CLS.marks, marks = pend.map(([id, x]) => ({discipleId: id, status: x.status, notes: x.notes || ""}));
@@ -9919,6 +9948,10 @@ function qmFlush(k, ctx, opt) {
   const call = k === "m" ? apiRaw("saveAttendance", TOKEN, ctx.SessionID, marks, Object.assign({noAuto: true}, opt || {}))
     : apiRaw("saveClassAttendance", TOKEN, ctx.ProgramID, CLS.date, marks, CLS.topic, Object.assign({noAuto: true}, opt || {}));
   return call.then(r => {
+    WAIT.sent(k, key, marks);
+    clearTimeout(QM.t); QM.t = setTimeout(() => { if (DATA && USER) saveCache({data: DATA, user: USER, perms: PERMS}); }, 2500);   // opened again without internet, these names still show
+    const live = key === (k === "m" ? MEET.sel : CLS.prog + "|" + CLS.date) ? (k === "m" ? MEET : CLS).marks : M;   // the list may have been drawn again meanwhile
+    marks.forEach(m => { const y = live[m.discipleId]; if (y && y.status === m.status) { y.saved = true; delete y.failed; } });
     pend.forEach(([id, x]) => { if (x.status === x.sending) x.saved = true; delete x.sending; qmRowState(k, id); });
     const sid = k === "m" ? ctx.SessionID : r && r.sessionId;
     if (sid) pend.forEach(([id, x]) => {   // keep the phone's copy in step, so counts and other screens agree without reloading
@@ -9931,6 +9964,7 @@ function qmFlush(k, ctx, opt) {
     return r;
   }, err => {
     pend.forEach(([id, x]) => { delete x.sending; x.failed = true; qmRowState(k, id); });
+    WAIT.failed(k, key, willPass(err) ? "" : err.message);
     if (!isNetErr(err)) toast("Not saved — " + err.message, true);
     throw err;
   }).finally(() => { QM.busy[k] = false; if (QM.again[k]) { QM.again[k] = false; qmFlush(k, ctx).catch(() => {}); } });
@@ -9938,17 +9972,13 @@ function qmFlush(k, ctx, opt) {
 /** One person's mark changed on screen: save it, and offer Undo. */
 function qmTap(k, ctx, id, prev) {
   const M = k === "m" ? MEET.marks : CLS.marks, x = M[id]; if (!x) return;
-  x.saved = false; if (k === "m") MEET.dirty = true; else CLS.dirty = true;
+  x.saved = false; if (k === "m") MEET.dirty = true; else CLS.dirty = true;   // qmFlush keeps it on the phone and clears this
   qmRowState(k, id);
   const name = fullName(person(id) || {DiscipleID: id}), now = x.status === "Remove" || !x.status ? "taken off" : x.status.toLowerCase();
   qmFlush(k, ctx).catch(() => {});
   undoBar(`${name}: ${now}`, () => { const y = M[id] || (M[id] = {notes: ""}); y.status = prev || "Remove"; y.saved = false; qmRedraw(k, ctx); qmFlush(k, ctx).catch(() => {}); toast("Undone."); });
 }
 function qmRedraw(k, ctx) { if (k === "m") drawMarks(ctx, false); else drawClassMarks(ctx, false); }
-addEventListener("online", () => {   // back online: send what waited
-  if (VIEW === "meet" && MEET.sel) { const s = DATA.Sessions.find(x => x.SessionID === MEET.sel); if (s && qmPending("m").length) qmFlush("m", s).catch(() => {}); }
-  if (VIEW === "cls" && CLS.prog) { const p = DATA.Programs.find(x => x.ProgramID === CLS.prog); if (p && qmPending("c").length) qmFlush("c", p).catch(() => {}); }
-});
 /** A meeting: mark someone (from the person box) and save. */
 function meetMark(s, id, status) {
   const prev = (MEET.marks[id] || {}).status || "";
@@ -10754,7 +10784,7 @@ const QUICK = [
 /* ---------- what is missing ---------- */
 const NEEDS = [["gender", d => genderOf(d.Gender), ["Gender"]], ["phone", hasPhone, PHONE_NETS.map(n => n.f)], ["area", d => d.Area, ["Area"]], ["community", d => d["Address / Community"], ["Address / Community"]]];
 /** The names of the crucial details this person lacks; null when this user may not see or change their details. */
-function missingOf(d) { const x = d && DATA.Disciples.find(y => y.DiscipleID === d.DiscipleID); return !x || !canDo(x, "c") || !canDo(x, "e") ? null : NEEDS.filter(n => !n[1](x)); }
+function missingOf(d) { if (d && isTmp(d.DiscipleID)) return null; const x = d && DATA.Disciples.find(y => y.DiscipleID === d.DiscipleID); return !x || !canDo(x, "c") || !canDo(x, "e") ? null : NEEDS.filter(n => !n[1](x)); }
 const needText = m => m.map(n => n[0]).join(", ");
 
 /* ---------- one line on a list ---------- */
@@ -10843,17 +10873,17 @@ function psSetMark(status, notes) {
 function drawPerson() {
   const {k, ctx, id} = PS, d0 = person(id); if (!d0) return closePerson();
   const d = DATA.Disciples.find(x => x.DiscipleID === id) || d0, m = (k === "m" ? MEET : CLS).marks[id] || {}, st = m.status === "Remove" ? "" : m.status || "", lock = PS.locked;
-  const pid = ctx.ProgramID, cls = k === "c", onList = cls && enrolledIn(pid).includes(id), see = canDo(d, "c"), edit = canDo(d, "e") && !lock, miss = edit ? missingOf(d) || [] : [];
+  const pid = ctx.ProgramID, cls = k === "c", tmp = isTmp(id), onList = cls && (enrolledIn(pid).includes(id) || tmp), see = tmp || canDo(d, "c"), edit = !tmp && canDo(d, "e") && !lock, miss = edit ? missingOf(d) || [] : [];
   const choices = cls && !onList ? [["Visitor", "v"]] : ATT_FULL;
   const h = psHost(k, titled(d), closePerson);
   const spec = QUICK.filter(r => !["First Name", "Last Name", "How They Came"].includes(r[0])).map(r => [r[0], r[1], r[2], Object.assign({}, r[3], {adv: undefined, req: undefined})]);
   const facts = see || edit ? factsHTML([["Gender", d.Gender], ...PHONE_NETS.map(n => [n.s, telLink(d[n.f]), true]), ["Area", d.Area], ["Community", d["Address / Community"]], ["Age", ageNow(d) !== null ? ageNow(d) + " yrs" : ""], ["Church", d["Church Name"]], ["Marital status", d["Marital Status"]], ["Work / school", d["Occupation Status"]], ["Discipler", d["Discipler's Name"]]].filter(x => x[1])) : null;
-  h.set(`<div class="ps"><p class="note">${esc(id)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${cls ? onList ? "" : " · visitor (not in this class)" : isFirst(ctx, id) ? " · <b>first time with us</b>" : ""}</p>
+  h.set(`<div class="ps"><p class="note">${tmp ? "📤 New person, waiting to send" : esc(id)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${cls ? onList ? "" : " · visitor (not in this class)" : isFirst(ctx, id) ? " · <b>first time with us</b>" : ""}</p>
     ${see ? contactBar(d, true) : ""}
     ${lock ? "" : `${!cls ? "" : `<div id="psSeg">${segHTML("Attendance", st, choices)}</div>
     <input type="text" id="psWhy" data-nodirty placeholder="Reason (optional)" value="${esc(m.notes || "")}"${["Absent", "Excused"].includes(st) ? "" : " hidden"} aria-label="Reason">`}
     <div class="actions psacts">${!cls && PERMS.decisions ? `<button type="button" class="btn small" id="psDec">✝ ${decAt(ctx, id) ? "Change decision" : "Decision"}</button>` : ""}${cls && !onList && PERMS.register ? '<button type="button" class="btn small primary" id="psJoin">+ Join class</button>' : ""}
-      ${!onList && st ? `<button type="button" class="btn small" id="psRm">✕ Take off this ${cls ? "date" : "meeting"}</button>` : st && onList ? '<button type="button" class="btn small" id="psClr">↺ Clear mark</button>' : ""}${cls && onList && canManageClass(pid) ? '<button type="button" class="btn small" id="psDrop">Take off the class list</button>' : ""}</div>
+      ${tmp ? '<button type="button" class="btn small" id="psTmp">✕ Take off (not sent yet)</button>' : !onList && st ? `<button type="button" class="btn small" id="psRm">✕ Take off this ${cls ? "date" : "meeting"}</button>` : st && onList ? '<button type="button" class="btn small" id="psClr">↺ Clear mark</button>' : ""}${!tmp && cls && onList && canManageClass(pid) ? '<button type="button" class="btn small" id="psDrop">Take off the class list</button>' : ""}</div>
     <div id="psDecBox"></div>`}
     ${!cls ? decBadge(ctx, d) : ""}
     ${PS.edit ? `<form id="psForm" class="form-grid" novalidate><div class="fsec full">Edit details</div>${fieldsHTML([["First Name", "First name", "text", {req: 1}], ["Last Name", "Last name", "text", {req: 1}]].concat(spec), d, "ps_")}<div class="err-box full" id="psErr"></div><div class="full actions"><button class="btn primary" type="submit" id="psSave">Save details</button><button type="button" class="btn" id="psNo">Cancel</button></div></form>`
@@ -10866,6 +10896,7 @@ function drawPerson() {
   on("#psDec", () => decisionPanel(ctx, $("#psDecBox"), id));
   on("#psJoin", e => { const b = e.currentTarget; closePerson(); addToClassCall(ctx, {personId: id}, `${fullName(d)} added to the class list and marked present.`, b); });
   const clear = () => { if (!cls) return meetOff(ctx, id); psSetMark("Remove"); if (!onList) closePerson(); else drawPerson(); };
+  on("#psTmp", () => cls ? askSure({title: `Take ${fullName(d)} off?`, text: "They were not sent to the tracker yet, so everything typed for them is removed from this phone.", yes: "Take them off", no: "Keep them", danger: true}).then(ok => { if (ok) { WAIT.dropPerson(id); closePerson(); renderCls(); } }) : meetOff(ctx, id));
   on("#psRm", clear); on("#psClr", clear);
   on("#psDrop", () => { if (!sure(`Take ${fullName(d)} off the ${ctx["Program Name"]} list? Their attendance history is kept, and they stay in People.`, "Take them off the list", "Keep them", true)) return;
     CLS.dirty = false; closePerson(); act(null, () => api("removeFromClass", TOKEN, pid, id), "Taken off the class list.", $("#cErr")).catch(() => {}); });
@@ -10896,7 +10927,7 @@ function mayBe(form, box, o) {
   box.addEventListener("click", e => { const u = e.target.closest("[data-use]"); if (u) return o.use(o.list().find(d => d.DiscipleID === u.dataset.use)); if (e.target.closest("[data-not]")) { form.dataset.not = "1"; draw(); } });
   draw();
 }
-const sameNamed = d => DATA.Directory.filter(x => fullName(x).toLowerCase().replace(/\s+/g, " ") === `${d["First Name"]} ${d["Last Name"]}`.toLowerCase().replace(/\s+/g, " "));
+const sameNamed = d => DATA.Directory.concat(WAIT.people()).filter(x => fullName(x).toLowerCase().replace(/\s+/g, " ") === `${d["First Name"]} ${d["Last Name"]}`.toLowerCase().replace(/\s+/g, " "));
 /** The new-person form for a meeting (px "q") or a class (px "cq"). */
 function newPersonForm(k, px, title, o) {
   PS.id = ""; const pre = px === "q" ? "qf_" : "cq_", close = () => { const h = $("#perSheet"); if (h) h.innerHTML = ""; psEmpty(k); };
@@ -10905,29 +10936,34 @@ function newPersonForm(k, px, title, o) {
       <div class="err-box full" id="${px}Err"></div><div class="full actions"><button class="btn primary" type="submit" id="${px}Save">${o.save}</button><button class="btn" type="button" id="${px}Cancel" data-popcancel>Cancel</button></div></form>`);
   const f = $(`#${px}Form`), adv = f.querySelector("[data-advt]"); if (adv) adv.textContent = "+ More details (optional)";
   lockGender($(`#${pre}Gender`), o.prog); $(`#${px}Cancel`).onclick = close;
-  mayBe(f, $(`#${px}May`), {list: () => DATA.Directory, read: () => { const v = readFields(f); return {name: `${v["First Name"]} ${v["Last Name"]}`, phones: PHONE_NETS.map(n => v[n.f])}; },
-    no: d => wrongGender(o.prog, d) || (k === "c" && !!d.off), note: d => d.off ? d.off.toLowerCase() : "", use: d => { close(); const i = $(`#${k}PBox input`); if (i) { i.value = ""; i.dispatchEvent(new Event("input")); } o.use(d); }});
+  mayBe(f, $(`#${px}May`), {list: () => DATA.Directory.concat(o.rec._wait ? [] : WAIT.people()), read: () => { const v = readFields(f); return {name: `${v["First Name"]} ${v["Last Name"]}`, phones: PHONE_NETS.map(n => v[n.f])}; },
+    no: d => !!d.tmp || wrongGender(o.prog, d) || (k === "c" && !!d.off), note: d => d.tmp ? "already added, waiting to send" : d.off ? d.off.toLowerCase() : "", use: d => { close(); const i = $(`#${k}PBox input`); if (i) { i.value = ""; i.dispatchEvent(new Event("input")); } o.use(d); }});
   $(`#${pre}${o.rec["First Name"] ? (o.rec["Last Name"] ? "Gender" : "Last_Name") : "First_Name"}`).focus();
   f.onsubmit = e => {
     e.preventDefault(); const d = readFields(f), miss = missingReq(QUICK, d);
     if (miss.length) { $(`#${px}Err`).textContent = "Please fill in: " + miss.join(", ") + "."; return; }
-    const same = f.dataset.not === "1" ? [] : sameNamed(d);
+    const self = (WAIT.list().find(x => x.id === o.rec._wait) || {}).person, same = f.dataset.not === "1" ? [] : sameNamed(d).filter(x => x.DiscipleID !== self);
     if (same.length && !sure(`${same.map(x => `${fullName(x)} (${x.DiscipleID})`).join(", ")} is already in People.\n\nGo back and tap “Use this person”, or register a different person with the same name.`, "Register a different person", "Go back")) return;
     o.submit(d);
   };
 }
+function waitFixed(id, d, visitor) {
+  WAIT.save(WAIT.list().map(x => { if (x.id !== id) return x; const y = Object.assign({}, x, {d, name: `${d["First Name"]} ${d["Last Name"]}`.trim()}, visitor === undefined ? {} : {visitor}); delete y.err; return y; }));
+  const h = $("#perSheet"); if (h) h.innerHTML = ""; psEmpty("m"); psEmpty("c"); drawWaiting(); waitRedraw(); toast("Corrected. Sending…"); flushWaiting(false);
+}
 function drawQuickReg(s, pre, inv) {
   newPersonForm("m", "q", "New person", {prog: progOf(s.ProgramID), rec: Object.assign({"How They Came": /outreach/i.test(meetingType(s)) ? "Outreach" : ""}, pre || {}), save: "Register and mark present",
     top: inv ? `<div class="notice full">Invited by <b>${esc(inv.by || "a mobilizer")}</b> for ${esc(inv.d)} — they will count as having come through mobilization.</div>` : "",
-    after: PERMS.decisions ? `<div class="field full" id="qDec"><label>Made a decision at this meeting?</label>${decisionChoicesHTML("")}</div>` : "",
+    after: PERMS.decisions && !(pre && pre._wait) ? `<div class="field full" id="qDec"><label>Made a decision at this meeting?</label>${decisionChoicesHTML("")}</div>` : "",
     use: d => { meetMark(s, d.DiscipleID, "Present"); justAdded("m", s, d.DiscipleID); },
     submit: d => {
-      const pending = Object.entries(MEET.marks).filter(([, m]) => !m.saved && m.status);
-      const keep = pending.length ? () => apiRaw("saveAttendance", TOKEN, s.SessionID, pending.map(([id, m]) => ({discipleId: id, status: m.status, notes: m.notes})), {noAuto: true}) : () => Promise.resolve();
+      if (pre && pre._wait) return waitFixed(pre._wait, d);   // 8.1.1: correcting someone the tracker refused
       const decTypes = $("#qDec") ? readDecisionChoices($("#qDec")) : []; if (!decTypes) return;
-      act($("#qSave"), () => keep().then(() => { DRAFT.clear("m", s.SessionID); return api("registerAtMeeting", TOKEN, s.SessionID, d); })
-        .then(r => { JUST.m = r.discipleId; return decTypes.length ? api("recordDecision", TOKEN, s.SessionID, r.discipleId, decTypes, "").then(() => r) : r; }), r => `${d["First Name"]} registered as ${r.discipleId} and marked present.`, $("#qErr"))
-        .then(() => { MEET.mode = "view"; renderMeet(); }).catch(() => {});
+      const c = cid(), tmp = newTmp(), name = `${d["First Name"]} ${d["Last Name"]}`.trim(), dec = id => ({t: "dec", k: "m", key: s.SessionID, person: id, name, types: decTypes, note: ""});
+      act($("#qSave"), () => sendOrWait(() => api("registerAtMeeting", TOKEN, s.SessionID, d, c), () => [{t: "reg", k: "m", key: s.SessionID, person: tmp, name, d, cid: c}].concat(decTypes.length ? [dec(tmp)] : []))
+        .then(r => { JUST.m = r.queued ? tmp : r.discipleId; return !r.queued && decTypes.length ? sendOrWait(() => api("recordDecision", TOKEN, s.SessionID, r.discipleId, decTypes, ""), () => [dec(r.discipleId)]).then(() => r) : r; }),
+        r => r.queued ? keptMsg(d["First Name"]) : `${d["First Name"]} registered as ${r.discipleId} and marked present.`, $("#qErr"))
+        .then(r => { if (r && r.queued) { const h = $("#perSheet"); if (h) h.innerHTML = ""; } MEET.mode = "view"; const j = JUST.m; renderMeet(); JUST.m = j; drawJust("m"); }).catch(() => {});
     }});
   if ($("#qDec")) wireDecisionChoices($("#qDec"));
 }
@@ -10935,7 +10971,7 @@ function drawClassReg(p, pre) {
   newPersonForm("c", "cq", "New person", {prog: p, rec: Object.assign({"How They Came": ""}, pre || {}), save: "Add and mark present",
     top: '<div class="field full"><label class="checkline"><input type="checkbox" id="cqVisit"> Only visiting today (not added to the class list)</label></div>',
     use: d => addToClassCall(p, {personId: d.DiscipleID, visitor: $("#cqVisit") ? $("#cqVisit").checked : false}, `${fullName(d)} marked for ${dstr(CLS.date)}.`),
-    submit: d => { const visit = $("#cqVisit").checked, b = $("#cqSave"); b.disabled = true;
+    submit: d => { const visit = $("#cqVisit").checked, b = $("#cqSave"); if (pre && pre._wait) return waitFixed(pre._wait, d, visit); b.disabled = true;
       addToClassCall(p, {person: d, visitor: visit}, r => { JUST.c = r.discipleId; return visit ? `${d["First Name"]} registered as ${r.discipleId} and marked as a visitor.` : `${d["First Name"]} registered as ${r.discipleId}, added to the class and marked present.`; }, b).finally(() => { b.disabled = false; }); }});
 }
 /* =====================================================================
@@ -11200,6 +11236,144 @@ document.addEventListener("click", e => {
     n.disabled = false; n.querySelector("small").textContent = err.message;
   });
 });
+/* =====================================================================
+   WAITING TO SEND (Version 8.1.1): meetings and classes without internet.
+   Every mark, new person and decision is written on this phone first, then sent. What could not be sent stays here, also when
+   the app is closed, and goes by itself from any screen when the internet is back. A bar at the top shows what is waiting.
+   Items: {t: "mark"|"reg"|"join"|"dec", k: "m" meeting | "c" class, key: SessionID or ProgramID|date, person, name, …}
+   A new person has a temporary ID (NEW-…) until the tracker gives the real one. Mobilization reports have their own list (OUT).
+   ===================================================================== */
+const isTmp = id => /^NEW-/.test(String(id || ""));
+const WAIT = {
+  busy: false, raw: "", mem: [], shown: false, key: () => "rll-wait-" + (USER ? USER.id : "x"),
+  list() { let s = ""; try { s = localStorage.getItem(this.key()) || ""; } catch (e) {} if (s !== this.raw) { this.raw = s; try { this.mem = JSON.parse(s || "[]"); } catch (e) { this.mem = []; } } return this.mem; },
+  save(l) { try { if (l.length) localStorage.setItem(this.key(), JSON.stringify(l)); else localStorage.removeItem(this.key()); return true; } catch (e) { return false; } },
+  make(it) { return Object.assign({id: "w" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), at: Date.now()}, it); },
+  /** Adds one; a newer mark or decision for the same person at the same place takes the place of the older one. */
+  add(it) {
+    const l = this.list().filter(x => !((it.t === "mark" || it.t === "dec") && x.t === it.t && x.k === it.k && x.key === it.key && x.person === it.person));
+    const ok = this.save(l.concat([this.make(it)])); if (!ok) toast("This phone is out of space. Connect to the internet so what is waiting can be sent.", true); drawWaiting(); return ok;
+  },
+  /** Before marks are sent: keep them here. True when all of them are safe on the phone. */
+  keep(k, key, pend, topic) {
+    if (!pend.length || !USER) return false;
+    const ids = new Set(pend.map(p => p[0])), old = this.list(), same = pend.every(([id, x]) => old.some(o => o.t === "mark" && o.k === k && o.key === key && o.person === id && o.status === x.status && (o.notes || "") === (x.notes || "") && !o.err));
+    if (same) return true;
+    return this.save(old.filter(x => !(x.t === "mark" && x.k === k && x.key === key && ids.has(x.person))).concat(pend.map(([id, x]) => this.make({t: "mark", k, key, person: id, name: fullName(person(id) || {DiscipleID: id}), status: x.status, notes: x.notes || "", topic: topic || ""}))));
+  },
+  /** These marks reached the tracker. */
+  sent(k, key, marks) { this.save(this.list().filter(x => !(x.t === "mark" && x.k === k && x.key === key && marks.some(m => m.discipleId === x.person && m.status === x.status && (m.notes || "") === (x.notes || ""))))); drawWaiting(); },
+  failed(k, key, msg) { this.save(this.list().map(x => x.t === "mark" && x.k === k && x.key === key ? Object.assign({}, x, msg ? {err: msg} : {failed: 1}) : x)); drawWaiting(); },
+  drop(ids) { this.save(this.list().filter(x => !ids.includes(x.id))); drawWaiting(); },
+  /** A new person who was never sent is taken out, with everything recorded for them. */
+  dropPerson(tmp) { this.save(this.list().filter(x => x.person !== tmp)); drawWaiting(); },
+  people() { return this.list().filter(x => x.t === "reg").map(x => Object.assign({}, x.d, {DiscipleID: x.person, tmp: 1})); },
+  person(id) { return isTmp(id) ? this.people().find(d => d.DiscipleID === id) : undefined; },
+  dec(sid, id) { const x = this.list().find(y => y.t === "dec" && y.key === sid && y.person === id); return x ? {_wait: x.id, SessionID: sid, DiscipleID: id, Decision: x.types.join(", "), Notes: x.note || ""} : null; },
+  decs(sid) { return this.list().filter(y => y.t === "dec" && y.key === sid).map(y => this.dec(sid, y.person)); },
+  joining(key) { return this.list().filter(x => (x.t === "reg" || x.t === "join") && x.k === "c" && x.key === key && !x.visitor).map(x => x.person); },
+  isWaiting(k, id) { const key = k === "m" ? MEET.sel : CLS.prog + "|" + CLS.date; return this.list().some(x => x.k === k && x.key === key && x.person === id && (x.t === "reg" || x.t === "join")); },
+  /** Puts what is waiting back on the list being drawn. */
+  overlay(k, key, marks) {
+    this.list().filter(x => x.k === k && x.key === key).forEach(x => {
+      if (x.t === "mark") { marks[x.person] = {status: x.status, notes: x.notes || "", saved: false, failed: true}; if (k === "c" && x.topic) CLS.topic = x.topic; }
+      else if (x.t !== "dec" && !marks[x.person]) marks[x.person] = {status: x.visitor ? "Visitor" : "Present", notes: "", saved: true};
+    });
+  }
+};
+/* ---------- sending ---------- */
+/** An error that will pass by itself: keep the item and try again later. Anything else is a refusal the person must look at. */
+const willPass = e => isNetErr(e) || /sign in again|tracker is busy|^Connected, but/i.test(String(e && e.message || e));
+function waitCall(u) {
+  const x = u[0], [pid, date] = x.key.split("|");
+  if (x.t === "mark") { const marks = u.map(y => ({discipleId: y.person, status: y.status, notes: y.notes || ""}));
+    return x.k === "m" ? apiRaw("saveAttendance", TOKEN, x.key, marks, {noAuto: true}) : apiRaw("saveClassAttendance", TOKEN, pid, date, marks, x.topic || "", {noAuto: true}); }
+  if (x.t === "dec") return apiRaw("recordDecision", TOKEN, x.key, x.person, x.types, x.note || "");
+  if (x.t === "join") return apiRaw("addToClass", TOKEN, pid, date, {personId: x.person, visitor: !!x.visitor}, [], x.topic || "", x.cid);
+  return x.k === "m" ? apiRaw("registerAtMeeting", TOKEN, x.key, Object.assign({}, x.d), x.cid) : apiRaw("addToClass", TOKEN, pid, date, {person: Object.assign({}, x.d), visitor: !!x.visitor}, [], x.topic || "", x.cid);
+}
+/** The tracker gave a new person their real ID: everything still waiting for them, and the open screen, follow. */
+function waitRename(tmp, id) {
+  WAIT.save(WAIT.list().map(x => x.person === tmp ? Object.assign({}, x, {person: id}) : x));
+  [MEET, CLS].forEach(o => { if (o.marks && o.marks[tmp]) { o.marks[id] = o.marks[tmp]; delete o.marks[tmp]; } });
+  ["m", "c"].forEach(k => { if (JUST[k] === tmp) JUST[k] = id; }); if (PS.id === tmp) PS.id = id;
+}
+function flushWaiting(manual) {
+  if (manual) WAIT.save(WAIT.list().map(x => { const y = Object.assign({}, x); delete y.err; return y; }));
+  if (WAIT.busy || !USER || !TOKEN || !DATA || OFFLINE.on || !WAIT.list().some(x => !x.err)) return Promise.resolve(0);
+  if (navigator.onLine === false) { WAIT.save(WAIT.list().map(x => Object.assign({}, x, {failed: 1}))); drawWaiting(); if (manual) toast("Still no internet. Everything is safe on this phone.", true); return Promise.resolve(0); }
+  WAIT.busy = true; drawWaiting(); let n = 0, stop = ""; const alone = new Set(), user = USER.id;
+  const step = () => {
+    if (!USER || USER.id !== user || !TOKEN) return Promise.resolve();
+    const l = WAIT.list().filter(x => !x.err && !(isTmp(x.person) && x.t !== "reg")
+      && !(x.t === "mark" && QM.busy[x.k] && x.key === (x.k === "m" ? MEET.sel : CLS.prog + "|" + CLS.date)));   // the open list is sending its own just now
+    const a = l[0]; if (!a) return Promise.resolve();
+    const u = a.t === "mark" && !alone.has(a.id) ? l.filter(x => x.t === "mark" && x.k === a.k && x.key === a.key && !alone.has(x.id)) : [a], ids = u.map(x => x.id);
+    return waitCall(u).then(r => {
+      WAIT.save(WAIT.list().filter(x => !ids.includes(x.id))); n += u.length;
+      if (a.t === "reg" && r && r.discipleId) waitRename(a.person, r.discipleId);
+      if (a.t === "mark") { const open = a.k === "m" ? MEET.sel === a.key ? MEET : null : CLS.prog + "|" + CLS.date === a.key ? CLS : null;
+        if (open) u.forEach(x => { const m = (open.marks || {})[x.person]; if (m && m.status === x.status) { m.saved = true; delete m.failed; qmRowState(a.k, x.person); } }); }
+      if (!WAIT.list().some(x => x.t === "mark" && x.k === a.k && x.key === a.key)) DRAFT.clear(a.k, a.key);
+      return step();
+    }, e => {
+      if (willPass(e)) { stop = e.message; WAIT.save(WAIT.list().map(x => Object.assign({}, x, {failed: 1}))); return; }
+      if (u.length > 1) { ids.forEach(i => alone.add(i)); return step(); }   // one name was refused: send them one by one, so the others are saved
+      WAIT.save(WAIT.list().map(x => ids.includes(x.id) ? Object.assign({}, x, {err: String(e.message || e).replace(/^(OPEN|DUPLICATE):[^:]*:/, "")}) : x)); return step();
+    });
+  };
+  const end = () => { WAIT.busy = false; drawWaiting(); };
+  return step().then(() => {
+    end();
+    if (n) { toast(`✓ ${n} sent${WAIT.list().length ? "" : ". Nothing is waiting."}`); return reload(false, true).catch(() => {}).then(() => n); }
+    if (manual && stop) toast("Not sent yet. " + stop, true);
+    return n;
+  }, () => { end(); return n; });
+}
+/* ---------- the bar at the top ---------- */
+const waitPlace = x => { const s = x.k === "m" ? DATA.Sessions.find(y => y.SessionID === x.key) : null, [pid, date] = x.key.split("|"); return x.k === "m" ? s ? `${s["Program Name"] || progLabel(s.ProgramID)}, ${dstr(s.Date)}` : "a meeting" : `${progLabel(pid)}, ${dstr(date)}`; };
+const waitWhat = x => x.t === "reg" ? "new person" : x.t === "join" ? (x.visitor ? "visitor" : "added to the class") : x.t === "dec" ? "✝ " + x.types.join(", ") : x.status === "Remove" ? "taken off" : x.status.toLowerCase();
+function drawWaiting() {
+  let b = $("#waitBar"); if (!b) { b = document.createElement("div"); b.id = "waitBar"; b.className = "waitbar"; b.setAttribute("role", "status"); $("#offBar").insertAdjacentElement("afterend", b); }
+  clearTimeout(drawWaiting.t);
+  const l = USER && TOKEN && DATA && !OFFLINE.on ? WAIT.list() : [], bad = l.filter(x => x.err), off = navigator.onLine === false;
+  // while the internet works a mark takes a second or two: the bar comes only when something really waits
+  const w = l.filter(x => !x.err), late = w.filter(x => off || x.failed || Date.now() - x.at > 8000), mob = USER && TOKEN && !OFFLINE.on && VIEW !== "mob" ? OUT.list().length : 0;
+  if (w.length && !late.length) drawWaiting.t = setTimeout(drawWaiting, 8500);
+  const n = (late.length ? w.length : 0) + (off || late.length ? mob : 0), was = b.querySelector("details.wl"), open = was && was.open;
+  b.hidden = !n && !bad.length; if (b.hidden) { b.innerHTML = ""; return; }
+  b.innerHTML = (n ? `<div class="wtop"><span>${WAIT.busy ? '<span class="spin"></span> Sending' : "📤"} <b>${n}</b> ${WAIT.busy ? "…" : `waiting to send${off ? " — no internet" : ""}`}</span><button type="button" class="btn small" data-wsend${WAIT.busy ? " disabled" : ""}>Send now</button></div>
+      <details class="wl"${open ? " open" : ""}><summary>Safe on this phone. See the names</summary>${w.map(x => `<div><b>${esc(x.name)}</b> · ${esc(waitWhat(x))} <small>${esc(waitPlace(x))}</small></div>`).join("")}${mob ? `<div>${mob} mobilization report${mob === 1 ? "" : "s"}</div>` : ""}</details>` : "")
+    + bad.map(x => `<div class="wbad"><span>⚠ <b>${esc(x.name)}</b> · ${esc(waitWhat(x))} <small>${esc(waitPlace(x))}</small><br>${esc(x.err)}</span><span class="actions">${x.t === "reg" ? `<button type="button" class="btn small primary" data-wfix="${x.id}">Correct</button>` : `<button type="button" class="btn small" data-wsend>Try again</button>`}<button type="button" class="btn small" data-wdrop="${x.id}">Remove</button></span></div>`).join("");
+}
+/** A new person the tracker refused (a wrong phone number, say): the form opens again with what was typed. */
+function fixWaiting(x) {
+  if (x.k === "m") { const s = DATA.Sessions.find(y => y.SessionID === x.key); if (!s) return toast("That meeting no longer exists.", true); MEET.sel = x.key; MEET.mode = "view"; showView("meet"); drawQuickReg(s, Object.assign({}, x.d, {_wait: x.id})); }
+  else { const [pid, date] = x.key.split("|"), p = progOf(pid); CLS.prog = pid; CLS.date = date; CLS.mode = "mark"; showView("cls"); drawClassReg(p, Object.assign({}, x.d, {_wait: x.id})); if ($("#cqVisit")) $("#cqVisit").checked = !!x.visitor; }
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest) return;
+  if (e.target.closest("[data-wsend]")) { flushWaiting(true); if (OUT.list().length) flushOutbox(false); return; }
+  const f = e.target.closest("[data-wfix]"), d = e.target.closest("[data-wdrop]"), x = f || d ? WAIT.list().find(y => y.id === (f ? f.dataset.wfix : d.dataset.wdrop)) : null; if (!x) return;
+  if (f) return fixWaiting(x);
+  askSure({title: `Remove ${x.name}?`, text: `“${waitWhat(x)}” was not saved in the tracker. It is taken off this phone.`, yes: "Remove it", no: "Keep it", danger: true}).then(ok => { if (!ok) return; if (x.t === "reg") WAIT.dropPerson(x.person); else WAIT.drop([x.id]); waitRedraw(); });
+});
+/** The open meeting or class is drawn again with what is waiting. */
+function waitRedraw() { if (formTyped()) return; if (VIEW === "meet" && MEET.sel && MEET.mode === "view") renderMeet(); else if (VIEW === "cls" && CLS.prog && CLS.mode !== "reg") renderCls(); }
+/* ---------- used by the forms ---------- */
+const newTmp = () => "NEW-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+/** Sends now; without internet the items are kept and {queued: true} comes back (act() then skips the refresh). */
+function sendOrWait(call, items) {
+  const q = () => { let ok = true; items().forEach(x => { ok = WAIT.add(Object.assign({failed: 1}, x)) && ok; }); if (!ok) throw new Error("This phone is out of space, so it could not be kept. Write it on paper."); return {queued: true}; };
+  if (navigator.onLine === false) return Promise.resolve().then(q);
+  return call().catch(e => { if (!isNetErr(e)) throw e; return q(); });
+}
+const keptMsg = name => `No internet. ${name} is kept on this phone and will be sent by itself. 📤`;
+
+window.addEventListener("online", () => setTimeout(() => flushWaiting(false), 300));
+window.addEventListener("offline", () => drawWaiting());
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") flushWaiting(false); });
+setInterval(() => { if (USER && TOKEN && WAIT.list().some(x => !x.err)) flushWaiting(false); }, 45000);
 /* =====================================================================
    start
    ===================================================================== */
