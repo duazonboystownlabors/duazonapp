@@ -106,17 +106,21 @@ footer{text-align:center;color:var(--ink-3);font-size:13px;padding:10px 16px 30p
   <p>Open <b>Attendance → Meetings</b>, or tap <b>Mark</b> beside today's meeting on <b>Today</b>.</p>
   <h3>Mark who came</h3>
   <ol class="hsteps">
-    <li><span class="hrole">Leaders:</span> tap <b>+ New meeting</b> first. Everyone else: choose the program and date under <b>Mark a date</b>, or tap a meeting in the list.</li>
-    <li>Tap <b>P</b> (present), <b>L</b> (late) or <b>A</b> (absent) beside each name. Each tap is saved at once. Without internet the row says <b>waiting to send</b> and it goes by itself.</li>
-    <li><b>Not on the list?</b> Type their name or phone and tap <b>+ Present</b>. Not there either: tap <b>+ Add “…” as a new person</b>.</li>
-    <li>Wrong tap? Tap the right one, or <b>Undo</b>.</li>
-    <li>At the end tap <b>✓ Done</b>. Anyone not marked is counted absent (it asks first).</li>
+    <li><span class="hrole">Leaders:</span> tap <b>+ New meeting</b> first. Everyone else: choose the program and date under <b>Open a meeting</b>, or tap a meeting in the list.</li>
+    <li>Type a name or phone number and tap <b>+ Present</b>. It is saved at once. Without internet the row says <b>waiting to send</b> and it goes by itself.</li>
+    <li>Not there? Tap <b>+ Add “…” as a new person</b>. They are recorded as present too.</li>
+    <li>Recorded someone by mistake? Tap <b>✕</b> beside the name, or <b>Undo</b>.</li>
+    <li>At the end tap <b>✓ Done</b>.</li>
   </ol>
   <figure class="shot"><img loading="lazy" src="help/meet_mark.jpg" alt="Marking a meeting"></figure>
+  <p>A meeting has no fixed list. It starts empty and shows only the people who came. Nobody is marked absent or late. Everyone can be found, also people who are inactive.</p>
+  <h3>First-timers</h3>
+  <p><b>First time</b> beside a name means this is the first meeting or class they came to with us, and they were not in our records before that day. The meeting report uses the same count, and can list their names.</p>
   <h3>Fill in what is missing</h3>
   <ul>
     <li>After <b>+ Present</b>, the app says what we lack: <b>gender, phone, area</b> or <b>community</b>. Tap <b>Fill in</b>, type it and save. Orange and Lonestar numbers have their own boxes.</li>
-    <li>Tap a <b>name</b> to see the details we have, <b>Edit</b> them, mark <b>Excused</b> with a reason, or record a <b>✝ Decision</b>.</li>
+    <li>Tap a <b>name</b> to see the details we have, or <b>Edit</b> them.</li>
+    <li><b>Church:</b> type the name and tap it. Not there? Tap <b>+ Add “…”</b>.</li>
     <li>For a new person, the app shows who it <b>may already be</b>. Tap <b>Use this person</b> so nobody is added twice.</li>
   </ul>
   <ul>
@@ -129,8 +133,7 @@ footer{text-align:center;color:var(--ink-3);font-size:13px;padding:10px 16px 30p
 <section class="hs" id="h-dec" data-roles="reg pl cen adm co">
   <h2>Recording a decision</h2>
   <ol class="hsteps">
-    <li>At the meeting, tap the person's <b>name</b>.</li>
-    <li>Tap <b>✝ Decision</b>.</li>
+    <li>At the meeting, tap <b>✝ Decision</b> beside the person, or right after you add them.</li>
     <li>Tick what they decided: <b>To be born again</b>, <b>To rededicate my life to Christ</b>, <b>To follow Jesus in discipleship</b>, <b>Responded to the Word of God</b>, or <b>Other</b> (type what).</li>
     <li>Add a short note if you like, and save.</li>
   </ol>
@@ -313,7 +316,7 @@ footer{text-align:center;color:var(--ink-3);font-size:13px;padding:10px 16px 30p
     <li><b>🗺 Map</b> shows the mapped churches, coloured by area. On a church, <b>🧭 Directions</b> opens Google Maps from where you are.</li>
     <li><b>⬆ Import churches</b> reads your Excel file (every sheet). A sheet named after an area puts its churches in that area; otherwise the area comes from the address. Churches already in the list are completed, never doubled.</li>
     <li><b>🔗 Link people to churches</b> groups the church names typed on people's records (all spellings together). Choose the church each one means — or add it as a new church — and everyone in the group is linked. After that, each church shows <b>the people who attend</b>, and Messages can choose people by church.</li>
-    <li>On a person's page, choose their <b>Church</b> from the list.</li>
+    <li>On a person's page tap <b>Edit</b>, type in <b>Church</b> to search, and tap the church. Not there? Tap <b>+ Add “…”</b>.</li>
   </ul>
 </section>
 
@@ -337,8 +340,9 @@ footer{text-align:center;color:var(--ink-3);font-size:13px;padding:10px 16px 30p
   </ul>
   <h3>Attendance and follow-up</h3>
   <ul>
-    <li><b>Came</b> — marked Present, Late or Visitor. <b>Classes:</b> not marked on a class day = absent. <b>Meetings:</b> not marked present = absent.</li>
-    <li><b>Attendance rate</b> — of the class days and meetings where they were marked in the chosen period, the share where they came. Excused marks are not counted.</li>
+    <li><b>Came</b> — marked Present, Late or Visitor. <b>Classes:</b> not marked on a class day = absent. <b>Meetings</b> record only who came; nobody is absent.</li>
+    <li><b>Attendance rate</b> — of the class days where they were marked in the chosen period, the share where they came. Excused marks are not counted. Meetings are not part of the rate; a person's record shows how many meetings they came to.</li>
+    <li><b>First time</b> — the first meeting or class they came to with us, when they were not in our records before that day.</li>
     <li><b>Needs follow-up now</b> (red) — a disciple absent <b data-limit="daysAbsent">21</b> days or more, or with attendance under <b data-limit="minAttendance">60</b>%.</li>
     <li><b>Watch</b> (amber) — assignment completion under <b data-limit="minCompletion">60</b>%.</li>
   </ul>
@@ -351,8 +355,8 @@ footer{text-align:center;color:var(--ink-3);font-size:13px;padding:10px 16px 30p
 <section class="hs" id="h-rules" data-roles="all">
   <h2>Good to know</h2>
   <ul>
-    <li><b>Classes:</b> not marked on a class day = absent. <b>Meetings:</b> not marked present = absent.</li>
-    <li><b>Visitors</b> are never counted absent and are not added to the class list unless they join.</li>
+    <li><b>Classes</b> have a list of members: not marked on a class day = absent. <b>Meetings</b> have no list: only who came is recorded.</li>
+    <li><b>Visitors to a class</b> are never counted absent and are not added to the class list unless they join.</li>
     <li><b>No class this day</b> keeps everyone's attendance fair when a class could not meet.</li>
     <li><b>Women only / Men only</b> meetings accept only that gender. <b>Women counsel women, men counsel men.</b></li>
     <li><b>Phone numbers</b> were all given with consent; downloads include them for those allowed to see them.</li>

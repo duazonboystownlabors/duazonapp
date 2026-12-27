@@ -1363,6 +1363,14 @@ body.m-detail .grptabs{display:none}
 
 /* 8.0.2: a day with no class */
 .ncoff{display:none!important}
+
+/* 8.1: meetings record who came; church search on a person */
+.meetrow{align-items:center;gap:8px}.meetrow .person{flex:1 1 auto;min-width:0}.meetrow .macts{flex:0 0 auto;display:flex;gap:6px;flex-wrap:nowrap;margin:0}
+.meetrow .firstb{margin:2px 6px 0 0;font-size:12px}
+.chpick .chnow{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.chpick .chnow[hidden]{display:none}.chpick .chnow small{display:block;color:var(--ink-3)}.chpick .chres{max-height:260px}
+.just .actions{display:flex;gap:6px;flex-wrap:wrap;margin:0}
+.chpick .chq{width:100%;box-sizing:border-box}.chpick .chres .prow{border:1px solid var(--line);border-radius:10px;margin-top:6px;padding:8px 10px}.just{flex-wrap:wrap}.just>span:first-child{flex:1 1 170px}
 </style>
 </head>
 <body>
@@ -1820,17 +1828,21 @@ body.m-detail .grptabs{display:none}
   <p>Open <b>Attendance → Meetings</b>, or tap <b>Mark</b> beside today's meeting on <b>Today</b>.</p>
   <h3>Mark who came</h3>
   <ol class="hsteps">
-    <li><span class="hrole">Leaders:</span> tap <b>+ New meeting</b> first. Everyone else: choose the program and date under <b>Mark a date</b>, or tap a meeting in the list.</li>
-    <li>Tap <b>P</b> (present), <b>L</b> (late) or <b>A</b> (absent) beside each name. Each tap is saved at once. Without internet the row says <b>waiting to send</b> and it goes by itself.</li>
-    <li><b>Not on the list?</b> Type their name or phone and tap <b>+ Present</b>. Not there either: tap <b>+ Add “…” as a new person</b>.</li>
-    <li>Wrong tap? Tap the right one, or <b>Undo</b>.</li>
-    <li>At the end tap <b>✓ Done</b>. Anyone not marked is counted absent (it asks first).</li>
+    <li><span class="hrole">Leaders:</span> tap <b>+ New meeting</b> first. Everyone else: choose the program and date under <b>Open a meeting</b>, or tap a meeting in the list.</li>
+    <li>Type a name or phone number and tap <b>+ Present</b>. It is saved at once. Without internet the row says <b>waiting to send</b> and it goes by itself.</li>
+    <li>Not there? Tap <b>+ Add “…” as a new person</b>. They are recorded as present too.</li>
+    <li>Recorded someone by mistake? Tap <b>✕</b> beside the name, or <b>Undo</b>.</li>
+    <li>At the end tap <b>✓ Done</b>.</li>
   </ol>
   <figure class="shot"><img data-shot="meet_mark.jpg" alt="Marking a meeting"></figure>
+  <p>A meeting has no fixed list. It starts empty and shows only the people who came. Nobody is marked absent or late. Everyone can be found, also people who are inactive.</p>
+  <h3>First-timers</h3>
+  <p><b>First time</b> beside a name means this is the first meeting or class they came to with us, and they were not in our records before that day. The meeting report uses the same count, and can list their names.</p>
   <h3>Fill in what is missing</h3>
   <ul>
     <li>After <b>+ Present</b>, the app says what we lack: <b>gender, phone, area</b> or <b>community</b>. Tap <b>Fill in</b>, type it and save. Orange and Lonestar numbers have their own boxes.</li>
-    <li>Tap a <b>name</b> to see the details we have, <b>Edit</b> them, mark <b>Excused</b> with a reason, or record a <b>✝ Decision</b>.</li>
+    <li>Tap a <b>name</b> to see the details we have, or <b>Edit</b> them.</li>
+    <li><b>Church:</b> type the name and tap it. Not there? Tap <b>+ Add “…”</b>.</li>
     <li>For a new person, the app shows who it <b>may already be</b>. Tap <b>Use this person</b> so nobody is added twice.</li>
   </ul>
   <ul>
@@ -1843,8 +1855,7 @@ body.m-detail .grptabs{display:none}
 <section class="hs" id="h-dec" data-roles="reg pl cen adm co">
   <h2>Recording a decision</h2>
   <ol class="hsteps">
-    <li>At the meeting, tap the person's <b>name</b>.</li>
-    <li>Tap <b>✝ Decision</b>.</li>
+    <li>At the meeting, tap <b>✝ Decision</b> beside the person, or right after you add them.</li>
     <li>Tick what they decided: <b>To be born again</b>, <b>To rededicate my life to Christ</b>, <b>To follow Jesus in discipleship</b>, <b>Responded to the Word of God</b>, or <b>Other</b> (type what).</li>
     <li>Add a short note if you like, and save.</li>
   </ol>
@@ -2027,7 +2038,7 @@ body.m-detail .grptabs{display:none}
     <li><b>🗺 Map</b> shows the mapped churches, coloured by area. On a church, <b>🧭 Directions</b> opens Google Maps from where you are.</li>
     <li><b>⬆ Import churches</b> reads your Excel file (every sheet). A sheet named after an area puts its churches in that area; otherwise the area comes from the address. Churches already in the list are completed, never doubled.</li>
     <li><b>🔗 Link people to churches</b> groups the church names typed on people's records (all spellings together). Choose the church each one means — or add it as a new church — and everyone in the group is linked. After that, each church shows <b>the people who attend</b>, and Messages can choose people by church.</li>
-    <li>On a person's page, choose their <b>Church</b> from the list.</li>
+    <li>On a person's page tap <b>Edit</b>, type in <b>Church</b> to search, and tap the church. Not there? Tap <b>+ Add “…”</b>.</li>
   </ul>
 </section>
 
@@ -2051,8 +2062,9 @@ body.m-detail .grptabs{display:none}
   </ul>
   <h3>Attendance and follow-up</h3>
   <ul>
-    <li><b>Came</b> — marked Present, Late or Visitor. <b>Classes:</b> not marked on a class day = absent. <b>Meetings:</b> not marked present = absent.</li>
-    <li><b>Attendance rate</b> — of the class days and meetings where they were marked in the chosen period, the share where they came. Excused marks are not counted.</li>
+    <li><b>Came</b> — marked Present, Late or Visitor. <b>Classes:</b> not marked on a class day = absent. <b>Meetings</b> record only who came; nobody is absent.</li>
+    <li><b>Attendance rate</b> — of the class days where they were marked in the chosen period, the share where they came. Excused marks are not counted. Meetings are not part of the rate; a person's record shows how many meetings they came to.</li>
+    <li><b>First time</b> — the first meeting or class they came to with us, when they were not in our records before that day.</li>
     <li><b>Needs follow-up now</b> (red) — a disciple absent <b data-limit="daysAbsent">21</b> days or more, or with attendance under <b data-limit="minAttendance">60</b>%.</li>
     <li><b>Watch</b> (amber) — assignment completion under <b data-limit="minCompletion">60</b>%.</li>
   </ul>
@@ -2065,8 +2077,8 @@ body.m-detail .grptabs{display:none}
 <section class="hs" id="h-rules" data-roles="all">
   <h2>Good to know</h2>
   <ul>
-    <li><b>Classes:</b> not marked on a class day = absent. <b>Meetings:</b> not marked present = absent.</li>
-    <li><b>Visitors</b> are never counted absent and are not added to the class list unless they join.</li>
+    <li><b>Classes</b> have a list of members: not marked on a class day = absent. <b>Meetings</b> have no list: only who came is recorded.</li>
+    <li><b>Visitors to a class</b> are never counted absent and are not added to the class list unless they join.</li>
     <li><b>No class this day</b> keeps everyone's attendance fair when a class could not meet.</li>
     <li><b>Women only / Men only</b> meetings accept only that gender. <b>Women counsel women, men counsel men.</b></li>
     <li><b>Phone numbers</b> were all given with consent; downloads include them for those allowed to see them.</li>
@@ -2156,10 +2168,12 @@ function model(o = state, D = dashView()) {
   const sessById = Object.fromEntries(D.Sessions.map(s => [s.SessionID, s]));
   const asgById = Object.fromEntries(D.Assignments.map(a => [a.AssignmentID, a]));
   const inProg = id => !o.program || id === o.program;
+  const clsIds = new Set(DATA.Programs.filter(isClassProg).map(p => p.ProgramID)), inCls = a => clsIds.has(a.s.ProgramID);   // Version 8.1: rates come from classes only; meetings record who came
 
   let disciples = D.Disciples.filter(d => (o.allStatus || (d.Status || "Active") === "Active") && (!o.cat || catOf(d) === o.cat));
   if (o.program) {
-    const ids = new Set(D.Enrollments.filter(e => e.ProgramID === o.program && (e.Status || "Enrolled") === "Enrolled").map(e => e.DiscipleID));
+    const ids = clsIds.has(o.program) ? new Set(D.Enrollments.filter(e => e.ProgramID === o.program && (e.Status || "Enrolled") === "Enrolled").map(e => e.DiscipleID))
+      : new Set(D.Attendance.filter(a => (sessById[a.SessionID] || {}).ProgramID === o.program).map(a => a.DiscipleID));   // a meeting has no list: whoever came
     disciples = disciples.filter(d => ids.has(d.DiscipleID));
   }
   const att = D.Attendance.map(a => ({...a, s: sessById[a.SessionID]})).filter(a => a.s && inProg(a.s.ProgramID));
@@ -2174,7 +2188,7 @@ function model(o = state, D = dashView()) {
 
   const people = disciples.map(d => {
     const id = d.DiscipleID;
-    const mine = (attPBy.get(id) || []).filter(a => a.Status !== "Excused");
+    const mine = (attPBy.get(id) || []).filter(a => inCls(a) && a.Status !== "Excused");
     const went = mine.filter(a => isIn(a.Status)).length;
     const last = lastBy.has(id) ? new Date(lastBy.get(id)) : null;
     const days = last ? Math.round((TODAY - last) / DAY) : null;
@@ -2193,14 +2207,14 @@ function model(o = state, D = dashView()) {
 
   // weekly trend
   const wk = new Map();
-  attP.filter(a => a.Status !== "Excused").forEach(a => {
+  attP.filter(a => inCls(a) && a.Status !== "Excused").forEach(a => {
     const dt = parseD(a.s.Date), mon = new Date(dt - ((dt.getDay() + 6) % 7) * DAY), k = mon.toISOString().slice(0,10);
     const w = wk.get(k) || {k, d: mon, exp: 0, inn: 0, sessions: new Set()};
     w.exp++; if (isIn(a.Status)) w.inn++; w.sessions.add(a.SessionID); wk.set(k, w);
   });
   const weeks = [...wk.values()].sort((a,b) => a.d - b.d);
 
-  const progStats = progs.filter(p => inProg(p.ProgramID)).map(p => {
+  const progStats = progs.filter(p => inProg(p.ProgramID) && clsIds.has(p.ProgramID)).map(p => {
     const a = attP.filter(x => x.s.ProgramID === p.ProgramID && x.Status !== "Excused");
     const s = subsP.filter(x => x.a.ProgramID === p.ProgramID && x.Status !== "Excused");
     const sess = new Set(a.map(x => x.SessionID)).size;
@@ -2219,14 +2233,12 @@ function model(o = state, D = dashView()) {
   const fu30 = (D.FollowUps || []).filter(f => parseD(f.Date) >= new Date(TODAY - 30 * DAY)).length;
 
   // attendance by meeting type (counts everyone who came, including visitors)
-  const firstSeen = {};
-  D.Attendance.forEach(a => { const s = sessById[a.SessionID]; if (!s || !isIn(a.Status)) return; const d = String(s.Date).slice(0, 10); if (!firstSeen[a.DiscipleID] || d < firstSeen[a.DiscipleID]) firstSeen[a.DiscipleID] = d; });
   const progType = Object.fromEntries(progs.map(p => [p.ProgramID, p.Type || p["Program Name"]]));
   const tmap = new Map(), attBySess = group(D.Attendance, "SessionID");
   D.Sessions.filter(s => inProg(s.ProgramID) && parseD(s.Date) >= from).forEach(s => {
     const type = s["Meeting Type"] || progType[s.ProgramID] || "Other", t = tmap.get(type) || {type, meetings: 0, total: 0, firsts: 0, last: null};
     const came = (attBySess.get(s.SessionID) || []).filter(a => isIn(a.Status));
-    t.meetings++; t.total += came.length; t.firsts += came.filter(a => firstSeen[a.DiscipleID] === String(s.Date).slice(0, 10)).length;
+    t.meetings++; t.total += came.length; t.firsts += came.filter(a => isFirst(s, a.DiscipleID)).length;
     const d = parseD(s.Date); if (!t.last || d > t.last) t.last = d; tmap.set(type, t);
   });
   const typeStats = [...tmap.values()].sort((a, b) => b.total - a.total);
@@ -2273,12 +2285,12 @@ function sparkline(vals) {
 /** Four numbers, each compared with the period before. */
 function renderKpis(M) {
   const V = dashView(), days = Number(state.period) || 0, end = new Date(TODAY.getTime() + DAY), from = M.from;
-  const sess = {}; V.Sessions.forEach(s => { if (s.Status !== "No class" && (!state.program || s.ProgramID === state.program)) sess[s.SessionID] = parseD(s.Date); });
+  const sess = {}, cls = {}; V.Sessions.forEach(s => { if (isClassSess(s)) cls[s.SessionID] = 1; if (s.Status !== "No class" && (!state.program || s.ProgramID === state.program)) sess[s.SessionID] = parseD(s.Date); });
   const catOk = id => { if (!state.cat) return true; const d = person(id); return d && catOf(d) === state.cat; };
   const calc = (a, b) => {
     let came = 0, abs = 0; const ppl = new Set();
     V.Attendance.forEach(x => { const d = sess[x.SessionID]; if (!d || d < a || d >= b || !catOk(x.DiscipleID)) return;
-      if (x.Status === "Present" || x.Status === "Late" || x.Status === "Visitor") { came++; ppl.add(x.DiscipleID); } else if (x.Status === "Absent") abs++; });
+      if (x.Status === "Present" || x.Status === "Late" || x.Status === "Visitor") { if (cls[x.SessionID]) came++; ppl.add(x.DiscipleID); } else if (x.Status === "Absent") abs++; });
     const newp = V.Disciples.filter(d => { const j = parseD(d["Date Joined"]); return j && j >= a && j < b && (!state.cat || catOf(d) === state.cat); }).length;
     const dec = (V.Decisions || []).filter(x => { const d = parseD(x.Date); return d && d >= a && d < b && (!state.program || x.ProgramID === state.program); }).length;
     return {rate: came + abs ? came / (came + abs) : null, ppl: ppl.size, newp, dec};
@@ -2289,7 +2301,7 @@ function renderKpis(M) {
     return `<span class="chg ${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"} ${Math.abs(d)}${isPct ? " points" : ""} vs previous ${days} days</span>`; };
   const per = days ? `last ${days} days` : "all time";
   const tiles = [
-    ["Attendance rate", pct(now.rate), `came ÷ expected · ${per}`, chg(now.rate, before && before.rate, true) + sparkline(M.weeks.map(w => w.inn / w.exp)), now.rate != null && now.rate < (M.set.minAttendance ?? .6) ? "alert" : ""],
+    ["Class attendance", pct(now.rate), `came ÷ expected in classes · ${per}`, chg(now.rate, before && before.rate, true) + sparkline(M.weeks.map(w => w.inn / w.exp)), now.rate != null && now.rate < (M.set.minAttendance ?? .6) ? "alert" : ""],
     ["People who came", now.ppl, per, chg(now.ppl, before && before.ppl)],
     ["New people", now.newp, `joined · ${per}`, chg(now.newp, before && before.newp)],
     ["Decisions", now.dec, per, chg(now.dec, before && before.dec)]];
@@ -2299,7 +2311,7 @@ function renderKpis(M) {
 function renderTrend(M) {
   const el = $("#trend"), W = el.clientWidth || 640, H = 230, L = 38, R = 14, T = 14, B = 32, weeks = M.weeks;
   $("#trendNote").textContent = weeks.length ? `${weeks.length} weeks · ${weeks.reduce((s,w) => s + w.sessions.size, 0)} sessions` : "";
-  if (!weeks.length) { el.innerHTML = '<div class="empty">No sessions recorded in this period. Add sessions and attendance to see the trend.</div>'; return; }
+  if (!weeks.length) { el.innerHTML = '<div class="empty">No classes marked in this period.</div>'; return; }
   const x = i => weeks.length === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (weeks.length - 1);
   const y = v => T + (1 - v) * (H - T - B);
   const ticks = [0, .25, .5, .75, 1];
@@ -2618,7 +2630,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.26b";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.27";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2841,14 +2853,14 @@ const WELCOME = {
   reg: [["Welcome, registrar", "You mark who comes to the meetings given to you. They are on <b>Today</b>."],
         ["Open the meeting", "On <b>Today</b>, tap <b>Mark</b> beside the meeting. Others are under <b>Attendance</b>."],
         ["Find or register people", "Type a name or phone in the one search box. Tap them if they are there; if not, tap <b>+ Add … as a new person</b>."],
-        ["Mark and save", "Tap <b>P</b>, <b>L</b> or <b>A</b>; each tap is saved at once. The app says what details are missing: tap <b>Fill in</b>. Someone gave their life to Christ? Tap their name, then <b>✝ Decision</b>. At the end tap <b>✓ Done</b>."]],
+        ["Mark and save", "At a <b>meeting</b> tap <b>+ Present</b>; in a <b>class</b> tap <b>P</b>, <b>L</b> or <b>A</b>. Each tap is saved at once. The app says what details are missing: tap <b>Fill in</b>. Someone gave their life to Christ? Tap <b>✝ Decision</b> beside them. At the end tap <b>✓ Done</b>."]],
   cl:  [["Welcome, class leader", "You look after your discipleship class. It is on <b>Today</b>."],
         ["See your class at a glance", "<b>Attendance</b> shows classes not marked yet, who missed 3 classes or more, and visitors to invite."],
         ["Mark the class", "Check the date, then tap <b>P</b>, <b>L</b> or <b>A</b> beside each name; each tap is saved at once. At the end tap <b>✓ Done</b>: anyone not marked is saved as absent."],
         ["Visitors and no-class days", "Use <b>Visitor today</b> for people only visiting. If the class did not meet, tap <b>No class this day</b> at the top."]],
   pl:  [["Welcome, program leader", "You lead outreaches and programs. You see only what you lead."],
         ["Create the meeting", "Open <b>Meetings</b> and tap <b>+ New meeting</b>: choose the program, the date and who will register people."],
-        ["Mark who came", "Search a name or phone (or add them new) and tap <b>P</b>; each tap saves. <b>✓ Done</b> at the end: not marked = absent."],
+        ["Record who came", "Search a name or phone (or add them new) and tap <b>+ Present</b>; it saves at once. <b>✓ Done</b> at the end."],
         ["Act on it", "<b>Meetings at a glance</b> shows new faces to invite to a class and regulars who stopped coming — with their phone numbers."]],
   co:  [["Welcome, counselor", "You follow up the people given to you."],
         ["Open Follow-ups", "<b>To contact</b> has decisions, absences and newcomers. Start with the decisions."],
@@ -2882,9 +2894,16 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.27", name: "Version 8.1", date: "27 Dec 2026", title: "Meetings record who came", items: [
+    {who: () => !!PERMS.meetings, i: "✓", t: "Meetings have no fixed list", x: "Search a person and tap <b>+ Present</b>. Only people who came are shown. Nobody is absent, late or a visitor at a meeting, and inactive people can be found too. Classes stay as they are.", go: () => showView("meet")},
+    {who: () => !!PERMS.decisions, i: "✝", t: "Decision in one tap", x: "<b>✝ Decision</b> shows right after you add someone, and beside every name."},
+    {who: () => !!(PERMS.meetings || PERMS.reports), i: "🆕", t: "First-timers", x: "<b>First time</b> shows beside the name. The meeting report counts them the same way and can list their names."},
+    {who: () => !!(PERMS.register || PERMS.disciples), i: "⛪", t: "Search the church", x: "On a person, type the church name and tap it. Not there? Tap <b>+ Add</b>."},
+    {who: () => !!(PERMS.classes || PERMS.disciples), i: "📊", t: "Attendance rate from classes only", x: "Meetings no longer raise or lower a disciple's rate. Their record shows how many meetings they came to."}
+  ]},
   {v: "2026.12.26b", name: "Version 8.0.3", date: "26 Dec 2026", title: "No-class days fixed", items: [
     {who: () => !!(PERMS.classes || (PERMS.markClasses || []).length), i: "📅", t: "No class means no absences", x: "<b>No class this day</b> is now at the top of the class. If nobody is marked, <b>✓ Done</b> first asks if the class met. A no-class day never counts anyone absent."},
-    {who: () => !!(PERMS.classes || PERMS.meetings), i: "✓", t: "Done now counts the rest absent", x: "<b>✓ Done</b> said it did, but did not save them. Only people marked by hand were saved as absent. To complete an older date, open it and tap <b>✓ Done</b> again."}
+    {who: () => !!(PERMS.classes || (PERMS.markClasses || []).length), i: "✓", t: "Done now counts the rest absent", x: "<b>✓ Done</b> said it did, but did not save them. Only people marked by hand were saved as absent. To complete an older date, open it and tap <b>✓ Done</b> again."}
   ]},
   {v: "2026.12.24i", name: "Version 8.0.1", date: "24 Dec 2026", title: "Messages fixed", items: [
     {who: () => !!PERMS.sms, i: "✉", t: "Message invited people and churches again", x: "Messages to people you invited, church contacts and pasted numbers stopped with \"Nobody to send to\". That is fixed, and their names now show in the list.", go: () => showView("sms")},
@@ -2893,7 +2912,7 @@ const NEWS = [
   {v: "2026.12.24g", name: "Version 8.0", date: "24 Dec 2026", title: "A simpler app", items: [
     {who: () => true, i: "🧭", t: "A shorter menu", x: "Screens that belong together are now <b>tabs at the top</b>: People, Attendance, Mobilize, Money &amp; reports, Admin. Nothing was removed. Your settings, profile, notices and Sign out are under <b>your name</b>. On a computer, right-click a menu line to open it in a new tab."},
     {who: () => !isMobOnly(), i: "☀", t: "Today shows what is waiting", x: "Big buttons first, then a <b>To do</b> list: today's meeting, classes not marked, decisions waiting. One button on each line.", go: () => showView("home")},
-    {who: () => !!(PERMS.meetings || PERMS.classes), i: "✓", t: "Names first: P, L, A", x: "Tap <b>P</b> (present), <b>L</b> (late) or <b>A</b> (absent) beside each name. Tap the <b>name</b> for Excused, a decision or their details. The rest is under <b>⋯ More</b>."},
+    {who: () => !!(PERMS.classes || (PERMS.markClasses || []).length), i: "✓", t: "Names first: P, L, A", x: "In a class, tap <b>P</b> (present), <b>L</b> (late) or <b>A</b> (absent) beside each name. Tap the <b>name</b> for Excused or their details. The rest is under <b>⋯ More</b>."},
     {who: () => !!PERMS.register && !!(PERMS.meetings || PERMS.classes), i: "👤", t: "Fill in what is missing", x: "Mark someone present and the app says what we lack (gender, phone, area, community). Tap <b>Fill in</b>. While you type a new person, it shows who it <b>may already be</b>."},
     {who: () => !!(PERMS.classes || (PERMS.markClasses || []).length), i: "⬆", t: "Upload attendance", x: "On a class, <b>⬆ Upload attendance</b> takes the Living Seed register."},
     {who: () => !!PERMS.followups, i: "💬", t: "Follow-ups in three tabs", x: "<b>To contact</b>, <b>In follow-up</b> and <b>Done</b>. Tap <b>Reached</b>, <b>No answer</b> or <b>Visited</b> on the card and it is logged.", go: () => showView("fu")},
@@ -3283,9 +3302,7 @@ function fieldsHTML(spec, rec, prefix) {
     const id = prefix + f.replace(/\W+/g, "_"), v = rec[f] ?? "", req = x.req ? ' <span class="req">*</span>' : "";
     let input;
     if (type.startsWith("list:")) input = `<select id="${id}" data-f="${esc(f)}">${options(L(type.slice(5)), String(v), x.noBlank ? null : undefined)}</select>`;
-    else if (type === "churchpick") { const chs = (DATA.Churches && DATA.Churches.length ? DATA.Churches : DATA.ChurchNames || []).slice().sort((a, b) => String(a["Church Name"]).localeCompare(String(b["Church Name"])));
-      if (!chs.length) return "";
-      input = `<select id="${id}" data-f="${esc(f)}">${opt("", "— no church / not known —", !v)}${chs.map(c => opt(c.ChurchID, c["Church Name"] + (c.Area ? " · " + c.Area : ""), c.ChurchID === v)).join("")}</select>`; }
+    else if (type === "churchpick") input = churchPickHTML(id, rec);   // 44-church-pick.js
     else if (type === "select") input = `<select id="${id}" data-f="${esc(f)}">${x.options.map(([ov, ol]) => opt(ov, ol, String(ov) === String(v))).join("")}</select>`;
     else if (type === "textarea") input = `<textarea id="${id}" data-f="${esc(f)}">${esc(v)}</textarea>`;
     else if (type === "year") input = `<input type="number" id="${id}" data-f="${esc(f)}" value="${esc(v)}" min="1900" max="${TODAY.getFullYear()}" inputmode="numeric" placeholder="e.g. 1998">`;
@@ -3445,6 +3462,8 @@ function drawMeeting() {
   DATA.Attendance.filter(a => a.SessionID === s.SessionID).forEach(a => MEET.marks[a.DiscipleID] = {status: a.Status, notes: a.Notes || "", saved: true});
   const draft = DRAFT.get("m", s.SessionID), restored = draft ? restoreDraft(draft, MEET.marks) : 0;
   if (draft && !restored) DRAFT.clear("m", s.SessionID);
+  // Version 8.1: only who came. A copy kept by an older app may hold absent or late.
+  Object.values(MEET.marks).forEach(m => { m.status = cameSt(m.status) ? "Present" : m.status ? "Remove" : ""; });
   const locked = s.Status === "Closed" && !["Admin", "Center Leader"].includes(USER.role) && !PERMS.leads.includes(s.ProgramID);
   const regs = regList(s).map(leaderName).filter(Boolean);
   const mp0 = progOf(s.ProgramID), rep = typeof canReportMeeting === "function" && canReportMeeting(s.SessionID), any = Object.values(MEET.marks).some(m => cameSt(m.status));
@@ -3452,7 +3471,7 @@ function drawMeeting() {
     <button type="button" class="btn small backlist" data-back="m">← All meetings</button>
     <div class="ptitle mhead"><div><h2>${esc(s["Program Name"] || mp0["Program Name"])}</h2>
       <span class="note">${dstr(s.Date)}${s.Location ? " · " + esc(s.Location) : ""}${progGender(mp0) ? ` · ${forWord(progGender(mp0))} only` : ""}${s.Status === "Closed" ? ' · <b class="warnt">closed</b>' : ""}</span></div>
-      <div class="actions">${locked ? "" : '<button class="btn small" id="mAll">✓ Everyone present</button>'}${rep && any ? '<button class="btn small" id="mRep">📄 Make report</button>' : ""}</div></div>
+      <div class="actions">${rep && any ? '<button class="btn small" id="mRep">📄 Make report</button>' : ""}</div></div>
     <div id="mDraft"></div>
     ${locked ? '<div class="notice">This meeting is closed. Ask a Center Leader to reopen it if something needs to change.</div>' : ""}
     <div class="mwork"><div class="mlist">
@@ -3462,17 +3481,17 @@ function drawMeeting() {
       <div class="marks" id="mMarks"></div>
       <div class="err-box" id="mErr"></div>
       <details class="mmore"${window.__OPEN_OPTSECS__ ? " open" : ""}><summary>⋯ More</summary>
-        <div class="seg" id="mF" role="group" aria-label="Show on the list">${[["", "All"], ["in", "Present"], ["out", "Absent"], ["dec", "✝ Decision"]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === ""}">${l}</button>`).join("")}</div>
+        <div class="seg" id="mF" role="group" aria-label="Show on the list">${[["", "All"], ["first", "First time"], ["dis", "Disciples"], ["dec", "✝ Decision"]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === ""}">${l}</button>`).join("")}</div>
         <div class="msum" id="mSum"></div>
         <p class="note">${esc(meetingType(s))}${s.Topic ? " · " + esc(s.Topic) : ""}${regs.length ? " · Registrar: " + esc(regs.join(", ")) : ""}</p>
         <div class="actions">${PERMS.sms ? '<button class="btn small" id="mMsg">✉ Message who came</button>' : ""}${PERMS.download ? '<button class="btn small" id="mDl">⬇ Contact list</button>' : ""}${rep ? `${any ? "" : '<button class="btn small" id="mRep">📄 Report</button>'}<button class="btn small" id="mGift">🎁 Gifts</button>` : ""}${canManageMeeting(s) ? '<button class="btn small" id="mEdit">Edit meeting</button><button class="btn small" id="mDel">Delete meeting</button>' : ""}</div></details>
-      ${locked ? "" : '<div class="savebar"><div class="counts" id="mCounts"></div><button class="btn primary" id="mSave" title="Everyone on the list not marked is counted absent">✓ Done</button></div>'}
+      ${locked ? "" : '<div class="savebar"><div class="counts" id="mCounts"></div><button class="btn primary" id="mSave" title="Everything is already saved. Back to the meetings">✓ Done</button></div>'}
     </div><aside class="mperson" id="mPerson"></aside></div>
     <div id="mReg"></div>`;
   drawMarks(s, locked);
   if ($("#mMsg")) $("#mMsg").addEventListener("click", () => { if (MEET.dirty && dirtyGuard()) return; const d = String(s.Date).slice(0, 10);
     messagePeople(cameSet(s.SessionID), `who came to ${s["Program Name"] || progLabel(s.ProgramID)} on ${dstr(d)}`, {prog: s.ProgramID, date: d, att: "came"}); });
-  if ($("#mDl")) $("#mDl").addEventListener("click", () => downloadPeople("contacts", [...new Set([...enrolledIn(s.ProgramID), ...Object.keys(MEET.marks)])], (s["Program Name"] || "") + " " + String(s.Date).slice(0, 10), $("#mDl")));
+  if ($("#mDl")) $("#mDl").addEventListener("click", () => downloadPeople("contacts", Object.keys(MEET.marks).filter(id => cameSt(MEET.marks[id].status)), (s["Program Name"] || "") + " " + String(s.Date).slice(0, 10), $("#mDl")));
   if (restored && !locked) { MEET.dirty = true; drawMeetCounts(); draftNotice($("#mDraft"), restored, draft.at, () => { DRAFT.clear("m", s.SessionID); MEET.dirty = false; drawMeeting(); }); }
   if ($("#mRep")) { $("#mRep").onclick = () => openReport("meeting", s.SessionID); $("#mGift").onclick = () => openGifts(s.SessionID); }   // Version 7.6
   if (canManageMeeting(s)) {
@@ -3489,64 +3508,58 @@ function drawMeeting() {
   { const mp = progOf(s.ProgramID);
     personBox($("#mPBox"), {label: "Find or add a person", placeholder: "🔍 Name or phone number", list: () => DATA.Directory,
       skip: d => !!(MEET.marks[d.DiscipleID] && MEET.marks[d.DiscipleID].status && MEET.marks[d.DiscipleID].status !== "Remove"),
-      hide: d => wrongGender(mp, d) ? `this meeting is for ${forWord(progGender(mp))} only` : "", pickLabel: "+ Present", newOk: !!PERMS.register, heading: "Not on this list yet", onType: q => { LISTF.m.q = q; applyListFilter("m"); },
+      hide: d => wrongGender(mp, d) ? `this meeting is for ${forWord(progGender(mp))} only` : "", pickLabel: "+ Present", newOk: !!PERMS.register, heading: "Not recorded at this meeting yet", onType: q => { LISTF.m.q = q; applyListFilter("m"); },
       pick: (d, btn, inp) => { inp.value = ""; inp.dispatchEvent(new Event("input")); meetMark(s, d.DiscipleID, "Present"); justAdded("m", s, d.DiscipleID); },
       onNew: (pre, inv) => drawQuickReg(s, pre, inv)}); }
-  $("#mAll").addEventListener("click", () => {   // Version 7.0: everyone present, asked first, saved, with Undo
-    const ids = [...$("#mMarks").querySelectorAll(".mark")].map(r => r.dataset.id).filter(id => { const m = MEET.marks[id]; return !m || !m.status || m.status === "Remove"; });
-    if (!ids.length) { toast("Everyone on the list is already marked."); return; }
-    askSure({title: `Mark ${ids.length} as present?`, text: `Everyone on the list not marked yet (${ids.length}) is marked present and saved. Then tap the few who were absent or late.`, yes: "Mark them present", no: "Not now"}).then(ok => {
-      if (!ok) return;
-      ids.forEach(id => { MEET.marks[id] = Object.assign(MEET.marks[id] || {notes: ""}, {status: "Present", saved: false}); });
-      MEET.dirty = true; drawMarks(s, false); qmFlush("m", s).catch(() => {});
-      undoBar(`${ids.length} marked present`, () => { ids.forEach(id => { MEET.marks[id] = Object.assign(MEET.marks[id], {status: "Remove", saved: false}); }); drawMarks(s, false); qmFlush("m", s).catch(() => {}); });
-    });
-  });
-  $("#mSave").addEventListener("click", () => {   // Version 7.0: marks are already saved; Done counts the rest absent
-    const left = [...$("#mMarks").querySelectorAll(".mark")].filter(r => { const m = MEET.marks[r.dataset.id]; return !m || !m.status || m.status === "Remove"; }).length;
-    const go = () => act($("#mSave"), () => qmFlush("m", s, {finish: true}).then(r => { DRAFT.clear("m", s.SessionID); MEET.dirty = false; return r || {}; }),
-      r => `Attendance done${r.autoAbsent ? ` — ${r.autoAbsent} not marked counted absent` : ""}.`, $("#mErr")).catch(() => {});
-    if (!left) return go();
-    askSure({title: "Finish this meeting's attendance?", text: `${left} on the list ${left === 1 ? "is" : "are"} not marked. They will be counted absent. You can still change any mark afterwards.`, yes: "Count them absent", no: "Keep marking"}).then(ok => { if (ok) go(); });
+  $("#mSave").addEventListener("click", () => {   // Version 8.1: everyone is saved as you tap; Done sends what still waits and goes back
+    const n = Object.values(MEET.marks).filter(m => cameSt(m.status)).length;
+    act($("#mSave"), () => qmFlush("m", s, {finish: true}).then(() => { if (qmPending("m").length) throw new Error("Some names are still waiting to be sent. Try again in a moment."); DRAFT.clear("m", s.SessionID); MEET.dirty = false; return {}; }),
+      () => n ? `Saved — ${n} came.` : "Nobody is recorded for this meeting yet.", $("#mErr")).then(() => { if (!n) return; closePerson(); MEET.sel = ""; renderMeet(); }).catch(() => {});
   });
 }
 
-function drawFound() {
-  const box = $("#mFound"), q = MEET.q;
-  if (q.length < 2) { box.innerHTML = ""; return; }
-  const mp = progOf((DATA.Sessions.find(x => x.SessionID === MEET.sel) || {}).ProgramID);
-  const all = DATA.Directory.filter(d => !(MEET.marks[d.DiscipleID] && MEET.marks[d.DiscipleID].status && MEET.marks[d.DiscipleID].status !== "Remove"))
-    .filter(d => (fullName(d) + " " + d.DiscipleID + " " + (d["Peace House Code"] || "")).toLowerCase().includes(q));
-  const hits = all.filter(d => !wrongGender(mp, d)).slice(0, 8), hidden = all.length - all.filter(d => !wrongGender(mp, d)).length;
-  box.innerHTML = hits.length ? hits.map(d => `<button class="prow" type="button" data-id="${esc(d.DiscipleID)}"><span class="r-main"><b>${esc(titled(d))}</b><small>${esc(d.DiscipleID)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}</small></span><span class="pill p-good">+ Add</span></button>`).join("")
-    + (hidden ? `<div class="note">${hidden} ${hidden === 1 ? "match is" : "matches are"} not shown: this meeting is for ${forWord(progGender(mp))} only.</div>` : "")
-    : `<div class="empty">No match. Use “Register a newcomer” if this is their first time.${hidden ? ` (${hidden} not shown: this meeting is for ${forWord(progGender(mp))} only.)` : ""}</div>`;
-}
-
+/** Version 8.1: a meeting has no list of members. It shows only the people recorded as having come. */
 function drawMarks(s, locked) {
-  const ids = new Set([...enrolledIn(s.ProgramID), ...Object.keys(MEET.marks)]);
-  const enrolled = new Set(enrolledIn(s.ProgramID));
-  const rows = [...ids].map(person).filter(Boolean).sort(byName);
-  const shown = rows.filter(d => !(MEET.marks[d.DiscipleID] && MEET.marks[d.DiscipleID].status === "Remove" && !enrolled.has(d.DiscipleID)));
-  $("#mCount").textContent = `${shown.length} on the list`;
-  $("#mMarks").innerHTML = shown.length ? shown.map(d => {
-    const m = MEET.marks[d.DiscipleID] || {}, st = m.status === "Remove" ? "" : m.status;
-    return markRow("m", d, st, {locked, extra: !enrolled.size || enrolled.has(d.DiscipleID) ? "" : "visitor", badge: decBadge(s, d), need: cameSt(st)}); }).join("")
-    : `<div class="empty">Nobody on the list yet.${locked ? "" : " Type a name above."}</div>`;
+  const shown = Object.keys(MEET.marks).filter(id => cameSt(MEET.marks[id].status)).map(id => person(id)).filter(Boolean).sort(byName);
+  $("#mCount").textContent = `${shown.length} came`;
+  $("#mMarks").innerHTML = shown.length ? shown.map(d => meetRow(s, d, locked)).join("")
+    : `<div class="empty">Nobody recorded yet.${locked ? "" : " Type a name or phone number above, then tap <b>+ Present</b>."}</div>`;
   if (!locked) drawMeetCounts(); else drawMeetSummary();
   wireListFilter("m"); psSync("m");
   $("#mMarks").onclick = e => {
     const row = e.target.closest(".mark"); if (!row) return; const id = row.dataset.id;
     if (e.target.closest("[data-person]")) return openPerson("m", s, id, locked);
-    const b = e.target.closest(".seg button"); if (!b || locked) return;
-    const m = MEET.marks[id] || (MEET.marks[id] = {status: "", notes: ""}), prev = m.status;
-    // tapping the pressed choice again takes it back: P or L → absent; A → not marked (people on the program's list)
-    const off = b.getAttribute("aria-pressed") === "true";
-    m.status = !off ? b.dataset.v : b.dataset.v !== "Absent" ? "Absent" : enrolled.has(id) ? "Remove" : "Absent"; m.notes = ""; MEET.dirty = true;
-    drawMarks(s, false); qmTap("m", s, id, prev);   // Version 7.0: saved at once
+    if (locked) return;
+    if (e.target.closest("[data-dec]")) return openDecision(s, id);
+    if (e.target.closest("[data-off]")) meetOff(s, id);
   };
   Object.keys(MEET.marks).forEach(id => qmRowState("m", id));
 }
+/** Takes someone off a meeting (recorded by mistake). A decision has to be removed first, so it is not left without its person. */
+function meetOff(s, id) {
+  if (decAt(s, id)) { toast("They have a decision at this meeting. Remove the decision first, then take them off.", true); return false; }
+  const m = MEET.marks[id]; if (!m) return false;
+  const prev = m.status; m.status = "Remove"; m.notes = ""; if (PS.id === id) closePerson();
+  drawMarks(s, false); qmTap("m", s, id, prev); return true;
+}
+
+/* ---------- first-timers (Version 8.1): the same rule as the report — see firstKeys_ and isFirst_ on the server ---------- */
+const FIRST = {src: null, n: -1, att: {}, dir: {}};
+function firstMaps() {
+  if (FIRST.src === DATA && FIRST.n === DATA.Attendance.length) return FIRST;
+  const sd = {}; DATA.Sessions.forEach(s => { sd[s.SessionID] = String(s.Date).slice(0, 10) + "|" + s.SessionID; });
+  const att = {}; DATA.Attendance.forEach(a => { const k = sd[a.SessionID]; if (k && cameSt(a.Status) && (!att[a.DiscipleID] || k < att[a.DiscipleID])) att[a.DiscipleID] = k; });
+  const dir = {}; (DATA.Directory || []).forEach(d => { dir[d.DiscipleID] = d; });
+  return Object.assign(FIRST, {src: DATA, n: DATA.Attendance.length, att, dir});
+}
+/** Is this meeting (or class date) the person's first time with us? */
+function isFirst(s, id) {
+  const F = firstMaps(), day = String(s.Date).slice(0, 10), k = day + "|" + s.SessionID, d = F.dir[id] || {}, own = F.att[id] || "";
+  if ((d.fk && d.fk < k) || (own && own < k)) return false;
+  const j = d.dj || String((person(id) || {})["Date Joined"] || "").slice(0, 10);
+  return !(j && j < day);
+}
+const isDisc = id => !!(firstMaps().dir[id] || {}).dis || isDisciple(DATA.Disciples.find(d => d.DiscipleID === id) || {});
 /* ---------- search and filter inside a marking list (rows are only hidden, marks are kept) ---------- */
 const LISTF = {m: {q: "", f: ""}, c: {q: "", f: ""}};
 function applyListFilter(k) {
@@ -3559,11 +3572,11 @@ function applyListFilter(k) {
     const id = r.dataset.id, m = marks[id] || {}, st = m.status === "Remove" ? "" : (m.status || "");
     const okQ = !q || q.split(/\s+/).every(w => (r.dataset.q || "").includes(w));
     const came = st === "Present" || st === "Late" || st === "Visitor";
-    const okF = !F.f || (F.f === "in" && came) || (F.f === "out" && (k === "m" ? !came : (st === "Absent" || st === "Excused"))) || (F.f === "none" && !st)
+    const okF = !F.f || (F.f === "in" && came) || (F.f === "out" && (st === "Absent" || st === "Excused")) || (F.f === "first" && sess && isFirst(sess, id)) || (F.f === "dis" && isDisc(id)) || (F.f === "none" && !st)
       || (F.f === "dec" && sess && !!decAt(sess, id));
     r.hidden = !(okQ && okF); if (!r.hidden) shown++;
   });
-  $("#" + k + "FN").textContent = q || F.f ? `${shown} of ${total} shown` : "";
+  $("#" + k + "FN").textContent = total && (q || F.f) ? `${shown} of ${total} shown` : "";
   let e = box.querySelector(".filter-empty"); if (e) e.remove();
   if (!shown && total) box.insertAdjacentHTML("beforeend", '<div class="empty filter-empty">Nobody on this list.</div>');
 }
@@ -3622,27 +3635,26 @@ function decisionPanel(s, row, id) {
   };
   const dl = p.querySelector(".decdel"); if (dl) dl.onclick = ev => { if (sure("Remove this decision?", "Remove it", "Keep it", true)) act(ev.target, () => api("deleteDecision", TOKEN, x.DecisionID), "Decision removed.").catch(() => {}); };
 }
-/** The meeting at a glance: who came, who is new, decisions — updates as you mark. */
+/** The meeting at a glance: who came, first-timers, disciples, decisions — updates as you record. */
+function meetNumbers(s) {
+  const came = Object.keys(MEET.marks).filter(id => cameSt(MEET.marks[id].status)), sex = g => came.filter(id => genderOf((person(id) || {}).Gender) === g).length;
+  return {came, m: sex("Male"), f: sex("Female"), firsts: came.filter(id => isFirst(s, id)).length, dis: came.filter(isDisc).length};
+}
 function drawMeetSummary() {
   const box = $("#mSum"), s = DATA.Sessions.find(x => x.SessionID === MEET.sel); if (!box || !s) return;
-  const vals = Object.entries(MEET.marks).filter(([, m]) => m.status && m.status !== "Remove");
-  const came = vals.filter(([, m]) => m.status === "Present" || m.status === "Late" || m.status === "Visitor").map(([id]) => id);
-  const before = new Set(DATA.Attendance.filter(a => a.SessionID !== s.SessionID && (a.Status === "Present" || a.Status === "Late" || a.Status === "Visitor") && String((DATA.Sessions.find(x => x.SessionID === a.SessionID) || {}).Date || "") < String(s.Date)).map(a => a.DiscipleID));
-  const firsts = came.filter(id => !before.has(id) && (() => { const d = person(id); return !d || !d["Date Joined"] || String(d["Date Joined"]).slice(0, 10) >= String(s.Date).slice(0, 10); })()).length;
-  const decs = (DATA.Decisions || []).filter(x => x.SessionID === s.SessionID), by = {};
+  const N = meetNumbers(s), decs = (DATA.Decisions || []).filter(x => x.SessionID === s.SessionID), by = {};
   decs.forEach(x => String(x.Decision || "").split(/,\s*/).forEach(t => { const k = t.indexOf("Other: ") === 0 ? "Other" : t; by[k] = (by[k] || 0) + 1; }));
   const tile = (lab, v, sub, cls) => `<div class="stat${cls ? " " + cls : ""}"><span>${lab}</span><b>${v}</b>${sub ? `<span>${sub}</span>` : ""}</div>`;
-  box.innerHTML = `<div class="stats">${tile("Came", came.length, `of ${$("#mMarks").querySelectorAll(".mark").length} on the list`)}${tile("New faces", firsts, "first time at a meeting")}
-    ${tile("Decisions", decs.length, decs.length ? `${Math.round(100 * decs.length / Math.max(1, came.length))}% of those who came` : "none yet", decs.length ? "stat-dec" : "")}${tile("Absent", $("#mMarks").querySelectorAll(".mark").length - came.length - vals.filter(([, m]) => m.status === "Excused").length, "not marked present")}</div>
+  box.innerHTML = `<div class="stats">${tile("Came", N.came.length, `${N.m} male · ${N.f} female`)}${tile("First time", N.firsts, "first time with us")}${tile("Disciples", N.dis, "of those who came")}
+    ${tile("Decisions", decs.length, decs.length ? `${Math.round(100 * decs.length / Math.max(1, N.came.length))}% of those who came` : "none yet", decs.length ? "stat-dec" : "")}</div>
     ${decs.length ? `<div class="pills" style="margin-top:8px">${L("Decision Type").filter(t => by[t]).map(t => `<span class="pill p-crit">✝ ${esc(DEC_LABEL[t] || t)}: ${by[t]}</span>`).join("")}</div>` : ""}`;
 }
 function drawMeetCounts() {
   drawMeetSummary();
-  const c = {Present: 0, Late: 0, Excused: 0}, rows = [...$("#mMarks").querySelectorAll(".mark")];
-  rows.forEach(r => { const m = MEET.marks[r.dataset.id]; const st = m && m.status === "Visitor" ? "Present" : m && m.status; if (c[st] != null) c[st]++; });
+  const s = DATA.Sessions.find(x => x.SessionID === MEET.sel); if (!s) return;
   if (MEET.dirty && MEET.sel) DRAFT.set("m", MEET.sel, {marks: marksOnly(MEET.marks)});
-  const absent = rows.length - c.Present - c.Late - c.Excused;
-  $("#mCounts").innerHTML = `<b>${c.Present + c.Late}</b> came${c.Late ? ` (${c.Late} late)` : ""}${c.Excused ? ` · ${c.Excused} excused` : ""}${absent > 0 ? ` · ${absent} not here` : ""}`;
+  const N = meetNumbers(s);
+  $("#mCounts").innerHTML = `<b>${N.came.length}</b> came${N.firsts ? ` · ${N.firsts} first time` : ""}${N.dis ? ` · ${N.dis} disciple${N.dis === 1 ? "" : "s"}` : ""}`;
 }
 
 /* QUICK (the short new-person form) and drawQuickReg are in 39-registration.js (Version 8.0). */
@@ -3770,7 +3782,7 @@ function meetOverview(sessions) {
   const sDate = {}; DATA.Sessions.forEach(s => { sDate[s.SessionID] = String(s.Date).slice(0, 10); });
   const first = {}; DATA.Attendance.forEach(a => { if (!cameSt(a.Status) || !sDate[a.SessionID]) return; const d = sDate[a.SessionID]; if (!first[a.DiscipleID] || d < first[a.DiscipleID].d || (d === first[a.DiscipleID].d && a.SessionID < first[a.DiscipleID].s)) first[a.DiscipleID] = {d, s: a.SessionID}; });
   const cameAt = s => Object.entries(att[s.SessionID] || {}).filter(([, st]) => cameSt(st)).map(([id]) => id);
-  const newAt = s => cameAt(s).filter(id => first[id] && first[id].s === s.SessionID);
+  const newAt = s => cameAt(s).filter(id => isFirst(s, id));
   const decAt_ = s => (DATA.Decisions || []).filter(x => x.SessionID === s.SessionID);
   const total = recent.reduce((n, s) => n + cameAt(s).length, 0), newN = recent.reduce((n, s) => n + newAt(s).length, 0);
   const decs = recent.flatMap(decAt_), decNew = (DATA.Decisions || []).filter(x => (x.Status || "New") === "New"), noCoun = decNew.filter(x => !x.CounselorID);
@@ -3792,7 +3804,7 @@ function meetOverview(sessions) {
   pane.innerHTML = `<div class="ptitle"><div><h2>Meetings at a glance</h2><span class="note">Last 90 days · tap a meeting to mark attendance and decisions.</span></div>${PERMS.createMeeting ? '<div class="actions"><button type="button" class="btn small primary" id="ovNew">+ New meeting</button></div>' : ""}</div>
     ${todays.length ? todays.map(s => `<div class="notice warn ovdue"><span><b>Today: ${esc(s["Program Name"] || progLabel(s.ProgramID))}</b> — ${cameAt(s).length} marked so far.</span><button type="button" class="btn small primary" data-ovopen="${esc(s.SessionID)}">Mark now</button></div>`).join("") : ""}
     <div class="stats">${ovTile("Meetings", recent.length, "held in the last 90 days")}${ovTile("Attendance", total, recent.length ? `about ${Math.round(total / recent.length)} per meeting` : "")}
-      ${ovTile("New faces", newN, "first time with us")}${ovTile("Decisions", decs.length, decNew.length ? `${decNew.length} not followed up yet${noCoun.length ? ` · ${noCoun.length} with no counselor` : ""}` : "all followed up", decNew.length ? "stat-crit" : "")}</div>
+      ${ovTile("First time", newN, "first time with us")}${ovTile("Decisions", decs.length, decNew.length ? `${decNew.length} not followed up yet${noCoun.length ? ` · ${noCoun.length} with no counselor` : ""}` : "all followed up", decNew.length ? "stat-crit" : "")}</div>
     ${decNew.length && PERMS.followups ? `<div class="notice warn ovdue"><span><b>${decNew.length} decision${decNew.length === 1 ? "" : "s"}</b> waiting for follow-up${noCoun.length ? ` — ${noCoun.length} still need a counselor` : ""}.</span><button type="button" class="btn small" id="ovFu">Open Follow-ups</button></div>` : ""}
     <div class="ovsec"><h3>Recent meetings</h3><div class="tbl-wrap"><table class="ovtbl"><thead><tr><th>Date</th><th>Meeting</th><th class="num">Came</th><th class="num">New</th><th class="num">✝ Dec.</th></tr></thead><tbody>
       ${byDate.slice(0, 8).map(s => `<tr data-ovopen="${esc(s.SessionID)}" tabindex="0"><td>${dstr(s.Date)}</td><td>${esc(s["Program Name"] || progLabel(s.ProgramID))}</td><td class="num"><b>${cameAt(s).length}</b></td><td class="num">${newAt(s).length}</td><td class="num">${decAt_(s).length || ""}</td></tr>`).join("")}
@@ -3912,7 +3924,7 @@ function drawClass() {
   // Version 7.0: one box — search first, then add to the class (or a visitor today), or add as new
   { const members = new Set(enrolledIn(p.ProgramID)), otherClass = id => ((DATA.Directory.find(x => x.DiscipleID === id) || {}).Classes || []).filter(c => c.id !== p.ProgramID).map(c => c.name);
     personBox($("#cPBox"), {label: "Find or add a person", placeholder: "🔍 Name or phone number", heading: "Not in this class", onType: q => { LISTF.c.q = q; applyListFilter("c"); }, list: () => DATA.Directory, skip: d => members.has(d.DiscipleID),
-      hide: d => wrongGender(p, d) ? `this class is for ${forWord(progGender(p))} only` : "", newOk: !!PERMS.register,
+      hide: d => wrongGender(p, d) ? `this class is for ${forWord(progGender(p))} only` : d.off ? "set them to Active in People first" : "", newOk: !!PERMS.register,
       extra: d => { const o = otherClass(d.DiscipleID); return o.length ? " · also in " + esc(o.join(", ")) : ""; },
       pickButtons: () => '<button type="button" class="btn small" data-act="visit" title="Came today but is not joining this class">Visitor today</button><button type="button" class="btn small primary" data-act="join">+ Add to class</button>',
       pick: (d, btn, inp) => { const visit = btn && btn.dataset.act === "visit"; inp.value = ""; inp.dispatchEvent(new Event("input"));
@@ -4310,7 +4322,7 @@ function drawDisOverview(list, st) {
       <div><h3>Gender</h3>${bars(count(d => genderOf(d.Gender)))}</div>
       <div><h3>Age group</h3>${bars(count(ageGroupOf))}</div>
       <div><h3>Area</h3>${bars(count(d => dfNorm(d.Area) || "Area not set"))}</div>
-      <div><h3>Class or program</h3>${bars(count(d => { const e = DATA.Enrollments.filter(x => x.DiscipleID === d.DiscipleID && (x.Status || "Enrolled") === "Enrolled").map(x => progLabel(x.ProgramID)); return e.length ? e[0] + (e.length > 1 ? " +" + (e.length - 1) : "") : "Not in a class or program"; }))}</div>
+      <div><h3>Class</h3>${bars(count(d => { const e = DATA.Enrollments.filter(x => x.DiscipleID === d.DiscipleID && (x.Status || "Enrolled") === "Enrolled").map(x => progLabel(x.ProgramID)); return e.length ? e[0] + (e.length > 1 ? " +" + (e.length - 1) : "") : "Not in a class"; }))}</div>
     </div>
     <div class="actions" style="margin-top:12px">${PERMS.download && n ? '<button type="button" class="btn small" id="ovDl">⬇ Download this list</button>' : ""}<button type="button" class="btn small" id="ovFilt">⚙ Filters</button></div>`;
   const dl = $("#ovDl"); if (dl) dl.onclick = e => { e.stopPropagation(); scrollTo({top: 0, behavior: "smooth"}); $("#dDl").click(); };
@@ -4343,7 +4355,8 @@ function drawDisProfile(st) {
       <div class="pills">${catPill(d)}${/^yes$/i.test(String(d["Do Not Message"] || "")) ? '<span class="pill p-mute" title="Left out of bulk SMS">🔕 Do not message</span>' : ""}${leader ? `<span class="pill p-warn">${esc(leader.Role)} (${esc(leader.LeaderID)})</span>` : ""}${p.flag && p.flag !== "part" ? pill(p.flag) : ""}${d["Spiritual Stage"] ? `<span class="pill p-mute">${esc(d["Spiritual Stage"])}</span>` : ""}${(d.Status || "Active") !== "Active" ? `<span class="pill p-warn">${esc(d.Status)}</span>` : ""}</div></div>
       <div class="actions">${canDo(d, "f") ? '<button class="btn" id="dFu">Log follow-up</button>' : ""}${canDo(d, "e") ? '<button class="btn primary" id="dEdit">Edit</button>' : ""}${PERMS.deleteDisciple ? '<button class="btn" id="dDel">Delete</button>' : ""}</div></div>
     <div class="stats">
-      <div class="stat"><span>Attendance</span><b>${pct(p.rate)}</b></div>
+      <div class="stat"><span>Class attendance</span><b>${pct(p.rate)}</b>${p.recorded ? `<span>${p.went} of ${p.recorded} class days</span>` : ""}</div>
+      <div class="stat"><span>Meetings came to</span><b>${attAll.filter(a => !isClassSess(sess[a.SessionID])).length}</b></div>
       <div class="stat"><span>Last attended</span><b style="font-size:18px">${p.last ? fmtD(p.last) : "—"}</b>${p.days != null ? `<span>${p.days} days ago</span>` : ""}</div>
       <div class="stat"><span>Assignments</span><b>${pct(p.comp)}</b>${p.asg ? `<span>${p.done} of ${p.asg} done</span>` : ""}</div>
       <div class="stat"><span>Follow-ups</span><b>${fus.length}</b>${fus[0] ? `<span>last ${dstr(fus[0].Date)}</span>` : ""}</div>
@@ -4379,10 +4392,9 @@ function discForm(isNew, d) {
   if (showContact) spec.push(["Address / Community", "Community", "text", {dl: "commList", ph: "e.g. Soul Clinic"}],
     ["sec", "Contact"], ["Orange #", "Orange number", "tel"], ["Lonestar #", "Lonestar number", "tel"], ["Email", "Email", "email", {full: 1, adv: 1}]);
   spec.push(["sec", "Church & journey"]);
-  const chs = (DATA.Churches && DATA.Churches.length ? DATA.Churches : DATA.ChurchNames || []).slice().sort((a, b) => String(a["Church Name"]).localeCompare(String(b["Church Name"])));
-  if (chs.length) spec.push(["ChurchID", "Church", "select", {options: [["", "— not in the list —"], ...chs.map(c => [c.ChurchID, c["Church Name"] + (c.Area ? " · " + c.Area : "")])], hint: "Not in the list? Type it under More details; it can be linked later."}]);
+  spec.push(["ChurchID", "Church", "churchpick", {full: 1}]);   // Version 8.1: search, or add when it is not there
   if (PERMS.assignCounselor) spec.push(["CounselorID", "Counselor (follows up in the app)", "select", {options: [["", "— none yet —"], ...counselors.map(l => [l.LeaderID, `${l["Full Name"]} (${l.Role}${genderOf(l.Gender) ? " · " + genderOf(l.Gender).toLowerCase() : " · gender not set"})`])], hint: "Women counsel women and men counsel men."}]);
-  spec.push(["Spiritual Stage", "Spiritual stage", "list:Spiritual Stage", {adv: 1}], ["Church Name", chs.length ? "Church name (if not in the list)" : "Church name", "text", {adv: 1}]);
+  spec.push(["Spiritual Stage", "Spiritual stage", "list:Spiritual Stage", {adv: 1}]);
   if (showContact) spec.push(["Church Address", "Church address", "text", {adv: 1}]);
   spec.push(["Date Joined", "Date joined", "date", {noFuture: 1, adv: 1}], ["How They Came", "How they came", "list:How They Came", {adv: 1}],
     ["Salvation Date", "Salvation date", "date", {noFuture: 1, adv: 1}], ["Gifts / Ministry Interest", "Gifts / ministry interest", "text", {adv: 1}],
@@ -7420,8 +7432,8 @@ function renderMe() {
     return;
   }
   const d = M.person, att = (M.attendance || []).slice().sort((a, b) => String(b.Date).localeCompare(String(a.Date)));
-  const counted = att.filter(a => a.Status !== "Excused"), came = counted.filter(a => a.Status === "Present" || a.Status === "Late" || a.Status === "Visitor");
-  const last = came[0], days = last ? Math.round((TODAY - parseD(last.Date)) / DAY) : null;
+  const meets = att.filter(a => a.Type !== CLASS_TYPE), allCame = att.filter(a => cameSt(a.Status)), counted = att.filter(a => a.Type === CLASS_TYPE && a.Status !== "Excused"), came = counted.filter(a => a.Status === "Present" || a.Status === "Late" || a.Status === "Visitor");
+  const last = allCame[0], days = last ? Math.round((TODAY - parseD(last.Date)) / DAY) : null;
   const sp = {Present: "p-good", Late: "p-warn", Absent: "p-crit", Excused: "p-mute", Visitor: "p-blue"};
   const enr = M.enrolments || [];
   const leadNoHead = leadershipBlock(M.role || roleShown(), M.leaderId || USER.id, M.leads || [], (M.registrar || []).slice().sort((a, b) => String(b.Date).localeCompare(String(a.Date))), M.counsels || {total: 0, disciples: 0}, null, true);
@@ -7434,7 +7446,8 @@ function renderMe() {
         <div class="ptitle"><div><h2>${esc(titled(d))}</h2><span class="note">${esc(d.DiscipleID)} · joined ${dstr(d["Date Joined"])}</span>
           <div class="pills">${catPill(d)}${d["Spiritual Stage"] ? `<span class="pill p-mute">${esc(d["Spiritual Stage"])}</span>` : ""}<span class="pill p-warn">${esc(M.role || roleShown())}</span></div></div></div>
         <div class="stats">
-          <div class="stat"><span>My attendance</span><b>${counted.length ? pct(came.length / counted.length) : "—"}</b><span>${came.length} of ${counted.length} meetings</span></div>
+          <div class="stat"><span>My class attendance</span><b>${counted.length ? pct(came.length / counted.length) : "—"}</b><span>${came.length} of ${counted.length} class days</span></div>
+          <div class="stat"><span>Meetings came to</span><b>${meets.length}</b></div>
           <div class="stat"><span>Last attended</span><b style="font-size:18px">${last ? fmtD(parseD(last.Date)) : "—"}</b>${days != null ? `<span>${days} days ago</span>` : ""}</div>
           <div class="stat"><span>Classes</span><b>${enr.filter(e => e.Status === "Enrolled").length}</b><span>currently enrolled</span></div>
           <div class="stat"><span>Category</span><b style="font-size:18px">${isDisciple(d) ? "Disciple" : "Participant"}</b>${d["Became Disciple"] ? `<span>since ${dstr(d["Became Disciple"])}</span>` : ""}</div>
@@ -7540,9 +7553,10 @@ function renderStats() {
   // gender × age
   const ga = AGE_GROUPS.concat(["Not recorded"]).map(g => { const ps = P.filter(d => ageGroup(ageOf(d)) === g); return [g, ps.length, ps.filter(d => d.Gender === "Male").length, ps.filter(d => d.Gender === "Female").length, ps.filter(d => d.Gender !== "Male" && d.Gender !== "Female").length]; });
   // programs
-  const progRows = dashView().Programs.map(p => { const ids = new Set(dashView().Enrollments.filter(e => e.ProgramID === p.ProgramID && (e.Status || "Enrolled") === "Enrolled").map(e => e.DiscipleID));
-    const ps = P.filter(d => ids.has(d.DiscipleID)); const came = new Set(dashView().Attendance.filter(a => (dashView().Sessions.find(s => s.SessionID === a.SessionID) || {}).ProgramID === p.ProgramID && (a.Status === "Present" || a.Status === "Late" || a.Status === "Visitor")).map(a => a.DiscipleID));
-    return [p["Program Name"], ps.length, ps.filter(d => d.Gender === "Male").length, ps.filter(d => d.Gender === "Female").length, P.filter(d => came.has(d.DiscipleID)).length, p.Type || ""]; }).sort((a, b) => b[1] - a[1] || b[4] - a[4]);
+  const progRows = dashView().Programs.map(p => { const cl = isClassProg(p), ids = new Set(dashView().Enrollments.filter(e => e.ProgramID === p.ProgramID && (e.Status || "Enrolled") === "Enrolled").map(e => e.DiscipleID));
+    const came = new Set(dashView().Attendance.filter(a => (dashView().Sessions.find(s => s.SessionID === a.SessionID) || {}).ProgramID === p.ProgramID && (a.Status === "Present" || a.Status === "Late" || a.Status === "Visitor")).map(a => a.DiscipleID));
+    const ps = P.filter(d => (cl ? ids : came).has(d.DiscipleID));
+    return [p["Program Name"], cl ? ps.length : "", ps.filter(d => d.Gender === "Male").length, ps.filter(d => d.Gender === "Female").length, P.filter(d => came.has(d.DiscipleID)).length, p.Type || ""]; }).sort((a, b) => b[1] - a[1] || b[4] - a[4]);
   // counselors
   const fuBy = {}; (dashView().FollowUps || []).forEach(f => { (fuBy[f.DiscipleID] = fuBy[f.DiscipleID] || []).push(f); });
   const counsel = new Map();
@@ -7558,7 +7572,7 @@ function renderStats() {
     statTable("area", "By area / community", "Addresses grouped into known areas (Duazon, Boystown, Marshall, R2, Harbel…).", ["Area"].concat(GROUP_HEAD.slice(1)), groupBy(P, areaOf)) +
     statTable("church", "By church", "Church names as written; spelling differences show separately.", ["Church"].concat(GROUP_HEAD.slice(1)), groupBy(P, d => d["Church Name"] ? titleCase(normKey(d["Church Name"])) : "")) +
     statTable("ga", "Age group and gender", ages.length < n ? `${n - ages.length} people have no year of birth yet.` : "", ["Age group", "People", "Men", "Women", "Gender unknown"], ga) +
-    statTable("prog", "Classes & programs", "Enrolled = on the class list; Attended = came at least once.", ["Program", "Enrolled", "Men", "Women", "Attended", "Type"], progRows) +
+    statTable("prog", "Classes & programs", "Enrolled = on the class list (meetings have no list); Attended = came at least once. Men and women: of the class list, or of those who came to a meeting.", ["Program", "Enrolled", "Men", "Women", "Attended", "Type"], progRows) +
     statTable("counsel", "By counselor", "Who follows up whom.", ["Counselor", "People", "Disciples", "Participants", "Need follow-up"].concat(PERMS.followups ? ["Follow-ups logged"] : []), counselRows) +
     statTable("how", "How they came", "", ["How they came"].concat(GROUP_HEAD.slice(1)), groupBy(P, d => d["How They Came"])) +
     statTable("marital", "Marital status", "", ["Marital status"].concat(GROUP_HEAD.slice(1)), groupBy(P, d => d["Marital Status"])) +
@@ -8458,13 +8472,13 @@ const GUIDES = [
 {
 "id": "attend",
 "i": "✅",
-"title": "Mark a meeting and register people",
-"sub": "P, L, A beside each name; fill in what is missing.",
-"who": "attend",
+"title": "Record a meeting and register people",
+"sub": "Search, tap Present, record a decision.",
+"who": "meet",
 "steps": [
 {
 "t": "Open the meeting",
-"x": "On <b>Today</b>, tap <b>Mark</b> beside the meeting. Another date: <b>Attendance → Meetings → Mark a date</b>.",
+"x": "On <b>Today</b>, tap <b>Mark</b> beside the meeting. Another date: <b>Attendance → Meetings → Open a meeting</b>.",
 "img": "attend-1.jpg",
 "alt": "Today's meeting in To do"
 },
@@ -8475,10 +8489,10 @@ const GUIDES = [
 "alt": "One search box"
 },
 {
-"t": "P, L, A",
-"x": "Tap <b>P</b> (present), <b>L</b> (late) or <b>A</b> (absent). Each tap is saved at once. Wrong tap? Tap the right one, or <b>Undo</b>.",
+"t": "Who came",
+"x": "A meeting has no fixed list: only people who came are shown. <b>First time</b> marks someone new with us. Tapped the wrong person? <b>✕</b> takes them off.",
 "img": "attend-3.jpg",
-"alt": "The list with P, L and A"
+"alt": "The people who came"
 },
 {
 "t": "Fill in what is missing",
@@ -8493,21 +8507,59 @@ const GUIDES = [
 "alt": "This may already be"
 },
 {
-"t": "Tap the name",
-"x": "For <b>Excused</b> with a reason, a <b>✝ Decision</b>, or to see and edit their details.",
+"t": "A decision",
+"x": "Tap <b>✝ Decision</b> right after adding someone, or beside their name. Tick it and tap <b>Save decision</b>.",
 "img": "attend-6.jpg",
-"alt": "The person"
+"alt": "Recording a decision"
 },
 {
 "t": "Done",
-"x": "At the end tap <b>✓ Done</b>. Anyone on the list not marked is counted absent (it asks first).",
+"x": "Everything is saved as you tap. At the end tap <b>✓ Done</b>.",
 "img": "attend-7.jpg",
 "alt": "The Done button"
 }
 ],
 "tips": [
-"Registrars marking the next day: a leader ticks you under <b>Who can mark this program's meetings</b> on the program. You can go back 7 days (Admins change it in Limits).",
-"Marks wait on the phone with no internet and send by themselves when it is back."
+"Recording it the next day: a leader ticks you under <b>Who can mark this program's meetings</b> on the program. You can go back 7 days (Admins change it in Limits).",
+"No internet? Keep going. It is sent by itself when the internet is back.",
+"Women's meetings accept only women, and men's meetings only men.",
+"Tap a name to see or edit the person's details."
+]
+},
+{
+"id": "clsmark",
+"i": "📘",
+"title": "Mark a discipleship class",
+"sub": "P, L, A beside each member; No class; Done.",
+"who": "mark",
+"steps": [
+{
+"t": "Open the class",
+"x": "Open <b>Attendance</b> and tap your class. Check the date at the top.",
+"img": "clsmark-1.jpg",
+"alt": "A class and its date"
+},
+{
+"t": "P, L, A",
+"x": "Tap <b>P</b> (present), <b>L</b> (late) or <b>A</b> (absent). Each tap is saved at once. Tap a <b>name</b> for Excused.",
+"img": "clsmark-2.jpg",
+"alt": "The class list with P, L and A"
+},
+{
+"t": "No class?",
+"x": "Tap <b>No class this day</b>, choose the reason and save. Nobody is counted absent.",
+"img": "clsmark-3.jpg",
+"alt": "No class this day"
+},
+{
+"t": "Done",
+"x": "Tap <b>✓ Done</b>. Members not marked are counted absent (it asks first).",
+"img": "clsmark-4.jpg",
+"alt": "The Done button"
+}
+],
+"tips": [
+"Only visiting today? Use <b>Visitor today</b>: visitors are never counted absent."
 ]
 },
 {
@@ -9344,7 +9396,7 @@ const GV = {g: null, i: 0};
 function guideMine(g) {
   if (HELP.all) return true;
   const P = PERMS || {};
-  return !!({all: true, attend: P.meetings || (P.markClasses || []).length, sms: P.sms, mark: (P.markClasses || []).length, counsel: P.followups, fin: P.finView, mobLetters: P.mobLetters || P.mobilize, mobManage: P.mobManage, reports: P.reports, top: isTop(), gmail: !!DATA.GoogleId, adm: !!USER && USER.role === "Admin", upload: (P.uploadProgs || []).length > 0 && !P.importLists})[g.who];
+  return !!({all: true, meet: P.meetings, attend: P.meetings || (P.markClasses || []).length, sms: P.sms, mark: (P.markClasses || []).length, counsel: P.followups, fin: P.finView, mobLetters: P.mobLetters || P.mobilize, mobManage: P.mobManage, reports: P.reports, top: isTop(), gmail: !!DATA.GoogleId, adm: !!USER && USER.role === "Admin", upload: (P.uploadProgs || []).length > 0 && !P.importLists})[g.who];
 }
 const guideImg = fn => (VIA_GOOGLE ? APP_LINK : "") + "help/guides/" + fn;
 /** The "Picture guides" cards at the top of Help. */
@@ -9798,7 +9850,7 @@ function personBox(el, o) {
     const shown = scored.slice(0, 8);
     const inv = (DATA.Invited || []).filter(x => (pm && x.pk === pm) || (words.length && words.every(w => String(x.n).toLowerCase().includes(w)))).slice(0, 3);
     const row = ({d, ph}) => { const why = o.hide && o.hide(d);
-      return `<div class="prow${why ? " muted" : ""}" data-pid="${esc(d.DiscipleID)}"><span class="r-main"><b>${esc(fullName(d))}</b><small>${esc(d.DiscipleID)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${d.Area ? " · " + esc(d.Area) : ""}${ph ? ' · <b class="okc">same phone</b>' : ""}${o.extra ? o.extra(d) : ""}${why ? " · " + esc(why) : ""}</small></span>
+      return `<div class="prow${why ? " muted" : ""}" data-pid="${esc(d.DiscipleID)}"><span class="r-main"><b>${esc(fullName(d))}</b><small>${esc(d.DiscipleID)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${d.Area ? " · " + esc(d.Area) : ""}${d.off ? ` · ${esc(d.off.toLowerCase())}` : ""}${ph ? ' · <b class="okc">same phone</b>' : ""}${o.extra ? o.extra(d) : ""}${why ? " · " + esc(why) : ""}</small></span>
         ${why ? "" : `<span class="actions">${o.pickButtons ? o.pickButtons(d) : `<button type="button" class="btn small primary" data-pick>${esc(o.pickLabel || "Use")}</button>`}</span>`}</div>`; };
     const canNew = o.newOk !== false && (words.length || pm);
     res.innerHTML = (shown.length ? `<div class="note pbh">${esc(o.heading || "Already in the list")}${scored.length > 8 ? ` (first 8 of ${scored.length} — type more)` : ""}:</div>` + shown.map(row).join("") : "")
@@ -9914,16 +9966,16 @@ function drawMeetOpen() {
   const box = $("#mOpen"); if (!box) return;
   const progs = markProgList(); if (!progs.length) { box.innerHTML = ""; return; }
   const last = remember("prog"), sel = progs.some(p => p.ProgramID === last) ? last : progs[0].ProgramID, back = Math.min(PERMS.markBack == null ? 7 : PERMS.markBack, 3650);
-  box.innerHTML = `<div class="mopen"><b>Mark a date</b><span class="note">Choose the program and the day it met — today, or an earlier day if you are marking late${back < 3650 ? ` (up to ${back} day${back === 1 ? "" : "s"} back)` : ""}.</span>
+  box.innerHTML = `<div class="mopen"><b>Open a meeting</b><span class="note">Choose the program and the day it met: today, or an earlier day if you are recording late${back < 3650 ? ` (up to ${back} day${back === 1 ? "" : "s"} back)` : ""}.</span>
     <div class="row"><select id="moProg" aria-label="Program">${progs.map(p => opt(p.ProgramID, p["Program Name"], p.ProgramID === sel)).join("")}</select>
     <input type="date" id="moDate" aria-label="Date" value="${todayStr()}" max="${todayStr()}" min="${dayAdd(-back)}">
-    <button type="button" class="btn primary" id="moGo">Open to mark</button></div><div class="err-box" id="moErr"></div></div>`;
+    <button type="button" class="btn primary" id="moGo">Open</button></div><div class="err-box" id="moErr"></div></div>`;
   $("#moGo").onclick = () => {
     const pid = $("#moProg").value, d = $("#moDate").value; if (!d) { $("#moErr").textContent = "Choose the date."; return; }
     remember("prog", pid);
     const got = DATA.Sessions.find(s => s.ProgramID === pid && String(s.Date).slice(0, 10) === d);
     if (got) { MEET.sel = got.SessionID; MEET.mode = "view"; renderMeet(); return; }
-    act($("#moGo"), () => apiRaw("openMeeting", TOKEN, pid, d), () => `Open to mark: ${dstr(d)}`, $("#moErr"))
+    act($("#moGo"), () => apiRaw("openMeeting", TOKEN, pid, d), () => `Meeting of ${dstr(d)} is open. Search a name to begin.`, $("#moErr"))
       .then(r => { if (r && r.sessionId) { MEET.sel = r.sessionId; MEET.mode = "view"; showView("meet"); } }).catch(() => {});
   };
 }
@@ -10206,7 +10258,7 @@ function mbApply(ids, extra, label) {
    Options: compare with before; show who gave. Out: WhatsApp text or PDF (print → Save as PDF).
    ===================================================================== */
 FIN.tab = FIN.tab || "";
-const REP = {kind: "meeting", key: "", month: "", year: "", compare: false, givers: false, data: null, busy: false, note: "", hide: {}, msg: "", msgEdited: false};
+const REP = {kind: "meeting", key: "", month: "", year: "", compare: false, givers: false, names: false, data: null, busy: false, note: "", hide: {}, msg: "", msgEdited: false};
 const REP_PARTS = [["people", "👥 People"], ["dec", "✝ Decisions"], ["money", "💵 Money"], ["gifts", "🎁 Gifts"], ["assets", "🏷 Assets"]];
 const repOn = k => !REP.hide[k];
 const GIFT_UNITS = ["pieces", "bags", "cartons", "boxes", "gallons", "dozens", "packs", "bundles", "bottles", "tins"];
@@ -10364,7 +10416,8 @@ function drawReport(el) {
       : REP.kind === "month" ? step("m", mName(REP.month), REP.month < thisM, [["m0", "This month", REP.month === thisM], ["m1", "Last month", REP.month === mAdd(thisM, -1)]])
       : step("y", REP.year, REP.year < thisY, [["y0", "This year", REP.year === thisY], ["y1", "Last year", REP.year === String(thisY - 1)]])}</div>
     <div class="repopts"><label class="switch"><input type="checkbox" id="repCmp"${REP.compare ? " checked" : ""}><span></span> Compare with before</label>
-      <label class="switch"><input type="checkbox" id="repGiv"${REP.givers ? " checked" : ""}><span></span> Show who gave</label></div>
+      <label class="switch"><input type="checkbox" id="repGiv"${REP.givers ? " checked" : ""}><span></span> Show who gave</label>
+      ${REP.kind === "meeting" ? `<label class="switch"><input type="checkbox" id="repNam"${REP.names ? " checked" : ""}><span></span> Names of first-timers</label>` : ""}</div>
   </section><div id="repOut"></div>`;
   const re = () => { REP.data = null; drawReport(el); };
   el.querySelectorAll("#repKind [data-k]").forEach(b => b.onclick = () => { REP.kind = b.dataset.k; re(); });
@@ -10374,10 +10427,11 @@ function drawReport(el) {
   el.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { const q = b.dataset.q;
     if (q === "m0") REP.month = thisM; if (q === "m1") REP.month = mAdd(thisM, -1); if (q === "y0") REP.year = thisY; if (q === "y1") REP.year = String(thisY - 1); re(); });
   $("#repCmp").onchange = e => { REP.compare = e.target.checked; re(); };
+  if ($("#repNam")) $("#repNam").onchange = e => { REP.names = e.target.checked; re(); };
   $("#repGiv").onchange = e => { REP.givers = e.target.checked; re(); };
   repLoad();
 }
-function repArgs() { return {kind: REP.kind, key: REP.kind === "meeting" ? REP.key : REP.kind === "month" ? REP.month : REP.year, compare: REP.compare, givers: REP.givers}; }
+function repArgs() { return {kind: REP.kind, key: REP.kind === "meeting" ? REP.key : REP.kind === "month" ? REP.month : REP.year, compare: REP.compare, givers: REP.givers, names: REP.kind === "meeting" && REP.names}; }
 function repLoad() {
   const out = $("#repOut"); if (!out) return;
   const a = repArgs(); if (!a.key) { out.innerHTML = '<div class="empty">Choose what to report on.</div>'; return; }
@@ -10405,7 +10459,8 @@ function repHTML(D) {
     ${repOn("people") ? `<h3>👥 People</h3><table class="reptbl"><tbody>
       ${R.kind === "meeting" ? row("Present", R.people.unique, "people.unique") : row("Meetings", R.meetings, "meetings") + row("Attendance at all meetings", R.people.visits, "people.visits") + row("Different people", R.people.unique, "people.unique")}
       ${row("Male", R.people.male, "people.male")}${row("Female", R.people.female, "people.female")}${R.people.unknown ? row("Gender not set", R.people.unknown, "") : ""}
-      ${row("First time", R.people.firstTime, "people.firstTime")}</tbody></table>
+      ${row("First time", R.people.firstTime, "people.firstTime")}${R.people.disciples === undefined ? "" : row("Disciples", R.people.disciples, "people.disciples")}</tbody></table>
+      ${R.firstNames && R.firstNames.length ? `<p class="note repfirst"><b>First time:</b> ${esc(R.firstNames.join(", "))}</p>` : ""}
       ${R.classes ? `<p class="note">📘 Discipleship classes: <b>${R.classes}</b> held${d("classes")}</p>` : ""}` : ""}
     ${repOn("dec") ? `<h3>✝ Decisions</h3>${R.decisions.total ? `<table class="reptbl"><thead><tr><th>Decision</th><th class="num">All</th><th class="num">Male</th><th class="num">Female</th></tr></thead><tbody>
       ${R.decisions.types.map(t => `<tr><td>${esc(t.type)}</td><td class="num"><b>${t.n}</b></td><td class="num">${t.m}</td><td class="num">${t.f}</td></tr>`).join("")}
@@ -10430,7 +10485,8 @@ function repText(D) {
   if (repOn("people")) {
     if (R.kind !== "meeting") L.push(`🗓 Meetings: ${R.meetings}${df("meetings")} · attendance ${R.people.visits}${df("people.visits")}`);
     L.push(`👥 ${R.kind === "meeting" ? "Present" : "Different people"}: ${R.people.unique}${df("people.unique")} — Male ${R.people.male}, Female ${R.people.female}${R.people.unknown ? `, not set ${R.people.unknown}` : ""}`);
-    L.push(`🆕 First time: ${R.people.firstTime}${df("people.firstTime")}`);
+    L.push(`🆕 First time: ${R.people.firstTime}${df("people.firstTime")}${R.firstNames && R.firstNames.length ? " — " + R.firstNames.join(", ") : ""}`);
+    if (R.people.disciples !== undefined) L.push(`📘 Disciples: ${R.people.disciples}${df("people.disciples")}`);
     if (R.classes) L.push(`📘 Discipleship classes: ${R.classes} held${df("classes")}`);
   }
   if (repOn("dec")) L.push(`✝ Decisions: ${R.decisions.total}${df("decisions.total")}${R.decisions.types.length ? " — " + R.decisions.types.map(t => `${t.type} ${t.n} (M ${t.m}, F ${t.f})`).join("; ") : ""}`);
@@ -10688,11 +10744,11 @@ const QUICK = [
   ["Gender", "Gender", "list:Gender", {req: 1}], ...phoneSpec(),
   ["Area", "Area", "list:Area"], ["Address / Community", "Community or landmark", "text", {dl: "commList", ph: "e.g. Soul Clinic"}],
   ["Title", "Title", "list:Title", {adv: 1}], ["Year of Birth", "Date of birth", "dob", {adv: 1}],
-  ["ChurchID", "Their church (did a church send them?)", "churchpick", {adv: 1}],
+  ["ChurchID", "Their church", "churchpick", {adv: 1}],
   ["Marital Status", "Marital status", "list:Marital Status", {adv: 1}], ["Peace House Code", "Peace House code", "text", {adv: 1}],
   ["Occupation Status", "Work / school status", "list:Occupation Status", {adv: 1}],
   ["Discipler's Name", "Discipler (who oversees them)", "text", {adv: 1}], ["Discipler's Phone", "Discipler's phone", "tel", {adv: 1}],
-  ["Church Name", "Church (if not in the list)", "text", {adv: 1}], ["How They Came", "How they came", "list:How They Came", {adv: 1}]
+  ["How They Came", "How they came", "list:How They Came", {adv: 1}]
 ];
 
 /* ---------- what is missing ---------- */
@@ -10709,6 +10765,16 @@ function markRow(k, d, st, o) {
       ${o.extra ? `<small class="mx">${esc(o.extra)}</small>` : ""}${st === "Excused" ? `<small class="mx">excused${notes ? ": " + esc(notes) : ""}</small>` : ""}${o.badge || ""}${miss && miss.length ? `<button type="button" class="mneed" data-person>Missing: ${esc(needText(miss))} · <b>Fill in</b></button>` : ""}</div>
     ${o.locked ? `<span class="pill ${{Present: "p-good", Late: "p-warn", Visitor: "p-good", Absent: "p-crit"}[st] || "p-mute"}">${esc(st || (k === "m" ? "Absent" : "Not marked"))}</span>` : segHTML("Attendance for " + fullName(d), st, o.choices || ATT_CHOICES)}</div>`;
 }
+/** Version 8.1: one line per person who came to a meeting: first time, what is missing, ✝ Decision, take off. */
+function meetRow(s, d, locked) {
+  const miss = locked ? null : missingOf(d), full = DATA.Disciples.find(x => x.DiscipleID === d.DiscipleID) || d, id = esc(d.DiscipleID);
+  const q = [fullName(d), d.DiscipleID, d["Peace House Code"], ...PHONE_NETS.map(n => String(full[n.f] || "").replace(/\s/g, ""))].filter(Boolean).join(" ").toLowerCase();
+  return `<div class="mark mrow meetrow" data-id="${id}" data-q="${esc(q)}"><div class="person"><button type="button" class="pname" data-person title="Open ${esc(fullName(d))}">${esc(titled(d))}</button>
+      ${isFirst(s, d.DiscipleID) ? '<span class="pill p-good firstb">First time</span>' : ""}${decBadge(s, d)}${miss && miss.length ? `<button type="button" class="mneed" data-person>Missing: ${esc(needText(miss))} · <b>Fill in</b></button>` : ""}</div>
+    ${locked ? "" : `<span class="actions macts">${PERMS.decisions ? `<button type="button" class="btn small" data-dec>${decAt(s, d.DiscipleID) ? "✝ Change" : "✝ Decision"}</button>` : ""}<button type="button" class="btn small ghost" data-off aria-label="Take ${esc(fullName(d))} off this meeting" title="Take off (recorded by mistake)">✕</button></span>`}</div>`;
+}
+/** Opens the person with the decision choices ready. */
+function openDecision(s, id) { openPerson("m", s, id, false); if (!$("#psDecBox .decpanel")) { const b = $("#psDec"); if (b) b.click(); } const p = $("#psDecBox .decpanel"); if (p) p.scrollIntoView({block: "nearest"}); }
 /** Class: put a mark on someone and save it. */
 function classMark(p, id, status, notes) {
   const m = CLS.marks[id] || (CLS.marks[id] = {status: "", notes: ""}), prev = m.status;
@@ -10723,8 +10789,9 @@ function drawJust(k) {
   const d = JUST[k] && person(JUST[k]), m = d && (k === "m" ? MEET : CLS).marks[JUST[k]];
   if (!d || !m || !m.status || m.status === "Remove") { box.innerHTML = ""; return; }
   const miss = missingOf(d);
-  box.innerHTML = `<div class="just"><span><b>✓ ${esc(fullName(d))}</b> · ${esc(m.status.toLowerCase())}${miss && miss.length ? `<br><span class="warnt">Missing: ${esc(needText(miss))}</span>` : ""}</span>${miss ? `<button type="button" class="btn small${miss.length ? " primary" : ""}">${miss.length ? "Fill in" : "Open"}</button>` : ""}</div>`;
-  const b = box.querySelector("button"); if (b) b.onclick = () => openPerson(k, k === "m" ? DATA.Sessions.find(x => x.SessionID === MEET.sel) : DATA.Programs.find(x => x.ProgramID === CLS.prog), d.DiscipleID);
+  box.innerHTML = `<div class="just"><span><b>✓ ${esc(fullName(d))}</b> · ${esc(m.status.toLowerCase())}${miss && miss.length ? `<br><span class="warnt">Missing: ${esc(needText(miss))}</span>` : ""}</span><span class="actions">${k === "m" && PERMS.decisions ? `<button type="button" class="btn small" data-jdec>✝ Decision</button>` : ""}${miss ? `<button type="button" class="btn small${miss.length ? " primary" : ""}" data-jopen>${miss.length ? "Fill in" : "Open"}</button>` : ""}</span></div>`;
+  const jd = box.querySelector("[data-jdec]"); if (jd) jd.onclick = () => openDecision(DATA.Sessions.find(x => x.SessionID === MEET.sel), d.DiscipleID);
+  const b = box.querySelector("[data-jopen]"); if (b) b.onclick = () => openPerson(k, k === "m" ? DATA.Sessions.find(x => x.SessionID === MEET.sel) : DATA.Programs.find(x => x.ProgramID === CLS.prog), d.DiscipleID);
 }
 /** After "+ Present": a registrar gets this person's details from the server once they are on the list. */
 function justAdded(k, ctx, id) {
@@ -10749,7 +10816,7 @@ function psHost(k, title, close) {
   return {box: h, set: html => { h.innerHTML = html; popify(h, title); const p = h.querySelector(".popform"); if (p) p._close = close; }};
 }
 function closePerson() { PS.id = ""; PS.edit = false; const h = $("#perSheet"); if (h) h.innerHTML = ""; ["m", "c"].forEach(k => psEmpty(k)); document.querySelectorAll(".mrow.on").forEach(r => r.classList.remove("on")); }
-function psEmpty(k) { const h = $(`#${k}Person`); if (h) h.innerHTML = '<div class="empty">Tap a name to see the person, mark them excused, record a decision or fill in missing details.</div>'; }
+function psEmpty(k) { const h = $(`#${k}Person`); if (h) h.innerHTML = '<div class="empty">' + (k === "m" ? "Tap a name to see the person, record a decision or fill in missing details." : "Tap a name to see the person, mark them excused or fill in missing details.") + '</div>'; }
 function openPerson(k, ctx, id, locked) { Object.assign(PS, {k, ctx, id, edit: false, locked: !!locked}); drawPerson(); }
 /** After the screen is drawn again (a save brings fresh data): the same person stays open. */
 function psAfterDraw(k, ctx, locked) {
@@ -10776,17 +10843,17 @@ function psSetMark(status, notes) {
 function drawPerson() {
   const {k, ctx, id} = PS, d0 = person(id); if (!d0) return closePerson();
   const d = DATA.Disciples.find(x => x.DiscipleID === id) || d0, m = (k === "m" ? MEET : CLS).marks[id] || {}, st = m.status === "Remove" ? "" : m.status || "", lock = PS.locked;
-  const pid = ctx.ProgramID, onList = enrolledIn(pid).includes(id), cls = k === "c", see = canDo(d, "c"), edit = canDo(d, "e") && !lock, miss = edit ? missingOf(d) || [] : [];
+  const pid = ctx.ProgramID, cls = k === "c", onList = cls && enrolledIn(pid).includes(id), see = canDo(d, "c"), edit = canDo(d, "e") && !lock, miss = edit ? missingOf(d) || [] : [];
   const choices = cls && !onList ? [["Visitor", "v"]] : ATT_FULL;
   const h = psHost(k, titled(d), closePerson);
   const spec = QUICK.filter(r => !["First Name", "Last Name", "How They Came"].includes(r[0])).map(r => [r[0], r[1], r[2], Object.assign({}, r[3], {adv: undefined, req: undefined})]);
   const facts = see || edit ? factsHTML([["Gender", d.Gender], ...PHONE_NETS.map(n => [n.s, telLink(d[n.f]), true]), ["Area", d.Area], ["Community", d["Address / Community"]], ["Age", ageNow(d) !== null ? ageNow(d) + " yrs" : ""], ["Church", d["Church Name"]], ["Marital status", d["Marital Status"]], ["Work / school", d["Occupation Status"]], ["Discipler", d["Discipler's Name"]]].filter(x => x[1])) : null;
-  h.set(`<div class="ps"><p class="note">${esc(id)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${onList || !enrolledIn(pid).length ? "" : cls ? " · visitor (not in this class)" : " · visitor"}</p>
+  h.set(`<div class="ps"><p class="note">${esc(id)}${d["Peace House Code"] ? " · " + esc(d["Peace House Code"]) : ""}${cls ? onList ? "" : " · visitor (not in this class)" : isFirst(ctx, id) ? " · <b>first time with us</b>" : ""}</p>
     ${see ? contactBar(d, true) : ""}
-    ${lock ? "" : `<div id="psSeg">${segHTML("Attendance", st, choices)}</div>
-    <input type="text" id="psWhy" data-nodirty placeholder="Reason (optional)" value="${esc(m.notes || "")}"${["Absent", "Excused"].includes(st) ? "" : " hidden"} aria-label="Reason">
+    ${lock ? "" : `${!cls ? "" : `<div id="psSeg">${segHTML("Attendance", st, choices)}</div>
+    <input type="text" id="psWhy" data-nodirty placeholder="Reason (optional)" value="${esc(m.notes || "")}"${["Absent", "Excused"].includes(st) ? "" : " hidden"} aria-label="Reason">`}
     <div class="actions psacts">${!cls && PERMS.decisions ? `<button type="button" class="btn small" id="psDec">✝ ${decAt(ctx, id) ? "Change decision" : "Decision"}</button>` : ""}${cls && !onList && PERMS.register ? '<button type="button" class="btn small primary" id="psJoin">+ Join class</button>' : ""}
-      ${!onList && st ? '<button type="button" class="btn small" id="psRm">✕ Take off this date</button>' : st && onList ? '<button type="button" class="btn small" id="psClr">↺ Clear mark</button>' : ""}${cls && onList && canManageClass(pid) ? '<button type="button" class="btn small" id="psDrop">Take off the class list</button>' : ""}</div>
+      ${!onList && st ? `<button type="button" class="btn small" id="psRm">✕ Take off this ${cls ? "date" : "meeting"}</button>` : st && onList ? '<button type="button" class="btn small" id="psClr">↺ Clear mark</button>' : ""}${cls && onList && canManageClass(pid) ? '<button type="button" class="btn small" id="psDrop">Take off the class list</button>' : ""}</div>
     <div id="psDecBox"></div>`}
     ${!cls ? decBadge(ctx, d) : ""}
     ${PS.edit ? `<form id="psForm" class="form-grid" novalidate><div class="fsec full">Edit details</div>${fieldsHTML([["First Name", "First name", "text", {req: 1}], ["Last Name", "Last name", "text", {req: 1}]].concat(spec), d, "ps_")}<div class="err-box full" id="psErr"></div><div class="full actions"><button class="btn primary" type="submit" id="psSave">Save details</button><button type="button" class="btn" id="psNo">Cancel</button></div></form>`
@@ -10798,7 +10865,7 @@ function drawPerson() {
   if ($("#psWhy")) $("#psWhy").onchange = e => { const x = (cls ? CLS : MEET).marks[id]; if (x && x.status) psSetMark(x.status, e.target.value.trim()); };
   on("#psDec", () => decisionPanel(ctx, $("#psDecBox"), id));
   on("#psJoin", e => { const b = e.currentTarget; closePerson(); addToClassCall(ctx, {personId: id}, `${fullName(d)} added to the class list and marked present.`, b); });
-  const clear = () => { psSetMark("Remove"); if (!onList) closePerson(); else drawPerson(); };
+  const clear = () => { if (!cls) return meetOff(ctx, id); psSetMark("Remove"); if (!onList) closePerson(); else drawPerson(); };
   on("#psRm", clear); on("#psClr", clear);
   on("#psDrop", () => { if (!sure(`Take ${fullName(d)} off the ${ctx["Program Name"]} list? Their attendance history is kept, and they stay in People.`, "Take them off the list", "Keep them", true)) return;
     CLS.dirty = false; closePerson(); act(null, () => api("removeFromClass", TOKEN, pid, id), "Taken off the class list.", $("#cErr")).catch(() => {}); });
@@ -10839,7 +10906,7 @@ function newPersonForm(k, px, title, o) {
   const f = $(`#${px}Form`), adv = f.querySelector("[data-advt]"); if (adv) adv.textContent = "+ More details (optional)";
   lockGender($(`#${pre}Gender`), o.prog); $(`#${px}Cancel`).onclick = close;
   mayBe(f, $(`#${px}May`), {list: () => DATA.Directory, read: () => { const v = readFields(f); return {name: `${v["First Name"]} ${v["Last Name"]}`, phones: PHONE_NETS.map(n => v[n.f])}; },
-    no: d => wrongGender(o.prog, d), use: d => { close(); const i = $(`#${k}PBox input`); if (i) { i.value = ""; i.dispatchEvent(new Event("input")); } o.use(d); }});
+    no: d => wrongGender(o.prog, d) || (k === "c" && !!d.off), note: d => d.off ? d.off.toLowerCase() : "", use: d => { close(); const i = $(`#${k}PBox input`); if (i) { i.value = ""; i.dispatchEvent(new Event("input")); } o.use(d); }});
   $(`#${pre}${o.rec["First Name"] ? (o.rec["Last Name"] ? "Gender" : "Last_Name") : "First_Name"}`).focus();
   f.onsubmit = e => {
     e.preventDefault(); const d = readFields(f), miss = missingReq(QUICK, d);
@@ -11085,6 +11152,54 @@ function drawGoogleSetting(box) {
   if (id) $("#gidOff").onclick = e => { if (!sure("Switch off sign in with Gmail? Everyone will need their PIN.", "Switch off", "Keep it")) return; save($("#gidOff"), "", "Switched off."); };
 }
 if (!TOKEN && !$("#login").hidden) drawGoogleLogin();
+/* =====================================================================
+   THE CHURCH OF A PERSON (Version 8.1): type to search, tap it, or "+ Add" when it is not there.
+   Keeps two hidden fields for readFields: ChurchID (a church in the list) and Church Name (its name, or a name typed by someone
+   who may not add to the church list; a leader links it later under Churches → Link people to churches).
+   ===================================================================== */
+const churchesAll = () => { const by = {}; (DATA.ChurchNames || []).concat(DATA.Churches || []).forEach(c => { by[c.ChurchID] = c; }); return Object.values(by); };
+const canAddChurch = () => !!(PERMS.churches || PERMS.mobMap || PERMS.mobLetters);
+function churchPickHTML(id, rec) {
+  const c = churchesAll().find(x => x.ChurchID === rec.ChurchID), name = c ? c["Church Name"] : rec["Church Name"] || "";
+  return `<div class="chpick" data-chpick><input type="hidden" data-f="ChurchID" value="${esc(rec.ChurchID || "")}"><input type="hidden" data-f="Church Name" value="${esc(name)}">
+    <div class="chnow"${name ? "" : " hidden"}><span>⛪ <b>${esc(name)}</b><small>${esc(c ? c.Area || "" : name ? "not in the church list yet" : "")}</small></span><button type="button" class="btn small" data-chx>Change</button></div>
+    <input type="search" id="${id}" class="chq" data-nodirty placeholder="🔍 Type the church name" autocomplete="off"${name ? " hidden" : ""}><div class="plist chres" aria-live="polite"></div></div>`;
+}
+function churchPickSet(w, id, name, note) {
+  w.querySelector('[data-f="ChurchID"]').value = id; w.querySelector('[data-f="Church Name"]').value = name;
+  const now = w.querySelector(".chnow"), q = w.querySelector(".chq");
+  now.querySelector("b").textContent = name; now.querySelector("small").textContent = note || ""; now.hidden = !name; q.hidden = !!name; q.value = ""; w.querySelector(".chres").innerHTML = "";
+  w.dispatchEvent(new Event("input", {bubbles: true}));   // the form knows something changed
+}
+function churchPickDraw(w) {
+  const typed = w.querySelector(".chq").value.trim(), q = churchKey(typed), low = typed.toLowerCase(), out = w.querySelector(".chres");
+  if (typed.length < 2) { out.innerHTML = ""; return; }
+  const hits = churchesAll().filter(c => { const n = String(c["Church Name"] || ""); return (q && churchKey(n).includes(q)) || low.split(/\s+/).every(x => n.toLowerCase().includes(x)); })
+    .sort((a, b) => String(a["Church Name"]).localeCompare(String(b["Church Name"])));
+  out.innerHTML = hits.slice(0, 8).map(c => `<button type="button" class="prow" data-chid="${esc(c.ChurchID)}"><span class="r-main"><b>${esc(c["Church Name"])}</b><small>${esc(c.Area || "area not set")}</small></span></button>`).join("")
+    + (hits.length > 8 ? `<div class="note">First 8 of ${hits.length}. Type more of the name.</div>` : "")
+    + `<button type="button" class="prow pbnew" data-chnew><span class="r-main"><b>+ Add “${esc(typed)}”</b><small>${hits.length ? "Only if it is none of the above" : "Not in the list yet"}${canAddChurch() ? "" : " · saved with this person; a leader links it later"}</small></span></button>`;
+}
+document.addEventListener("input", e => { if (e.target.matches && e.target.matches(".chq")) { const w = e.target.closest("[data-chpick]"); clearTimeout(w._t); w._t = setTimeout(() => churchPickDraw(w), 120); } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches && e.target.matches(".chq")) e.preventDefault(); });   // Enter in the search must not save the form
+document.addEventListener("click", e => {
+  const w = e.target.closest && e.target.closest("[data-chpick]"); if (!w) return;
+  if (e.target.closest("[data-chx]")) { churchPickSet(w, "", ""); w.querySelector(".chq").focus(); return; }
+  const h = e.target.closest("[data-chid]"); if (h) { const c = churchesAll().find(x => x.ChurchID === h.dataset.chid); if (c) churchPickSet(w, c.ChurchID, c["Church Name"], c.Area || ""); return; }
+  const n = e.target.closest("[data-chnew]"); if (!n) return;
+  const name = w.querySelector(".chq").value.trim(); if (!name) return;
+  if (!canAddChurch()) return churchPickSet(w, "", name, "a leader links it later");
+  n.disabled = true; n.querySelector("small").textContent = "Adding…";
+  apiRaw("saveChurch", TOKEN, {"Church Name": name}, "").then(r => {
+    if (!churchesAll().some(c => c.ChurchID === r.churchId)) (DATA.Churches = DATA.Churches || []).push({ChurchID: r.churchId, "Church Name": name, Area: "", Status: "Not mapped"});
+    churchPickSet(w, r.churchId, name, "added to the church list"); toast(`${name} is added to the church list.`);
+  }).catch(err => {
+    const d = /^DUPLICATE:([^:]+):(.*) is already in the list/.exec(err.message || "");
+    if (d) return churchPickSet(w, d[1], d[2], "already in the list");
+    if (isNetErr(err)) { churchPickSet(w, "", name, "no internet: kept as a name, a leader links it later"); return; }
+    n.disabled = false; n.querySelector("small").textContent = err.message;
+  });
+});
 /* =====================================================================
    start
    ===================================================================== */
