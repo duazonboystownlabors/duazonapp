@@ -1376,6 +1376,8 @@ body.m-detail .grptabs{display:none}
 .waitbar{margin:0 0 12px;border:1px solid #d9b45a;background:#fff7e0;color:#4a3500;border-radius:12px;padding:10px 12px;font-size:15px}
 .waitbar[hidden]{display:none}.waitbar .wtop{display:flex;align-items:center;justify-content:space-between;gap:10px}.waitbar details{margin-top:4px}.waitbar summary{cursor:pointer;font-size:14px}
 .waitbar .wl>div{padding:5px 0;border-top:1px solid #ecd9a4}.waitbar small{opacity:.8}.waitbar .wbad{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #ecd9a4;padding:8px 0 2px;margin-top:6px}.waitbar .wbad>span:first-child{flex:1 1 200px}.waitbar .actions{margin:0}
+
+#optNet .netodd{margin:12px 0}#optNet .form-grid{margin:10px 0}#optNet .actions:last-child{margin-top:12px}
 </style>
 </head>
 <body>
@@ -1931,7 +1933,7 @@ body.m-detail .grptabs{display:none}
   <p>Type the message or start from a template. Long messages are fine — they arrive as one message — but the counter shows how many SMS each costs (160 letters each; emojis and curly quotes make it 70). <b>{first name}</b> works only with <b>One person at a time</b>.</p>
   <h3>③ Send</h3>
   <ol class="hsteps">
-    <li><b>Send to</b>: <b>Orange only</b> (numbers starting 077), <b>Lonestar only</b> (088 or 0555), <b>Both</b> (every number a person has), or <b>One number each</b> (their Orange number, else the other). The app goes by how the number starts, whichever box it was typed in. Each button shows how many numbers it gives.</li>
+    <li><b>Send to</b>: <b>Orange only</b> (numbers starting 077 or 076), <b>Lonestar only</b> (088 or 055), <b>Both</b> (every number a person has), or <b>One number each</b> (their Orange number, else the other). The app goes by how the number starts, whichever box it was typed in. A network got a new start? An Admin adds it in <b>App settings → Orange and Lonestar number starts</b>. Each button shows how many numbers it gives.</li>
     <li>Check the numbers that will receive it and who is left out: no valid number, no number on that network, or <b>🔕 Do not message</b> (ticked on the person's record).</li>
     <li>Choose <b>Many at once</b> (Android: <b>50, 100, 150, 500</b> or <b>Other</b> numbers per batch — the Admin sets the largest in <b>App settings → Limits</b>) or <b>One person at a time</b> (iPhone, or a message with their name in it).</li>
     <li>Tap <b>Prepare to send</b>. The page then shows one step at a time: <b>① Open Messages</b> → <b>② tap Send there</b> → <b>③ come back and tap ✓ Sent</b>. The big button is always the next thing to tap.</li>
@@ -2083,7 +2085,7 @@ body.m-detail .grptabs{display:none}
   </ul>
   <h3>Messages and records</h3>
   <ul>
-    <li><b>Orange number</b> — starts 077…; <b>Lonestar number</b> — starts 088… or 0555…, whichever box it was typed in.</li>
+    <li><b>Orange number</b> — starts 077… or 076…; <b>Lonestar number</b> — starts 088… or 055…, whichever box it was typed in.</li>
     <li><b>Records to fix</b> (Statistics) — an active person with no area, no phone, a number that is not valid, no gender, no church; or a disciple with no counselor or no class.</li>
   </ul>
 </section>
@@ -2644,7 +2646,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.27b";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2026.12.28";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2908,6 +2910,10 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2026.12.28", name: "Version 8.1.2", date: "28 Dec 2026", title: "076 is Orange", items: [
+    {who: () => !!PERMS.sms, i: "📱", t: "076 numbers are Orange", x: "In Messages, <b>Orange only</b> now takes numbers starting <b>077</b> and <b>076</b>."},
+    {who: () => isTop(), i: "🎚", t: "New number starts, without waiting for an update", x: "<b>App settings → Orange and Lonestar number starts</b>: add a new start when a network gets one. Starts the app does not know are listed there."}
+  ]},
   {v: "2026.12.27b", name: "Version 8.1.1", date: "27 Dec 2026", title: "No internet? Keep going", items: [
     {who: () => !!(PERMS.meetings || PERMS.classes || (PERMS.markClasses || []).length), i: "📤", t: "Names wait on your phone", x: "Without internet, mark people, add new people and record decisions as usual. A bar at the top shows what is <b>waiting to send</b>. It goes by itself from any screen when the internet is back.", go: () => showView(PERMS.meetings ? "meet" : "cls")},
     {who: () => !!(PERMS.meetings || PERMS.classes || (PERMS.markClasses || []).length), i: "⚠", t: "Nothing is lost quietly", x: "If the tracker refuses someone, the bar says why. Tap <b>Correct</b> to fix it."}
@@ -3331,7 +3337,7 @@ function fieldsHTML(spec, rec, prefix) {
         + `<input type="number" id="${id}" data-f="${esc(f)}" value="${esc(v)}" min="1900" max="${TODAY.getFullYear()}" inputmode="numeric" placeholder="Year" aria-label="Year"></div>`;
       x = Object.assign({hint: "Fill what is known — the year alone, the day and month alone, or all three."}, x); }
     else if (type === "date") input = `<input type="date" id="${id}" data-f="${esc(f)}" value="${esc(String(v).slice(0, 10))}"${x.noFuture ? ` max="${todayStr()}"` : ""}>`;
-    else input = `<input type="${type}" id="${id}" data-f="${esc(f)}" value="${esc(v)}"${type === "tel" && !x.ph ? ` inputmode="tel" placeholder="${/lonestar/i.test(f) ? "0886… or 0555…" : /orange/i.test(f) ? "0770…, 0777… or 0776…" : "e.g. 0770 123 456"}"` : type === "tel" ? ' inputmode="tel"' : ""}${x.ph ? ` placeholder="${esc(x.ph)}"` : ""}>`;
+    else input = `<input type="${type}" id="${id}" data-f="${esc(f)}" value="${esc(v)}"${type === "tel" && !x.ph ? ` inputmode="tel" placeholder="${/lonestar/i.test(f) ? "0886… or 0555…" : /orange/i.test(f) ? "0777… or 076…" : "e.g. 0770 123 456"}"` : type === "tel" ? ' inputmode="tel"' : ""}${x.ph ? ` placeholder="${esc(x.ph)}"` : ""}>`;
     if (x.dl) input = input.replace(/^<input /, `<input list="${x.dl}" autocomplete="off" `);
     return tog + `<div class="field${x.full ? " full" : ""}${x.adv ? " adv" : ""}"><label for="${id}">${esc(label)}${req}</label>${input}${x.hint ? `<span class="hint">${esc(x.hint)}</span>` : ""}</div>`;
   }).join("") + (anyAdv ? '<div class="field full advtoggle"><button type="button" class="linkbtn" data-advt aria-expanded="false">+ More details (optional)</button></div>' : "");
@@ -4760,9 +4766,12 @@ const smsSteps = () => SMS_BATCH_STEPS.filter(n => n <= smsBatchCap());
 const smsBatchOk = n => Number.isFinite(n) && n >= 5 && n <= smsBatchCap();
 function smsBatchStart() { let v = 0; try { v = Number(localStorage.getItem("rll-sms-batch")); } catch (e) {} return smsBatchOk(v) ? v : Math.min(limit("smsBatch"), smsBatchCap()); }
 /* Which network (Version 6.0, Samuel 11 Dec): by how the number starts, not by the box it was typed in.
-   Orange: 077…  Lonestar (MTN): 088… and 0555…  Any other start goes only with "Both" or "One number each". */
-const NET_PREFIX = {orange: ["77"], lonestar: ["88", "555"]};
-function netOf(num) { const n = String(num || "").replace(/^\+231/, ""); return NET_PREFIX.orange.some(p => n.startsWith(p)) ? "orange" : NET_PREFIX.lonestar.some(p => n.startsWith(p)) ? "lonestar" : "other"; }
+   The starts change over time, so they are a setting since 8.1.2 (App settings → Phone number starts; DATA.NetStarts).
+   Any other start goes only with "Both" or "One number each". */
+const NET_STARTS0 = {orange: ["077", "076"], lonestar: ["088", "055"]};
+const netStarts = k => ((typeof DATA !== "undefined" && DATA && DATA.NetStarts) || NET_STARTS0)[k] || NET_STARTS0[k];
+const netStartsText = k => netStarts(k).map(x => x + "…").join(", ");
+function netOf(num) { const n = "0" + String(num || "").replace(/\s/g, "").replace(/^\+?231/, "").replace(/^0/, ""), has = k => netStarts(k).some(p => n.startsWith(p)); return has("orange") ? "orange" : has("lonestar") ? "lonestar" : "other"; }
 const SMS_NETS = [["orange", "Orange only"], ["lonestar", "Lonestar only"], ["both", "Both"], ["one", "One number each"]];
 const SMS_NET_NAME = {orange: "Orange", lonestar: "Lonestar"};
 function smsNet() {
@@ -4789,7 +4798,7 @@ function lrPhone(raw) {
   if (d.length === 12 && d.startsWith("231")) n = d.slice(3);
   else if (d.length === 10 && d.startsWith("0")) n = d.slice(1);
   else if (d.length === 9) n = d;
-  return /^(7\d|8\d|5\d|22)\d{7}$/.test(n) ? "+231" + n : "";   // Orange 077/076…, Lonestar 088/055…
+  return /^(7\d|8\d|5\d|22)\d{7}$/.test(n) || (/^[1-9]/.test(n) && netOf(n) !== "other") ? "+231" + n : "";   // any 07, 08, 05 number, and any start an Admin added
 }
 /** Why a typed number is not accepted — in plain words, with the number as typed. "" when it is fine. */
 function phoneWhy(raw, who) {
@@ -5054,7 +5063,7 @@ function drawSmsMode() {
   $("#sModeNote").innerHTML = where + (SMS.mode === "batch" ? `
     <div class="snetpick"><b>Send to</b>
       <div class="seg" id="sNetSeg">${SMS_NETS.map(([k, l]) => `<button type="button" data-net="${k}" aria-pressed="${smsNet() === k}">${l} <b>${smsRecipients(k).list.length}</b></button>`).join("")}</div>
-      <p class="note">${{orange: "Only Orange numbers (077…), from either box — send these from your Orange SIM.", lonestar: "Only Lonestar numbers (088…, 0555…), from either box — send these from your Lonestar SIM.", both: "Every number each person has: someone with two numbers gets it twice.", one: "One number per person: their Orange number, else their other number."}[smsNet()]}</p></div>
+      <p class="note">${{orange: `Only Orange numbers (${netStartsText("orange")}), from either box — send these from your Orange SIM.`, lonestar: `Only Lonestar numbers (${netStartsText("lonestar")}), from either box — send these from your Lonestar SIM.`, both: "Every number each person has: someone with two numbers gets it twice.", one: "One number per person: their Orange number, else their other number."}[smsNet()]}</p></div>
     <div class="sbatchpick"><b>Numbers per batch</b> <small class="note">— how many numbers your phone's Messages app takes at once</small>
       <div class="seg" id="sBatchSeg">${smsSteps().map(k => `<button type="button" data-n="${k}" aria-pressed="${!other && SMS.batch === k}">${k}</button>`).join("")}<button type="button" data-n="other" aria-pressed="${other}">Other</button></div>
       ${other ? `<label class="sline">Your number <input type="number" id="sBatchN" inputmode="numeric" min="5" max="${smsBatchCap()}" step="1" value="${SMS.batch}" data-nodirty> <small class="note">5 to ${smsBatchCap()}</small></label>` : ""}
@@ -5448,9 +5457,11 @@ function drawOptions() {
     <div class="ptitle" style="margin-top:22px"><h2>Titles</h2></div>
     <p class="note">Shown before a person's name (Sis Mary Kollie). Imported lists keep titles written before names; "Pst" and "Sister" are read as Pastor and Sis.</p>
     <div id="optTitles"></div>
+    <div class="ptitle" style="margin-top:22px"><h2>📱 Phone number starts</h2></div>
+    <div id="optNet"></div>
     <div class="ptitle" style="margin-top:22px"><h2>🔒 Data protection</h2></div>
     <div id="optProt"><p class="note">Loading…</p></div>`;
-  drawProtection(); drawSelfLink($("#optSelfLink")); drawLimits($("#optLimits")); drawGoogleSetting($("#optGoogle"));
+  drawProtection(); drawSelfLink($("#optSelfLink")); drawLimits($("#optLimits")); drawGoogleSetting($("#optGoogle")); drawNetStarts($("#optNet"));
   groupOptions();
   listEditor($("#optAreas"), "Area", "+ Add area");
   listEditor($("#optDenoms"), "Denomination", "+ Add denomination");
@@ -5840,7 +5851,23 @@ function canDoLines(role, mods, id) {
 const OPT_SECTIONS = [["toggle", "Features on/off", ["Modules for everyone", "Features for everyone"]], ["upload", "Who may upload", ["⬆ Upload meeting attendance"]],
   ["bell", "Reminders", ["Needs your attention — reminders for everyone"]], ["form", "Self-update form", ["📝 Self-update form"]],
   ["gmail", "Sign in with Gmail", ["🔑 Sign in with Gmail"]], ["lim", "Limits: signing in, messages, warnings", ["🎚 Limits"]], ["list", "Lists: areas, wallets, denominations, titles", ["Areas", "Sort old addresses into areas", "💵 Finance wallets", "Church denominations", "Titles"]],
-  ["safe", "Data & safety", ["🔒 Data protection"]]];
+  ["net", "Orange and Lonestar number starts", ["📱 Phone number starts"]], ["safe", "Data & safety", ["🔒 Data protection"]]];
+/** Version 8.1.2: which starts belong to Orange and Lonestar. Starts found in People that are in neither are listed, to add in one tap. */
+function drawNetStarts(box) {
+  if (!box) return;
+  if (!DATA.NetStarts) { box.innerHTML = '<div class="notice warn">The tracker is an older version: deploy the new Code.gs to change this here.</div>'; return; }
+  const seen = {}; DATA.Disciples.forEach(d => PHONE_NETS.forEach(n => { const p = lrPhone(d[n.f]); if (p && netOf(p) === "other") { const k = "0" + p.slice(4, 6); seen[k] = (seen[k] || 0) + 1; } }));
+  const odd = Object.entries(seen).sort((a, b) => b[1] - a[1]);
+  box.innerHTML = `<p class="note">The app reads a number's network from how it starts: for Orange only and Lonestar only in Messages, and for uploaded lists. When a network gets a new start, add it here. Separate them with a comma.</p>
+    <div class="form-grid"><div class="field"><label for="netO">Orange numbers start with</label><input type="text" id="netO" inputmode="tel" data-nodirty value="${esc(netStarts("orange").join(", "))}"></div>
+      <div class="field"><label for="netL">Lonestar numbers start with</label><input type="text" id="netL" inputmode="tel" data-nodirty value="${esc(netStarts("lonestar").join(", "))}"></div></div>
+    ${odd.length ? `<div class="notice netodd"><b>Not under any network yet</b>${odd.map(([k, n]) => `<div class="optrow"><span><b>${esc(k)}…</b> ${n} number${n === 1 ? "" : "s"} in People</span><span class="actions"><button type="button" class="btn small" data-netadd="netO" data-s="${esc(k)}">+ Orange</button><button type="button" class="btn small" data-netadd="netL" data-s="${esc(k)}">+ Lonestar</button></span></div>`).join("")}</div>` : ""}
+    <div class="err-box" id="netErr"></div><div class="actions"><button type="button" class="btn primary" id="netSave">Save</button></div>`;
+  box.onclick = e => {
+    const a = e.target.closest("[data-netadd]"); if (a) { const i = $("#" + a.dataset.netadd); i.value = i.value.replace(/[\s,]+$/, "") + (i.value.trim() ? ", " : "") + a.dataset.s; a.closest(".optrow").remove(); toast("Added. Tap Save."); return; }
+    if (e.target.closest("#netSave")) act($("#netSave"), () => api("setNetStarts", TOKEN, $("#netO").value, $("#netL").value), "Saved for everyone.", $("#netErr")).catch(() => {});
+  };
+}
 function groupOptions() {
   const pane = $("#uPane"), kids = [...pane.children], starts = {};
   OPT_SECTIONS.forEach(([k, t, hs]) => { starts[hs[0]] = [k, t]; });
@@ -6041,11 +6068,11 @@ function splitName(full, surnameFirst) {
   if (w.length === 1) return [w[0], "", tt.join(" ")];
   return surnameFirst ? [w.slice(1).join(" "), w[0], tt.join(" ")] : [w[0], w.slice(1).join(" "), tt.join(" ")];
 }
-/** "0777959077 / 0886360203" → Orange and Lonestar by prefix (077/078 Orange, 088/055 Lonestar). */
+/** "0777959077 / 0886360203" → Orange and Lonestar by how it starts (App settings → Phone number starts). */
 function sortPhones(text, out) {
   String(text || "").split(/[\/,;&]| or |\s{2,}/i).map(x => x.trim()).filter(x => /\d{3,}/.test(x)).forEach(raw => {
     let d = raw.replace(/\D/g, ""); if (d.indexOf("231") === 0 && d.length > 10) d = "0" + d.slice(3); if (d.length === 9 && d[0] !== "0") d = "0" + d;
-    const slot = /^0(88|55)/.test(d) ? "Lonestar #" : /^0(77|78)/.test(d) ? "Orange #" : (!out["Orange #"] ? "Orange #" : "Lonestar #");
+    const net = netOf(d), slot = net === "lonestar" ? "Lonestar #" : net === "orange" ? "Orange #" : (!out["Orange #"] ? "Orange #" : "Lonestar #");
     const alt = slot === "Orange #" ? "Lonestar #" : "Orange #";
     if (!out[slot]) out[slot] = raw; else if (!out[alt]) out[alt] = raw; else out.Notes = [out.Notes, "Other phone: " + raw].filter(Boolean).join(" | ");
   });
@@ -8824,7 +8851,7 @@ const GUIDES = [
 },
 {
 "t": "Orange, Lonestar or both",
-"x": "In <b>③ Send</b>, under <b>Send to</b>, choose <b>Orange only</b> (077…), <b>Lonestar only</b> (088…, 0555…), <b>Both</b> or <b>One number each</b>. Each shows how many numbers it gives. Send from the SIM of that network.",
+"x": "In <b>③ Send</b>, under <b>Send to</b>, choose <b>Orange only</b> (077…, 076…), <b>Lonestar only</b> (088…, 055…), <b>Both</b> or <b>One number each</b>. Each shows how many numbers it gives. Send from the SIM of that network.",
 "img": "messages-4.jpg",
 "alt": "Send to: Orange only, Lonestar only, Both, One number each"
 },
