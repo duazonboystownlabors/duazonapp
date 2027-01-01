@@ -2681,7 +2681,7 @@ document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2026.12.29b";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2027.01.01";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2963,6 +2963,9 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2027.01.01", name: "Version 8.2.2", date: "1 Jan 2027", title: "Start mobilizing closes again", items: [
+    {who: () => !!PERMS.mobManage, i: "📣", t: "Start mobilizing", x: "<b>Cancel</b>, <b>✕</b> and your phone's Back button now close the form. The same for <b>Change program</b>."}
+  ]},
   {v: "2026.12.29b", name: "Version 8.2.1", date: "29 Dec 2026", title: "New guide pictures", items: [
     {who: () => true, i: "📷", t: "Picture guides show today's app", x: "Every picture guide now shows the app as it looks now. Tap your name, then <b>📷 Picture guides</b>.", go: () => openHelp("h-guides")},
     {who: () => !!PERMS.review, i: "👥", t: "Duplicates", x: "The old Status line (Active) is gone when you compare two records."},
@@ -7181,7 +7184,7 @@ function mobDrivesPane(P) {
       <label class="field"><span>Name shown to the team</span><input type="text" id="drName" placeholder="Filled in when you choose the program"></label>
       <p class="err full" id="drErr"></p>
       <div class="full actions"><button type="submit" class="btn primary" id="drGo">Open for reports</button><button type="button" class="btn" data-popcancel>Cancel</button></div></form>`;
-    popify(box, "Start mobilizing for an outreach");
+    popify(box, "Start mobilizing for an outreach"); box.querySelector("[data-popcancel]").onclick = () => { box.innerHTML = ""; };   // 8.2.2: Cancel, ✕, outside and Back all end here
     let typed = false; $("#drName").oninput = () => { typed = true; };
     const fill = () => { if (typed) return; const p = DATA.Programs.find(x => x.ProgramID === $("#drProg").value); $("#drName").value = p ? `${p["Program Name"]} — ${month($("#drStart").value)}` : ""; };
     $("#drProg").onchange = fill; $("#drStart").onchange = fill;
@@ -7196,7 +7199,7 @@ function mobDrivesPane(P) {
     box.innerHTML = `<form class="form-grid" id="dpForm" novalidate><p class="note full">Which program is <b>${esc(d.Name)}</b> for? Its leader then sees it, and Who came counts that program's meetings.</p>
       <label class="field full"><span>Program</span><select id="dpProg">${opt("", "— choose —", !DATA.Programs.some(p => p.ProgramID === d.ProgramID))}${all.map(p => opt(p.ProgramID, p["Program Name"] + (p["Leader Name"] ? " — " + p["Leader Name"] : ""), p.ProgramID === d.ProgramID)).join("")}</select></label>
       <p class="err full" id="dpErr"></p><div class="full actions"><button type="submit" class="btn primary" id="dpGo">Save</button><button type="button" class="btn" data-popcancel>Cancel</button></div></form>`;
-    popify(box, "Change program");
+    popify(box, "Change program"); box.querySelector("[data-popcancel]").onclick = () => { box.innerHTML = ""; };   // 8.2.2: Cancel, ✕, outside and Back all end here
     $("#dpForm").onsubmit = e => { e.preventDefault(); const pid = $("#dpProg").value; if (!pid) { $("#dpErr").textContent = "Choose the program."; return; }
       act($("#dpGo"), () => api("saveDrive", TOKEN, {DriveID: d.DriveID, ProgramID: pid}).catch(er => { throw new Error(String(er.message || er).replace(/^OPEN:[^:]*:/, "")); }), "Program changed ✓", $("#dpErr")).catch(() => {}); }; });
   P.querySelectorAll("[data-drdel]").forEach(b => b.onclick = () => { const d = M.drives.find(x => x.DriveID === b.dataset.drdel);
