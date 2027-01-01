@@ -1423,6 +1423,24 @@ body.m-detail .grptabs{display:none}
 #newsList .updrel>span:last-child{min-width:0;flex:1}#newsList .updits li{display:block;overflow-wrap:anywhere}
 /* 8.2.1: the name menu scrolls on a short screen, so its last lines are never behind the bottom bar */
 @media (max-width:900px){.memenu{max-height:calc(100dvh - 130px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}}
+/* ---------- Version 8.3: venues, users by type, sharing a list, installing ---------- */
+.utypes{margin:0 0 10px}.mven:empty{display:none}.mven{margin:0 0 8px}#mPBox[hidden],.field[hidden]{display:none!important}
+.herebox{display:grid;gap:6px;border:2px solid var(--brand);border-radius:14px;padding:12px;margin-bottom:10px}.herebtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:4px}
+.herebtns button{font:inherit;min-height:56px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer;padding:8px 10px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;overflow-wrap:anywhere}
+.herebtns small{color:var(--ink-3)}.herebtns button:hover{border-color:var(--brand)}.herebtns button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.herenow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--brand-soft);border-radius:12px;padding:8px 12px;margin-bottom:8px}.herenow span{min-width:0;overflow-wrap:anywhere}
+.psven{max-width:360px;margin:8px 0}
+.plpick{display:grid;gap:10px;justify-items:start}.plarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;justify-items:start}
+.plhead,.plven{display:flex;gap:8px;width:100%;align-items:center}.plhead select,.plven input,.plhead input{flex:1 1 0;min-width:0;width:auto;min-height:44px}.plhead select{font-weight:700}.plarea .linkbtn{min-height:40px}
+.shsec{border:1px solid var(--line);border-radius:12px;margin:10px 0}.shsec>summary{cursor:pointer;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.shin{padding:0 12px 12px;display:grid;gap:10px}
+.shlab{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:700}
+.shlist{max-height:240px;overflow:auto;overscroll-behavior:contain;display:grid}.shlist label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;border-bottom:1px solid var(--line)}.shlist input{width:20px;height:20px;accent-color:var(--brand);flex:none}.shlist small{color:var(--ink-3)}
+#shareSheet pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 inherit;font-family:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-height:220px;overflow:auto;user-select:text}
+.shact{margin:10px 0 4px}.shact .btn{flex:1;justify-content:center;text-align:center;min-height:48px}.shact .btn[hidden]{display:none}
+.shrow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}.shrow>span:first-child{flex:1 1 150px;min-width:0}.shrow small{display:block;color:var(--ink-3)}.shrow pre{flex:1 1 100%}.shrow.done b{color:var(--good,var(--brand))}
+.insteps{padding-left:22px;display:grid;gap:8px;font-size:16px}.repven{margin-top:8px}
+#plForm .plpick{margin:10px 0}#plForm .err-box:not(:empty){margin-bottom:10px}#mfW{margin-top:6px}.shact+.note:empty{display:none}
+.repven{width:100%;min-width:0!important;table-layout:auto}.repven :is(th,td){padding:6px 4px!important;white-space:normal!important;letter-spacing:0;overflow-wrap:break-word}.repven th{text-transform:none}
 </style>
 </head>
 <body>
@@ -1492,6 +1510,7 @@ body.m-detail .grptabs{display:none}
     <button type="button" role="menuitem" data-mm="guides">📷 Picture guides</button>
     <button type="button" role="menuitem" data-mm="help">Help</button>
     <button type="button" role="menuitem" data-mm="fb">Report a problem</button>
+    <button type="button" role="menuitem" data-mm="install" id="mmInstall" hidden>📲 Install the app</button>
     <button type="button" role="menuitem" data-mm="full" id="mmFull">Show more options</button>
     <button type="button" role="menuitem" data-mm="out" class="mm-out">Sign out</button>
     <button type="button" role="menuitem" data-mm="ver" class="mm-ver" id="mmVer"></button>
@@ -1575,7 +1594,7 @@ body.m-detail .grptabs{display:none}
     <!-- ================= DISCIPLES ================= -->
     <div class="view" id="v-dis" hidden>
       <header class="topbar"><div><h1>People</h1><p id="dSub"></p></div>
-        <div class="filters"><button class="btn" id="dMsg" hidden>✉ Message</button><div class="dlwrap"><button class="btn" id="dDl" hidden aria-haspopup="true" aria-expanded="false">⬇ Download</button><div class="dlmenu" id="dDlMenu" hidden></div></div><button class="btn primary" id="dNew" hidden>+ Register person</button></div></header>
+        <div class="filters"><button class="btn" id="dMsg" hidden>✉ Message</button><button class="btn" id="dShare" hidden>📤 Share list</button><div class="dlwrap"><button class="btn" id="dDl" hidden aria-haspopup="true" aria-expanded="false">⬇ Download</button><div class="dlmenu" id="dDlMenu" hidden></div></div><button class="btn primary" id="dNew" hidden>+ Register person</button></div></header>
       <div class="grid">
         <section class="panel c4">
           <div class="tools"><input type="search" id="dQ" placeholder="Search name, ID or Peace House" aria-label="Search disciples" style="flex:1">
@@ -1665,7 +1684,7 @@ body.m-detail .grptabs{display:none}
         <section class="panel c5">
           <input type="search" id="fQ" placeholder="Search a name, phone or ID" aria-label="Search people to follow up" autocomplete="off">
           <div class="revchips" id="fCats"></div>
-          <div class="hd"><h2 id="fCatTitle"></h2><span class="note" id="fCatNote"></span><button type="button" class="btn small" id="fMsg" hidden>✉ Message these people</button></div>
+          <div class="hd"><h2 id="fCatTitle"></h2><span class="note" id="fCatNote"></span><button type="button" class="btn small" id="fMsg" hidden>✉ Message these people</button><button type="button" class="btn small" id="fShare" hidden>📤 Share list</button></div>
           <p class="hint" id="fCatHelp" style="margin:-4px 0 6px"></p>
           <div class="list" id="fList"></div>
         </section>
@@ -1699,6 +1718,7 @@ body.m-detail .grptabs{display:none}
         <section class="panel c5">
           <div class="seg inboxseg" id="uInbox" hidden><button type="button" data-ib="pend" id="uPendTab">Self-updates <span id="uPendN"></span></button><button type="button" data-ib="dup" id="uDupTab">Duplicates <span id="uDupN"></span></button><button type="button" data-ib="fb" id="uFbTab">Feedback <span id="uFbN"></span></button></div>
           <div class="hd"><h2 id="uListTitle">Users</h2><button class="btn small" id="uNew">+ Add</button></div>
+          <div class="stchips utypes" id="uTypes" role="group" aria-label="Kind of user" hidden></div>
           <div class="plist" id="uList"></div>
         </section>
         <section class="panel c7" id="uPane"></section>
@@ -1872,6 +1892,8 @@ body.m-detail .grptabs{display:none}
   <h3>Mark who came</h3>
   <ol class="hsteps">
     <li><span class="hrole">Leaders:</span> tap <b>+ New meeting</b> first. Everyone else: choose the program and date under <b>Open a meeting</b>, or tap a meeting in the list.</li>
+    <li><b>Where is the meeting?</b> Choose the area and type the venue. Last time's places are filled in. In several places at the same time? Tap <b>+ Venue</b> or <b>+ Add another area</b>. It stays one meeting with one total.</li>
+    <li>If there is more than one venue, tap <b>where you are now</b>. Everyone you mark is counted there. Moved? Tap <b>Change</b>.</li>
     <li>Type a name or phone number and tap <b>+ Present</b>. It is saved at once. Without internet the row says <b>waiting to send</b> and it goes by itself.</li>
     <li>Not there? Tap <b>+ Add “…” as a new person</b>. They are recorded as present too.</li>
     <li>Recorded someone by mistake? Tap <b>✕</b> beside the name, or <b>Undo</b>.</li>
@@ -2015,10 +2037,24 @@ body.m-detail .grptabs{display:none}
   </ul>
 </section>
 
+<section class="hs" id="h-share" data-roles="pl cen adm">
+  <h2>Share a list on WhatsApp</h2>
+  <p><b>📤 Share list</b> is on People, Disciples, Follow-ups, Who came, and inside a meeting under <b>⋯ More</b>. It takes exactly the names showing, so search or filter first.</p>
+  <ol class="hsteps">
+    <li>Choose the details beside each name: <b>Phone, Area, Gender, Class</b>.</li>
+    <li>Open <b>people</b> to untick anyone who should not be on it.</li>
+    <li>Read the text, then tap <b>Copy</b> or <b>WhatsApp</b>.</li>
+    <li>For more than one person: open <b>Send to several people</b>, tick them, and choose <b>Same list to each</b> or <b>Divide the list</b>. Tap <b>Open WhatsApp</b> for each one and press <b>Send</b> there.</li>
+  </ol>
+  <p>Only phone numbers you may see are included. A very long list must be copied and pasted. Each sharing is noted in the Activity log.</p>
+</section>
+
 <section class="hs" id="h-admin" data-roles="cen adm">
   <h2>Running the tracker</h2>
   <ul>
     <li><b>Users &amp; programs</b> — <b>+ Add</b>: name, phone, role, then the class or programs they lead or mark (gender for counselors). The app makes their <b>PIN</b> and opens it ready to send. Everything else is under <b>+ More</b>. <b>Field Leader</b> has the same rights as Admin. Need another role? <b>Roles → + Add role</b> (Admins and Field Leaders): name it, choose the role it works like, tick what it opens. Tick <b>Can download full details</b> only for people who need it. For each program set who leads it, who marks it, and <b>Who can attend</b> (Everyone, Women only, Men only).</li>
+    <li><b>Users by type</b> — the buttons above the list of users show one role at a time, and <b>No PIN</b> and <b>Inactive</b>. The number on a button is how many names it shows; it follows the search box.</li>
+    <li><b>Area and venue</b> — only a discipleship class has its place on its page. A meeting asks for its areas and venues when it is opened; <b>⋯ More → Edit meeting</b> changes them. Correct a venue's name there and the people recorded at it follow.</li>
     <li><b>Modules</b> — open a user under <b>Users</b> to see their ticks: Disciples (home), Class attendance, Meetings, People, Follow-ups, Counselor hand-off, Assignments, Messages, Statistics, Admin tools. The role gives the usual ticks; tick or untick to change them for that person only. <b>Use the usual modules for the role</b> puts them back. Ticks decide which screens someone gets — they still only see the classes, meetings and people they are given.</li>
     <li><b>App settings</b> (a tab in Users &amp; programs) — switch a whole module off for everyone, e.g. <b>Assignments</b>. Nothing is deleted; switching it on brings it back.</li>
     <li><b>Areas</b> — <b>Users &amp; programs → App settings</b>: the fixed list of areas (rename, reorder, add). Every person and church picks an area and types the community. <b>Sort old addresses into areas</b> suggests an area for each address typed before; check them and tap <b>Apply</b>. The old text is kept as “Old address”.</li>
@@ -2675,13 +2711,13 @@ $("#meStripBtn").addEventListener("click", () => showView("me"));
 function closeMeMenu() { $("#meMenu").hidden = true; $("#meBadge").setAttribute("aria-expanded", "false"); }
 $("#meBadge").addEventListener("click", e => { e.stopPropagation(); const open = $("#meMenu").hidden; if (typeof closeMenu === "function") closeMenu(); $("#meMenu").hidden = !open; $("#meBadge").setAttribute("aria-expanded", String(open)); if (open) $("#meMenu button").focus(); });
 $("#meMenu").addEventListener("click", e => { const b = e.target.closest("[data-mm]"); if (!b) return; closeMeMenu();
-  if (["me", "pref", "note"].includes(b.dataset.mm)) showView(b.dataset.mm); else if (b.dataset.mm === "fb") openFeedback(); else if (b.dataset.mm === "help") $("#helpBtn").click(); else if (b.dataset.mm === "full") toggleFull(); else if (b.dataset.mm === "guides") openHelp("h-guides"); else if (b.dataset.mm === "ver") showUpdates(); else if (b.dataset.mm === "out") signOut(); });
+  if (["me", "pref", "note"].includes(b.dataset.mm)) showView(b.dataset.mm); else if (b.dataset.mm === "fb") openFeedback(); else if (b.dataset.mm === "help") $("#helpBtn").click(); else if (b.dataset.mm === "full") toggleFull(); else if (b.dataset.mm === "guides") openHelp("h-guides"); else if (b.dataset.mm === "ver") showUpdates(); else if (b.dataset.mm === "install") { if (window.rllInstall) window.rllInstall(); } else if (b.dataset.mm === "out") signOut(); });
 function toggleFull() { try { localStorage.setItem(FULLKEY(), isFull() ? "0" : "1"); } catch (e) {} applyMode(); Object.keys(FOLD).forEach(k => { if (k !== "_t") delete FOLD[k]; }); toast(isFull() ? "More options shown on every screen." : "Simple view: optional details are under “+ More details”."); if (VIEW) showView(VIEW, true); }
 document.addEventListener("click", e => { if (!$("#meMenu").hidden && !e.target.closest("#meMenu")) closeMeMenu(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#meMenu").hidden) { closeMeMenu(); $("#meBadge").focus(); } });
 
 let LOADED_AT = 0;
-const APP_BUILD = "2027.01.01";   // must match SERVER_VERSION in Code.gs
+const APP_BUILD = "2027.01.01b";   // must match SERVER_VERSION in Code.gs
 /** Coming back to the app after a while: fetch fresh data (new assignments, other people's marks) unless something is unsaved. */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && TOKEN && DATA && Date.now() - LOADED_AT > 60000 && !anyDirty() && !formTyped()) reload(false, true).catch(() => {});
@@ -2963,6 +2999,14 @@ function showWelcome(force) {
    Newest release first. who(P) decides who sees an item; go() opens the screen ("Show me"). Keep each release to a few short lines. ---------- */
 const isLead = () => !!PERMS.mobManage, isMobOnly = () => !!PERMS.mobilize && !PERMS.mobManage;
 const NEWS = [
+  {v: "2027.01.01b", name: "Version 8.3", date: "1 Jan 2027", title: "Venues on the meeting, and sharing a list", items: [
+    {who: () => !!PERMS.meetings, i: "📍", t: "Where is the meeting?", x: "Opening a meeting now asks for its <b>areas and venues</b>, filled in from last time. It can be in several places at the same time and stays one meeting with one total.", go: () => showView("meet")},
+    {who: () => !!PERMS.meetings, i: "🙋", t: "Say once where you are", x: "With more than one venue, tap <b>where you are now</b>. Everyone you mark is counted there. With one venue nothing is asked."},
+    {who: () => !!PERMS.share, i: "📤", t: "Share a list on WhatsApp", x: "<b>Share list</b> is on People, Disciples, Follow-ups, Who came and a meeting. Untick people, choose the details, then copy or send. Give the same list to several people, or divide it between them.", go: () => showView("dis")},
+    {who: () => !!PERMS.reports, i: "📄", t: "Numbers for each venue", x: "The meeting report shows who came at each venue, and the total."},
+    {who: () => !!PERMS.users, i: "👥", t: "Users by type", x: "Buttons above the list show one role at a time, and who has no PIN or is inactive."},
+    {who: () => true, i: "📲", t: "Install the app, in every browser", x: "The <b>Install the app</b> button always shows until the app is installed, on the sign-in page and under your name. Where the browser cannot install by itself, it shows the steps."}
+  ]},
   {v: "2027.01.01", name: "Version 8.2.2", date: "1 Jan 2027", title: "Start mobilizing closes again", items: [
     {who: () => !!PERMS.mobManage, i: "📣", t: "Start mobilizing", x: "<b>Cancel</b>, <b>✕</b> and your phone's Back button now close the form. The same for <b>Change program</b>."}
   ]},
@@ -3196,7 +3240,7 @@ function bootUser() {
   document.querySelectorAll(".nav [data-view]").forEach(b => b.hidden = !VIEW_ALLOWED(b.dataset.view));
   { const ib = document.querySelector('.nav [data-view="imp"]'); if (ib && ib.lastChild && ib.lastChild.nodeType === 3) ib.lastChild.textContent = !PERMS.importLists && (PERMS.uploadProgs || []).length ? "Upload attendance" : "Import list"; }
   buildTabbar();
-  $("#dNew").hidden = true;   /* Version 7.7: people are added at meetings, uploads and the self-update form */ $("#mNew").hidden = !PERMS.createMeeting; $("#dDl").hidden = !PERMS.download; $("#dMsg").hidden = !PERMS.sms;
+  $("#dNew").hidden = true;   /* Version 7.7: people are added at meetings, uploads and the self-update form */ $("#mNew").hidden = !PERMS.createMeeting; $("#dDl").hidden = !PERMS.download; $("#dMsg").hidden = !PERMS.sms; $("#dShare").hidden = !PERMS.share;
   const sel = $("#fProgram"); sel.innerHTML = opt("", fullDash() ? "All programs" : "All my programs") + dashView().Programs.map(p => opt(p.ProgramID, p["Program Name"])).join("");
   try { const s = JSON.parse(localStorage.getItem("rll-dash") || "{}"); if (s.period != null) state.period = s.period; if (s.cat != null) state.cat = s.cat; if (s.program && dashView().Programs.some(p => p.ProgramID === s.program)) state.program = s.program; } catch (e) {}
   sel.value = state.program; $("#fPeriod").value = String(state.period); $("#fCat").value = state.cat;
@@ -3373,7 +3417,7 @@ function listSearch(key, listEl, placeholder, limit) {
   if (document.activeElement !== inp) inp.value = LSQ[key] || "";
   const apply = () => {
     const q = (LSQ[key] || "").trim().toLowerCase();
-    const items = [...listEl.children].filter(el => el.matches(".prow, .row, .mark"));
+    const items = [...listEl.children].filter(el => el.matches(".prow, .row, .mark") && !(el.dataset.off && (el.hidden = true)));   // data-off: left out by another choice (8.3: users by type)
     let shown = 0, n = 0;
     items.forEach(el => {
       const match = !q || (el.textContent + " " + (el.dataset.id || "")).toLowerCase().includes(q);
@@ -3386,7 +3430,7 @@ function listSearch(key, listEl, placeholder, limit) {
     const old = listEl.querySelector(":scope > .filter-empty"); if (old) old.remove();
     if (q && !n && total) listEl.insertAdjacentHTML("beforeend", '<div class="empty filter-empty">Nothing matches.</div>');
   };
-  inp.oninput = () => { LSQ[key] = inp.value; apply(); };
+  inp.oninput = () => { LSQ[key] = inp.value; apply(); listEl.dispatchEvent(new CustomEvent("searched")); };
   apply();
 }
 
@@ -3446,13 +3490,13 @@ const DRAFT = {
   set(kind, id, obj) { try { localStorage.setItem(this.key(kind, id), JSON.stringify(Object.assign({at: Date.now()}, obj))); } catch (e) {} },
   clear(kind, id) { try { localStorage.removeItem(this.key(kind, id)); } catch (e) {} }
 };
-const marksOnly = marks => Object.fromEntries(Object.entries(marks).filter(([, m]) => m.status).map(([id, m]) => [id, {status: m.status, notes: m.notes || ""}]));
+const marksOnly = marks => Object.fromEntries(Object.entries(marks).filter(([, m]) => m.status).map(([id, m]) => [id, {status: m.status, notes: m.notes || "", venue: m.venue}]));
 /** Puts back marks kept on this device; returns how many differ from what is saved. */
 function restoreDraft(draft, marks) {
   let n = 0;
   Object.entries(draft.marks || {}).forEach(([id, m]) => {
     const cur = marks[id];
-    if (!cur || cur.status !== m.status || (cur.notes || "") !== (m.notes || "")) { n++; marks[id] = {status: m.status, notes: m.notes || "", saved: false}; }
+    if (!cur || cur.status !== m.status || (cur.notes || "") !== (m.notes || "")) { n++; marks[id] = {status: m.status, notes: m.notes || "", venue: m.venue, saved: false}; }
   });
   return n;
 }
@@ -3524,7 +3568,7 @@ function drawMeetForm() {
       <div class="field"><label for="mfP">Program / meeting type <span class="req">*</span></label><select id="mfP">${progs.map(p => opt(p.ProgramID, `${p["Program Name"]}${p.Type ? " (" + p.Type + ")" : ""}`, p.ProgramID === pid)).join("")}</select></div>
       <div class="field"><label for="mfD">Date <span class="req">*</span></label><input type="date" id="mfD" value="${esc(String(s.Date || "").slice(0, 10))}"></div>
       <div class="field"><label for="mfT">Topic / theme</label><input type="text" id="mfT" value="${esc(s.Topic || "")}" placeholder="e.g. Men's breakfast outreach"></div>
-      <div class="field"><label for="mfL">Location</label><input type="text" id="mfL" value="${esc(s.Location || (isNew ? progOf(pid).Location || "" : ""))}"></div>
+      <div class="field full"><label>Where it is held</label><span class="hint">One or more areas, and one or more venues in each. It stays one meeting with one total.</span><div id="mfW"></div></div>
       <div class="field full"><label>Registrars — who may mark attendance and register people</label>
         <div class="checks" id="mfR">${people.map(l => `<label><input type="checkbox" value="${esc(l.LeaderID)}"${regs.has(l.LeaderID) ? " checked" : ""}>${esc(l["Full Name"])} <small class="note">${esc(l.Role)}</small></label>`).join("")}</div>
         <span class="hint">Admins, Center Leaders and the program's leader can always mark attendance.</span></div>
@@ -3535,13 +3579,15 @@ function drawMeetForm() {
     </form>`;
   popify($("#mPane"), isNew ? "New meeting" : "Edit meeting");
   if (!progs.length) $("#mfErr").textContent = "There are no active outreaches or programs you lead. Ask a Center Leader to add one on the Users & programs screen. (Discipleship classes are marked on Class attendance.)";
-  $("#mfP").addEventListener("change", e => { if (isNew && !$("#mfL").value) $("#mfL").value = progOf(e.target.value).Location || ""; });
+  const where = placePicker($("#mfW"), isNew ? lastPlaces(pid).list : placesOf(s).map(p => ({area: p.area, venue: p.venue, was: p.key})));   // Version 8.3
+  $("#mfP").addEventListener("change", e => { if (isNew && !where.touched()) where.set(lastPlaces(e.target.value).list); });
   $("#mForm").addEventListener("input", () => MEET.dirty = true);
   $("#mfCancel").addEventListener("click", () => { MEET.dirty = false; MEET.mode = "view"; renderMeet(); });
   $("#mForm").addEventListener("submit", e => {
     e.preventDefault();
     if (!$("#mfD").value) { $("#mfErr").textContent = "Choose the meeting date."; return; }
-    const m = {SessionID: isNew ? "" : s.SessionID, programId: $("#mfP").value, date: $("#mfD").value, topic: $("#mfT").value, location: $("#mfL").value,
+    const noPlace = where.error(isNew); if (noPlace) { $("#mfErr").textContent = noPlace; return; }
+    const m = {SessionID: isNew ? "" : s.SessionID, programId: $("#mfP").value, date: $("#mfD").value, topic: $("#mfT").value, places: where.read(),
       notes: $("#mfN").value, registrars: [...$("#mfR").querySelectorAll("input:checked")].map(i => i.value), status: $("#mfS") ? $("#mfS").value : "Open"};
     MEET.dirty = false;
     act($("#mfSave"), () => api("saveMeeting", TOKEN, m), isNew ? "Meeting created. Now mark attendance." : "Meeting saved.", $("#mfErr"))
@@ -3552,10 +3598,10 @@ function drawMeetForm() {
 function drawMeeting() {
   const s = DATA.Sessions.find(x => x.SessionID === MEET.sel);
   if (!s) { $("#mPane").innerHTML = `<div class="empty">${PERMS.createMeeting ? "Create a meeting with “+ New meeting”, then mark who came." : "No meeting selected."}</div>`; return; }
-  if (MEET.lastSel !== s.SessionID) { LISTF.m = {q: "", f: ""}; MEET.lastSel = s.SessionID; JUST.m = ""; }
+  if (MEET.lastSel !== s.SessionID) { LISTF.m = {q: "", f: "", v: ""}; MEET.lastSel = s.SessionID; JUST.m = ""; }
   LISTF.m.q = "";
   MEET.marks = {}; MEET.dirty = false; MEET.q = "";
-  DATA.Attendance.filter(a => a.SessionID === s.SessionID).forEach(a => MEET.marks[a.DiscipleID] = {status: a.Status, notes: a.Notes || "", saved: true});
+  DATA.Attendance.filter(a => a.SessionID === s.SessionID).forEach(a => MEET.marks[a.DiscipleID] = {status: a.Status, notes: a.Notes || "", venue: a.Venue || "", saved: true});
   WAIT.overlay("m", s.SessionID, MEET.marks);
   const draft = DRAFT.get("m", s.SessionID), restored = draft ? restoreDraft(draft, MEET.marks) : 0;
   if (draft && !restored) DRAFT.clear("m", s.SessionID);
@@ -3572,20 +3618,24 @@ function drawMeeting() {
     <div id="mDraft"></div>
     ${locked ? '<div class="notice">This meeting is closed. Ask a Center Leader to reopen it if something needs to change.</div>' : ""}
     <div class="mwork"><div class="mlist">
+      <div id="mHere"></div>
       <div class="form-grid" id="mPBox"></div>
       <div id="mJust"></div>
       <div class="lhead"><h2 id="mCount"></h2><span class="note" id="mFN"></span></div>
+      <div class="stchips mven" id="mVen" role="group" aria-label="Venue"></div>
       <div class="marks" id="mMarks"></div>
       <div class="err-box" id="mErr"></div>
       <details class="mmore"${window.__OPEN_OPTSECS__ ? " open" : ""}><summary>⋯ More</summary>
         <div class="seg" id="mF" role="group" aria-label="Show on the list">${[["", "All"], ["first", "First time"], ["dis", "Disciples"], ["dec", "✝ Decision"]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === ""}">${l}</button>`).join("")}</div>
         <div class="msum" id="mSum"></div>
         <p class="note">${esc(meetingType(s))}${s.Topic ? " · " + esc(s.Topic) : ""}${regs.length ? " · Registrar: " + esc(regs.join(", ")) : ""}</p>
-        <div class="actions">${PERMS.sms ? '<button class="btn small" id="mMsg">✉ Message who came</button>' : ""}${PERMS.download ? '<button class="btn small" id="mDl">⬇ Contact list</button>' : ""}${rep ? `${any ? "" : '<button class="btn small" id="mRep">📄 Report</button>'}<button class="btn small" id="mGift">🎁 Gifts</button>` : ""}${canManageMeeting(s) ? '<button class="btn small" id="mEdit">Edit meeting</button><button class="btn small" id="mDel">Delete meeting</button>' : ""}</div></details>
+        <div class="actions">${PERMS.sms ? '<button class="btn small" id="mMsg">✉ Message who came</button>' : ""}${PERMS.share ? '<button class="btn small" id="mShare">📤 Share list</button>' : ""}${PERMS.download ? '<button class="btn small" id="mDl">⬇ Contact list</button>' : ""}${rep ? `${any ? "" : '<button class="btn small" id="mRep">📄 Report</button>'}<button class="btn small" id="mGift">🎁 Gifts</button>` : ""}${canManageMeeting(s) ? '<button class="btn small" id="mEdit">Edit meeting</button><button class="btn small" id="mDel">Delete meeting</button>' : ""}</div></details>
       ${locked ? "" : '<div class="savebar"><div class="counts" id="mCounts"></div><button class="btn primary" id="mSave" title="Everything is already saved. Back to the meetings">✓ Done</button></div>'}
     </div><aside class="mperson" id="mPerson"></aside></div>
     <div id="mReg"></div>`;
+  drawHere(s, locked);
   drawMarks(s, locked);
+  if ($("#mShare")) $("#mShare").onclick = () => shareList([...document.querySelectorAll("#mMarks .mark")].filter(r => !r.hidden).map(r => shareRow(r.dataset.id)), `${s["Program Name"] || progLabel(s.ProgramID)}, ${dstr(s.Date)}`);   // exactly the names showing
   if ($("#mMsg")) $("#mMsg").addEventListener("click", () => { if (MEET.dirty && dirtyGuard()) return; const d = String(s.Date).slice(0, 10);
     messagePeople(cameSet(s.SessionID), `who came to ${s["Program Name"] || progLabel(s.ProgramID)} on ${dstr(d)}`, {prog: s.ProgramID, date: d, att: "came"}); });
   if ($("#mDl")) $("#mDl").addEventListener("click", () => downloadPeople("contacts", Object.keys(MEET.marks).filter(id => cameSt(MEET.marks[id].status)), (s["Program Name"] || "") + " " + String(s.Date).slice(0, 10), $("#mDl")));
@@ -3623,7 +3673,7 @@ function drawMarks(s, locked) {
   $("#mMarks").innerHTML = shown.length ? shown.map(d => meetRow(s, d, locked)).join("")
     : `<div class="empty">Nobody recorded yet.${locked ? "" : " Type a name or phone number above, then tap <b>+ Present</b>."}</div>`;
   if (!locked) drawMeetCounts(); else drawMeetSummary();
-  wireListFilter("m"); psSync("m");
+  drawVenues(s); wireListFilter("m"); psSync("m");
   $("#mMarks").onclick = e => {
     const row = e.target.closest(".mark"); if (!row) return; const id = row.dataset.id;
     if (e.target.closest("[data-person]")) return openPerson("m", s, id, locked);
@@ -3660,7 +3710,7 @@ function isFirst(s, id) {
 }
 const isDisc = id => !!(firstMaps().dir[id] || {}).dis || isDisciple(DATA.Disciples.find(d => d.DiscipleID === id) || {});
 /* ---------- search and filter inside a marking list (rows are only hidden, marks are kept) ---------- */
-const LISTF = {m: {q: "", f: ""}, c: {q: "", f: ""}};
+const LISTF = {m: {q: "", f: "", v: ""}, c: {q: "", f: ""}};
 function applyListFilter(k) {
   const box = $("#" + k + "Marks"); if (!box) return;
   const F = LISTF[k], marks = k === "m" ? MEET.marks : CLS.marks, q = F.q.trim().toLowerCase();
@@ -3673,9 +3723,10 @@ function applyListFilter(k) {
     const came = st === "Present" || st === "Late" || st === "Visitor";
     const okF = !F.f || (F.f === "in" && came) || (F.f === "out" && (st === "Absent" || st === "Excused")) || (F.f === "first" && sess && isFirst(sess, id)) || (F.f === "dis" && isDisc(id)) || (F.f === "none" && !st)
       || (F.f === "dec" && sess && !!decAt(sess, id));
-    r.hidden = !(okQ && okF); if (!r.hidden) shown++;
+    const okV = k !== "m" || !F.v || (F.v === "-" ? !placesOf(sess).some(p => p.key === m.venue) : m.venue === F.v);   // 8.3: one venue
+    r.hidden = !(okQ && okF && okV); if (!r.hidden) shown++;
   });
-  $("#" + k + "FN").textContent = total && (q || F.f) ? `${shown} of ${total} shown` : "";
+  $("#" + k + "FN").textContent = total && (q || F.f || F.v) ? `${shown} of ${total} shown` : "";
   let e = box.querySelector(".filter-empty"); if (e) e.remove();
   if (!shown && total) box.insertAdjacentHTML("beforeend", '<div class="empty filter-empty">Nobody on this list.</div>');
 }
@@ -4352,6 +4403,7 @@ const DL_PICK_DEFAULT = ["Name", "Orange #", "Lonestar #", "Classes & programs"]
 const dlPicked = () => { try { const v = JSON.parse(localStorage.getItem("rll-dl-cols") || "null"); if (Array.isArray(v) && v.length) return v; } catch (e) {} return DL_PICK_DEFAULT; };
 const dfLabelText = () => [DIS.cat === "Disciple" ? "Disciples" : DIS.cat ? "Meeting participants" : "", ...dfLabels().map(x => x[1]), DIS.q ? `matching “${DIS.q}”` : ""].filter(Boolean).join(" · ") || "Everyone";
 $("#dMsg").addEventListener("click", () => messagePeople(DIS.shown || [], "the People list (" + dfLabelText() + ")"));
+$("#dShare").addEventListener("click", () => shareList((DIS.shown || []).map(id => shareRow(id)), dfLabelText() === "Everyone" ? "People" : dfLabelText()));
 $("#dDl").addEventListener("click", e => {
   e.stopPropagation();
   const m = $("#dDlMenu"), ids = DIS.shown || [], open = m.hidden;
@@ -5265,7 +5317,8 @@ function renderFu() {
     const G2 = q ? null : FU.cat === "hand" ? G[FU.cat] : fuFiltered(FU.cat, G[FU.cat], st), ids = G2 ? [...new Set(G2.map(x => x.DiscipleID).filter(Boolean))] : [];
     const mb = $("#fMsg"); mb.hidden = !PERMS.sms || !ids.length || FU.cat === "hand";
     mb.textContent = `✉ Message these ${ids.length}`;
-    mb.onclick = () => messagePeople(ids, "Follow-ups: " + $("#fCatTitle").textContent); }
+    mb.onclick = () => messagePeople(ids, "Follow-ups: " + $("#fCatTitle").textContent);
+    const sb = $("#fShare"); sb.hidden = !PERMS.share || !ids.length || FU.cat === "hand"; sb.onclick = () => shareList(ids.map(id => shareRow(id)), "Follow-ups: " + $("#fCatTitle").textContent); }
   // form
   $("#fuCat").innerHTML = options(L("Follow-up Category"), $("#fuCat").value || "Pastoral care", null);
   $("#fType").innerHTML = options(L("Follow-up Type"), $("#fType").value || "Phone call", null);
@@ -5362,7 +5415,7 @@ const SET = {tab: "users", sel: "", mode: "view", dirty: false};
 function renderSetup() {
   if (SET.tab === "users" && !PERMS.users) SET.tab = "progs";
   document.querySelectorAll("#uTabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === SET.tab));
-  const users = SET.tab === "users";
+  const users = SET.tab === "users"; $("#uTypes").hidden = true;
   $("#uOptsTab").hidden = !isTop();
   if ((SET.tab === "pend" || SET.tab === "fb") && !PERMS.users) SET.tab = "progs";
   $("#uDupTab").hidden = !PERMS.review; if (SET.tab === "dup" && !PERMS.review) SET.tab = "progs"; $("#uDupN").textContent = DATA.dupCount ? `(${DATA.dupCount})` : "";
@@ -5388,15 +5441,31 @@ function renderSetup() {
   $("#uNew").textContent = users ? "+ Add user" : cls ? "+ Add class" : "+ Add program";
   if (users) {
     const list = DATA.Users.slice().sort((a, b) => (a.Active === "No") - (b.Active === "No") || String(a["Full Name"]).localeCompare(String(b["Full Name"])));
-    $("#uList").innerHTML = list.map(u => `<button class="prow" data-id="${esc(u.LeaderID)}" aria-current="${u.LeaderID === SET.sel}"><span class="r-main"><b>${esc(u["Full Name"])}</b><small>${esc(u.LeaderID)} · ${esc(u.Role || "No role")}${u.DiscipleID ? " · " + esc(u.DiscipleID) : ""}${String(u.Modules || "").trim() ? " · own modules" : ""}${u.owner ? " · 🔒 owner" : ""}</small><span hidden>${esc([u["Orange #"], u["Lonestar #"]].filter(Boolean).join(" "))}</span></span>${u.Active === "No" ? '<span class="pill p-mute">Inactive</span>' : u.hasPin ? (u["PIN Short"] === "Yes" ? '<span class="pill p-warn" title="Shorter than 6 digits: share a new PIN">Short PIN</span>' : '<span class="pill p-good">Can sign in</span>') : '<span class="pill p-warn">No PIN</span>'}</button>`).join("") || '<div class="empty">No users yet.</div>';
+    $("#uList").innerHTML = list.map(u => `<button class="prow" data-id="${esc(u.LeaderID)}" data-role="${esc(u.Role || "No role")}" data-st="${u.Active === "No" ? "off" : u.hasPin ? "" : "nopin"}" aria-current="${u.LeaderID === SET.sel}"><span class="r-main"><b>${esc(u["Full Name"])}</b><small>${esc(u.LeaderID)} · ${esc(u.Role || "No role")}${u.DiscipleID ? " · " + esc(u.DiscipleID) : ""}${String(u.Modules || "").trim() ? " · own modules" : ""}${u.owner ? " · 🔒 owner" : ""}</small><span hidden>${esc([u["Orange #"], u["Lonestar #"]].filter(Boolean).join(" "))}</span></span>${u.Active === "No" ? '<span class="pill p-mute">Inactive</span>' : u.hasPin ? (u["PIN Short"] === "Yes" ? '<span class="pill p-warn" title="Shorter than 6 digits: share a new PIN">Short PIN</span>' : '<span class="pill p-good">Can sign in</span>') : '<span class="pill p-warn">No PIN</span>'}</button>`).join("") || '<div class="empty">No users yet.</div>';
   } else {
     const list = DATA.Programs.filter(p => isClassProg(p) === cls).sort((a, b) => (a.Active === "No") - (b.Active === "No") || String(a["Program Name"]).localeCompare(String(b["Program Name"])));
     $("#uList").innerHTML = list.map(p => `<button class="prow" data-id="${esc(p.ProgramID)}" aria-current="${p.ProgramID === SET.sel}"><span class="r-main"><b>${esc(p["Program Name"])}</b><small>${esc(p.ProgramID)} · ${esc(p.Type || "")} · ${esc(leaderName(p.LeaderID) || "no leader")}</small></span>${p.Active === "No" ? '<span class="pill p-mute">Inactive</span>' : isClassProg(p) ? `<span class="pill p-good">${enrolledIn(p.ProgramID).length} members</span>` : `<span class="pill p-mute">${DATA.Sessions.filter(s => s.ProgramID === p.ProgramID).length} meetings</span>`}</button>`).join("") || '<div class="empty">No programs yet.</div>';
   }
   $("#uNew").hidden = users ? !PERMS.users : !PERMS.programs;
+  if (users) drawUserTypes();
   listSearch("set-" + SET.tab, $("#uList"), users ? "Search users — name, role, ID or phone" : cls ? "Search classes — name or leader" : "Search programs — name, type or leader");
   drawSetupForm();
 }
+/* Version 8.3: users by type. Buttons above the list: All, each role in use (roles of your own by their name), No PIN, Inactive.
+   The numbers follow the search box, so each one is the number of names that button shows. */
+function drawUserTypes(again) {
+  const box = $("#uTypes"), rows = [...$("#uList").querySelectorAll(".prow")]; box.hidden = !rows.length; if (!rows.length) return;
+  const q = (LSQ["set-users"] || "").trim().toLowerCase(), hit = r => !q || (r.textContent + " " + r.dataset.id).toLowerCase().includes(q);
+  const is = (r, t) => !t || (t[0] === "@" ? r.dataset.st === t.slice(1) : r.dataset.role === t);
+  const order = L("Role"), roles = [...new Set(rows.map(r => r.dataset.role))].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99) || a.localeCompare(b));
+  const types = [["", "All"]].concat(roles.map(r => [r, r === "Meeting Registrar" ? "Registrar" : r]), [["@nopin", "No PIN"], ["@off", "Inactive"]].filter(([t]) => rows.some(r => is(r, t))));
+  if (!types.some(([t]) => t === (SET.type || ""))) SET.type = "";
+  box.innerHTML = types.map(([t, n]) => `<button type="button" class="chip" data-ut="${esc(t)}" aria-pressed="${(SET.type || "") === t}">${esc(n)} <b>${rows.filter(r => is(r, t) && hit(r)).length}</b></button>`).join("");
+  rows.forEach(r => { if (is(r, SET.type || "")) delete r.dataset.off; else r.dataset.off = "1"; });
+  if (again) listSearch("set-users", $("#uList"), "Search users — name, role, ID or phone");
+}
+$("#uTypes").addEventListener("click", e => { const b = e.target.closest("[data-ut]"); if (!b) return; SET.type = b.dataset.ut; drawUserTypes(true); const n = $("#uTypes [aria-pressed=true]"); if (n) n.focus(); });
+$("#uList").addEventListener("searched", () => { if (SET.tab === "users") drawUserTypes(); });
 $("#uTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || (SET.dirty && dirtyGuard())) return; if (b.dataset.t === "users" && !PERMS.users) return; if (b.dataset.t === "opts" && !isTop()) return; if ((b.dataset.t === "pend" || b.dataset.t === "fb") && !PERMS.users) return; if (b.dataset.t === "dup" && !PERMS.review) return; SET.tab = b.dataset.t; SET.sel = ""; SET.mode = "view"; renderSetup(); });
 $("#uInbox").addEventListener("click", e => { const b = e.target.closest("[data-ib]"); if (!b || (SET.dirty && dirtyGuard())) return; SET.tab = b.dataset.ib; SET.sel = ""; renderSetup(); });
 $("#uList").addEventListener("click", e => { const b = e.target.closest(".prow"); if (!b || (SET.dirty && dirtyGuard())) return;
@@ -5655,6 +5724,10 @@ function drawSetupForm() {
     };
     warn(); $("#uf_LeaderID").addEventListener("change", warn); $("#uf_Type").addEventListener("change", warn);
   }
+  if (!users) {   // Version 8.3: only a discipleship class has its place here; a meeting asks for its areas and venues when it is opened
+    const place = ["uf_Area", "uf_Location"].map(i => $("#" + i).closest(".field")), note = document.createElement("div"); note.className = "field full note"; note.id = "uNoPlace"; note.textContent = "📍 The areas and venues are chosen when a meeting of this program is opened, so they can be different each time."; place[1].after(note);
+    const show = () => { const c = $("#uf_Type").value === CLASS_TYPE; place.forEach(x => { x.hidden = !c; }); note.hidden = c; }; show(); $("#uf_Type").addEventListener("change", show);
+  }
   if (!users) {   // markers only apply to discipleship classes
     const showMk = () => { const cl = $("#uf_Type").value === CLASS_TYPE;   // Version 7.0: other programs can be given to registrars too
       $("#uMarkLbl").textContent = cl ? "Who can mark this class's attendance" : "Who can mark this program's meetings (registrars)";
@@ -5722,6 +5795,7 @@ function drawSetupForm() {
     const payload = Object.assign(users ? {LeaderID: isNew ? "" : rec.LeaderID} : {ProgramID: isNew ? "" : rec.ProgramID}, o);
     if (users && SET.modsOf) { const m = SET.modsOf(); payload.Modules = m === "" ? "" : (m.length ? m : ["None"]); }
     if (users && $("#uAreas")) { const all = $('#uAreas input[value="*"]').checked; payload["Map Areas"] = all ? [] : [...$("#uAreas").querySelectorAll("input:checked")].map(i => i.value).filter(v => v !== "*"); }
+    if (!users && payload.Type !== CLASS_TYPE) { delete payload.Area; delete payload.Location; }   // old values stay in the Sheet
     if (!users) payload.markers = [...$("#uMarkers").querySelectorAll("input:checked")].map(i => i.value);
     const give = users && SET.giveOf ? SET.giveOf() : null;   // Version 8.0: the class they lead or the programs they mark, asked on the same form
     act($("#uSave"), () => api(users ? "saveUser" : "saveProgram", TOKEN, payload).then(r => give && give.length ? giveWork(r.leaderId, give).then(() => r) : r), isNew ? "Added." : "Saved.", $("#uErr"))
@@ -6248,7 +6322,7 @@ function drawImpMap() {
     <div class="form-grid">
       <div class="field full"><div class="seg" id="impMode">${(impUploadOnly() ? [["meeting", "Attendance at a meeting of your program"]] : [["people", "Just people"], ["meeting", "Attendance at a meeting"], ["class", "Members of a class"]]).map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${IMP.mode === v}">${l}</button>`).join("")}</div></div>
       ${IMP.mode !== "people" ? `<div class="field"><label for="impProg">${IMP.mode === "class" ? "Class" : "Program / meeting"}</label><select id="impProg">${opt("", "— choose —")}${progs.filter(p => IMP.mode === "class" ? isClassProg(p) : !isClassProg(p)).map(p => opt(p.ProgramID, p["Program Name"], p.ProgramID === IMP.prog)).join("")}</select></div>
-        <div class="field"><label for="impDate">${IMP.mode === "class" ? "Also mark present on (optional)" : "Date of the meeting"}</label><input type="date" id="impDate" value="${esc(IMP.date)}" max="${todayStr()}"></div>` : ""}
+        <div class="field"><label for="impDate">${IMP.mode === "class" ? "Also mark present on (optional)" : "Date of the meeting"}</label><input type="date" id="impDate" value="${esc(IMP.date)}" max="${todayStr()}"></div>${IMP.mode === "meeting" ? '<div class="field full" id="impPlace"></div>' : ""}` : ""}
       <div class="field"><label for="impGender">Gender for anyone without one in the list</label><select id="impGender">${opt("", "Leave blank", !IMP.gender)}${opt("Female", "Female (e.g. a women's list)", IMP.gender === "Female")}${opt("Male", "Male (e.g. a men's list)", IMP.gender === "Male")}</select></div>
       <p class="hint full">${IMP.mode === "people" ? "Everyone is added to People as a Meeting Participant (or linked if already there)." : IMP.mode === "meeting" ? "Everyone is added if new and marked present at that meeting. The meeting is created if it does not exist." : "Everyone joins the class list and becomes a Disciple."}</p>
     </div>
@@ -6258,16 +6332,17 @@ function drawImpMap() {
   $("#impTplSave").onclick = () => { const n = $("#impTplName").value.trim(); if (!n) return toast("Type a name for the template.", true);
     const m = {}; heads.forEach((h, i) => m[h] = IMP.map[i] || ""); api("saveImportTemplate", TOKEN, n, m).then(r => { IMP.templates = r.templates; toast("Template saved."); drawImpMap(); }).catch(err => toast(err.message, true)); };
   $("#impMode").onclick = e => { const b = e.target.closest("button"); if (!b) return; IMP.mode = b.dataset.v; IMP.prog = ""; IMP.plan = null; drawImpMap(); $("#impPlan").innerHTML = ""; };
-  const pr = $("#impProg"); if (pr) pr.onchange = e => { IMP.prog = e.target.value; IMP.plan = null;
+  drawImpPlace();
+  const pr = $("#impProg"); if (pr) pr.onchange = e => { IMP.prog = e.target.value; IMP.plan = null; drawImpPlace();
     if (IMP.reg && IMP.reg.className && IMP.prog) api("saveImportTemplate", TOKEN, regKey(IMP.reg.className), {"@program": IMP.prog}).then(r => { IMP.templates = r.templates; drawImpMap(); }).catch(() => {}); };
-  const dt = $("#impDate"); if (dt) dt.onchange = e => { IMP.date = e.target.value; IMP.plan = null; };
+  const dt = $("#impDate"); if (dt) dt.onchange = e => { IMP.date = e.target.value; IMP.plan = null; drawImpPlace(); };
   $("#impGender").onchange = e => { IMP.gender = e.target.value; IMP.plan = null; };
   $("#impCheck").onclick = () => {
     const vals = Object.values(IMP.map);
     if (!vals.some(v => v === "@name" || v === "@nameSF" || v === "First Name")) return toast("Choose which column has the names.", true);
     IMP.rows = impRows();
     const btn = $("#impCheck"); btn.disabled = true;
-    api("importPeople", TOKEN, IMP.rows, {mode: IMP.mode, programId: IMP.prog, date: IMP.date, file: IMP.file, dryRun: true})
+    api("importPeople", TOKEN, IMP.rows, {mode: IMP.mode, programId: IMP.prog, date: IMP.date, file: IMP.file, place: IMP.place, dryRun: true})
       .then(r => { IMP.plan = r; drawImpPlan(); $("#impPlan").scrollIntoView({behavior: "smooth"}); }).catch(err => toast(err.message, true)).finally(() => btn.disabled = false);
   };
   drawImpPlan();
@@ -6295,9 +6370,9 @@ function drawImpPlan() {
   $("#impGo").onclick = () => {
     const upd = !!c.changed && !IMP.noUpdate;
     if (!sure(`Import ${IMP.file}?\n\n${c.new + c.possible} people will be added, ${c.existing} linked to existing records${upd ? ` (${c.changed} updated with newer details)` : ""}, ${c.problem} skipped.`, "Import", "Cancel")) return;
-    act($("#impGo"), () => api("importPeople", TOKEN, IMP.rows, {mode: IMP.mode, programId: IMP.prog, date: IMP.date, file: IMP.file, update: upd}),
+    act($("#impGo"), () => api("importPeople", TOKEN, IMP.rows, {mode: IMP.mode, programId: IMP.prog, date: IMP.date, file: IMP.file, place: IMP.place, update: upd}),
       r2 => `Imported: ${r2.created} new, ${r2.linked} already in People${r2.marked ? `, ${r2.marked} marked present` : ""}${r2.updated ? `, ${r2.updated} updated` : ""}${r2.decisions ? `, ${r2.decisions} decisions recorded` : ""}${r2.decisionsChanged ? `, ${r2.decisionsChanged} decisions changed` : ""}${r2.review ? ` · ${r2.review} items sent to Import review` : ""}.`)
-      .then(() => { IMP.plan = null; IMP.noUpdate = false; IMP.grid = []; IMP.file = ""; IMP.wb = null; IMP.reg = null; IMP.imports = null; REV.items = null; renderImp(); }).catch(() => {});
+      .then(() => { IMP.plan = null; IMP.noUpdate = false; IMP.grid = []; IMP.placeKey = ""; IMP.file = ""; IMP.wb = null; IMP.reg = null; IMP.imports = null; REV.items = null; renderImp(); }).catch(() => {});
   };
 }
 function drawImpHistory() {
@@ -7149,7 +7224,7 @@ function mobCameList(el, dr, r) {
       <label class="field"><span>Church</span><select id="mcCh">${opt("", "Any church", !F.ch)}${chs.map(([id, nm]) => opt(id, nm, F.ch === id)).join("")}</select></label>
       <label class="field"><span>Area</span><select id="mcArea">${opt("", "Any area", !F.area)}${uniq(L.map(x => x.area || "Area not set")).map(a => opt(a, a, F.area === a)).join("")}</select></label>
     </div>
-    <div class="actions"><span class="note"><b>${shown.length}</b> shown</span>${shown.length ? `${PERMS.sms ? '<button type="button" class="btn small primary" id="mcMsg">✉ Message these</button>' : ""}<button type="button" class="btn small" id="mcDl">⬇ Download</button>` : ""}</div>
+    <div class="actions"><span class="note"><b>${shown.length}</b> shown</span>${shown.length ? `${PERMS.sms ? '<button type="button" class="btn small primary" id="mcMsg">✉ Message these</button>' : ""}<button type="button" class="btn small" id="mcDl">⬇ Download</button>${PERMS.share ? '<button type="button" class="btn small" id="mcShare">📤 Share list</button>' : ""}` : ""}</div>
     <div class="plist">${shown.slice(0, MOB.cmore || 60).map(x => `<div class="prow static"><span class="r-main"><b>${esc(x.n || "—")}</b><small>${esc(viaT(x))}${x.area ? ` · 📍 ${esc(x.area)}` : ""}${x.d ? ` · first came ${dstr(x.d)}` : ""}</small>${x.ph && x.ph[0] ? contactBar({"Orange #": x.ph[0]}, true) : ""}</span></div>`).join("") || '<div class="empty">Nobody matches.</div>'}</div>
     ${shown.length > (MOB.cmore || 60) ? `<button type="button" class="btn small" id="mcMore">Show more (${shown.length - (MOB.cmore || 60)} left)</button>` : ""}`;
   const re = () => mobCameList(el, dr, r);
@@ -7159,6 +7234,7 @@ function mobCameList(el, dr, r) {
   const mm = $("#mcMore"); if (mm) mm.onclick = () => { MOB.cmore = (MOB.cmore || 60) + 100; re(); };
   const dl = $("#mcDl"); if (dl) dl.onclick = () => downloadCSV(`who-came-${dr.DriveID}.csv`, [["Name", "Phone", "How they came", "Mobilized by", "Church", "Area", "Gender", "First came"]]
     .concat(shown.map(x => [x.n, x.ph.join(" / "), x.via === "mob" ? "Mobilized" : x.via === "church" ? "Through a church" : "On their own", x.by, x.chn, x.area, x.g, x.d])));
+  const sh = $("#mcShare"); if (sh) sh.onclick = () => shareList(shown.map(x => shareRow(x.id, {n: x.n, ph: x.ph, area: x.area, g: x.g})), `Came to ${dr.Name}`);
   const ms = $("#mcMsg"); if (ms) ms.onclick = () => { const have = seenIds(), ids = [], ph = [];
     shown.forEach(x => { if (have.has(x.id)) ids.push(x.id); else if (x.ph[0]) ph.push(lrPhone(x.ph[0]) || x.ph[0]); });
     messagePeople(ids, `Came to ${dr.Name}${F.via ? " · " + ({mob: "mobilized", church: "through a church", own: "on their own"})[F.via] : ""}`, null, ph); };
@@ -7358,7 +7434,7 @@ function renderDisciples(M) {
   const short = r => r.st === "noclass" ? "not in a class" : !r.lastClass ? "not come since joining" : r.days === 0 ? "came today" : `last came ${r.days} day${r.days === 1 ? "" : "s"} ago`;
   lb.innerHTML = `<div class="hd"><h2>Disciples now <span class="note">${base.length}</span></h2><a href="#" class="note" data-help="h-defs">What do these mean?</a></div>
     <div class="dsbar"><div class="stchips" role="group" aria-label="Show">${[["", "All", base.length]].concat(Object.keys(DS_ST).map(k => [k, DS_ST[k][0], cnt(k)])).map(([k, t, n]) => `<button type="button" class="chip" data-dsst="${k}" aria-pressed="${DS.st === k}">${t} <b>${n}</b></button>`).join("")}</div>
-    <button type="button" class="btn small dsfbtn" id="dsFBtn" aria-expanded="${DS.showF || !!fOn.length}">🔍 Filter${fOn.length ? " · " + esc(fOn.join(" · ")) : ""}</button></div>
+    <button type="button" class="btn small dsfbtn" id="dsFBtn" aria-expanded="${DS.showF || !!fOn.length}">🔍 Filter${fOn.length ? " · " + esc(fOn.join(" · ")) : ""}</button>${PERMS.share && list.length ? `<button type="button" class="btn small dsshare" id="dsShare">📤 Share list (${list.length})</button>` : ""}</div>
     <div class="dsfilt${DS.showF || fOn.length ? " open" : ""}" id="dsFilt"><input type="search" id="dsQ" placeholder="Search a name, phone or community" value="${esc(DS.q)}" aria-label="Search disciples">
       <select id="dsCls" aria-label="Class">${opt("", "All classes", !DS.cls)}${classes.map(p => opt(p.ProgramID, p["Program Name"], DS.cls === p.ProgramID)).join("")}</select>
       <select id="dsArea" aria-label="Area">${opt("", "All areas", !DS.area)}${L("Area").map(a => opt(a, a, DS.area === a)).join("")}${opt("-", "Area not set", DS.area === "-")}</select></div>
@@ -7375,6 +7451,7 @@ function renderDisciples(M) {
   $("#dsArea").onchange = e => { DS.area = e.target.value; DS.n = dsPage(); renderDisciples(M); };
   lb.onkeydown = e => { const f = e.target.closest && e.target.closest("[data-fold]"); if (f && (e.key === "Enter" || e.key === " ") && e.target === f) { e.preventDefault(); f.click(); } };
   lb.onclick = e => {
+    if (e.target.closest("#dsShare")) { shareList(list.map(r => shareRow(r.id)), ["Disciples", DS.st ? DS_ST[DS.st][0] : "", ...fOn].filter(Boolean).join(", ")); return; }
     const hl = e.target.closest("[data-help]"); if (hl) { e.preventDefault(); openHelp(hl.dataset.help); return; }
     const c = e.target.closest("[data-dsst]"); if (c) { DS.st = c.dataset.dsst; DS.n = dsPage(); DS.open = ""; renderDisciples(M); return; }
     const o = e.target.closest("[data-open]"); if (o && VIEW_ALLOWED("dis")) { DIS.sel = o.dataset.open; DIS.mode = "view"; showView("dis"); return; }
@@ -8688,6 +8765,106 @@ const GUIDES = [
 ]
 },
 {
+"id": "venues",
+"i": "📍",
+"title": "Open a meeting in one or more places",
+"sub": "Areas, venues, and where you are.",
+"who": "meet",
+"steps": [
+{
+"t": "Open the meeting",
+"x": "Under <b>Attendance → Meetings</b>, choose the program and the day, then tap <b>Open</b>.",
+"img": "venues-1.jpg",
+"alt": "The Open a meeting box"
+},
+{
+"t": "Where is it?",
+"x": "Choose the <b>area</b> and type the <b>venue</b>. The places of last time are filled in; change what is different.",
+"img": "venues-2.jpg",
+"alt": "Area and venue of the meeting"
+},
+{
+"t": "More than one place",
+"x": "Tap <b>+ Venue</b> for another venue in the same area, or <b>+ Add another area</b>. Then tap <b>Open the meeting</b>.",
+"img": "venues-3.jpg",
+"alt": "Two areas with their venues"
+},
+{
+"t": "Where are you now?",
+"x": "Each registrar taps their own venue once. The phone remembers it for this meeting.",
+"img": "venues-4.jpg",
+"alt": "Buttons with the venues"
+},
+{
+"t": "Mark who came",
+"x": "Everyone you mark is counted at your venue. The buttons show how many came at each one; tap one to see its names.",
+"img": "venues-5.jpg",
+"alt": "Names with their venue"
+},
+{
+"t": "In the report",
+"x": "The meeting report shows each venue and the one total.",
+"img": "venues-6.jpg",
+"alt": "Numbers for each venue"
+}
+],
+"tips": [
+"With one venue, nothing is asked.",
+"Went to another venue? Tap <b>Change</b> beside “I am at”.",
+"Someone at the wrong venue? Tap the name and choose <b>Came at</b>.",
+"Leaders: <b>⋯ More → Edit meeting</b> corrects or adds places."
+]
+},
+{
+"id": "share",
+"i": "📤",
+"title": "Share a list on WhatsApp",
+"sub": "One list, to one person or several.",
+"who": "share",
+"steps": [
+{
+"t": "Show the right names",
+"x": "Search or filter until only the names you want are showing. Then tap <b>📤 Share list</b>.",
+"img": "share-1.jpg",
+"alt": "Share list on People"
+},
+{
+"t": "Choose the details",
+"x": "Tap what goes beside each name: phone, area, gender, class.",
+"img": "share-2.jpg",
+"alt": "Details to include"
+},
+{
+"t": "Leave someone out",
+"x": "Open the line with the number of people and untick anyone.",
+"img": "share-3.jpg",
+"alt": "Names with ticks"
+},
+{
+"t": "Send it",
+"x": "Read the text. Tap <b>Copy</b>, or <b>WhatsApp</b> and choose the chat.",
+"img": "share-4.jpg",
+"alt": "The text with Copy and WhatsApp"
+},
+{
+"t": "To several people",
+"x": "Open <b>Send to several people</b>, tick them, and choose <b>Same list to each</b> or <b>Divide the list</b>.",
+"img": "share-5.jpg",
+"alt": "Users ticked, divide chosen"
+},
+{
+"t": "One chat after another",
+"x": "Tap <b>Open WhatsApp</b>, press <b>Send</b> there, come back and do the next. The ones you opened get a ✓.",
+"img": "share-6.jpg",
+"alt": "One button per person"
+}
+],
+"tips": [
+"Send people's details only to those who will care for them.",
+"A very long list cannot open in WhatsApp directly: tap <b>Copy</b> and paste it."
+]
+},
+{
 "id": "attend",
 "i": "✅",
 "title": "Record a meeting and register people",
@@ -9620,7 +9797,7 @@ const GV = {g: null, i: 0};
 function guideMine(g) {
   if (HELP.all) return true;
   const P = PERMS || {};
-  return !!({all: true, meet: P.meetings, attend: P.meetings || (P.markClasses || []).length, sms: P.sms, mark: (P.markClasses || []).length, counsel: P.followups, fin: P.finView, mobLetters: P.mobLetters || P.mobilize, mobManage: P.mobManage, reports: P.reports, top: isTop(), gmail: !!DATA.GoogleId, adm: !!USER && USER.role === "Admin", upload: (P.uploadProgs || []).length > 0 && !P.importLists})[g.who];
+  return !!({all: true, meet: P.meetings, attend: P.meetings || (P.markClasses || []).length, sms: P.sms, mark: (P.markClasses || []).length, counsel: P.followups, fin: P.finView, mobLetters: P.mobLetters || P.mobilize, mobManage: P.mobManage, reports: P.reports, share: P.share, top: isTop(), gmail: !!DATA.GoogleId, adm: !!USER && USER.role === "Admin", upload: (P.uploadProgs || []).length > 0 && !P.importLists})[g.who];
 }
 const guideImg = fn => (VIA_GOOGLE ? APP_LINK : "") + "help/guides/" + fn;
 /** The "Picture guides" cards at the top of Help. */
@@ -10134,14 +10311,15 @@ function qmRowState(k, id) {
   const w = !!x && !!x.status && (isTmp(id) || WAIT.isWaiting(k, id) || x.failed && !x.saved);
   t.textContent = !x || !x.status ? "" : w ? "📤 waiting to send" : x.saved ? "✓ saved" : "saving…"; t.classList.toggle("wait", w);
 }
+const qmSig = x => x.status + "|" + (x.venue || "");   // what the tracker is told: the mark and, at a meeting in several venues, where
 /** Send what is waiting for a meeting (k = "m", ctx = session) or a class (k = "c", ctx = program). */
 function qmFlush(k, ctx, opt) {
   const key = k === "m" ? ctx.SessionID : ctx.ProgramID + "|" + CLS.date;
   if (WAIT.keep(k, key, Object.entries(k === "m" ? MEET.marks : CLS.marks).filter(([, x]) => x.status && !x.saved), k === "c" ? CLS.topic : "")) { if (k === "m") MEET.dirty = false; else CLS.dirty = false; }   // 8.1.1: on the phone first, then sent
   if (QM.busy[k]) { QM.again[k] = true; return Promise.resolve(); }
   const pend = qmPending(k); if (!pend.length && !(opt && opt.finish)) return Promise.resolve();
-  const M = k === "m" ? MEET.marks : CLS.marks, marks = pend.map(([id, x]) => ({discipleId: id, status: x.status, notes: x.notes || ""}));
-  pend.forEach(([id, x]) => { x.sending = x.status; delete x.failed; qmRowState(k, id); });
+  const M = k === "m" ? MEET.marks : CLS.marks, marks = pend.map(([id, x]) => Object.assign({discipleId: id, status: x.status, notes: x.notes || ""}, k === "m" && x.venue ? {venue: x.venue} : {}));
+  pend.forEach(([id, x]) => { x.sending = qmSig(x); delete x.failed; qmRowState(k, id); });
   QM.busy[k] = true;
   const call = k === "m" ? apiRaw("saveAttendance", TOKEN, ctx.SessionID, marks, Object.assign({noAuto: true}, opt || {}))
     : apiRaw("saveClassAttendance", TOKEN, ctx.ProgramID, CLS.date, marks, CLS.topic, Object.assign({noAuto: true}, opt || {}));
@@ -10149,13 +10327,13 @@ function qmFlush(k, ctx, opt) {
     WAIT.sent(k, key, marks);
     clearTimeout(QM.t); QM.t = setTimeout(() => { if (DATA && USER) saveCache({data: DATA, user: USER, perms: PERMS}); }, 2500);   // opened again without internet, these names still show
     const live = key === (k === "m" ? MEET.sel : CLS.prog + "|" + CLS.date) ? (k === "m" ? MEET : CLS).marks : M;   // the list may have been drawn again meanwhile
-    marks.forEach(m => { const y = live[m.discipleId]; if (y && y.status === m.status) { y.saved = true; delete y.failed; } });
-    pend.forEach(([id, x]) => { if (x.status === x.sending) x.saved = true; delete x.sending; qmRowState(k, id); });
+    marks.forEach(m => { const y = live[m.discipleId]; if (y && qmSig(y) === qmSig(m)) { y.saved = true; delete y.failed; } });
+    pend.forEach(([id, x]) => { if (qmSig(x) === x.sending) x.saved = true; delete x.sending; qmRowState(k, id); });
     const sid = k === "m" ? ctx.SessionID : r && r.sessionId;
     if (sid) pend.forEach(([id, x]) => {   // keep the phone's copy in step, so counts and other screens agree without reloading
       const a = DATA.Attendance.find(y => y.SessionID === sid && y.DiscipleID === id);
       if (x.status === "Remove") { if (a) DATA.Attendance.splice(DATA.Attendance.indexOf(a), 1); }
-      else if (a) a.Status = x.status; else DATA.Attendance.push({SessionID: sid, DiscipleID: id, Status: x.status, Notes: x.notes || ""});
+      else if (a) { a.Status = x.status; if (x.venue) a.Venue = x.venue; } else DATA.Attendance.push(Object.assign({SessionID: sid, DiscipleID: id, Status: x.status, Notes: x.notes || ""}, x.venue ? {Venue: x.venue} : {}));
     });
     if (k === "c" && r && r.sessionId && !DATA.Sessions.some(y => y.SessionID === r.sessionId)) DATA.Sessions.push({SessionID: r.sessionId, ProgramID: ctx.ProgramID, Date: CLS.date, "Program Name": ctx["Program Name"]});
     if (!qmPending(k).length) { if (k === "m") { MEET.dirty = false; DRAFT.clear("m", ctx.SessionID); } else { CLS.dirty = false; DRAFT.clear("c", ctx.ProgramID + "|" + CLS.date); } }
@@ -10180,7 +10358,7 @@ function qmRedraw(k, ctx) { if (k === "m") drawMarks(ctx, false); else drawClass
 /** A meeting: mark someone (from the person box) and save. */
 function meetMark(s, id, status) {
   const prev = (MEET.marks[id] || {}).status || "";
-  MEET.marks[id] = Object.assign(MEET.marks[id] || {notes: ""}, {status, saved: false});
+  MEET.marks[id] = Object.assign(MEET.marks[id] || {notes: ""}, {status, saved: false}, hereOf(s) ? {venue: hereOf(s)} : {});
   drawMarks(s, false); qmTap("m", s, id, prev);
 }
 
@@ -10203,8 +10381,8 @@ function drawMeetOpen() {
     remember("prog", pid);
     const got = DATA.Sessions.find(s => s.ProgramID === pid && String(s.Date).slice(0, 10) === d);
     if (got) { MEET.sel = got.SessionID; MEET.mode = "view"; renderMeet(); return; }
-    act($("#moGo"), () => apiRaw("openMeeting", TOKEN, pid, d), () => `Meeting of ${dstr(d)} is open. Search a name to begin.`, $("#moErr"))
-      .then(r => { if (r && r.sessionId) { MEET.sel = r.sessionId; MEET.mode = "view"; showView("meet"); } }).catch(() => {});
+    askPlaces(pid, d, (places, btn, err, close) => act(btn, () => apiRaw("openMeeting", TOKEN, pid, d, places), () => `Meeting of ${dstr(d)} is open. Search a name to begin.`, err)
+      .then(r => { close(); if (r && r.sessionId) { MEET.sel = r.sessionId; MEET.mode = "view"; showView("meet"); } }).catch(() => {}));
   };
 }
 /* =====================================================================
@@ -10678,12 +10856,13 @@ function repHTML(D) {
   const bal = c => { const n = Math.round((R.money.rec[c] - R.money.spent[c]) * 100) / 100; return c === "USD" ? usd(n) : lrd(n); };
   const row = (l, v, k) => `<tr><td>${l}</td><td class="num"><b>${v}</b>${k ? d(k) : ""}</td></tr>`;
   return `<div class="repdoc"><h2>${esc(repTitle(R))}</h2>
-    ${R.kind === "meeting" && (R.place || R.topic) ? `<p class="note">${esc([R.place, R.topic].filter(Boolean).join(" · "))}</p>` : ""}
+    ${R.kind === "meeting" && (R.place && !R.venues || R.topic) ? `<p class="note">${esc([R.venues ? "" : R.place, R.topic].filter(Boolean).join(" · "))}</p>` : ""}
     ${cmp ? `<p class="note">${P ? `Compared with ${esc(P.kind === "meeting" ? meetLabel({label: P.label}) : P.label)}: ▲ more, ▼ fewer.` : "Nothing earlier to compare with."}</p>` : ""}
     ${repOn("people") ? `<h3>👥 People</h3><table class="reptbl"><tbody>
       ${R.kind === "meeting" ? row("Present", R.people.unique, "people.unique") : row("Meetings", R.meetings, "meetings") + row("Attendance at all meetings", R.people.visits, "people.visits") + row("Different people", R.people.unique, "people.unique")}
       ${R.only === "f" ? "" : row("Male", R.people.male, "people.male")}${R.only === "m" ? "" : row("Female", R.people.female, "people.female")}${R.people.unknown ? row("Gender not set", R.people.unknown, "") : ""}
       ${row("First time", R.people.firstTime, "people.firstTime")}${R.people.disciples === undefined ? "" : row("Disciples", R.people.disciples, "people.disciples")}</tbody></table>
+      ${R.venues ? `<table class="reptbl small repven"><thead><tr><th>📍 Venue</th><th class="num">Present</th>${R.only ? "" : '<th class="num">Male</th><th class="num">Female</th>'}<th class="num">First time</th></tr></thead><tbody>${R.venues.map(v => `<tr><td>${v.none ? "<i>Venue not set</i>" : esc(placeWords(v))}</td><td class="num"><b>${v.n}</b></td>${R.only ? "" : `<td class="num">${v.m}</td><td class="num">${v.f}</td>`}<td class="num">${v.first}</td></tr>`).join("")}</tbody></table>` : ""}
       ${R.firstNames && R.firstNames.length ? `<p class="note repfirst"><b>First time:</b> ${esc(R.firstNames.join(", "))}</p>` : ""}
       ${R.classes ? `<p class="note">📘 Discipleship classes: <b>${R.classes}</b> held${d("classes")}</p>` : ""}` : ""}
     ${repOn("dec") ? `<h3>✝ Decisions</h3>${R.decisions.total ? `<table class="reptbl"><thead><tr><th>Decision</th><th class="num">${R.only ? (R.only === "m" ? "Male" : "Female") : "All"}</th>${R.only ? "" : '<th class="num">Male</th><th class="num">Female</th>'}</tr></thead><tbody>
@@ -10709,6 +10888,7 @@ function repText(D) {
   if (repOn("people")) {
     if (R.kind !== "meeting") L.push(`🗓 Meetings: ${R.meetings}${df("meetings")} · attendance ${R.people.visits}${df("people.visits")}`);
     L.push(`👥 ${R.kind === "meeting" ? "Present" : "Different people"}: ${R.people.unique}${df("people.unique")} — ${[R.only === "f" ? "" : `Male ${R.people.male}`, R.only === "m" ? "" : `Female ${R.people.female}`, R.people.unknown ? `not set ${R.people.unknown}` : ""].filter(Boolean).join(", ")}`);
+    if (R.venues) L.push(`📍 ${R.venues.map(v => `${v.none ? "Venue not set" : placeWords(v)}: ${v.n}`).join(" · ")}`);
     L.push(`🆕 First time: ${R.people.firstTime}${df("people.firstTime")}${R.firstNames && R.firstNames.length ? " — " + R.firstNames.join(", ") : ""}`);
     if (R.people.disciples !== undefined) L.push(`📘 Disciples: ${R.people.disciples}${df("people.disciples")}`);
     if (R.classes) L.push(`📘 Discipleship classes: ${R.classes} held${df("classes")}`);
@@ -10994,7 +11174,7 @@ function meetRow(s, d, locked) {
   const miss = locked ? null : missingOf(d), full = DATA.Disciples.find(x => x.DiscipleID === d.DiscipleID) || d, id = esc(d.DiscipleID);
   const q = [fullName(d), d.DiscipleID, d["Peace House Code"], ...PHONE_NETS.map(n => String(full[n.f] || "").replace(/\s/g, ""))].filter(Boolean).join(" ").toLowerCase();
   return `<div class="mark mrow meetrow" data-id="${id}" data-q="${esc(q)}"><div class="person"><button type="button" class="pname" data-person title="Open ${esc(fullName(d))}">${esc(titled(d))}</button>
-      ${isFirst(s, d.DiscipleID) ? '<span class="pill p-good firstb">First time</span>' : ""}${decBadge(s, d)}${miss && miss.length ? `<button type="button" class="mneed" data-person>Missing: ${esc(needText(miss))} · <b>Fill in</b></button>` : ""}</div>
+      ${isFirst(s, d.DiscipleID) ? '<span class="pill p-good firstb">First time</span>' : ""}${decBadge(s, d)}${venueOfRow(s, d.DiscipleID)}${miss && miss.length ? `<button type="button" class="mneed" data-person>Missing: ${esc(needText(miss))} · <b>Fill in</b></button>` : ""}</div>
     ${locked ? "" : `<span class="actions macts">${PERMS.decisions ? `<button type="button" class="btn small" data-dec>${decAt(s, d.DiscipleID) ? "✝ Change" : "✝ Decision"}</button>` : ""}<button type="button" class="btn small ghost" data-off aria-label="Take ${esc(fullName(d))} off this meeting" title="Take off (recorded by mistake)">✕</button></span>`}</div>`;
 }
 /** Opens the person with the decision choices ready. */
@@ -11078,7 +11258,7 @@ function drawPerson() {
     <input type="text" id="psWhy" data-nodirty placeholder="Reason (optional)" value="${esc(m.notes || "")}"${["Absent", "Excused"].includes(st) ? "" : " hidden"} aria-label="Reason">`}
     <div class="actions psacts">${!cls && PERMS.decisions ? `<button type="button" class="btn small" id="psDec">✝ ${decAt(ctx, id) ? "Change decision" : "Decision"}</button>` : ""}${cls && !onList && PERMS.register ? '<button type="button" class="btn small primary" id="psJoin">+ Join class</button>' : ""}
       ${tmp ? '<button type="button" class="btn small" id="psTmp">✕ Take off (not sent yet)</button>' : !onList && st ? `<button type="button" class="btn small" id="psRm">✕ Take off this ${cls ? "date" : "meeting"}</button>` : st && onList ? '<button type="button" class="btn small" id="psClr">↺ Clear mark</button>' : ""}${!tmp && cls && onList && canManageClass(pid) ? '<button type="button" class="btn small" id="psDrop">Remove from class</button>' : ""}</div>
-    <div id="psDecBox"></div>`}
+    <div id="psDecBox"></div>${cls ? "" : venuePick(ctx, id)}`}
     ${!cls ? decBadge(ctx, d) : ""}
     ${PS.edit ? `<form id="psForm" class="form-grid" novalidate><div class="fsec full">Edit details</div>${fieldsHTML([["First Name", "First name", "text", {req: 1}], ["Last Name", "Last name", "text", {req: 1}]].concat(spec), d, "ps_")}<div class="err-box full" id="psErr"></div><div class="full actions"><button class="btn primary" type="submit" id="psSave">Save details</button><button type="button" class="btn" id="psNo">Cancel</button></div></form>`
       : (miss.length ? `<form id="psForm" class="needbox" novalidate><h3>Missing details</h3><div class="form-grid">${fieldsHTML(spec.filter(r => miss.some(n => n[2].includes(r[0]))), d, "ps_")}</div><div class="err-box" id="psErr"></div><button class="btn primary" type="submit" id="psSave">Save</button></form>` : "")
@@ -11087,6 +11267,7 @@ function drawPerson() {
   const on = (s, f) => { const b = $(s); if (b) b.onclick = f; }, seg = $("#psSeg");
   if (seg) seg.onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; psSetMark(b.dataset.v); };
   if ($("#psWhy")) $("#psWhy").onchange = e => { const x = (cls ? CLS : MEET).marks[id]; if (x && x.status) psSetMark(x.status, e.target.value.trim()); };
+  if (!cls) wireVenuePick(ctx, id);
   on("#psDec", () => decisionPanel(ctx, $("#psDecBox"), id));
   on("#psJoin", e => { const b = e.currentTarget; closePerson(); addToClassCall(ctx, {personId: id}, `${fullName(d)} added to the class list and marked present.`, b); });
   const clear = () => { if (!cls) return meetOff(ctx, id); psSetMark("Remove"); if (!onList) closePerson(); else drawPerson(); };
@@ -11153,8 +11334,8 @@ function drawQuickReg(s, pre, inv) {
     submit: d => {
       if (pre && pre._wait) return waitFixed(pre._wait, d);   // 8.1.1: correcting someone the tracker refused
       const decTypes = $("#qDec") ? readDecisionChoices($("#qDec")) : []; if (!decTypes) return;
-      const c = cid(), tmp = newTmp(), name = `${d["First Name"]} ${d["Last Name"]}`.trim(), dec = id => ({t: "dec", k: "m", key: s.SessionID, person: id, name, types: decTypes, note: ""});
-      act($("#qSave"), () => sendOrWait(() => api("registerAtMeeting", TOKEN, s.SessionID, d, c), () => [{t: "reg", k: "m", key: s.SessionID, person: tmp, name, d, cid: c}].concat(decTypes.length ? [dec(tmp)] : []))
+      const c = cid(), venue = hereOf(s) || "", tmp = newTmp(), name = `${d["First Name"]} ${d["Last Name"]}`.trim(), dec = id => ({t: "dec", k: "m", key: s.SessionID, person: id, name, types: decTypes, note: ""});
+      act($("#qSave"), () => sendOrWait(() => api("registerAtMeeting", TOKEN, s.SessionID, d, c, venue), () => [{t: "reg", k: "m", key: s.SessionID, person: tmp, name, d, cid: c, venue}].concat(decTypes.length ? [dec(tmp)] : []))
         .then(r => { JUST.m = r.queued ? tmp : r.discipleId; return !r.queued && decTypes.length ? sendOrWait(() => api("recordDecision", TOKEN, s.SessionID, r.discipleId, decTypes, ""), () => [dec(r.discipleId)]).then(() => r) : r; }),
         r => r.queued ? keptMsg(d["First Name"]) : `${d["First Name"]} registered as ${r.discipleId} and marked present.`, $("#qErr"))
         .then(r => { if (r && r.queued) { const h = $("#perSheet"); if (h) h.innerHTML = ""; } MEET.mode = "view"; const j = JUST.m; renderMeet(); JUST.m = j; drawJust("m"); }).catch(() => {});
@@ -11451,12 +11632,12 @@ const WAIT = {
   /** Before marks are sent: keep them here. True when all of them are safe on the phone. */
   keep(k, key, pend, topic) {
     if (!pend.length || !USER) return false;
-    const ids = new Set(pend.map(p => p[0])), old = this.list(), same = pend.every(([id, x]) => old.some(o => o.t === "mark" && o.k === k && o.key === key && o.person === id && o.status === x.status && (o.notes || "") === (x.notes || "") && !o.err));
+    const ids = new Set(pend.map(p => p[0])), old = this.list(), same = pend.every(([id, x]) => old.some(o => o.t === "mark" && o.k === k && o.key === key && o.person === id && o.status === x.status && (o.notes || "") === (x.notes || "") && (o.venue || "") === (x.venue || "") && !o.err));
     if (same) return true;
-    return this.save(old.filter(x => !(x.t === "mark" && x.k === k && x.key === key && ids.has(x.person))).concat(pend.map(([id, x]) => this.make({t: "mark", k, key, person: id, name: fullName(person(id) || {DiscipleID: id}), status: x.status, notes: x.notes || "", topic: topic || ""}))));
+    return this.save(old.filter(x => !(x.t === "mark" && x.k === k && x.key === key && ids.has(x.person))).concat(pend.map(([id, x]) => this.make({t: "mark", k, key, person: id, name: fullName(person(id) || {DiscipleID: id}), status: x.status, notes: x.notes || "", venue: x.venue || "", topic: topic || ""}))));
   },
   /** These marks reached the tracker. */
-  sent(k, key, marks) { this.save(this.list().filter(x => !(x.t === "mark" && x.k === k && x.key === key && marks.some(m => m.discipleId === x.person && m.status === x.status && (m.notes || "") === (x.notes || ""))))); drawWaiting(); },
+  sent(k, key, marks) { this.save(this.list().filter(x => !(x.t === "mark" && x.k === k && x.key === key && marks.some(m => m.discipleId === x.person && m.status === x.status && (m.notes || "") === (x.notes || "") && (m.venue || "") === (x.venue || ""))))); drawWaiting(); },
   failed(k, key, msg) { this.save(this.list().map(x => x.t === "mark" && x.k === k && x.key === key ? Object.assign({}, x, msg ? {err: msg} : {failed: 1}) : x)); drawWaiting(); },
   drop(ids) { this.save(this.list().filter(x => !ids.includes(x.id))); drawWaiting(); },
   /** A new person who was never sent is taken out, with everything recorded for them. */
@@ -11470,8 +11651,8 @@ const WAIT = {
   /** Puts what is waiting back on the list being drawn. */
   overlay(k, key, marks) {
     this.list().filter(x => x.k === k && x.key === key).forEach(x => {
-      if (x.t === "mark") { marks[x.person] = {status: x.status, notes: x.notes || "", saved: false, failed: true}; if (k === "c" && x.topic) CLS.topic = x.topic; }
-      else if (x.t !== "dec" && !marks[x.person]) marks[x.person] = {status: x.visitor ? "Visitor" : "Present", notes: "", saved: true};
+      if (x.t === "mark") { marks[x.person] = {status: x.status, notes: x.notes || "", venue: x.venue || "", saved: false, failed: true}; if (k === "c" && x.topic) CLS.topic = x.topic; }
+      else if (x.t !== "dec" && !marks[x.person]) marks[x.person] = {status: x.visitor ? "Visitor" : "Present", notes: "", venue: x.venue || "", saved: true};
     });
   }
 };
@@ -11480,11 +11661,11 @@ const WAIT = {
 const willPass = e => isNetErr(e) || /sign in again|tracker is busy|^Connected, but/i.test(String(e && e.message || e));
 function waitCall(u) {
   const x = u[0], [pid, date] = x.key.split("|");
-  if (x.t === "mark") { const marks = u.map(y => ({discipleId: y.person, status: y.status, notes: y.notes || ""}));
+  if (x.t === "mark") { const marks = u.map(y => Object.assign({discipleId: y.person, status: y.status, notes: y.notes || ""}, y.venue ? {venue: y.venue} : {}));
     return x.k === "m" ? apiRaw("saveAttendance", TOKEN, x.key, marks, {noAuto: true}) : apiRaw("saveClassAttendance", TOKEN, pid, date, marks, x.topic || "", {noAuto: true}); }
   if (x.t === "dec") return apiRaw("recordDecision", TOKEN, x.key, x.person, x.types, x.note || "");
   if (x.t === "join") return apiRaw("addToClass", TOKEN, pid, date, {personId: x.person, visitor: !!x.visitor}, [], x.topic || "", x.cid);
-  return x.k === "m" ? apiRaw("registerAtMeeting", TOKEN, x.key, Object.assign({}, x.d), x.cid) : apiRaw("addToClass", TOKEN, pid, date, {person: Object.assign({}, x.d), visitor: !!x.visitor}, [], x.topic || "", x.cid);
+  return x.k === "m" ? apiRaw("registerAtMeeting", TOKEN, x.key, Object.assign({}, x.d), x.cid, x.venue || "") : apiRaw("addToClass", TOKEN, pid, date, {person: Object.assign({}, x.d), visitor: !!x.visitor}, [], x.topic || "", x.cid);
 }
 /** The tracker gave a new person their real ID: everything still waiting for them, and the open screen, follow. */
 function waitRename(tmp, id) {
@@ -11507,7 +11688,7 @@ function flushWaiting(manual) {
       WAIT.save(WAIT.list().filter(x => !ids.includes(x.id))); n += u.length;
       if (a.t === "reg" && r && r.discipleId) waitRename(a.person, r.discipleId);
       if (a.t === "mark") { const open = a.k === "m" ? MEET.sel === a.key ? MEET : null : CLS.prog + "|" + CLS.date === a.key ? CLS : null;
-        if (open) u.forEach(x => { const m = (open.marks || {})[x.person]; if (m && m.status === x.status) { m.saved = true; delete m.failed; qmRowState(a.k, x.person); } }); }
+        if (open) u.forEach(x => { const m = (open.marks || {})[x.person]; if (m && m.status === x.status && (m.venue || "") === (x.venue || "")) { m.saved = true; delete m.failed; qmRowState(a.k, x.person); } }); }
       if (!WAIT.list().some(x => x.t === "mark" && x.k === a.k && x.key === a.key)) DRAFT.clear(a.k, a.key);
       return step();
     }, e => {
@@ -11608,6 +11789,231 @@ document.querySelector(".dsclose [data-help]").onclick = () => openHelp("h-defs"
 })();
 
 
+/* =====================================================================
+   WHERE A MEETING IS HELD (Version 8.3)
+   A meeting asks for its areas and venues when it is opened; the program no longer holds them. It can be in several areas at the
+   same time, and in several venues in each. With more than one venue the registrar says once "I am at …" (kept on this phone for
+   that meeting), and everyone they mark is counted there. With one venue nothing is asked.
+   A place is a key, "Area › Venue", the same as on the server (31-venues-sharing.gs). Discipleship classes keep their one place on the class.
+   ===================================================================== */
+const placePart = v => String(v || "").replace(/[›\s]+/g, " ").trim();
+const placeKey = (area, venue) => `${placePart(area)} › ${placePart(venue)}`.trim();
+function placeOf(key) { const i = String(key).indexOf("›"); return {key, area: String(key).slice(0, i).trim(), venue: String(key).slice(i + 1).trim()}; }
+/** The places of a meeting. An older meeting with only a location has that one venue. */
+function placesOf(s) {
+  const k = String((s && s.Venues) || "").split("\n").map(x => x.trim()).filter(x => x.includes("›"));
+  return (k.length ? k : s && String(s.Location || "").trim() ? [placeKey("", s.Location)] : []).map(placeOf);
+}
+const placeWords = p => [p.venue, p.area].filter(Boolean).join(", ");
+/** Short name on a list: the venue; with its area when another venue has the same name. */
+const placeShort = (p, all) => p.venue ? (all.filter(x => x.venue.toLowerCase() === p.venue.toLowerCase()).length > 1 ? placeWords(p) : p.venue) : p.area;
+
+/* ---------- "I am at …" ---------- */
+const HERE = {key: sid => "rll-here-" + sid};
+/** Where this phone is marking: "" when the meeting has one place (nothing to ask), null when it must still be chosen. */
+function hereOf(s) {
+  const ps = placesOf(s); if (ps.length < 2) return "";
+  let v = HERE[s.SessionID] || ""; if (!v) try { v = localStorage.getItem(HERE.key(s.SessionID)) || ""; } catch (e) {}
+  return ps.some(p => p.key === v) ? v : null;
+}
+function setHere(s, key) { HERE[s.SessionID] = key; try { if (key) localStorage.setItem(HERE.key(s.SessionID), key); else localStorage.removeItem(HERE.key(s.SessionID)); } catch (e) {} }
+/** #mHere, above the search box. Until a venue is chosen the search box waits, so nobody is recorded without a place. */
+function drawHere(s, locked) {
+  const box = $("#mHere"), pb = $("#mPBox"); if (!box || !pb) return;
+  const ps = placesOf(s), here = hereOf(s), ask = !locked && ps.length > 1 && here === null;
+  pb.hidden = ask;
+  box.innerHTML = locked || ps.length < 2 ? "" : ask
+    ? `<div class="herebox"><b>Where are you now?</b><span class="note">This meeting is in ${ps.length} places. Everyone you mark is counted at your venue.</span>
+        <div class="herebtns">${ps.map(p => `<button type="button" data-here="${esc(p.key)}"><b>${esc(p.venue || p.area)}</b>${p.venue && p.area ? `<small>${esc(p.area)}</small>` : ""}</button>`).join("")}</div></div>`
+    : `<div class="herenow"><span>📍 I am at <b>${esc(placeWords(placeOf(here)))}</b></span><button type="button" class="btn small" data-herex>Change</button></div>`;
+  box.onclick = e => { const b = e.target.closest("[data-here]");
+    if (b) setHere(s, b.dataset.here); else if (e.target.closest("[data-herex]")) setHere(s, ""); else return;
+    drawHere(s, locked); const i = b && $("#mPBox input"); if (i) i.focus(); };
+}
+/** #mVen: how many came at each venue; tap one to see only those names. The numbers add up to the meeting's one total. */
+function drawVenues(s) {
+  const box = $("#mVen"); if (!box) return; const ps = placesOf(s), F = LISTF.m;
+  if (ps.length < 2) { box.innerHTML = ""; F.v = ""; return; }
+  const n = {}; let none = 0, all = 0;
+  Object.values(MEET.marks).forEach(m => { if (!cameSt(m.status)) return; all++; if (ps.some(p => p.key === m.venue)) n[m.venue] = (n[m.venue] || 0) + 1; else none++; });
+  if (F.v && F.v !== "-" && !ps.some(p => p.key === F.v) || F.v === "-" && !none) F.v = "";
+  box.innerHTML = [["", "All", all]].concat(ps.map(p => [p.key, placeShort(p, ps), n[p.key] || 0]), none ? [["-", "Venue not set", none]] : [])
+    .map(([k, t, c]) => `<button type="button" class="chip" data-ven="${esc(k)}" aria-pressed="${(F.v || "") === k}">${esc(t)} <b>${c}</b></button>`).join("");
+  box.onclick = e => { const b = e.target.closest("[data-ven]"); if (!b) return; F.v = b.dataset.ven; drawVenues(s); applyListFilter("m"); };
+}
+/** The small venue line beside a name, when the meeting has several. */
+function venueOfRow(s, id) {
+  const ps = placesOf(s); if (ps.length < 2) return "";
+  const p = ps.find(x => x.key === (MEET.marks[id] || {}).venue); return `<small class="mx">📍 ${p ? esc(placeShort(p, ps)) : "venue not set"}</small>`;
+}
+/** On the person: correct the venue they were marked at. */
+function venuePick(s, id) {
+  const ps = placesOf(s), m = MEET.marks[id] || {}; if (ps.length < 2 || !cameSt(m.status) || isTmp(id)) return "";
+  const known = ps.some(p => p.key === m.venue);
+  return `<label class="field psven"><span>Came at</span><select id="psVenue" data-nodirty>${known ? "" : opt("", "— not set —", true)}${ps.map(p => opt(p.key, placeWords(p), p.key === m.venue)).join("")}</select></label>`;
+}
+function wireVenuePick(s, id) {
+  const sel = $("#psVenue"); if (!sel) return;
+  sel.onchange = () => { const m = MEET.marks[id]; if (!m || !sel.value) return; const was = m.venue, put = v => { const y = MEET.marks[id]; if (!y) return; y.venue = v; y.saved = false; MEET.dirty = true; drawMarks(s, false); qmFlush("m", s).catch(() => {}); };
+    put(sel.value); undoBar(`${fullName(person(id) || {})}: ${placeWords(placeOf(sel.value))}`, () => { put(was); if (PS.id === id) drawPerson(); }); };
+}
+
+/* ---------- choosing the places ---------- */
+/** Where this program met last time; before 8.3 the place was on the program or the meeting, so that is offered too. */
+function lastPlaces(pid) {
+  const areas = L("Area"), p = progOf(pid), tidy = x => { const a = areas.find(y => y.toLowerCase() === x.venue.toLowerCase()); return !x.area && a ? {area: a, venue: ""} : {area: x.area || (areas.includes(p.Area) ? p.Area : ""), venue: x.venue}; };
+  const last = DATA.Sessions.filter(s => s.ProgramID === pid && placesOf(s).length).sort((a, b) => String(b.Date).localeCompare(String(a.Date)))[0];
+  const list = last ? placesOf(last) : p.Area || p.Location ? [{area: areas.includes(p.Area) ? p.Area : "", venue: p.Location || ""}] : [];
+  return {list: list.map(tidy), date: last ? last.Date : ""};
+}
+/** Venues already used in an area, offered while typing. */
+function knownVenues(area) {
+  const v = new Set(); DATA.Sessions.forEach(s => placesOf(s).forEach(p => { if (p.venue && p.area === area) v.add(p.venue); }));
+  DATA.Programs.forEach(p => { if (p.Area === area && p.Location) v.add(placePart(p.Location)); }); return [...v].sort((a, b) => a.localeCompare(b));
+}
+/** Areas with their venues, as many as needed. init = [{area, venue, was}]. → {read(): the list, error(): "" or what is missing} */
+function placePicker(box, init) {
+  const G = []; let n = 0;
+  const load = list => { G.length = 0; (list && list.length ? list : [{area: "", venue: ""}]).forEach(p => { let g = G.find(x => x.area === p.area); if (!g) { g = {area: p.area, init: p.area, items: []}; G.push(g); } g.items.push({venue: p.venue, init: p.venue, was: p.was || ""}); }); };
+  const id = ++placePicker.n || (placePicker.n = 1);
+  const draw = focus => {
+    box.innerHTML = `<div class="plpick">${G.map((g, i) => { const gone = g.area && !L("Area").includes(g.area);
+      return `<div class="plarea" data-g="${i}"><div class="plhead"><select data-pa aria-label="Area">${opt("", "— choose the area —", !g.init)}${L("Area").concat(gone ? [g.area] : []).map(a => opt(a, a, a === g.init)).join("")}</select>${G.length > 1 ? '<button type="button" class="btn small ghost" data-prg aria-label="Remove this area">✕</button>' : ""}</div>
+      ${g.items.map((x, j) => `<div class="plven"><input type="text" data-pv="${j}" list="plv${id}_${i}" value="${esc(x.init)}" placeholder="Venue, e.g. Redeemed Church" aria-label="Venue" autocomplete="off" maxlength="120">${g.items.length > 1 ? `<button type="button" class="btn small ghost" data-prv="${j}" aria-label="Remove this venue">✕</button>` : ""}</div>`).join("")}
+      <datalist id="plv${id}_${i}">${knownVenues(g.area).map(v => `<option value="${esc(v)}">`).join("")}</datalist>
+      <button type="button" class="linkbtn" data-pav>+ Venue</button></div>`; }).join("")}<button type="button" class="btn small" data-pag>+ Add another area</button></div>`;
+    box.querySelectorAll(".plarea").forEach((el, i) => { el.querySelector("[data-pa]").value = G[i].area; el.querySelectorAll("[data-pv]").forEach((e, j) => { e.value = G[i].items[j].venue; }); });
+    if (focus) { const e = box.querySelector(focus); if (e) e.focus(); }
+  };
+  box.oninput = e => { const g = e.target.closest("[data-g]"); if (!g) return; n++; const x = G[+g.dataset.g];
+    if (e.target.matches("[data-pa]")) { x.area = e.target.value; g.querySelector("datalist").innerHTML = knownVenues(x.area).map(v => `<option value="${esc(v)}">`).join(""); } else if (e.target.dataset.pv != null) x.items[+e.target.dataset.pv].venue = e.target.value; };
+  box.onclick = e => { const b = e.target.closest("button"); if (!b) return; n++; const gi = b.closest("[data-g]"), g = gi && G[+gi.dataset.g];
+    if (b.dataset.pag !== undefined) { G.push({area: "", init: "", items: [{venue: "", init: "", was: ""}]}); draw(`[data-g="${G.length - 1}"] [data-pa]`); }
+    else if (b.dataset.pav !== undefined) { g.items.push({venue: "", init: "", was: ""}); draw(`[data-g="${gi.dataset.g}"] [data-pv="${g.items.length - 1}"]`); }
+    else if (b.dataset.prv !== undefined) { g.items.splice(+b.dataset.prv, 1); draw(); } else if (b.dataset.prg !== undefined) { G.splice(+gi.dataset.g, 1); draw(); } };
+  load(init); draw();
+  return {touched: () => n > 0, set: list => { load(list); n = 0; draw(); },
+    read: () => G.flatMap(g => { const full = g.items.filter(x => placePart(x.venue)); return full.length ? full.map(x => ({area: g.area, venue: x.venue, was: x.was})) : g.area ? [{area: g.area, venue: "", was: (g.items.find(x => x.was) || {}).was || ""}] : []; }),
+    error: must => { const bad = G.find(g => !g.area && g.items.some(x => placePart(x.venue) && !(x.was && !placeOf(x.was).area))); return bad ? `Choose the area of “${placePart(bad.items.find(x => placePart(x.venue)).venue)}”.` : must && !G.some(g => g.area) ? "Choose the area where the meeting is held." : ""; }};
+}
+/** Opening a meeting for a date that has none yet: where is it held? Last time's places are filled in. */
+function askPlaces(pid, date, done) {
+  let h = $("#placeSheet"); if (h) h.remove(); h = document.createElement("div"); h.id = "placeSheet"; document.body.appendChild(h);
+  const last = lastPlaces(pid);
+  h.innerHTML = `<form id="plForm" novalidate><p class="note"><b>${esc(progLabel(pid))}</b> · ${dstr(date)}${last.list.length ? `<br>Filled in from ${last.date ? "the meeting of " + dstr(last.date) : "the program"}. Change what is different today.` : ""}<br>In several places at the same time? Add each one. It stays one meeting with one total.</p>
+    <div id="plBox"></div><div class="err-box" id="plErr"></div><div class="actions"><button type="submit" class="btn primary" id="plGo">Open the meeting</button><button type="button" class="btn" data-popcancel>Cancel</button></div></form>`;
+  popify(h, "Where is the meeting?"); const p = h.querySelector(".popform"), close = () => h.remove(); p._close = close; h.querySelector("[data-popcancel]").onclick = close;
+  const pick = placePicker($("#plBox"), last.list);
+  $("#plForm").onsubmit = e => { e.preventDefault(); const bad = pick.error(true); if (bad) { $("#plErr").textContent = bad; return; } done(pick.read(), $("#plGo"), $("#plErr"), close); };
+}
+
+/* ---------- an uploaded list: which venue is it from? ---------- */
+function impSess() { return IMP.prog && IMP.date ? DATA.Sessions.find(s => s.ProgramID === IMP.prog && String(s.Date).slice(0, 10) === IMP.date) : null; }
+function drawImpPlace() {
+  const box = $("#impPlace"); if (!box) return; const key = IMP.prog + "|" + IMP.date;
+  if (IMP.mode !== "meeting" || !IMP.prog || !IMP.date) { box.innerHTML = ""; IMP.place = null; IMP.placeKey = ""; return; }
+  const s = impSess(), opts = (s ? placesOf(s) : lastPlaces(IMP.prog).list.filter(p => p.area).map(p => placeOf(placeKey(p.area, p.venue))));
+  if (IMP.placeKey !== key) { IMP.placeKey = key; IMP.placeNew = !opts.length; IMP.place = opts.length === 1 ? {area: opts[0].area, venue: opts[0].venue} : null; }
+  const cur = IMP.place ? placeKey(IMP.place.area, IMP.place.venue) : "";
+  box.innerHTML = `<label for="impVen">Which venue is this list from?</label><select id="impVen">${opt("", "— not known —", !IMP.placeNew && !cur)}${opts.map(p => opt(p.key, placeWords(p), !IMP.placeNew && p.key === cur)).join("")}${opt("+", "+ Another venue…", IMP.placeNew)}</select>
+    ${IMP.placeNew ? `<div class="plhead" style="margin-top:8px"><select id="impVA" aria-label="Area">${opt("", "— choose the area —")}${L("Area").map(a => opt(a, a, !!IMP.place && IMP.place.area === a)).join("")}</select><input type="text" id="impVN" placeholder="Venue" aria-label="Venue" maxlength="120" value="${esc(IMP.place ? IMP.place.venue : "")}"></div>` : ""}
+    <span class="hint">${s && opts.length > 1 ? "Everyone new on the list is counted at this venue." : "Upload the list of each venue with the same program and date: it stays one meeting."}</span>`;
+  $("#impVen").onchange = e => { const v = e.target.value; IMP.placeNew = v === "+"; const p = opts.find(x => x.key === v); IMP.place = p ? {area: p.area, venue: p.venue} : null; IMP.plan = null; $("#impPlan").innerHTML = ""; drawImpPlace(); };
+  ["impVA", "impVN"].forEach(i => { const el = $("#" + i); if (el) el.oninput = () => { const a = $("#impVA").value, v = placePart($("#impVN").value); IMP.place = a || v ? {area: a, venue: v} : null; IMP.plan = null; $("#impPlan").innerHTML = ""; }; });
+}
+/* =====================================================================
+   SHARE A LIST ON WHATSAPP (Version 8.3)
+   "📤 Share list" on People, Disciples, Follow-ups, Who came and a meeting: the names showing there, as plain text.
+   Untick people, choose the details, read the text, then Copy or WhatsApp. Or tick several users: the same list to each, or the list
+   divided between them. WhatsApp needs Send pressed in every chat, so there is one button per person and it is marked when opened.
+   Phone numbers: only of people whose numbers this user may see (the server leaves the others out of DATA). Each sharing is logged.
+   ===================================================================== */
+const SHARE_MAX = 6000;   // characters in a WhatsApp link; a longer list is copied and pasted by hand
+const SHARE_F = [["phone", "Phone"], ["area", "Area"], ["gender", "Gender"], ["cls", "Class"]];
+const SH = {rows: [], label: "", off: new Set(), f: {phone: true}, to: new Set(), mode: "same", done: {}, q: ""};
+/** One line of the list. x: what the screen knows about someone who is not in this user's People (Who came). */
+function shareRow(id, x) {
+  const d = person(id) || {}, o = x || {}, has = !!(d["First Name"] || d["Last Name"]);
+  const ph = PHONE_NETS.map(n => d[n.f]).concat(o.ph || []).map(v => { const p = lrPhone(v); return p ? localPhone(p) : String(v || "").trim(); }).filter((v, i, a) => v && a.indexOf(v) === i);
+  return {id: String(id || ""), n: has ? titled(d) : o.n || fullName(d) || String(id), phone: ph.join(" / "), area: d.Area || o.area || "", gender: d.Gender || o.g || "",
+    cls: DATA.Enrollments.filter(e => e.DiscipleID === id && (e.Status || "Enrolled") === "Enrolled" && isClassProg(progOf(e.ProgramID))).map(e => progLabel(e.ProgramID)).join(", ")};
+}
+const shareText_ = (rows, part) => [`*${SH.label.trim() || "List"}*${part ? ` (${part})` : ""}`, `${rows.length} ${rows.length === 1 ? "person" : "people"}, ${dstr(todayStr())}`, ""]
+  .concat(rows.map((r, i) => `${i + 1}. ${[r.n].concat(SHARE_F.filter(([k]) => SH.f[k]).map(([k]) => r[k])).filter(Boolean).join(" · ")}`)).join("\n");
+const shareOn = () => SH.rows.filter((r, i) => !SH.off.has(i));
+const shareTo = () => DATA.Leaders.filter(l => SH.to.has(String(l.LeaderID))).sort((a, b) => a["Full Name"].localeCompare(b["Full Name"]));
+/** Who gets which names. Divide: as equal as possible, in the order of the list, so people of one area stay together when it is sorted so. */
+function shareParts(to, rows) {
+  if (SH.mode !== "split") return to.map(() => rows);
+  const k = to.length, base = Math.floor(rows.length / k), more = rows.length % k; let at = 0;
+  return to.map((_, i) => { const n = base + (i < more ? 1 : 0); at += n; return rows.slice(at - n, at); });
+}
+const sharePhone = l => lrPhone(l["Orange #"]) || lrPhone(l["Lonestar #"]) || "";
+const shareLink = (phone, text) => `https://wa.me/${phone ? phone.replace("+", "") : ""}?text=${encodeURIComponent(text)}`;
+function copyPlain(t) {
+  const old = () => { const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0"; ($("#shareSheet .popform") || document.body).appendChild(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); return ok ? Promise.resolve() : Promise.reject(new Error("copy")); };
+  return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t).catch(old) : old();
+}
+function shareLog(how, rows, to) {
+  apiCall("shareLogged", "", TOKEN,   /* not apiRaw: the button pressed would say "Saved" */ {how, to: to || "", label: SH.label, n: rows.length, ids: rows.map(r => r.id).filter(Boolean), fields: SHARE_F.filter(([k]) => SH.f[k]).map(x => x[1])}).catch(() => {});
+}
+function shareList(rows, label) {
+  if (!PERMS.share) return; if (!rows.length) { toast("Nobody to share.", true); return; }
+  Object.assign(SH, {rows, label: label || "List", off: new Set(), to: new Set(), mode: "same", done: {}, q: ""});
+  let h = $("#shareSheet"); if (h) h.remove(); h = document.createElement("div"); h.id = "shareSheet"; document.body.appendChild(h);
+  const no = rows.filter(r => !r.phone).length, sec = (id, t, open) => `<details class="shsec" id="${id}"${open ? " open" : ""}><summary>${t}</summary><div class="shin"></div></details>`;
+  h.innerHTML = `<label class="field"><span>Title</span><input type="text" id="shT" data-nodirty maxlength="120" value="${esc(SH.label)}"></label>
+    <div class="field"><span class="shlab">Details beside each name</span><div class="stchips" id="shF" role="group" aria-label="Details">${SHARE_F.map(([k, t]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${!!SH.f[k]}">${t}</button>`).join("")}</div>
+      ${no ? `<span class="hint">${no === rows.length ? "No phone numbers that you may see on this list." : `${no} ${no === 1 ? "has" : "have"} no phone number that you may see.`}</span>` : ""}</div>
+    ${sec("shP", '<b id="shN"></b><small class="note">Tap to leave someone out</small>')}
+    <div class="field"><span class="shlab">What will be sent</span><pre id="shPre" tabindex="0"></pre></div>
+    <div class="actions shact"><button type="button" class="btn" id="shlCopy">Copy</button><a class="btn primary" id="shlWa" target="_blank" rel="noopener">WhatsApp</a></div><p class="note" id="shLong"></p>
+    ${sec("shU", '<b>Send to several people</b><small class="note">Users of this app</small>')}
+    <p class="note">🔒 People's private details. Send only to those who will care for them.</p><div class="actions"><button type="button" class="btn" data-popcancel>Close</button></div>`;
+  popify(h, "Share list"); const p = h.querySelector(".popform"), close = () => h.remove(); p._close = close; h.querySelector("[data-popcancel]").onclick = close;
+  const pin = $("#shP .shin"), uin = $("#shU .shin");
+  pin.innerHTML = `<div class="actions"><button type="button" class="btn small" data-all>Tick all</button><button type="button" class="btn small" data-none>Untick all</button></div>
+    <div class="shlist">${rows.map((r, i) => `<label><input type="checkbox" data-nodirty data-i="${i}" checked> <span>${esc(r.n)}${r.area ? ` <small>${esc(r.area)}</small>` : ""}</span></label>`).join("")}</div>`;
+  uin.innerHTML = `<input type="search" id="shQ" placeholder="Search a user" aria-label="Search a user" autocomplete="off"><div class="shlist" id="shWho"></div>
+    <div class="seg" id="shMode" role="group" aria-label="What each one gets"><button type="button" data-m="same" aria-pressed="true">Same list to each</button><button type="button" data-m="split" aria-pressed="false">Divide the list</button></div><div id="shRows"></div>`;
+  const draw = () => { SH.done = {}; drawShareText(); drawShareRows(); };
+  $("#shT").oninput = e => { SH.label = e.target.value; draw(); };
+  $("#shF").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; SH.f[b.dataset.f] = !SH.f[b.dataset.f]; b.setAttribute("aria-pressed", String(SH.f[b.dataset.f])); draw(); };
+  pin.onchange = e => { const i = +e.target.dataset.i; if (e.target.checked) SH.off.delete(i); else SH.off.add(i); draw(); };
+  pin.onclick = e => { const a = e.target.closest("[data-all]"), n = e.target.closest("[data-none]"); if (!a && !n) return; SH.off = new Set(a ? [] : rows.map((r, i) => i)); pin.querySelectorAll("input").forEach(x => { x.checked = !!a; }); draw(); };
+  $("#shlCopy").onclick = () => { const on = shareOn(); if (!on.length) return; copyPlain(shareText_(on)).then(() => { toast("Copied. Paste it in any chat."); shareLog("copy", on); }, () => toast("Could not copy. Press and hold the text to copy it.", true)); };
+  $("#shlWa").onclick = e => { const on = shareOn(); if (!on.length || !$("#shlWa").href) { e.preventDefault(); return; } shareLog("whatsapp", on); };
+  $("#shQ").oninput = e => { SH.q = e.target.value; drawShareWho(); };
+  $("#shWho").onchange = e => { const id = e.target.value; if (e.target.checked) SH.to.add(id); else SH.to.delete(id); SH.done = {}; drawShareRows(); };
+  $("#shMode").onclick = e => { const b = e.target.closest("[data-m]"); if (!b) return; SH.mode = b.dataset.m; SH.done = {}; $("#shMode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); drawShareRows(); };
+  $("#shRows").onclick = e => {
+    const a = e.target.closest("[data-to]"), v = e.target.closest("[data-see]"); if (v) { const x = $(`#shRows pre[data-p="${v.dataset.see}"]`); x.hidden = !x.hidden; v.textContent = x.hidden ? "See" : "Hide"; return; }
+    if (!a) return; const to = shareTo(), i = to.findIndex(l => String(l.LeaderID) === a.dataset.to), part = shareParts(to, shareOn())[i];
+    if (a.dataset.long) copyPlain(shareText_(part)).then(() => toast("Copied. Paste it in the chat that opens."), () => toast("Could not copy. Tap See, then press and hold the text.", true));
+    SH.done[a.dataset.to] = 1; shareLog("whatsapp", part, to[i]["Full Name"]); setTimeout(drawShareRows, 50);   // after the link has opened
+  };
+  draw(); drawShareWho();
+}
+function drawShareText() {
+  const on = shareOn(), t = shareText_(on), url = shareLink("", t), long = url.length > SHARE_MAX, w = $("#shlWa");
+  $("#shN").textContent = on.length === SH.rows.length ? `${on.length} ${on.length === 1 ? "person" : "people"}` : `${on.length} of ${SH.rows.length} people`;
+  $("#shPre").textContent = on.length ? t : "Nobody is ticked."; $("#shlCopy").disabled = !on.length;
+  w.hidden = long || !on.length; if (w.hidden) w.removeAttribute("href"); else w.href = url;
+  $("#shLong").textContent = long ? "This list is too long to open in WhatsApp directly. Tap Copy, open the chat and paste it." : "";
+}
+function drawShareWho() {
+  const q = SH.q.trim().toLowerCase(), list = DATA.Leaders.filter(l => String(l.LeaderID) !== String(USER.id) && levelOf(l.Role) !== "Viewer").sort((a, b) => a["Full Name"].localeCompare(b["Full Name"]));
+  $("#shWho").innerHTML = list.filter(l => !q || SH.to.has(String(l.LeaderID)) || (l["Full Name"] + " " + l.Role).toLowerCase().includes(q)).map(l => `<label><input type="checkbox" data-nodirty value="${esc(l.LeaderID)}"${SH.to.has(String(l.LeaderID)) ? " checked" : ""}> <span>${esc(l["Full Name"])} <small>${esc(l.Role)}</small></span></label>`).join("") || '<p class="note">Nobody matches.</p>';
+}
+function drawShareRows() {
+  const box = $("#shRows"); if (!box) return; const to = shareTo(), on = shareOn(), P = shareParts(to, on), ok = Object.keys(SH.done).length;
+  box.innerHTML = !to.length ? '<p class="note">Tick the people who should get it.</p>' : !on.length ? '<p class="note">Nobody is ticked on the list.</p>'
+    : `<p class="note">${ok} of ${to.length} opened. WhatsApp opens with the text ready: press <b>Send</b> there, then come back for the next one.</p>${to.map((l, i) => {
+      const ph = sharePhone(l), t = shareText_(P[i], SH.mode === "split" && to.length > 1 ? `part ${i + 1} of ${to.length}` : ""), url = shareLink(ph, t), long = url.length > SHARE_MAX, id = esc(l.LeaderID), dn = SH.done[String(l.LeaderID)];
+      if (!P[i].length) return `<div class="shrow"><span><b>${esc(l["Full Name"])}</b><small>Nobody left for them: more people ticked than names.</small></span></div>`;
+      return `<div class="shrow${dn ? " done" : ""}"><span><b>${dn ? "✓ " : ""}${esc(l["Full Name"])}</b><small>${P[i].length} ${P[i].length === 1 ? "name" : "names"}${ph ? "" : " · choose their chat in WhatsApp"}</small></span><span class="actions"><button type="button" class="linkbtn" data-see="${i}">See</button>
+        <a class="btn small${dn ? "" : " primary"}" target="_blank" rel="noopener" data-to="${id}"${long ? ' data-long="1"' : ""} href="${esc(long ? (ph ? `https://wa.me/${ph.replace("+", "")}` : "https://wa.me/") : url)}">${long ? "Copy and open WhatsApp" : dn ? "Open again" : "Open WhatsApp"}</a></span><pre data-p="${i}" hidden>${esc(t)}</pre></div>`; }).join("")}`;
+}
 </script>
 <script src="pwa.js"></script>
 </body>
